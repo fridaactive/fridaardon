@@ -2191,7 +2191,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     </div>
     <div class="exs-sets" id="exs-sets"></div>
     <div class="exs-last" id="exs-last" style="display:none;justify-content:center;">↗ La vez pasada: <b id="exs-last-val"></b></div>
-    <button type="button" class="rtt-main-btn" style="margin-top:1rem;" onclick="exsEntrenarDesdeAqui()">▶ Entrenar desde aquí</button>
   </div>
 </div>
 
@@ -3100,6 +3099,9 @@ function goToRutinaDay(index) {
   dayEls.forEach(function(d) { d.open = false; });
   target.open = true;
   setTimeout(function() { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  // "Tu entreno de hoy" abre directo la portada del modo entreno de ese día.
+  var day = currentRutinaData && currentRutinaData.days && currentRutinaData.days[index];
+  if (day && !PLAN_LOCKED) setTimeout(function() { startGuidedWorkout(day.id); }, 120);
 }
 
 // Los números de progreso cuentan hacia arriba al mostrarse
