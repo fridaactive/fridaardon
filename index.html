@@ -149,7 +149,40 @@
   .rt-ex-thumb { width:2.9rem; height:2.9rem; border-radius:12px; flex-shrink:0; background:linear-gradient(180deg, rgba(15,63,168,0.2), rgba(7,11,26,0.7)), var(--blue); display:flex; align-items:center; justify-content:center; overflow:hidden; }
   .rt-ex-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .rt-ex-thumb svg { width:13px; height:13px; }
+  .mov-btn { position:relative; display:flex; align-items:center; gap:0.8rem; width:100%; text-align:left; border:none; cursor:pointer; color:#fff; font-family:'DM Sans',sans-serif; padding:0.95rem 1rem; margin:0 0 0.9rem; border-radius:22px; background:linear-gradient(135deg,#1C55E5,#0F3FA8); box-shadow:0 5px 0 #0A2C7A; transition:transform .12s, box-shadow .12s; animation:faUp 0.4s cubic-bezier(0.2,0.8,0.2,1) both; }
+  .mov-btn:active { transform:translateY(4px); box-shadow:0 1px 0 #0A2C7A; }
+  .mov-btn .fa-sticker-spark { width:22px; height:22px; top:8px; right:44px; }
+  .mov-btn-ico { width:2.6rem; height:2.6rem; border-radius:50%; background:rgba(255,255,255,0.16); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .mov-btn-ico svg { width:20px; height:20px; animation:movGiro 3.5s linear infinite; }
+  @keyframes movGiro { to { transform:rotate(360deg); } }
+  .mov-btn-t { flex:1; min-width:0; display:flex; flex-direction:column; gap:0.15rem; }
+  .mov-btn-t b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:0.95rem; letter-spacing:0.02em; }
+  .mov-btn-t small { font-size:0.7rem; color:#C9D3EC; }
+  .mov-btn-go { font-size:1.5rem; color:var(--cream); }
+  .mov-tag { transform:rotate(-3deg); box-shadow:0 3px 0 #C9B57A; display:inline-block; }
+  .mov-title { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:2rem; line-height:1.02; color:#fff; margin:0.8rem 0 0.4rem; }
+  .mov-title .fa-marker::after { height:0.5em; bottom:0.05em; }
+  .mov-sub { color:var(--muted); font-size:0.82rem; margin:0 0 1rem; }
+  .mov-item { background:var(--surface,#121a36); border:1px solid var(--border); border-radius:18px; margin-bottom:0.55rem; overflow:hidden; animation:faUp 0.4s cubic-bezier(0.2,0.8,0.2,1) both; }
+  .mov-item.open { border-color:var(--blue); }
+  .mov-row { display:flex; align-items:center; gap:0.75rem; width:100%; background:none; border:none; padding:0.7rem 0.85rem; cursor:pointer; text-align:left; color:var(--text); font-family:'DM Sans',sans-serif; }
+  .mov-n { font-family:'Archivo Black','DM Sans',sans-serif; color:var(--cream); font-size:1rem; min-width:1.6rem; }
+  .mov-row-t { display:flex; flex-direction:column; gap:0.1rem; }
+  .mov-row-t b { font-size:0.9rem; }
+  .mov-row-t small { font-size:0.7rem; color:var(--muted); }
+  .mov-video { padding:0 0.85rem; }
+  .mov-nov { border:1px dashed var(--border); border-radius:14px; padding:1.4rem; text-align:center; color:var(--muted); font-size:0.78rem; font-weight:700; }
+  .mov-item.open .mov-video { padding-bottom:0.85rem; animation:faExpand 0.3s ease; }
+  .rt-mat { background:var(--surface,#121a36); border:1px solid var(--border); border-radius:18px; padding:0.8rem 1rem; margin:0 0 0.9rem; animation:faUp 0.4s cubic-bezier(0.2,0.8,0.2,1) both; }
+  .rt-mat-h { display:inline-block; font-family:'DM Sans',sans-serif; font-size:0.66rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; background:var(--cream); color:#0D1B3E; padding:0.25rem 0.7rem; border-radius:999px; transform:rotate(-2deg); margin-bottom:0.6rem; }
+  .rt-mat-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.45rem; }
+  .rt-mat-list li { display:flex; align-items:center; gap:0.55rem; font-size:0.82rem; font-weight:700; color:var(--text); }
+  .rt-mat-list small { color:var(--muted); font-weight:600; font-size:0.72rem; }
+  .rt-mat-ico { width:1.25rem; height:1.25rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .rt-mat-ico svg { width:0.75rem; height:0.75rem; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
   .rt-ex-t { flex:1; min-width:0; }
+  .rt-ex-t .ex-name, .rt-ex-t .ex-prescribed { display:block; }
+  .rt-ex-t .ex-prescribed { margin-bottom:0; }
   .rt-ex-state { width:1.6rem; height:1.6rem; border-radius:50%; border:2px solid var(--border); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
   .rt-ex-state.done { background:#34C77B; border-color:#34C77B; animation:faCelPop 0.35s; }
   .rt-ex-state svg { width:12px; height:12px; stroke:#06261a; stroke-width:3; fill:none; }
@@ -193,7 +226,94 @@
 
   /* ── Modo entreno guiado ── */
   .rtt-bar-top { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.8rem; }
-  .rtt-clock { font-size:0.72rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .rtt-clock { display:flex; flex-direction:column; align-items:flex-end; line-height:1; font-variant-numeric:tabular-nums; }
+  .rtt-clock b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.35rem; color:var(--text); letter-spacing:0.02em; }
+  .rtt-clock small { font-size:0.62rem; color:var(--muted); font-weight:700; margin-top:0.2rem; }
+  .rtt-clock.over b { color:var(--cream); }
+  .rtt-chips { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.5rem; }
+  .rtt-chip { font-size:0.62rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.65rem; border-radius:999px; background:var(--blue); color:#fff; }
+  .rtt-chip-cream { background:var(--cream); color:#0D1B3E; }
+  .rtt-exn { margin-left:auto; align-self:center; font-size:0.7rem; font-weight:800; color:var(--muted); letter-spacing:0.04em; }
+  .rtt-novideo { aspect-ratio:16/9; border-radius:18px; background:var(--surface); border:1px dashed var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; color:var(--muted); font-size:0.75rem; font-weight:700; margin-bottom:0.7rem; }
+  .rtt-novideo svg { width:28px; height:28px; }
+  .rtt-target { text-align:center; font-family:'Archivo Black','DM Sans',sans-serif; font-size:1.25rem; color:var(--cream); margin:0.2rem 0 0.8rem; text-transform:uppercase; }
+  .rtt-timer { display:flex; flex-direction:column; align-items:center; margin-bottom:0.8rem; }
+  .rtt-timer[hidden] { display:none; }
+  .rtt-timer .ring { width:9rem; height:9rem; position:relative; }
+  .rtt-timer .ring svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .rtt-timer .ring circle { fill:none; stroke-width:4; }
+  .rtt-timer .ring .bg { stroke:rgba(255,255,255,0.12); }
+  .rtt-timer .ring .fg { stroke:var(--blue-lt2,#8FB0FF); stroke-linecap:round; transition:stroke-dashoffset 1s linear; }
+  .rtt-timer-t { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Archivo Black','DM Sans',sans-serif; font-size:2.1rem; color:#fff; font-variant-numeric:tabular-nums; }
+  .rtt-timer-lado { font-size:0.72rem; font-weight:800; color:var(--cream); letter-spacing:0.08em; text-transform:uppercase; margin-top:0.3rem; min-height:0.9rem; }
+  .rtt-main-btn { width:100%; border:none; border-radius:100px; padding:1rem; font:800 0.95rem 'DM Sans',sans-serif; background:var(--blue); color:#fff; box-shadow:0 5px 0 #0F3FA8; cursor:pointer; transition:transform .12s, box-shadow .12s; }
+  .rtt-main-btn:active { transform:translateY(4px); box-shadow:0 1px 0 #0F3FA8; }
+  .rtt-main-btn.running { background:var(--surface-2,#1b2547); box-shadow:0 5px 0 rgba(0,0,0,0.4); }
+  .rtt-sub-row { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:0.8rem; min-height:1.2rem; }
+  .rtt-sub-row .exs-last { margin:0; }
+  #rtt-train-view { display:flex; flex-direction:column; }
+  .rtt-stop { display:flex; align-items:center; justify-content:center; gap:0.55rem; width:100%; margin:1.5rem 0 0.4rem; padding:0.85rem 1rem; background:#E5383B; color:#fff; border:none; border-radius:100px; font:800 0.9rem 'DM Sans',sans-serif; cursor:pointer; box-shadow:0 5px 0 #9E1F22; transition:transform .12s, box-shadow .12s; }
+  .rtt-stop svg { width:22px; height:22px; }
+  .rtt-stop .oct { fill:#fff; }
+  .rtt-stop .sq { fill:#E5383B; }
+  .rtt-stop:active { transform:translateY(4px); box-shadow:0 1px 0 #9E1F22; }
+  .rtt-sub-row + .rtt-stop { margin-top:auto; }
+  .rtt-skip { margin-left:auto; background:none; border:none; color:var(--muted); font:700 0.72rem 'DM Sans',sans-serif; cursor:pointer; }
+  .rtt-next { display:flex; align-items:center; gap:0.7rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:16px; padding:0.6rem 0.8rem; text-align:left; width:100%; max-width:20rem; box-sizing:border-box; }
+  .rtt-next-thumb { width:3.6rem; height:2.6rem; border-radius:10px; background:var(--blue); overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .rtt-next-thumb img { width:100%; height:100%; object-fit:cover; }
+  .rtt-next-thumb svg { width:16px; height:16px; }
+  .rtt-next-t { display:flex; flex-direction:column; gap:0.1rem; min-width:0; }
+  .rtt-next-t b { color:#fff; font-size:0.9rem; }
+  .rtt-next-t small { color:rgba(255,255,255,0.65); font-size:0.68rem; }
+  .rtt-start { display:flex; flex-direction:column; padding-top:0.8rem; }
+  .rtt-start-hero { position:relative; min-height:230px; border-radius:28px; overflow:hidden; padding:1rem 1.1rem 1.2rem; margin-bottom:1rem; display:flex; flex-direction:column; justify-content:space-between;
+    background:linear-gradient(180deg, rgba(15,63,168,0.1) 20%, rgba(7,11,26,0.92) 100%), url('hero-frida.jpg') center 30%/cover no-repeat, var(--blue); box-shadow:0 6px 0 #0F3FA8; animation:faUp 0.45s cubic-bezier(0.2,0.8,0.2,1); }
+  .rtt-tilt { transform:rotate(-3deg); box-shadow:0 3px 0 #C9B57A; }
+  .rtt-start-title .fa-marker { color:#fff; }
+  .rtt-start-title .fa-marker::after { height:0.5em; bottom:0.05em; }
+  .rtt-sb { animation:faUp 0.45s cubic-bezier(0.2,0.8,0.2,1) both; }
+  .rtt-go-ico { animation:fa-chat-pulse 2s ease-in-out infinite; }
+  .rtt-go:active { transform:translateY(4px); box-shadow:0 1px 0 #0F3FA8; }
+  .rtt-in { animation:faUp 0.4s cubic-bezier(0.2,0.8,0.2,1) both; }
+  .rtt-target .rtt-target-tag { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.05rem; padding:0.45rem 1rem; text-transform:uppercase; box-shadow:0 4px 0 #C9B57A; }
+  .rtt-chip-cream { transform:rotate(-2deg); box-shadow:0 3px 0 #C9B57A; }
+  .rtt-chip:not(.rtt-chip-cream) { box-shadow:0 3px 0 #0F3FA8; }
+  .rtt-timer.on .ring { filter:drop-shadow(0 0 14px rgba(143,176,255,0.45)); }
+  .rtt-timer.ult .ring { animation:rttLatido 1s ease-in-out infinite; }
+  .rtt-timer.ult .ring .fg { stroke:var(--cream); }
+  @keyframes rttLatido { 0%,100% { transform:scale(1); } 50% { transform:scale(1.06); } }
+  .rtt-pop { animation:rttPop 0.5s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes rttPop { from { transform:scale(0.6) rotate(-4deg); opacity:0; } to { transform:none; opacity:1; } }
+  .rtt-rest .ring { filter:drop-shadow(0 0 22px rgba(245,236,203,0.25)); }
+  .rtt-rest .fa-sticker { width:30px; height:30px; animation:faTwinkle 2.6s ease-in-out infinite; }
+  .rtt-rest-spark1 { top:18%; left:12%; }
+  .rtt-rest-spark2 { top:26%; right:14%; width:20px !important; height:20px !important; animation-delay:0.8s !important; }
+  .rtt-confeti { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  #rtt-end-view { position:relative; }
+  .rtt-done-scr { position:relative; }
+  .rtt-done-scr .fa-sticker { width:28px; height:28px; animation:faTwinkle 2.6s ease-in-out infinite; }
+  .rtt-end-spark1 { top:5.2rem; left:18%; }
+  .rtt-end-spark2 { top:8rem; right:16%; width:20px !important; height:20px !important; animation-delay:0.9s !important; }
+  .rtt-done-scr h2 .fa-marker::after { height:0.45em; }
+  .rtt-start .in-hero-tag { align-self:flex-start; }
+  .rtt-start-title { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:2.3rem; line-height:1.02; color:#fff; margin:0 0 0.45rem; }
+  .rtt-start-meta { color:#C9D3EC; font-size:0.8rem; }
+  .rtt-start-blocks { display:flex; flex-direction:column; gap:0.55rem; margin-bottom:1.4rem; }
+  .rtt-sb { display:flex; align-items:center; gap:0.8rem; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:0.75rem 0.9rem; }
+  .rtt-sb-n { font-family:'Archivo Black','DM Sans',sans-serif; color:var(--cream); font-size:1.1rem; }
+  .rtt-sb-t { flex:1; min-width:0; display:flex; flex-direction:column; gap:0.15rem; }
+  .rtt-sb-t b { font-size:0.88rem; color:var(--text); }
+  .rtt-sb-t small { font-size:0.68rem; color:var(--muted); line-height:1.35; }
+  .rtt-sb-r { font-family:'DM Sans',sans-serif; font-weight:800; color:#0D1B3E; background:var(--cream); border-radius:999px; padding:0.3rem 0.65rem; font-size:0.7rem; white-space:nowrap; transform:rotate(-3deg); box-shadow:0 3px 0 #C9B57A; }
+  .rtt-go { display:flex; align-items:center; justify-content:center; gap:0.7rem; width:100%; border:none; border-radius:100px; padding:0.8rem 1rem; background:var(--blue); color:#fff; font-family:'Archivo Black','DM Sans',sans-serif; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.04em; box-shadow:0 5px 0 #0F3FA8; cursor:pointer; margin-top:auto; }
+  .rtt-go-ico { width:2.4rem; height:2.4rem; border-radius:50%; background:rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center; }
+  .rtt-go-ico svg { width:18px; height:18px; }
+  .rtt-done-scr .in-hero-tag { position:static; align-self:center; }
+  .rtt-end-time { display:flex; flex-direction:column; align-items:center; gap:0.2rem; }
+  .rtt-end-time b { font-family:'Archivo Black','DM Sans',sans-serif; font-size:2.4rem; color:var(--cream); font-variant-numeric:tabular-nums; }
+  .rtt-end-time small { color:var(--muted); font-size:0.8rem; }
+  .rtt-end-comment { width:100%; box-sizing:border-box; background:var(--surface); border:1px solid var(--border); border-radius:14px; color:var(--text); padding:0.7rem; font:0.82rem 'DM Sans',sans-serif; resize:none; }
   .rtt-progress { height:0.5rem; border-radius:0.5rem; background:var(--surface); overflow:hidden; margin-bottom:0.8rem; }
   .rtt-progress i { display:block; height:100%; background:linear-gradient(90deg,var(--blue),var(--blue-lt2,#8FB0FF)); border-radius:0.5rem; transition:width 0.5s cubic-bezier(0.2,0.8,0.2,1); }
   .rtt-step { font-size:0.72rem; color:var(--muted); font-weight:700; margin-bottom:0.2rem; }
@@ -1777,7 +1897,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <span style="font-size:0.72rem;font-weight:700;color:var(--blue);" id="pf-ficha-pct">0%</span>
           </div>
           <div class="pf-complete-track"><div class="pf-complete-fill" id="pf-ficha-fill" style="width:0%;"></div></div>
-          <div class="pf-ficha-text">Completala para que Frida tenga toda tu información a mano.</div>
+          <div class="pf-ficha-text">Complétala para que yo tenga toda tu información a mano.</div>
           <button class="pf-edit-btn" onclick="openFichaModal()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0;"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7v.5h5.6v-.5c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/></svg>
             Completar mi ficha
@@ -1811,7 +1931,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <div class="card transf-card">
           <div class="transf-hdr">
             <div class="card-label" style="margin-bottom:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><path d="M4 8h2.5l1.8-2h7.4l1.8 2H20v11H4Z"/><circle cx="12" cy="13.5" r="3.2"/></svg> Tu transformación</div>
-            <div class="transf-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;flex-shrink:0;"><rect x="5" y="10" width="14" height="9" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Privadas · solo Frida y tú</div>
+            <div class="transf-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;flex-shrink:0;"><rect x="5" y="10" width="14" height="9" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Privadas · solo tú y yo</div>
           </div>
           <div id="transformacion-list"><div class="empty-note">Cargando…</div></div>
         </div>
@@ -2050,14 +2170,18 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div style="width:4.4rem;flex-shrink:0;"></div>
   </div>
   <div class="exs-body">
+    <div class="rtt-chips" id="exs-chips-new"></div>
     <div class="exs-ex-title" id="exs-ex-title"></div>
     <div id="exs-video"></div>
-    <div class="exs-chips">
+    <div class="exs-chips" style="display:none">
       <span class="exs-chip cream" id="exs-goal"></span>
-      <button type="button" class="exs-chip note" id="exs-note-btn" onclick="exsToggleNota()" style="display:none;">📝 Nota de Frida</button>
+    </div>
+    <div class="exs-chips">
+      <button type="button" class="exs-chip note" id="exs-note-btn" onclick="exsToggleNota()" style="display:none;">📝 Nota importante</button>
     </div>
     <div class="exs-nota-card" id="exs-nota-card" style="display:none;"></div>
-    <div class="exs-timer-row">
+    <div class="rtt-target" id="exs-dosis"></div>
+    <div class="exs-timer-row" style="display:none">
       <div class="exs-timer-ring-wrap">
         <svg viewBox="0 0 64 64"><circle class="exs-timer-ring-bg" cx="32" cy="32" r="28"/><circle class="ex-timer-ring-progress" id="exs-ring" cx="32" cy="32" r="28" stroke-width="4"/></svg>
         <div class="exs-timer-num" id="exs-num">0:00</div>
@@ -2066,46 +2190,72 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <button type="button" class="exs-timer-btn" id="exs-playbtn" onclick="exsPlayPause()">▶ Empezar</button>
     </div>
     <div class="exs-sets" id="exs-sets"></div>
-    <div class="exs-last" id="exs-last" style="display:none;">↗ La vez pasada: <b id="exs-last-val"></b></div>
+    <div class="exs-last" id="exs-last" style="display:none;justify-content:center;">↗ La vez pasada: <b id="exs-last-val"></b></div>
   </div>
 </div>
 
 <!-- ══════════ MODO ENTRENO GUIADO ══════════ -->
 <div id="rt-train-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
-  <div id="rtt-train-view" class="exs-body" style="padding-top:0.8rem;position:relative;">
+  <!-- 1. Portada del día: se revisa el plan y se toca Comenzar (ahí arranca el reloj) -->
+  <div id="rtt-start-view" class="exs-body rtt-start">
+    <div class="rtt-bar-top"><button class="exs-close" onclick="rttExit()">✕ Salir</button></div>
+    <div class="rtt-start-hero">
+      <svg class="fa-sticker fa-sticker-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+      <span class="in-hero-tag rtt-tilt">▶ MODO ENTRENO</span>
+      <div><h2 class="rtt-start-title" id="rtt-start-title"></h2>
+      <div class="rtt-start-meta" id="rtt-start-meta"></div></div>
+    </div>
+    <div class="rtt-start-blocks" id="rtt-start-blocks"></div>
+    <button type="button" class="rtt-go" onclick="rttStart()"><span class="rtt-go-ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>Comenzar</button>
+  </div>
+  <!-- 2. Entreno por rondas -->
+  <div id="rtt-train-view" class="exs-body" style="display:none;padding-top:0.8rem;position:relative;">
     <div class="rtt-bar-top">
       <button class="exs-close" onclick="rttExit()">✕ Salir</button>
-      <div class="rtt-clock" id="rtt-clock">00:00</div>
+      <div class="rtt-clock" id="rtt-clock-box"><b id="rtt-clock">00:00</b><small id="rtt-clock-meta"></small></div>
     </div>
     <div class="rtt-progress"><i id="rtt-bar" style="width:0%"></i></div>
-    <div class="rtt-step" id="rtt-step"></div>
+    <div class="rtt-chips"><span class="rtt-chip" id="rtt-blk"></span><span class="rtt-chip rtt-chip-cream" id="rtt-ronda"></span><span class="rtt-exn" id="rtt-exn"></span></div>
     <div class="exs-ex-title" id="rtt-ex-title"></div>
     <div id="rtt-video"></div>
-    <div class="rtt-dots" id="rtt-dots"></div>
-    <div class="rtt-big">
-      <div class="rtt-stepper"><small id="rtt-unit">Reps hechas</small><div class="row"><button type="button" onclick="rttStep('reps',-1)">−</button><span class="v" id="rtt-reps">0</span><button type="button" onclick="rttStep('reps',1)">+</button></div></div>
-      <div class="rtt-stepper"><small>Carga (lbs)</small><div class="row"><button type="button" onclick="rttStep('carga',-5)">−</button><span class="v" id="rtt-carga">0</span><button type="button" onclick="rttStep('carga',5)">+</button></div></div>
+    <div class="rtt-target" id="rtt-target"></div>
+    <div class="rtt-timer" id="rtt-timer" hidden>
+      <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="rtt-timer-ring" cx="32" cy="32" r="27"/></svg><div class="rtt-timer-t" id="rtt-timer-t">0:40</div></div>
+      <div class="rtt-timer-lado" id="rtt-timer-lado"></div>
     </div>
-    <button type="button" class="exs-timer-btn" style="width:100%;padding:0.9rem;font-size:0.88rem;" id="rtt-done-btn" onclick="rttDoneSet()">✓ Serie hecha</button>
-    <div class="exs-last" id="rtt-last" style="display:none;justify-content:center;">↗ La vez pasada: <b id="rtt-last-val"></b></div>
+    <div class="rtt-big" id="rtt-big">
+      <div class="rtt-stepper"><small id="rtt-unit">Reps</small><div class="row"><button type="button" onclick="rttStep('reps',-1)">−</button><span class="v" id="rtt-reps">0</span><button type="button" onclick="rttStep('reps',1)">+</button></div></div>
+      <div class="rtt-stepper"><small>Libras</small><div class="row"><button type="button" onclick="rttStep('carga',-5)">−</button><span class="v" id="rtt-carga">0</span><button type="button" onclick="rttStep('carga',5)">+</button></div></div>
+    </div>
+    <button type="button" class="rtt-main-btn" id="rtt-done-btn" onclick="rttMainBtn()"></button>
+    <div class="rtt-sub-row"><span class="exs-last" id="rtt-last" style="display:none;">↗ La vez pasada: <b id="rtt-last-val"></b></span><button type="button" class="rtt-skip" onclick="rttSkipEx()">Saltar ›</button></div>
+    <button type="button" class="rtt-stop" onclick="rttTerminarHoy()"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="oct" d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><rect class="sq" x="8.5" y="8.5" width="7" height="7" rx="1"/></svg>Terminar entreno</button>
 
     <div class="rtt-rest" id="rtt-rest" hidden>
-      <h3>Descansa</h3>
+      <div class="rtt-confeti" id="rtt-rest-conf"></div>
+      <svg class="fa-sticker rtt-rest-spark1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+      <svg class="fa-sticker rtt-rest-spark2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+      <h3 id="rtt-rest-h">Descansa</h3>
       <div class="ring">
         <svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="rtt-rest-ring" cx="32" cy="32" r="27"/></svg>
         <div class="rtt-rest-t" id="rtt-rest-t">0:00</div>
       </div>
-      <p id="rtt-rest-next"></p>
-      <div class="row"><button class="exs-close" type="button" onclick="rttRestPlus()">+15 s</button><button class="exs-timer-btn" type="button" onclick="rttRestSkip()">Saltar</button></div>
+      <div class="rtt-next" id="rtt-rest-next"></div>
+      <div class="row"><button class="exs-close" type="button" onclick="rttRestPlus()">+15 s</button><button class="exs-timer-btn" type="button" onclick="rttRestSkip()">Saltar descanso</button></div>
     </div>
   </div>
+  <!-- 3. Final: tiempo total, comentario y guardar -->
   <div id="rtt-end-view" class="exs-body" style="display:none;">
+    <div class="rtt-confeti" id="rtt-end-conf"></div>
     <div class="rtt-done-scr">
-      <span class="in-hero-tag">¡HOY CUENTA!</span>
+      <svg class="fa-sticker rtt-end-spark1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+      <svg class="fa-sticker rtt-end-spark2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+      <span class="in-hero-tag rtt-tilt" id="rtt-end-tag">¡HOY CUENTA!</span>
       <div class="medal">🏆</div>
-      <h2>Entreno<br>completado</h2>
-      <p style="color:var(--muted);margin:0;font-size:0.85rem;">Tu día quedó marcado como entrenado. <b id="rtt-end-time" style="color:var(--cream)"></b></p>
-      <button type="button" class="exs-timer-btn" style="width:100%;padding:0.9rem;font-size:0.88rem;margin-top:0.5rem;" onclick="rttExit()">Volver a mi rutina</button>
+      <h2 id="rtt-end-h">Entreno<br><span class="fa-marker">completado</span></h2>
+      <div class="rtt-end-time"><b id="rtt-end-time"></b><small id="rtt-end-meta"></small></div>
+      <textarea id="rtt-end-comment" class="rtt-end-comment" rows="3"></textarea>
+      <button type="button" class="rtt-main-btn" onclick="rttSaveAndExit()">Guardar mi entreno</button>
     </div>
   </div>
 </div>
@@ -2169,7 +2319,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <option value="Avanzado">Avanzado</option>
         </select>
       </div>
-      <div class="ficha-field-row"><div class="ficha-field-label">Notas</div><textarea class="cq-input ficha-field" data-field="notas" rows="3" placeholder="Lo que quieras contarle a Frida..." style="resize:vertical;"></textarea></div>
+      <div class="ficha-field-row"><div class="ficha-field-label">Notas</div><textarea class="cq-input ficha-field" data-field="notas" rows="3" placeholder="Lo que quieras contarme..." style="resize:vertical;"></textarea></div>
     </div>
 
     <div id="ficha-plan" class="ficha-content" style="display:none;">
@@ -2179,7 +2329,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="ficha-promo-card"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.82rem;font-weight:700;">1 mes <span style="font-size:0.65rem;color:var(--muted);font-weight:400;">Pago mensual</span></span><span style="font-size:0.82rem;font-weight:700;color:var(--blue);">$50</span></div></div>
       <div class="ficha-promo-card"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.82rem;font-weight:700;">3 meses <span style="font-size:0.65rem;color:var(--muted);font-weight:400;">Te queda a $45 por mes</span></span><span style="font-size:0.82rem;font-weight:700;color:var(--blue);">$135</span></div></div>
       <div class="ficha-promo-card"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.82rem;font-weight:700;">6 meses <span style="font-size:0.65rem;color:var(--muted);font-weight:400;">Te queda a $40 por mes</span></span><span style="font-size:0.82rem;font-weight:700;color:var(--blue);">$240</span></div></div>
-      <div class="ficha-promo-card" style="margin-bottom:0;"><div style="font-size:0.82rem;font-weight:700;">Online 1:1 (videollamada)</div><div style="font-size:0.72rem;color:var(--muted);margin-top:0.2rem;">Consultá precio y disponibilidad con Frida.</div></div>
+      <div class="ficha-promo-card" style="margin-bottom:0;"><div style="font-size:0.82rem;font-weight:700;">Online 1:1 (videollamada)</div><div style="font-size:0.72rem;color:var(--muted);margin-top:0.2rem;">Consúltame precio y disponibilidad.</div></div>
     </div>
 
     <div id="ficha-save-wrap" style="margin-top:0.5rem;">
@@ -2204,6 +2354,17 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 </div>
 
 <!-- ══════════ PROGRESO DE UN EJERCICIO (historial de carga/reps) ══════════ -->
+<!-- ══════════ MOVILIDAD ARTICULAR (general, para todas) ══════════ -->
+<div id="mov-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
+  <div class="exs-body" style="padding-top:0.8rem;">
+    <div class="rtt-bar-top"><button class="exs-close" onclick="movCerrar()">✕ Cerrar</button></div>
+    <span class="in-hero-tag mov-tag">🔄 ANTES DE ENTRENAR</span>
+    <h2 class="mov-title">Movilidad<br><span class="fa-marker">articular</span></h2>
+    <p class="mov-sub">Mueve cada articulación unos 30 segundos, suave y sin dolor.</p>
+    <div id="mov-list"></div>
+  </div>
+</div>
+
 <div id="ex-progress-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9998;align-items:flex-end;justify-content:center;overflow-y:auto;">
   <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.4rem 1.1rem 2rem;width:100%;max-width:480px;max-height:80vh;overflow-y:auto;box-sizing:border-box;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
@@ -2382,7 +2543,7 @@ function renderInicioTab() {
       + '</button>';
   } else {
     h += '<div class="in-hero in-hero-static"><span class="in-hero-tag">TU PLAN</span><span class="in-hero-bottom"><span>'
-      + '<span class="in-hero-title">Tu hora para ti</span><span class="in-hero-meta">Tus sesiones con Frida y tu progreso, en un solo lugar.</span></span></span></div>';
+      + '<span class="in-hero-title">Tu hora para ti</span><span class="in-hero-meta">Tus sesiones conmigo y tu progreso, en un solo lugar.</span></span></span></div>';
   }
 
   // Orden: entreno de hoy → resumen (semana, mes, programa) → check-in → cómo te sientes → Mi ciclo → meta del mes
@@ -2472,7 +2633,7 @@ function medallasEstado() {
   var c = inicioCounts(), meta = metaDelMes();
   return [
     { id: 'primer', kind: 'bronce', tier: 'Bronce', name: 'Primer paso', how: 'Marca tu primer día entrenado.', ok: anyDia },
-    { id: 'perfil', kind: 'plata', tier: 'Plata', name: 'Perfil completo', how: 'Pon tu foto, cuéntanos de ti, llena tu ficha y sube tu primera foto de progreso (solo la ven Frida y tú).', ok: perfilOk },
+    { id: 'perfil', kind: 'plata', tier: 'Plata', name: 'Perfil completo', how: 'Pon tu foto, cuéntanos de ti, llena tu ficha y sube tu primera foto de progreso (solo la vemos tú y yo).', ok: perfilOk },
     { id: 'semanas2', kind: 'oro', tier: 'Oro', name: 'Semanas completas', how: 'Completa tus ' + metaSemanal() + ' entrenos de la semana durante 2 semanas (no tienen que ser seguidas). Llevas ' + Math.min(semanasCompletas(dias), 2) + ' de 2.', ok: semanasCompletas(dias) >= 2 },
     { id: 'meta-' + localKey(now).slice(0, 7), kind: 'trofeo', tier: 'Trofeo', name: 'Meta de ' + mesNombre, how: 'Completa tus ' + meta + ' entrenos del mes, tu perfil y ficha, y sube tu foto del mes' + (PREMIO_MES && PREMIO_MES.texto ? '. Ganas: ' + PREMIO_MES.texto : '') + '.', ok: premioRequisitos(c, meta).every(function(r) { return r.ok; }) },
     { id: 'diamante', kind: 'diamante', tier: 'Diamante', name: 'Constancia', how: 'Completa tu meta del mes en 3 meses distintos (por ejemplo noviembre, diciembre y enero). Llevas ' + Math.min(metasCumplidas, 3) + ' de 3. ¡La más valiosa de todas!', ok: metasCumplidas >= 3 }
@@ -2494,7 +2655,7 @@ function perfilExtrasHtml() {
   var now = new Date(), mk = localKey(now).slice(0, 7);
   var fotosMes = (CURRENT_PORTAL_DATA && CURRENT_PORTAL_DATA.fotosProgreso || {})[mk];
   if (now.getDate() <= 7 && !(fotosMes && fotosMes.inicio)) {
-    h += '<button type="button" class="in-nudge" onclick="showTab(\'tab-perfil\');setTimeout(function(){var t=document.querySelector(\'.transf-card\');if(t)t.scrollIntoView({behavior:\'smooth\',block:\'start\'});},350)"><span>📸</span><span><b>Esta semana es día de foto</b><small>🔒 Tus fotos son privadas: solo las ven Frida y tú. Sirven para ver cuánto has avanzado.</small></span></button>';
+    h += '<button type="button" class="in-nudge" onclick="showTab(\'tab-perfil\');setTimeout(function(){var t=document.querySelector(\'.transf-card\');if(t)t.scrollIntoView({behavior:\'smooth\',block:\'start\'});},350)"><span>📸</span><span><b>Esta semana es día de foto</b><small>🔒 Tus fotos son privadas: solo las vemos tú y yo. Sirven para ver cuánto has avanzado.</small></span></button>';
   }
   return h;
 }
@@ -2510,7 +2671,7 @@ function renderBienestarTab() {
   var h = '<div class="bw-hero"><span class="fa-tag">BIENESTAR</span><h2>La comida es <span>tu aliada</span></h2><p>Tu guía de alimentación, tu menú de la semana y tu lista de súper.</p></div>';
   var d = alData(), eleg = alElegible();
   var titulo, texto, boton = '', accion = '', top = '<div class="bw-card-ico">🥗</div>';
-  if (!eleg) { titulo = 'Tu guía de alimentación'; texto = 'Viene incluida en los planes online y por videollamada. Pregúntale a Frida por la tuya.'; }
+  if (!eleg) { titulo = 'Tu guía de alimentación'; texto = 'Viene incluida en los planes online y por videollamada. Pregúntame por la tuya.'; }
   else if (d.guia) {
     var g = d.guia, hoy = alHoy(g), cal = g.calorias;
     titulo = 'Tu guía está lista'; boton = 'Ver mi guía'; accion = 'openGuiaAlimentacion()';
@@ -2523,8 +2684,8 @@ function renderBienestarTab() {
     } else if (hoy.menu.libre) { top = '<div class="bw-card-ico">🎉</div>'; titulo = 'Hoy es tu día flexible'; texto = 'Disfruta sin culpa. En tu guía tienes ideas para hoy.'; }
     else texto = 'Tu menú de la semana, tu lista de súper y postres con proteína.';
   }
-  else if (d.encuesta) { titulo = 'Frida está preparando tu guía'; texto = 'Ya tiene tus respuestas. Te aparecerá aquí en unos días.'; top = '<div class="bw-card-ico">👩‍🍳</div>'; }
-  else { titulo = 'Desbloquea tu guía'; texto = 'Responde unas preguntas (3 minutos) y Frida arma tu guía con tu menú y tu lista de súper.'; boton = 'Empezar'; accion = 'startEncuestaAlimentacion()'; }
+  else if (d.encuesta) { titulo = 'Estoy preparando tu guía'; texto = 'Ya tengo tus respuestas. Te aparecerá aquí en unos días.'; top = '<div class="bw-card-ico">👩‍🍳</div>'; }
+  else { titulo = 'Desbloquea tu guía'; texto = 'Responde unas preguntas (3 minutos) y te armo tu guía con tu menú y tu lista de súper.'; boton = 'Empezar'; accion = 'startEncuestaAlimentacion()'; }
   h += '<div class="bw-card faUp"' + (accion ? ' onclick="' + accion + '" role="button" tabindex="0"' : '') + '>' + top
     + '<b>' + titulo + '</b><p>' + texto + '</p>' + (boton ? '<span class="bw-card-btn">' + boton + ' →</span>' : '') + '</div>';
   if (eleg && d.guia) h += '<div class="bw-atajos">' + alAtajosHtml(d.guia) + '</div>';
@@ -2571,8 +2732,8 @@ function rewardsInicioHtml(c) {
     + '<div class="in-goal-track"><div class="in-goal-fill" style="width:' + pct + '%"></div></div>'
     + '<div class="in-goal-rq">' + rq.map(function(r) { return '<span class="' + (r.ok ? 'ok' : '') + '"' + (r.go ? ' onclick="' + r.go + '"' : '') + '>' + (r.ok ? '✅' : '⬜') + ' ' + r.txt + '</span>'; }).join('') + '</div>'
     + (logrado
-        ? '<div class="in-goal-prize">🎉 <b>¡Lo lograste!</b> ' + (premio ? 'Tu premio: ' + premio + '. Frida te escribirá para entregártelo.' : 'Frida te tiene una sorpresa.') + '</div>'
-        : '<div class="in-goal-prize">🎁 ' + (premio ? 'Ganas: <b>' + premio + '</b>' : 'Frida te tiene una sorpresa') + ' al completar las ' + rq.length + ' · te ' + (faltan === 1 ? 'falta 1' : 'faltan ' + faltan) + '</div>')
+        ? '<div class="in-goal-prize">🎉 <b>¡Lo lograste!</b> ' + (premio ? 'Tu premio: ' + premio + '. Te escribiré para entregártelo.' : 'Te tengo una sorpresa.') + '</div>'
+        : '<div class="in-goal-prize">🎁 ' + (premio ? 'Ganas: <b>' + premio + '</b>' : 'Te tengo una sorpresa') + ' al completar las ' + rq.length + ' · te ' + (faltan === 1 ? 'falta 1' : 'faltan ' + faltan) + '</div>')
     + '<div class="in-goal-how-txt">' + (entrenoAutoMarcado() ? 'Cada entreno que terminas en Rutina suma solo.' : 'Marca como entrenado cada día que entrenes.') + '</div>'
     + '</div>';
   return h;
@@ -2597,7 +2758,7 @@ function sentirHtml() {
   FA_SENTIR.forEach(function(si) {
     h += '<button type="button" class="' + (sel && sel.id === si.id ? 'sel' : '') + '" onclick="guardarSentir(\'' + si.id + '\')" aria-label="' + si.label + '">' + faCaraImg(si.id) + '<span>' + si.label + '</span></button>';
   });
-  h += '</div>' + (sel ? '<div class="in-feel-tip">💙 ' + sel.tip + '</div>' : '<div class="in-feel-note">Frida verá tu carita en su panel para acompañarte mejor 💙</div>') + '</div>';
+  h += '</div>' + (sel ? '<div class="in-feel-tip">💙 ' + sel.tip + '</div>' : '<div class="in-feel-note">Veré tu carita para acompañarte mejor 💙</div>') + '</div>';
   return h;
 }
 function guardarSentir(id) {
@@ -2903,7 +3064,7 @@ function checkNewMedals() {
   seen.push(nueva.id);
   try { localStorage.setItem(storeKey, JSON.stringify(seen)); } catch (e) {}
   setTimeout(function() {
-    var premio = nueva.id.indexOf('meta-') === 0 && PREMIO_MES && PREMIO_MES.texto ? ' Ganaste: ' + PREMIO_MES.texto + '. Frida te escribirá 💙' : '';
+    var premio = nueva.id.indexOf('meta-') === 0 && PREMIO_MES && PREMIO_MES.texto ? ' Ganaste: ' + PREMIO_MES.texto + '. Te escribiré 💙' : '';
     saveMedalDate(nueva.id);
     celebrate('<div class="fa-cel-medal">' + medalSvg(nueva.kind, true) + '</div>', '¡Nueva insignia!', nueva.name + ' · ' + nueva.tier + '.' + premio);
   }, 1400);
@@ -2938,6 +3099,9 @@ function goToRutinaDay(index) {
   dayEls.forEach(function(d) { d.open = false; });
   target.open = true;
   setTimeout(function() { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  // "Tu entreno de hoy" abre directo la portada del modo entreno de ese día.
+  var day = currentRutinaData && currentRutinaData.days && currentRutinaData.days[index];
+  if (day && !PLAN_LOCKED) setTimeout(function() { startGuidedWorkout(day.id); }, 120);
 }
 
 // Los números de progreso cuentan hacia arriba al mostrarse
@@ -3361,6 +3525,8 @@ function renderPortalScreen(portal, perfil) {
 // Answers are saved once at the end to clientasPortal/{uid}/cuestionario —
 // their mere presence is what marks the questionnaire as completed.
 var CQ_EQUIPO = ['Mancuernas', 'Bandas o ligas elásticas', 'Kettlebell', 'Barra y discos', 'Banco', 'Step o cajón', 'Colchoneta', 'Barra para dominadas', 'Cuerda para saltar'];
+// Gimnasio: muchos son de apartamento o residencial y no tienen máquinas.
+var CQ_EQUIPO_GYM = ['Mancuernas', 'Barra y discos', 'Banco', 'Poleas (máquina de cables)', 'Máquina Smith', 'Prensa de pierna', 'Máquinas de pierna (extensión, curl, abductores)', 'Máquinas de pecho, espalda u hombro', 'Bandas o ligas elásticas', 'Caminadora, bici o elíptica'];
 var CQ_CON_PESO = { 'Mancuernas': true, 'Kettlebell': true, 'Barra y discos': true };
 var CQ_QUESTIONS = [
   { key: 'fechaNacimiento', type: 'date', required: true, label: '¿Cuándo es tu cumpleaños?' },
@@ -3394,6 +3560,7 @@ var CQ_QUESTIONS = [
   { key: 'tiempoSesion', type: 'select', required: true, label: '¿Cuánto tiempo tienes para cada entreno?', options: ['30 minutos', '45 minutos', '1 hora', 'Más de 1 hora'] },
   { key: 'lugar', type: 'select', required: true, label: '¿Dónde vas a entrenar?', options: ['Casa', 'Gimnasio', 'Ambos'] },
   { key: 'equipoCasa', type: 'multi', required: true, items: CQ_EQUIPO, none: 'No tengo nada', label: '¿Qué equipo tienes en casa?', sub: 'Marca todo lo que tengas. Si tienes pesas, dime de cuántas libras.', showIf: function(a) { return a.lugar === 'Casa' || a.lugar === 'Ambos'; } },
+  { key: 'equipoGym', type: 'multi', required: true, items: CQ_EQUIPO_GYM, none: 'Es un gym completo, tiene de todo', label: '¿Qué hay en tu gimnasio?', sub: 'Marca lo que tenga. Así tu rutina usa solo lo que vas a encontrar ahí.', showIf: function(a) { return a.lugar === 'Gimnasio' || a.lugar === 'Ambos'; } },
   { key: 'equipoComprar', type: 'multi', required: true, items: CQ_EQUIPO, none: 'Por ahora no puedo comprar nada', label: 'Si hiciera falta, ¿qué podrías comprar?', sub: 'Así armo tu rutina con lo que tienes y sé qué podríamos sumar más adelante.', skipOwned: 'equipoCasa', showIf: function(a) { return a.lugar === 'Casa' || a.lugar === 'Ambos'; } },
   { key: 'guiaAlimentacion', type: 'select', required: true, label: '¿Te gustaría recibir una guía de alimentación?', sub: 'Viene incluida en tu plan: ideas y porciones fáciles para mejorar tu alimentación, sin dietas estrictas.', options: [
       { value: 'si', label: '¡Sí, me encantaría!' },
@@ -3459,7 +3626,7 @@ function cqRender() {
     var items = q.items.filter(function(it) { return owned.indexOf(it) === -1; });
     var html = items.map(function(it) {
       var on = sel.indexOf(it) !== -1;
-      var pesoIn = (on && CQ_CON_PESO[it] && !q.skipOwned) ? '<input type="text" class="cq-peso-in" data-peso="' + escapeHtml(it) + '" placeholder="¿De cuántas libras? Ej: 5, 10 y 15" value="' + escapeHtml(pesos[it] || '') + '">' : '';
+      var pesoIn = (on && CQ_CON_PESO[it] && !q.skipOwned) ? '<input type="text" class="cq-peso-in" data-peso="' + escapeHtml(it) + '" placeholder="' + (q.key === 'equipoGym' ? '¿Hasta cuántas libras llegan? Ej: 30' : '¿De cuántas libras? Ej: 5, 10 y 15') + '" value="' + escapeHtml(pesos[it] || '') + '">' : '';
       return '<div class="cq-option cq-multi' + (on ? ' selected' : '') + '" data-value="' + escapeHtml(it) + '"><span class="cq-option-dot"></span><span class="cq-option-label">' + escapeHtml(it) + '</span></div>' + pesoIn;
     }).join('');
     var noneOn = currentVal && currentVal.ninguno;
@@ -3644,7 +3811,7 @@ function startEncuestaAlimentacion() {
       CURRENT_PORTAL_DATA.alimentacion = Object.assign({}, alData(), { encuesta: enc });
       setLoading(false);
       showScreen('screen-dashboard'); showTab('tab-inicio'); renderInicioTab();
-      celebrate('🥗', '¡Listo!', 'Frida ya tiene tus respuestas y va a preparar tu guía de alimentación. Te avisamos aquí cuando esté lista.');
+      celebrate('🥗', '¡Listo!', 'Ya tengo tus respuestas y voy a preparar tu guía de alimentación. Te avisamos aquí cuando esté lista.');
     }).catch(function(e) { setLoading(false); document.getElementById('cq-error').textContent = 'No se pudo guardar: ' + e.message; });
   };
   cqAnswers = {};
@@ -3660,9 +3827,9 @@ function alimentacionInicioHtml() {
     return '<button type="button" class="in-nudge al-nudge" onclick="openGuiaAlimentacion()"><span>🥗</span><span><b>Tu guía de alimentación</b><small>Tu menú de hoy, tus calorías y tu lista de súper.</small></span></button>';
   }
   if (d.encuesta) {
-    return '<div class="in-nudge al-nudge" style="cursor:default"><span>👩‍🍳</span><span><b>Frida está preparando tu guía</b><small>Ya tiene tus respuestas. Te aparecerá aquí en unos días.</small></span></div>';
+    return '<div class="in-nudge al-nudge" style="cursor:default"><span>👩‍🍳</span><span><b>Estoy preparando tu guía</b><small>Ya tengo tus respuestas. Te aparecerá aquí en unos días.</small></span></div>';
   }
-  return '<button type="button" class="in-nudge al-nudge" onclick="startEncuestaAlimentacion()"><span>🥗</span><span><b>Desbloquea tu guía de alimentación</b><small>Responde unas preguntas (3 minutos) y Frida arma tu guía con tu lista de súper.</small></span></button>';
+  return '<button type="button" class="in-nudge al-nudge" onclick="startEncuestaAlimentacion()"><span>🥗</span><span><b>Desbloquea tu guía de alimentación</b><small>Responde unas preguntas (3 minutos) y te armo tu guía con tu lista de súper.</small></span></button>';
 }
 
 // ── Vista de la guía ──
@@ -3674,7 +3841,13 @@ function alimentacionInicioHtml() {
 var AL_ICO_MOMENTO = { desayuno: '🍳', merienda: '🍎', almuerzo: '🍗', 'antes de entrenar': '🍌', 'después de entrenar': '🥤', cena: '🥗' };
 var AL_ICO_SUPER = [[/galleta|cookie/i, '🍪'], [/syrup|miel/i, '🍯'], [/huevo/i, '🥚'], [/pollo|pechuga|pavo/i, '🍗'], [/carne|res|molida|posta|bistec/i, '🥩'], [/atún|atun|sardina|tilapia|pescado|salmón|salmon/i, '🐟'], [/queso|mozzarella|feta|cottage|requesón/i, '🧀'], [/yogurt|leche/i, '🥛'], [/arroz/i, '🍚'], [/pasta|espagueti|fideo/i, '🍝'], [/avena|granola|cereal/i, '🥣'], [/wrap|rapiditas/i, '🌯'], [/pan/i, '🍞'], [/tortilla/i, '🫓'], [/frijol/i, '🫘'], [/papa|camote|yuca/i, '🥔'], [/plátano|platano|banano/i, '🍌'], [/aguacate/i, '🥑'], [/maní|mani|almendra|nuez|semilla/i, '🥜'], [/aceite/i, '🫒'], [/espinaca|lechuga|brócoli|brocoli|verdura|ensalada|pepino|tomate|güisquil|ejote/i, '🥬'], [/fresa|manzana|fruta|piña|papaya|mango|naranja/i, '🍓'], [/proteína|proteina|whey/i, '💪'], [/chocolate/i, '🍫']];
 function alIcoSuper(it) { if (it.icono) return it.icono; var t = (it.producto || '') + ' ' + (it.marca || ''); for (var i = 0; i < AL_ICO_SUPER.length; i++) if (AL_ICO_SUPER[i][0].test(t)) return AL_ICO_SUPER[i][1]; return '🛒'; }
-function alIcoComida(c) { return c.icono || AL_ICO_MOMENTO[String(c.momento || '').toLowerCase()] || '🍽️'; }
+// El dibujito sale del plato (para que nunca contradiga la comida); si no se reconoce, se usa el `icono` de la guía.
+var AL_ICO_PLATO = [[/tilapia|pescado|atún|atun|salmón|salmon/i, '🐟'], [/waffle/i, '🧇'], [/pancake|panqueque/i, '🥞'], [/pasta|espagueti|fideo/i, '🍝'], [/taco/i, '🌮'], [/burrito|wrap/i, '🌯'], [/pupusa/i, '🫓'], [/sándwich|sandwich/i, '🥪'], [/batido|licuado|shake/i, '🥤'], [/galleta/i, '🍪'], [/avena|granola|yogurt/i, '🥣'], [/huevo|omelette|tortilla de huevo/i, '🍳'], [/carne|bistec|posta|res\b/i, '🥩'], [/pollo|pechuga/i, '🍗'], [/ensalada/i, '🥗'], [/tostada|pan\b/i, '🍞'], [/fruta|manzana|banano/i, '🍎']];
+function alIcoComida(c) {
+  var t = [c.nombre, c.plato];
+  for (var k = 0; k < t.length; k++) { if (!t[k]) continue; for (var i = 0; i < AL_ICO_PLATO.length; i++) if (AL_ICO_PLATO[i][0].test(t[k])) return AL_ICO_PLATO[i][1]; }
+  return c.icono || AL_ICO_MOMENTO[String(c.momento || '').toLowerCase()] || '🍽️';
+}
 function alNum(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
 function alRot(g) { return (g.rotacion && g.rotacion.length === 7) ? g.rotacion : [0, 1, 2, 0, 1, 2, 'libre']; }
 function alMenuDe(g, i) { var r = alRot(g)[i]; return r === 'libre' ? { nombre: 'Flexible', libre: true } : ((g.menus || [])[r] || (g.menus || [])[0] || { comidas: [] }); }
@@ -3849,7 +4022,7 @@ function alComentHtml(mi, nombre) {
   var c = ((alData().comentarios || {})[mi] || {}).texto || '';
   return '<details class="al-com"' + (c ? ' open' : '') + '><summary>✏️ ¿Algo que no te gustó o cambiarías de tu ' + escapeHtml(nombre) + '?</summary>'
     + '<textarea id="al-com-' + mi + '" rows="3" placeholder="Ej.: no me gusta la avena, prefiero algo salado a las 7 am, agrégame más fruta…">' + escapeHtml(c) + '</textarea>'
-    + '<div class="al-com-f"><small id="al-com-msg-' + mi + '">' + (c ? 'Frida ya lo tiene. Lo verá en tu próxima guía 💙' : 'Frida lo lee para tu próxima guía.') + '</small><button type="button" onclick="alGuardarComent(' + mi + ')">Enviar</button></div></details>';
+    + '<div class="al-com-f"><small id="al-com-msg-' + mi + '">' + (c ? 'Ya lo tengo. Lo tomaré en cuenta en tu próxima guía 💙' : 'Lo leo para tu próxima guía.') + '</small><button type="button" onclick="alGuardarComent(' + mi + ')">Enviar</button></div></details>';
 }
 function alGuardarComent(mi) {
   var ta = document.getElementById('al-com-' + mi), msg = document.getElementById('al-com-msg-' + mi);
@@ -3860,7 +4033,7 @@ function alGuardarComent(mi) {
     CURRENT_PORTAL_DATA.alimentacion = CURRENT_PORTAL_DATA.alimentacion || {};
     var cm = CURRENT_PORTAL_DATA.alimentacion.comentarios = CURRENT_PORTAL_DATA.alimentacion.comentarios || {};
     if (val) cm[mi] = val; else delete cm[mi];
-    msg.textContent = txt ? '✓ ¡Gracias! Frida lo verá para tu próxima guía 💙' : 'Listo, se borró.';
+    msg.textContent = txt ? '✓ ¡Gracias! Lo tomaré en cuenta en tu próxima guía 💙' : 'Listo, se borró.';
   }).catch(function(e) { msg.textContent = 'No se pudo guardar. Intenta de nuevo.'; console.warn('comentario', e.message); });
 }
 // Página de cada comida: foto (o dibujito), nombre, calorías, ingredientes y preparación.
@@ -4006,8 +4179,16 @@ function exSegundos(block, ex) {
 // ahí ("10 reps", "3 series") no hay que agregarla de nuevo, si no queda
 // duplicado ("10 reps reps").
 function appendUnitIfMissing(value, unit) {
-  var str = String(value);
-  return new RegExp(unit, 'i').test(str) ? str : (str + ' ' + unit);
+  var str = String(value).trim();
+  // Si ya trae texto ("10 c/lado", "30 s", "8–10 reps") se deja tal cual.
+  return (new RegExp(unit, 'i').test(str) || /[a-záéíóúñ]/i.test(str)) ? str : (str + ' ' + unit);
+}
+// Lo que se le pide en cada serie: "12 reps · 10 lbs" o "30 s c/lado".
+function exDosisTxt(block, ex) {
+  var tipo = exTipo(block, ex);
+  var t = tipo === 'tiempo' ? exSegundos(block, ex) + ' s' + (ex.lado ? ' c/lado' : '') : appendUnitIfMissing(ex.reps || '', 'reps');
+  if (ex.carga) t += ' · ' + appendUnitIfMissing(ex.carga, 'lbs');
+  return t;
 }
 
 function findExerciseBankItem(name) {
@@ -4135,7 +4316,7 @@ function findExAndBlock(dayId, exId) {
 function exGoalTxt(block, ex) {
   var tipo = exTipo(block, ex);
   var n = exsSeriesCount(ex);
-  return n + ' series · ' + (tipo === 'tiempo' ? exSegundos(block, ex) + ' s' : appendUnitIfMissing(ex.reps || '', 'reps'));
+  return n + ' series · ' + exDosisTxt(block, ex);
 }
 function exLastTxt(dayId, exId) {
   var log = findLastExerciseLog(dayId, exId);
@@ -4194,9 +4375,31 @@ function openExSession(dayId, exId) {
   document.getElementById('exs-last').style.display = lastTxt ? '' : 'none';
   if (lastTxt) document.getElementById('exs-last-val').textContent = lastTxt;
 
-  exsRenderSets(prevReps);
-  exsRenderTimer();
+  // Pantalla de ejercicio con el diseño nuevo: video, lo que se pide y un
+  // botón para entrenar desde aquí en el modo entreno (que registra todo).
+  document.getElementById('exs-sets').innerHTML = '';
+  document.getElementById('exs-sets').style.display = 'none';
+  var nb = 0, nBloque = 0; (day.blocks || []).forEach(function(b) { if (b.exercises && b.exercises.length) { nb++; if (b === block) nBloque = nb; } });
+  var rondas = (block.exercises || []).reduce(function(m, e) { return Math.max(m, exsSeriesCount(e)); }, 1);
+  document.getElementById('exs-blk-pill').textContent = '';
+  document.getElementById('exs-chips-new').innerHTML = '<span class="rtt-chip">' + escapeHtml(rttBlockTxt(nBloque, block)) + '</span><span class="rtt-chip rtt-chip-cream">' + rondas + ' rondas</span>';
+  document.getElementById('exs-dosis').innerHTML = '<span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(block, ex)) + '</span>';
+  ['exs-ex-title', 'exs-video', 'exs-dosis'].forEach(function(id) { var el = document.getElementById(id); el.classList.remove('rtt-in'); void el.offsetWidth; el.classList.add('rtt-in'); });
+  if (!videoUrl) videoEl.innerHTML = '<div class="rtt-novideo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto</div>';
   document.getElementById('ex-session-modal').style.display = 'flex';
+}
+// Desde la pantalla de un ejercicio: abre el modo entreno en ese ejercicio
+// (el reloj arranca ahí mismo).
+function exsEntrenarDesdeAqui() {
+  if (!EXS) return;
+  var dayId = EXS.dayId, exId = EXS.exId;
+  EXS = null;
+  document.getElementById('ex-session-modal').style.display = 'none';
+  startGuidedWorkout(dayId);
+  if (!RTT) return;
+  var i = RTT.steps.findIndex(function(st) { return st.ex.id === exId; });
+  rttStart();
+  if (i > 0) { RTT.s = i; rttPaint(); }
 }
 
 function exsToggleNota() {
@@ -4283,57 +4486,141 @@ function closeExSession() {
   renderRutinaTab();
 }
 
-// ══════════ MODO ENTRENO GUIADO: serie por serie, con descanso automático ══════════
+// ══════════ MODO ENTRENO GUIADO: por rondas ══════════
+// Cada bloque se hace por rondas: ejercicio 1, 2, 3, 4… y se vuelve a
+// empezar. Al terminar cada ejercicio corre el descanso y, cuando acaba,
+// pasa solo al siguiente. El reloj total arranca al tocar Comenzar y se
+// compara con la meta de minutos de la rutina (rutina.metaMin), si tiene.
+// Bloque: restSecs = descanso entre ejercicios; descansoRonda = al cerrar
+// una ronda (si no viene, se usa restSecs).
 var RTT = null;
-function rttFlatExList(day) {
+function rttSteps(day) {
   var out = [];
-  (day.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) { out.push({ block: b, ex: e }); }); });
+  var nb = 0;
+  (day.blocks || []).forEach(function(b) {
+    var exs = (b.exercises || []).filter(function(e) { return e && e.name; });
+    if (!exs.length) return;
+    nb++;
+    var rondas = exs.reduce(function(m, e) { return Math.max(m, exsSeriesCount(e)); }, 1);
+    for (var r = 0; r < rondas; r++) {
+      var enRonda = exs.filter(function(e) { return exsSeriesCount(e) > r; });
+      enRonda.forEach(function(e, i) { out.push({ block: b, nb: nb, ex: e, r: r, rondas: rondas, i: i, n: enRonda.length }); });
+    }
+  });
   return out;
 }
+function rttBlockLabel(b) { var l = String(b.name || '').split('·')[0].trim(); return /^bloque(\s*\d+)?$/i.test(l) ? '' : l; }
+function rttBlockTxt(n, b) { var l = rttBlockLabel(b); return 'Bloque ' + n + (l ? ' · ' + l : ''); }
 function startGuidedWorkout(dayId) {
   if (PLAN_LOCKED) { alert('Tu programa caducó. Adquirí un nuevo plan para seguir registrando tus sesiones.'); return; }
   var day = currentRutinaData.days.find(function(d) { return d.id === dayId; });
   if (!day) return;
-  var list = rttFlatExList(day);
-  if (!list.length) return;
-  RTT = { dayId: dayId, list: list, i: 0, k: 0, startTs: Date.now(), clockInterval: null,
-    restInterval: null, restSecs: 0, restTotal: 0, totalSeries: list.reduce(function(a, it) { return a + exsSeriesCount(it.ex); }, 0) };
-  document.getElementById('rtt-end-view').style.display = 'none';
-  document.getElementById('rtt-train-view').style.display = '';
-  clearInterval(RTT.clockInterval);
-  RTT.clockInterval = setInterval(function() { document.getElementById('rtt-clock').textContent = rttClock(); }, 1000);
-  rttPaint();
+  var steps = rttSteps(day);
+  if (!steps.length) return;
+  RTT = { dayId: dayId, day: day, steps: steps, s: 0, startTs: null, clockInterval: null, restInterval: null, timerInterval: null,
+    restSecs: 0, restTotal: 0, meta: parseInt(currentRutinaData.metaMin, 10) || 0, finished: false, saved: false };
+  var partes = String(day.name || '').split('·');
+  document.getElementById('rtt-start-title').innerHTML = escapeHtml(partes[0].trim()) + (partes[1] ? '<br><span class="fa-marker">' + escapeHtml(partes.slice(1).join('·').trim()) + '</span>' : '');
+  var nEx = 0, blocks = (day.blocks || []).filter(function(b) { return b.exercises && b.exercises.length; });
+  blocks.forEach(function(b) { nEx += b.exercises.length; });
+  document.getElementById('rtt-start-meta').textContent = nEx + ' ejercicios · ' + blocks.length + ' bloques' + (RTT.meta ? ' · meta ' + RTT.meta + ' min' : '');
+  document.getElementById('rtt-start-blocks').innerHTML = blocks.map(function(b, i) {
+    var rondas = b.exercises.reduce(function(m, e) { return Math.max(m, exsSeriesCount(e)); }, 1);
+    return '<div class="rtt-sb" style="animation-delay:' + (0.12 + i * 0.08).toFixed(2) + 's"><span class="rtt-sb-n">' + String(i + 1).padStart(2, '0') + '</span><span class="rtt-sb-t"><b>' + escapeHtml(rttBlockTxt(i + 1, b)) + '</b><small>' + b.exercises.map(function(e) { return escapeHtml(e.name); }).join(' · ') + '</small></span><span class="rtt-sb-r">' + rondas + ' rondas</span></div>';
+  }).join('');
+  rttShow('start');
   document.getElementById('rt-train-modal').style.display = 'flex';
 }
-function rttClock() {
-  var s = Math.floor((Date.now() - RTT.startTs) / 1000);
-  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+function rttShow(v) {
+  document.getElementById('rtt-start-view').style.display = v === 'start' ? '' : 'none';
+  document.getElementById('rtt-train-view').style.display = v === 'train' ? '' : 'none';
+  document.getElementById('rtt-end-view').style.display = v === 'end' ? '' : 'none';
 }
-function rttDoneCount() {
-  var n = 0;
-  for (var i = 0; i < RTT.i; i++) n += exsSeriesCount(RTT.list[i].ex);
-  return n + RTT.k;
+function rttStart() {
+  RTT.startTs = Date.now();
+  rttBeepInit();
+  clearInterval(RTT.clockInterval);
+  RTT.clockInterval = setInterval(rttPaintClock, 1000);
+  rttPaintClock();
+  rttShow('train');
+  rttPaint();
+}
+function rttConfeti(n) {
+  var h = ''; for (var i = 0; i < n; i++) h += '<span class="fa-cel-bit fa-c' + (i % 7) + '" style="--x:' + Math.round(Math.random() * 100) + '%;--r:' + (Math.round(Math.random() * 720) - 360) + 'deg;--t:' + (1 + Math.random() * 1).toFixed(2) + 's;--dl:' + (Math.random() * 0.35).toFixed(2) + 's"></span>';
+  return h;
+}
+function rttElapsed() { return RTT && RTT.startTs ? Math.floor((Date.now() - RTT.startTs) / 1000) : 0; }
+function rttClock() { var s = rttElapsed(); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function rttPaintClock() {
+  if (!RTT) return;
+  document.getElementById('rtt-clock').textContent = rttClock();
+  document.getElementById('rtt-clock-meta').textContent = RTT.meta ? 'de ' + RTT.meta + ' min' : '';
+  document.getElementById('rtt-clock-box').classList.toggle('over', !!RTT.meta && rttElapsed() > RTT.meta * 60);
 }
 function rttPaint() {
-  var it = RTT.list[RTT.i], block = it.block, ex = it.ex, tipo = exTipo(block, ex);
-  var seriesCount = exsSeriesCount(ex);
+  var st = RTT.steps[RTT.s], block = st.block, ex = st.ex, tipo = exTipo(block, ex);
   var bankItem = findExerciseBankItem(ex.name);
-  document.getElementById('rtt-bar').style.width = (rttDoneCount() / RTT.totalSeries * 100) + '%';
-  document.getElementById('rtt-step').textContent = 'Ejercicio ' + (RTT.i + 1) + ' de ' + RTT.list.length + ' · ' + (block.name || '');
-  document.getElementById('rtt-ex-title').textContent = ex.name;
+  clearInterval(RTT.timerInterval); RTT.timerRunning = false;
+  document.getElementById('rtt-timer').classList.remove('on', 'ult');
+  document.getElementById('rtt-bar').style.width = (RTT.s / RTT.steps.length * 100) + '%';
+  document.getElementById('rtt-blk').textContent = rttBlockTxt(st.nb, block);
+  document.getElementById('rtt-ronda').textContent = 'Ronda ' + (st.r + 1) + '/' + st.rondas;
+  document.getElementById('rtt-exn').textContent = 'Ejercicio ' + (st.i + 1) + '/' + st.n;
+  var tEl = document.getElementById('rtt-ex-title'); tEl.textContent = ex.name;
+  ['rtt-ex-title', 'rtt-target', 'rtt-video'].forEach(function(id) { var el = document.getElementById(id); el.classList.remove('rtt-in'); void el.offsetWidth; el.classList.add('rtt-in'); });
   var videoUrl = bankItem && bankItem.video;
-  document.getElementById('rtt-video').innerHTML = videoUrl ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(videoUrl) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' : '';
-  var dotsHtml = '';
-  for (var d = 0; d < seriesCount; d++) dotsHtml += '<i class="' + (d < RTT.k ? 'on' : (d === RTT.k ? 'cur' : '')) + '"></i>';
-  document.getElementById('rtt-dots').innerHTML = dotsHtml;
-  document.getElementById('rtt-unit').textContent = tipo === 'tiempo' ? 'Segundos' : (ex.side ? 'Reps por lado' : 'Reps hechas');
-  RTT.repsVal = parseInt(ex.reps, 10) || (tipo === 'tiempo' ? exSegundos(block, ex) : 0);
-  RTT.cargaVal = 0;
-  document.getElementById('rtt-reps').textContent = RTT.repsVal;
-  document.getElementById('rtt-carga').textContent = RTT.cargaVal;
+  document.getElementById('rtt-video').innerHTML = videoUrl
+    ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(videoUrl) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>'
+    : '<div class="rtt-novideo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto</div>';
+  document.getElementById('rtt-target').innerHTML = '<span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(block, ex)) + '</span>';
+  var esTiempo = tipo === 'tiempo';
+  document.getElementById('rtt-timer').hidden = !esTiempo;
+  document.getElementById('rtt-big').style.display = esTiempo ? 'none' : '';
+  if (esTiempo) {
+    RTT.timerTotal = exSegundos(block, ex); RTT.timerLeft = RTT.timerTotal; RTT.lado = ex.lado ? 1 : 0;
+    rttPaintTimer();
+  } else {
+    RTT.repsVal = parseInt(ex.reps, 10) || 0;
+    RTT.cargaVal = parseInt(ex.carga, 10) || 0;
+    document.getElementById('rtt-unit').textContent = /lado|pierna/i.test(ex.reps || '') ? 'Reps por lado' : 'Reps';
+    document.getElementById('rtt-reps').textContent = RTT.repsVal;
+    document.getElementById('rtt-carga').textContent = RTT.cargaVal;
+  }
+  rttPaintMainBtn();
   var lastTxt = exLastTxt(RTT.dayId, ex.id);
   document.getElementById('rtt-last').style.display = lastTxt ? '' : 'none';
   if (lastTxt) document.getElementById('rtt-last-val').textContent = lastTxt;
+}
+function rttPaintMainBtn() {
+  var st = RTT.steps[RTT.s], btn = document.getElementById('rtt-done-btn');
+  var tiempo = exTipo(st.block, st.ex) === 'tiempo';
+  btn.classList.toggle('running', !!RTT.timerRunning);
+  var ultimo = RTT.s >= RTT.steps.length - 1;
+  btn.innerHTML = tiempo ? (RTT.timerRunning ? '⏸ Pausar' : (RTT.timerLeft < RTT.timerTotal ? '▶ Seguir' : '▶ Empezar · ' + RTT.timerTotal + ' s')) : (ultimo ? '✓ Finalizar entreno' : '✓ Siguiente ejercicio');
+}
+function rttPaintTimer() {
+  document.getElementById('rtt-timer-t').textContent = fmtMinSec(Math.max(0, RTT.timerLeft));
+  var ring = document.getElementById('rtt-timer-ring');
+  ring.style.strokeDasharray = EX_TIMER_RING_CIRC;
+  ring.style.strokeDashoffset = EX_TIMER_RING_CIRC * (1 - Math.max(0, RTT.timerLeft) / (RTT.timerTotal || 1));
+  document.getElementById('rtt-timer-lado').textContent = RTT.lado ? (RTT.lado === 1 ? 'Lado 1' : 'Lado 2') : '';
+}
+function rttMainBtn() {
+  var st = RTT.steps[RTT.s];
+  if (exTipo(st.block, st.ex) !== 'tiempo') { rttDoneSet(); return; }
+  if (RTT.timerRunning) { clearInterval(RTT.timerInterval); RTT.timerRunning = false; rttPaintMainBtn(); return; }
+  RTT.timerRunning = true; rttPaintMainBtn(); document.getElementById('rtt-timer').classList.add('on');
+  if (RTT.timerLeft === RTT.timerTotal) rttSonido('tStart');
+  RTT.timerInterval = setInterval(function() {
+    RTT.timerLeft--;
+    rttPaintTimer();
+    document.getElementById('rtt-timer').classList.toggle('ult', RTT.timerLeft > 0 && RTT.timerLeft <= 3);
+    if (RTT.timerLeft > 0) { rttSonido(RTT.timerLeft <= 3 ? 'tUlt' : 'tTic'); return; }
+    rttSonido('tFin');
+    if (RTT.lado === 1) { RTT.lado = 2; RTT.timerLeft = RTT.timerTotal; rttPaintTimer(); rttSonido('tStart'); return; }
+    clearInterval(RTT.timerInterval); RTT.timerRunning = false;
+    rttDoneSet();
+  }, 1000);
 }
 function rttStep(key, delta) {
   if (key === 'reps') RTT.repsVal = Math.max(0, RTT.repsVal + delta);
@@ -4341,42 +4628,50 @@ function rttStep(key, delta) {
   document.getElementById('rtt-reps').textContent = RTT.repsVal;
   document.getElementById('rtt-carga').textContent = RTT.cargaVal;
 }
-function rttWriteSeries(it, k, val) {
-  var tipo = exTipo(it.block, it.ex);
-  var key = rtPendingKey(RTT.dayId, it.ex.id);
-  var pending = RT_PENDING[key] || {};
-  if (tipo === 'tiempo') {
-    pending.segundos = val;
-  } else {
-    var parts = pending.reps ? pending.reps.split('·') : [];
-    parts[k] = String(val);
-    pending.reps = parts.join('·');
-  }
+// Cada serie (ronda) se guarda en su lugar: "12·12·10" — igual para tiempo.
+function rttWriteSeries(st, val) {
+  var tipo = exTipo(st.block, st.ex), key = rtPendingKey(RTT.dayId, st.ex.id), pending = RT_PENDING[key] || {};
+  var campo = tipo === 'tiempo' ? 'segundos' : 'reps';
+  var parts = pending[campo] ? String(pending[campo]).split('·') : [];
+  parts[st.r] = String(val);
+  for (var i = 0; i < parts.length; i++) if (parts[i] == null) parts[i] = '';
+  pending[campo] = parts.join('·');
   RT_PENDING[key] = pending;
 }
 function rttDoneSet() {
-  var it = RTT.list[RTT.i];
-  rttWriteSeries(it, RTT.k, RTT.repsVal);
-  if (RTT.cargaVal) {
-    var key = rtPendingKey(RTT.dayId, it.ex.id);
-    RT_PENDING[key] = RT_PENDING[key] || {};
-    RT_PENDING[key].carga = RTT.cargaVal;
-  }
-  var seriesCount = exsSeriesCount(it.ex);
-  var nextLbl;
-  if (RTT.k < seriesCount - 1) { RTT.k++; nextLbl = 'Sigue: serie ' + (RTT.k + 1) + ' de ' + it.ex.name.toLowerCase(); }
-  else if (RTT.i < RTT.list.length - 1) { RTT.i++; RTT.k = 0; nextLbl = 'Sigue: ' + RTT.list[RTT.i].ex.name.toLowerCase(); }
-  else { rttFinish(); return; }
-  rttPaint();
-  rttRest(it.block.restSecs || 40, nextLbl);
+  var st = RTT.steps[RTT.s], tiempo = exTipo(st.block, st.ex) === 'tiempo';
+  rttWriteSeries(st, tiempo ? RTT.timerTotal : RTT.repsVal);
+  if (!tiempo && RTT.cargaVal) { var key = rtPendingKey(RTT.dayId, st.ex.id); RT_PENDING[key].carga = RTT.cargaVal; }
+  rttAdvance();
 }
-function rttRest(sec, label) {
+function rttSkipEx() { clearInterval(RTT.timerInterval); RTT.timerRunning = false; rttAdvance(); }
+function rttAdvance() {
+  var st = RTT.steps[RTT.s], next = RTT.steps[RTT.s + 1];
+  if (!next) { rttFinish(); return; }
+  var finBloque = next.block !== st.block, finRonda = !finBloque && next.r !== st.r;
+  var sec = (finBloque || finRonda) ? (parseInt(st.block.descansoRonda, 10) || st.block.restSecs || 40) : (st.block.restSecs || 40);
+  var titulo = finBloque ? '¡Bloque ' + st.nb + ' listo!' : finRonda ? '¡Ronda ' + (st.r + 1) + '/' + st.rondas + ' lista!' : 'Descansa';
+  RTT.s++;
+  rttPaint();
+  if (sec > 0) rttRest(sec, titulo, next);
+}
+function rttRest(sec, titulo, next) {
   RTT.restTotal = sec; RTT.restSecs = sec;
-  document.getElementById('rtt-rest-next').textContent = label;
+  var h = document.getElementById('rtt-rest-h'); h.textContent = titulo; h.classList.remove('rtt-pop'); void h.offsetWidth; h.classList.add('rtt-pop');
+  document.getElementById('rtt-rest-conf').innerHTML = titulo === 'Descansa' ? '' : rttConfeti(22);
+  var thumb = (function() { var b = findExerciseBankItem(next.ex.name); return b && b.video ? getYouTubeThumbnailUrl(b.video) : null; })();
+  document.getElementById('rtt-rest-next').innerHTML = '<span class="rtt-next-thumb">' + (thumb ? '<img src="' + jsAttrEscape(thumb) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>'
+    + '<span class="rtt-next-t"><small>Sigue · Bloque ' + next.nb + ' · ronda ' + (next.r + 1) + '/' + next.rondas + '</small><b>' + escapeHtml(next.ex.name) + '</b><small>' + escapeHtml(exDosisTxt(next.block, next.ex)) + '</small></span>';
   document.getElementById('rtt-rest').hidden = false;
   rttPaintRest();
+  rttSonido('dStart');
   clearInterval(RTT.restInterval);
-  RTT.restInterval = setInterval(function() { RTT.restSecs--; rttPaintRest(); if (RTT.restSecs <= 0) rttEndRest(); }, 1000);
+  RTT.restInterval = setInterval(function() {
+    RTT.restSecs--;
+    rttPaintRest();
+    if (RTT.restSecs > 0) rttSonido('dTic');
+    else { rttSonido('dFin'); rttEndRest(); rttAutoStart(); }
+  }, 1000);
 }
 function rttPaintRest() {
   document.getElementById('rtt-rest-t').textContent = fmtMinSec(Math.max(0, RTT.restSecs));
@@ -4385,21 +4680,136 @@ function rttPaintRest() {
   ring.style.strokeDasharray = EX_TIMER_RING_CIRC;
   ring.style.strokeDashoffset = EX_TIMER_RING_CIRC * (1 - pct);
 }
-function rttEndRest() { clearInterval(RTT.restInterval); document.getElementById('rtt-rest').hidden = true; }
-function rttRestSkip() { rttEndRest(); }
+function rttEndRest() { if (RTT) clearInterval(RTT.restInterval); document.getElementById('rtt-rest').hidden = true; }
+function rttRestSkip() { rttEndRest(); rttAutoStart(); }
+// Al terminar el descanso, si lo que sigue es por tiempo, arranca solo.
+function rttAutoStart() {
+  if (!RTT || RTT.finished) return;
+  var st = RTT.steps[RTT.s];
+  if (st && exTipo(st.block, st.ex) === 'tiempo' && !RTT.timerRunning && RTT.timerLeft === RTT.timerTotal) setTimeout(function() { if (RTT && !RTT.timerRunning) rttMainBtn(); }, 900);
+}
 function rttRestPlus() { RTT.restSecs += 15; RTT.restTotal = Math.max(RTT.restTotal, RTT.restSecs); rttPaintRest(); }
+// ── Sonidos del modo entreno ──
+// Dos juegos bien distintos, fuertes y en tonos que la bocina del celular
+// sí reproduce:
+//   TRABAJO (ejercicio por tiempo): "bip-bip-biiip" al empezar, tic agudo
+//     cada segundo, 3 bips más fuertes al final y un "buzzer" al terminar.
+//   DESCANSO: "ding-dong" al empezar, tic grave cada segundo y una
+//     escalera de campanitas al terminar.
+// Se generan como audio WAV y suenan con un <audio>, que en iPhone se
+// escucha aunque el celular esté en silencio (con el volumen del celular).
+var RTT_SND = { el: null, urls: {}, cola: [], sonando: false };
+function rttSynth(notas) {
+  var sr = 22050, fin = 0;
+  notas.forEach(function(n) { fin = Math.max(fin, n.t + n.d); });
+  var len = Math.ceil((fin + 0.03) * sr), buf = new Float32Array(len);
+  notas.forEach(function(n) {
+    var i0 = Math.floor(n.t * sr), nl = Math.floor(n.d * sr);
+    for (var i = 0; i < nl && i0 + i < len; i++) {
+      var x = i / sr, ph = (x * n.f) % 1, v;
+      if (n.w === 'square') v = ph < 0.5 ? 1 : -1;
+      else if (n.w === 'saw') v = 2 * ph - 1;
+      else if (n.w === 'tri') v = 1 - 4 * Math.abs(ph - 0.5);
+      else v = Math.sin(2 * Math.PI * ph);
+      var env = Math.min(1, i / (sr * 0.004)) * (n.bell ? Math.exp(-2 * x / n.d) : Math.min(1, (nl - i) / (sr * 0.012)));
+      buf[i0 + i] += v * env * (n.g || 1);
+    }
+  });
+  var pk = 0; for (var j = 0; j < len; j++) pk = Math.max(pk, Math.abs(buf[j]));
+  var dv = new DataView(new ArrayBuffer(44 + len * 2)), w = function(o, t) { for (var k = 0; k < t.length; k++) dv.setUint8(o + k, t.charCodeAt(k)); };
+  w(0, 'RIFF'); dv.setUint32(4, 36 + len * 2, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, len * 2, true);
+  for (var m = 0; m < len; m++) { var y = pk > 0.001 ? Math.tanh(1.6 * buf[m] / pk) / Math.tanh(1.6) : 0; dv.setInt16(44 + m * 2, Math.max(-1, Math.min(1, y)) * 32000, true); }
+  var bytes = new Uint8Array(dv.buffer), bin = ''; for (var q = 0; q < bytes.length; q++) bin += String.fromCharCode(bytes[q]);
+  return 'data:audio/wav;base64,' + btoa(bin);
+}
+function rttBeepInit() {
+  try {
+    if (!RTT_SND.urls.tStart) {
+      var u = RTT_SND.urls;
+      u.silencio = rttSynth([{ f: 1, t: 0, d: 0.05, g: 1e-9 }]);
+      u.tStart = rttSynth([{ f: 1568, t: 0, d: 0.11, w: 'square' }, { f: 1568, t: 0.2, d: 0.11, w: 'square' }, { f: 2093, t: 0.4, d: 0.38, w: 'square' }]);
+      u.tTic = rttSynth([{ f: 2500, t: 0, d: 0.035, w: 'square', g: 0.6 }]);
+      u.tUlt = rttSynth([{ f: 1760, t: 0, d: 0.16, w: 'square' }]);
+      u.tFin = rttSynth([{ f: 880, t: 0, d: 0.75, w: 'saw' }, { f: 1109, t: 0, d: 0.75, w: 'saw' }, { f: 1319, t: 0, d: 0.75, w: 'saw', g: 0.7 }]);
+      u.dStart = rttSynth([{ f: 1319, t: 0, d: 0.45, w: 'tri', bell: true }, { f: 988, t: 0.3, d: 0.7, w: 'tri', bell: true }]);
+      u.dTic = rttSynth([{ f: 1000, t: 0, d: 0.06, w: 'tri', g: 0.55 }]);
+      u.dFin = rttSynth([{ f: 1047, t: 0, d: 0.3, w: 'tri', bell: true }, { f: 1319, t: 0.13, d: 0.3, w: 'tri', bell: true }, { f: 1568, t: 0.26, d: 0.3, w: 'tri', bell: true }, { f: 2093, t: 0.39, d: 0.75, w: 'tri', bell: true }]);
+    }
+    if (!RTT_SND.el) { RTT_SND.el = new Audio(); RTT_SND.el.preload = 'auto'; RTT_SND.el.addEventListener('ended', rttSndSiguiente); }
+    // Se "desbloquea" con el toque en Comenzar (requisito del celular).
+    RTT_SND.el.volume = 1; RTT_SND.el.src = RTT_SND.urls.silencio; var pr = RTT_SND.el.play(); if (pr && pr.catch) pr.catch(function() {});
+  } catch (e) {}
+}
+// Los tics se omiten si está sonando otra cosa; los demás esperan su turno.
+function rttSonido(tipo) {
+  if (/Fin$/.test(tipo)) { try { if (navigator.vibrate) navigator.vibrate([150, 80, 250]); } catch (e) {} }
+  if (!RTT_SND.el || !RTT_SND.urls[tipo]) return;
+  if (RTT_SND.sonando) { if (!/Tic$/.test(tipo)) RTT_SND.cola.push(tipo); return; }
+  rttSndPlay(tipo);
+}
+function rttSndPlay(tipo) {
+  try { RTT_SND.sonando = true; RTT_SND.el.src = RTT_SND.urls[tipo]; var pr = RTT_SND.el.play(); if (pr && pr.catch) pr.catch(function() { RTT_SND.sonando = false; }); } catch (e) { RTT_SND.sonando = false; }
+}
+function rttSndSiguiente() { RTT_SND.sonando = false; var t = RTT_SND.cola.shift(); if (t) rttSndPlay(t); }
+// Terminar antes: igual cuenta como entreno del día y se le pregunta qué pasó.
+function rttTerminarHoy() {
+  if (!RTT || !RTT.startTs) return;
+  if (!confirm('¿Terminar tu entreno aquí? Igual cuenta como entrenado.')) return;
+  RTT.terminadoAntes = true;
+  rttFinish();
+}
 function rttFinish() {
-  clearInterval(RTT.clockInterval);
+  clearInterval(RTT.clockInterval); clearInterval(RTT.timerInterval);
   rttEndRest();
-  var elapsed = rttClock();
-  var hoyKey = localKey(new Date());
-  if (!CURRENT_DIAS_ENTRENADOS[hoyKey]) toggleDiaEntrenado(hoyKey);
-  document.getElementById('rtt-end-time').textContent = elapsed + ' entrenados.';
-  document.getElementById('rtt-train-view').style.display = 'none';
-  document.getElementById('rtt-end-view').style.display = '';
+  RTT.finished = true; RTT.duracion = rttElapsed();
+  var antes = !!RTT.terminadoAntes;
+  document.getElementById('rtt-end-tag').textContent = antes ? '¡HOY TAMBIÉN CUENTA!' : '¡HOY CUENTA!';
+  document.getElementById('rtt-end-h').innerHTML = antes ? 'Entreno<br><span class="fa-marker">terminado</span>' : 'Entreno<br><span class="fa-marker">completado</span>';
+  document.getElementById('rtt-end-time').textContent = rttClock();
+  document.getElementById('rtt-end-meta').textContent = antes ? 'Cada minuto suma 💙' : RTT.meta ? (RTT.duracion <= RTT.meta * 60 ? 'Dentro de tu meta de ' + RTT.meta + ' min 🙌' : 'Tu meta es ' + RTT.meta + ' min') : 'de entreno';
+  document.getElementById('rtt-end-conf').innerHTML = rttConfeti(34);
+  var c = document.getElementById('rtt-end-comment'); c.value = ''; c.placeholder = antes ? '¿Qué pasó hoy? Cuéntame por qué terminaste antes: cansancio, tiempo, alguna molestia…' : DAY_COMMENT_PLACEHOLDER;
+  rttShow('end');
+}
+// Guarda la sesión (entrenoLogs) con lo registrado en las rondas y marca
+// el día si quedaron todas las series. Se llama al tocar "Guardar mi
+// entreno" o, si sale sin tocarlo, al cerrar.
+function rttSaveSession(comentario) {
+  if (!RTT || RTT.saved) return;
+  RTT.saved = true;
+  var day = RTT.day, ejercicios = {};
+  (day.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) {
+    var p = RT_PENDING[rtPendingKey(day.id, e.id)];
+    if (!p) return;
+    var rec = {}; ['reps', 'segundos', 'carga'].forEach(function(k) { if (p[k] != null && p[k] !== '') rec[k] = String(p[k]); });
+    if (Object.keys(rec).length) ejercicios[e.id] = rec;
+  }); });
+  if (!Object.keys(ejercicios).length && !comentario && !RTT.terminadoAntes) return;
+  var entry = { fecha: localKey(new Date()), dayId: day.id, dayName: day.name, ejercicios: ejercicios, ts: Date.now(), duracionSeg: RTT.duracion || rttElapsed() };
+  if (comentario) entry.comentario = comentario;
+  if (RTT.terminadoAntes) entry.terminadoAntes = true;
+  db().ref('clientasPortal/' + currentUid + '/entrenoLogs').push(entry).then(function() {
+    (day.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) { delete RT_PENDING[rtPendingKey(day.id, e.id)]; }); });
+    var hoyKey = localKey(new Date());
+    // Terminar el recorrido (completo o "por hoy") siempre cuenta el día.
+    if (!CURRENT_DIAS_ENTRENADOS[hoyKey]) toggleDiaEntrenado(hoyKey);
+    return db().ref('clientasPortal/' + currentUid + '/entrenoLogs').once('value');
+  }).then(function(snap) {
+    if (snap) { CURRENT_ENTRENO_LOGS = snap.val() || {}; renderTrainingTracker(CURRENT_DIAS_ENTRENADOS); renderRutinaTab(); }
+  }).catch(function(e) { alert('No se pudo guardar: ' + e.message); });
+}
+function rttSaveAndExit() {
+  rttSaveSession((document.getElementById('rtt-end-comment').value || '').trim());
+  rttExit();
+  celebrate('💪', '¡Entreno guardado!', 'Excelente trabajo hoy.');
 }
 function rttExit() {
-  if (RTT) { clearInterval(RTT.clockInterval); rttEndRest(); }
+  if (RTT) {
+    if (RTT.startTs && !RTT.finished && !confirm('¿Salir del entreno? Lo que llevas queda guardado.')) return;
+    clearInterval(RTT.clockInterval); clearInterval(RTT.timerInterval); rttEndRest();
+    if (RTT.finished) rttSaveSession('');
+  }
   RTT = null;
   document.getElementById('rt-train-modal').style.display = 'none';
   renderRutinaTab();
@@ -4417,8 +4827,84 @@ function rtDayHeroHtml(day) {
   return h;
 }
 
+// ── Material del día ──
+// Se arma solo a partir de los nombres de los ejercicios (y las libras
+// sugeridas). Si la rutina trae day.materiales, se usa esa lista.
+// Se muestra dentro de cada día, como una listita.
+var RT_MATERIAL_REGLAS = [
+  { re: /mancuerna/i, nombre: 'Mancuernas', libras: true },
+  { re: /kettlebell|pesa rusa/i, nombre: 'Kettlebell' },
+  { re: /con barra|barra y discos/i, nombre: 'Barra y discos' },
+  { re: /smith/i, nombre: 'Máquina Smith' },
+  { re: /polea/i, nombre: 'Polea' },
+  { re: /(patada|abducci[oó]n|curl femoral|aducci[oó]n).*polea|polea.*(patada|abducci[oó]n|curl femoral)/i, nombre: 'Tobillera para polea' },
+  { re: /banda|liga/i, nombre: 'Banda elástica' },
+  { re: /banco|hip thrust con mancuerna/i, nombre: 'Banco' },
+  { re: /silla/i, nombre: 'Silla firme' },
+  { re: /pared/i, nombre: 'Pared' },
+  { re: /plancha|dead bug|bird dog|puente|gato|cuadrupedia|acostad|estiramiento|postura del ni|en el piso|90\/90|elevaci[oó]n de piernas|rotaci[oó]n tor|mountain|monkey|abdominal|crunch/i, nombre: 'Mat' }
+];
+function rtMaterialesDia(day) {
+  if (Array.isArray(day.materiales) && day.materiales.length) return day.materiales.map(function(n) { return { nombre: String(n) }; });
+  var out = [], idx = {};
+  (day.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) {
+    RT_MATERIAL_REGLAS.forEach(function(r) {
+      if (!r.re.test(e.name || '')) return;
+      if (!(r.nombre in idx)) { idx[r.nombre] = out.length; out.push({ nombre: r.nombre, libras: [] }); }
+      var c = parseInt(e.carga, 10);
+      if (r.libras && c && out[idx[r.nombre]].libras.indexOf(c) === -1) out[idx[r.nombre]].libras.push(c);
+    });
+  }); });
+  out.forEach(function(m) {
+    if (m.libras && m.libras.length) { var l = m.libras.sort(function(a, b) { return a - b; }); m.detalle = (l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0]) + ' lbs'; }
+  });
+  return out;
+}
+function rtMaterialHtml(day) {
+  var mats = rtMaterialesDia(day);
+  if (!mats.length) return '';
+  var h = '<div class="rt-mat"><div class="rt-mat-h">Equipo a utilizar</div><ul class="rt-mat-list">';
+  mats.forEach(function(m) { h += '<li><span class="rt-mat-ico"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>' + escapeHtml(m.nombre) + (m.detalle ? ' <small>' + escapeHtml(m.detalle) + '</small>' : '') + '</li>'; });
+  return h + '</ul></div>';
+}
+
+// ── Movilidad articular: 5 videos generales (no son parte de un día). ──
+// Cada video sale del banco de ejercicios por su nombre exacto.
+var MOV_ARTICULAR = [
+  { nombre: 'Movilidad de cuello', parte: 'Cuello' },
+  { nombre: 'Círculos de brazos', parte: 'Brazos y hombros' },
+  { nombre: 'Círculos de cadera', parte: 'Cadera' },
+  { nombre: 'Círculos de rodillas', parte: 'Rodillas' },
+  { nombre: 'Círculos de tobillos', parte: 'Tobillos' }
+];
+function movBotonHtml() {
+  return '<button type="button" class="mov-btn" onclick="movAbrir()">' + '<svg class="fa-sticker fa-sticker-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>' +
+    '<span class="mov-btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>' +
+    '<span class="mov-btn-t"><b>Movilidad articular</b><small>Cuello · brazos · cadera · rodillas · tobillos</small></span><span class="mov-btn-go">›</span></button>';
+}
+function movAbrir() {
+  document.getElementById('mov-list').innerHTML = MOV_ARTICULAR.map(function(m, i) {
+    var b = findExerciseBankItem(m.nombre), v = b && b.video, th = v ? getYouTubeThumbnailUrl(v) : null;
+    return '<div class="mov-item" style="animation-delay:' + (0.08 + i * 0.07).toFixed(2) + 's" data-i="' + i + '"><button type="button" class="mov-row" onclick="movVer(' + i + ')">' +
+      '<span class="mov-n">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="rt-ex-thumb">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>' +
+      '<span class="mov-row-t"><b>' + escapeHtml(m.parte) + '</b><small>' + escapeHtml(m.nombre) + ' · 30 s</small></span></button><div class="mov-video"></div></div>';
+  }).join('');
+  document.getElementById('mov-modal').style.display = 'flex';
+}
+function movVer(i) {
+  document.querySelectorAll('#mov-list .mov-item').forEach(function(it) {
+    var box = it.querySelector('.mov-video'), abrir = +it.dataset.i === i && !it.classList.contains('open');
+    it.classList.toggle('open', abrir);
+    if (!abrir) { box.innerHTML = ''; return; }
+    var b = findExerciseBankItem(MOV_ARTICULAR[i].nombre), v = b && b.video;
+    box.innerHTML = v ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(v) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' : '<div class="mov-nov">🎥 Video muy pronto</div>';
+  });
+}
+function movCerrar() { document.getElementById('mov-modal').style.display = 'none'; document.getElementById('mov-list').innerHTML = ''; }
+
 function renderExerciseBlocksHtml(day) {
-  var html = rtDayHeroHtml(day);
+  var html = rtDayHeroHtml(day) + rtMaterialHtml(day);
   (day.blocks || []).forEach(function(block) {
     if (!block.exercises || block.exercises.length === 0) return;
     var hasTiempoEx = block.exercises.some(function(e){ return exTipo(block, e) === 'tiempo'; });
@@ -4441,7 +4927,7 @@ function renderExerciseBlocksHtml(day) {
       var lastCarga = escapeHtml(String(exPendingOrLog(day.id, ex.id, 'carga') || ''));
       var lastSegs = escapeHtml(String(exPendingOrLog(day.id, ex.id, 'segundos') || ''));
       var done = tipo === 'tiempo' ? !!lastSegs : !!lastReps;
-      var metaTxt = tipo === 'tiempo' ? exsSeriesCount(ex) + ' × ' + totalSecs + ' s' : exsSeriesCount(ex) + ' × ' + appendUnitIfMissing(ex.reps || '', 'reps');
+      var metaTxt = exsSeriesCount(ex) + ' × ' + exDosisTxt(block, ex);
 
       html += '<div class="rt-blq-item">';
       html += '<button type="button" class="rt-ex-row" onclick="openExSession(\'' + jsAttrEscape(day.id) + '\', \'' + jsAttrEscape(ex.id) + '\')"' + (PLAN_LOCKED ? ' disabled' : '') + '>';
@@ -4489,6 +4975,8 @@ function renderRutinaTab() {
     });
     html += '</div>';
   }
+
+  html += movBotonHtml();
 
   days.forEach(function(day, i) {
     var blockCount = (day.blocks || []).filter(function(b) { return b.exercises && b.exercises.length > 0; }).length;
@@ -4570,7 +5058,7 @@ function guardarSesion(dayIndex, btnEl) {
   var comentario = commentEl ? commentEl.value.trim() : '';
 
   var entry = {
-    fecha: new Date().toISOString().slice(0, 10),
+    fecha: localKey(new Date()),
     dayId: day.id,
     dayName: day.name,
     ejercicios: ejercicios,
@@ -5860,7 +6348,7 @@ var PLAN_NEVER_SET = false;
 function planWaLink(texto) { return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(texto); }
 function renderPlanLockedCard() {
   var title = PLAN_NEVER_SET ? 'Elige tu plan y empezamos' : 'Tu programa caducó';
-  var text = PLAN_NEVER_SET ? 'Tu cuenta ya está lista. Cuando elijas tu plan, Frida arma tu rutina y tu guía de alimentación, y aquí se desbloquea todo.' : 'Renueva tu plan para seguir viendo esta sección.';
+  var text = PLAN_NEVER_SET ? 'Tu cuenta ya está lista. Cuando elijas tu plan, te armo tu rutina y tu guía de alimentación, y aquí se desbloquea todo.' : 'Renueva tu plan para seguir viendo esta sección.';
   var fila = function(nombre, sub, precio, msg) {
     return '<a class="pf-locked-price-row pf-plan-pick" href="' + planWaLink(msg) + '" target="_blank" rel="noopener"><span class="plan-name">' + nombre + '<span class="plan-sub">' + sub + '</span></span><span class="plan-price">' + precio + ' <b>›</b></span></a>';
   };
@@ -6028,7 +6516,7 @@ function apuntarmeAnuncio(id) {
   db().ref().update(upd).then(function() {
     CURRENT_PORTAL_DATA.apuntados = CURRENT_PORTAL_DATA.apuntados || {}; CURRENT_PORTAL_DATA.apuntados[id] = true;
     loadAnuncios();
-    celebrate('🙌', '¡Listo!', 'Frida ya recibió tu mensaje y te escribirá con los detalles.');
+    celebrate('🙌', '¡Listo!', 'Ya recibí tu mensaje y te escribo con los detalles.');
   }).catch(function(e) { alert('No se pudo enviar: ' + e.message); });
 }
 function cerrarAnuncio(id) {
