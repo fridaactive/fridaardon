@@ -1228,8 +1228,9 @@
 .fa-sp-row button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.35rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.7rem .1rem .55rem;color:#fff;font-family:inherit;cursor:pointer;transition:transform .2s,background .2s}
 .fa-sp-row button:active{transform:scale(.94)}
 .fa-sp-row button.sel{background:#F5ECCB;color:#0B1B3F;transform:translateY(-4px);box-shadow:0 4px 0 rgba(0,0,0,.3)}
-.fa-sp-row .fa-cara{width:46px;height:46px;font-size:38px}
-.fa-sp-row button span:not(.fa-cara){font-size:.6rem;font-weight:700;line-height:1.1}
+.fa-sp-row{gap:.3rem}
+.fa-sp-row .fa-cara{width:40px;height:40px;font-size:33px}
+.fa-sp-row button span:not(.fa-cara){font-size:.56rem;font-weight:700;line-height:1.1}
 .fa-sp-q2{font-weight:800;font-size:.95rem;margin:1.1rem 0 .6rem}
 .fa-sp-zz button{padding:.75rem .15rem;font-size:.68rem;font-weight:800;white-space:nowrap}
 .fa-sp-tip{margin-top:1rem;font-size:.82rem;line-height:1.45;background:rgba(255,255,255,.07);border-radius:14px;padding:.7rem .8rem;text-align:left;animation:faUp .3s ease}
@@ -2765,15 +2766,21 @@ function rewardsInicioHtml(c) {
 // ── ¿Cómo te sientes hoy? Carita del día (emojis del sistema).
 // Se guarda en clientasPortal/{uid}/sentir/{YYYY-MM-DD} = id; Frida la ve en su panel.
 var FA_SENTIR = [
-  { id:'dolor', label:'Con dolor', tip:'Hoy prioriza moverte suave: caminar, estiramientos o movilidad. Si el dolor es fuerte, descansa y consulta a tu médico.' },
-  { id:'nauseas', label:'Con náuseas', tip:'Toma agua a sorbos, come algo ligero y, si te animas, haz algo suave. No pasa nada si hoy solo descansas.' },
-  { id:'cansada', label:'Cansada', tip:'Haz tu rutina más ligera: menos series o menos peso también suma. Y esta noche, a dormir temprano.' },
+  { id:'mal', label:'Mal', tip:'Hoy cuídate: muévete suave (caminar, estirar) o descansa. Si te sientes enferma o con dolor fuerte, consulta a tu médico.' },
+  { id:'triste', label:'Triste', tip:'Está bien no estar bien. Moverte un poquito puede ayudarte a sentirte mejor, sin exigirte. Y si quieres hablar, escríbeme 💙' },
+  { id:'cansada', label:'Cansada', tip:'Haz tu rutina más ligera: menos series o menos peso también suma.' },
+  { id:'sueno', label:'Con sueño', tip:'Calienta bien antes de empezar y ve de menos a más. Esta noche, a dormir temprano.' },
   { id:'bien', label:'Bien', tip:'¡Qué bueno! Haz tu rutina normal y disfrútala.' },
   { id:'contodo', label:'¡Con todo!', tip:'¡Aprovéchala! Hoy es un gran día para retarte un poquito más.' }
 ];
-function faSentirInfo(id) { for (var i = 0; i < FA_SENTIR.length; i++) if (FA_SENTIR[i].id === id) return FA_SENTIR[i]; return null; }
+// Opciones anteriores (ya no se muestran como botón, pero los días guardados se siguen viendo).
+var FA_SENTIR_ANTES = [
+  { id:'dolor', label:'Con dolor', tip:'Hoy prioriza moverte suave.' },
+  { id:'nauseas', label:'Con náuseas', tip:'Hoy prioriza descansar.' }
+];
+function faSentirInfo(id) { var all = FA_SENTIR.concat(FA_SENTIR_ANTES); for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; return null; }
 // Emojis del sistema: en iPhone se ven como los de Apple, en Android como los de Google.
-var FA_EMOJI = { dolor:'😖', nauseas:'🤢', cansada:'🥱', bien:'😊', contodo:'🤩' };
+var FA_EMOJI = { mal:'🤒', triste:'😢', cansada:'😮‍💨', sueno:'🥱', bien:'😊', contodo:'🤩', dolor:'😖', nauseas:'🤢' };
 function faCaraImg(id, cls) { return '<span class="' + (cls || 'fa-cara') + ' fa-emoji" aria-hidden="true">' + (FA_EMOJI[id] || '🙂') + '</span>'; }
 function sentirHtml() {
   var hoy = localKey(new Date()), sel = faSentirInfo(((CURRENT_PORTAL_DATA || {}).sentir || {})[hoy]);
@@ -2796,12 +2803,13 @@ function faSuenoInfo(id) { for (var i = 0; i < FA_SUENO.length; i++) if (FA_SUEN
 // Consejo del día juntando cómo se siente y cuánto durmió.
 function consejoDelDia(sentir, sueno) {
   var poco = sueno === 'menos5', medio = sueno === '5a6';
-  if (sentir === 'dolor') return 'Hoy prioriza moverte suave: caminar, estirar o movilidad. Si el dolor es fuerte, descansa y consulta a tu médico.' + (poco || medio ? ' Y esta noche, a dormir temprano.' : '');
-  if (sentir === 'nauseas') return 'Toma agua a sorbos, come algo ligero y, si te animas, haz algo suave. No pasa nada si hoy solo descansas.';
+  if (sentir === 'mal' || sentir === 'dolor' || sentir === 'nauseas') return 'Hoy cuídate: muévete suave (caminar, estirar) o descansa. Si te sientes enferma o con dolor fuerte, consulta a tu médico.' + (poco || medio ? ' Y esta noche, a dormir temprano.' : '');
+  if (sentir === 'triste') return 'Está bien no estar bien. Moverte un poquito puede ayudarte a sentirte mejor, sin exigirte nada.' + (poco ? ' Dormiste poco, así que hoy va algo suave.' : '') + ' Y si quieres hablar, escríbeme 💙';
   if (poco) return 'Dormiste muy poco. Puedes entrenar, pero suave: baja el peso, haz una serie menos y no llegues al límite. Si sientes mareo o mucho cansancio, mejor camina o estira.';
-  if (medio) return sentir === 'cansada'
+  if (medio) return (sentir === 'cansada' || sentir === 'sueno')
     ? 'Entre el cansancio y pocas horas de sueño, hoy va una versión ligera: menos series o menos peso también suma. Y esta noche, a dormir temprano.'
     : 'Te sientes bien, pero dormiste poco. Haz tu rutina normal sin buscar récords: deja 2 o 3 repeticiones en reserva.';
+  if (sentir === 'sueno') return 'Dormiste tus horas, pero amaneciste con sueño. Calienta bien y ve de menos a más: muchas veces el sueño se va al empezar a moverte.';
   if (sentir === 'cansada') return 'Dormiste bien, pero hoy tienes poca energía. Calienta bien y ve de menos a más; si sigues sin energía, haz tu rutina más ligera.';
   if (sentir === 'contodo') return '¡Descansaste y estás con todo! Hoy es un gran día para retarte: intenta subir un poquito el peso.';
   return '¡Descansaste bien! Haz tu rutina normal y disfrútala.';
@@ -2904,7 +2912,7 @@ var CY_FASES = {
     sci:'La progesterona sube y puede darte más cansancio, calor o antojos. Es normal y no significa que estés fallando.' }
 };
 // Cuánta energía aporta cada carita de "¿Cómo te sientes hoy?" (ver FA_SENTIR) al cálculo de la batería.
-var CY_SENTIR_VAL = { dolor:1, nauseas:1, cansada:2, bien:4, contodo:5 };
+var CY_SENTIR_VAL = { mal:1, dolor:1, nauseas:1, triste:2, cansada:2, sueno:3, bien:4, contodo:5 };
 function cicloFase(dia, largo) {
   largo = largo || 28; var ov = largo - 14;
   if (dia <= 5) return 'menstrual';

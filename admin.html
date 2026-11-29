@@ -921,7 +921,7 @@
 .sentir-resumen img{width:20px;height:20px}
 .cst-chip.feel{display:inline-flex;align-items:center;gap:.25rem;background:#F4F6FF;color:var(--text)}
 .cst-chip.feel .fa-emoji{font-size:12px}
-.cst-chip.feel.dolor,.cst-chip.feel.nauseas{background:#FFEDEF;color:#B4233C}
+.cst-chip.feel.dolor,.cst-chip.feel.nauseas,.cst-chip.feel.mal,.cst-chip.feel.triste{background:#FFEDEF;color:#B4233C}
 .cm-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.7rem;margin-bottom:.4rem}
 .cm-img{background:#F7F9FF;border:1px solid var(--border);border-radius:14px;padding:.5rem;text-align:center}
 .cm-img img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block}
@@ -5491,8 +5491,8 @@ function renderClientsList() {
 // Estado de un vistazo en cada tarjeta de "Mis clientes": pago pendiente
 // (al instante) y, si tiene la app, si te escribió y cuándo entrenó por
 // última vez (se completa solo cuando llegan los datos de Firebase).
-var SENTIR_EMOJI = { dolor: '😖', nauseas: '🤢', cansada: '🥱', bien: '😊', contodo: '🤩' };
-var SENTIR_LABELS = { dolor: 'Con dolor', nauseas: 'Con náuseas', cansada: 'Cansada', bien: 'Bien', contodo: '¡Con todo!' };
+var SENTIR_EMOJI = { mal: '🤒', triste: '😢', cansada: '😮‍💨', sueno: '🥱', bien: '😊', contodo: '🤩', dolor: '😖', nauseas: '🤢' };
+var SENTIR_LABELS = { mal: 'Mal', triste: 'Triste', cansada: 'Cansada', sueno: 'Con sueño', bien: 'Bien', contodo: '¡Con todo!', dolor: 'Con dolor', nauseas: 'Con náuseas' };
 var SUENO_LABELS = { menos5: 'menos de 5 h', '5a6': '5 a 6 h', '7a8': '7 a 8 h', mas8: 'más de 8 h' };
 var SENTIR_ORDEN = ['contodo', 'bien', 'cansada', 'nauseas', 'dolor'];
 
