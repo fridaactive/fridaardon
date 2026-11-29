@@ -2170,14 +2170,18 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div style="width:4.4rem;flex-shrink:0;"></div>
   </div>
   <div class="exs-body">
+    <div class="rtt-chips" id="exs-chips-new"></div>
     <div class="exs-ex-title" id="exs-ex-title"></div>
     <div id="exs-video"></div>
-    <div class="exs-chips">
+    <div class="exs-chips" style="display:none">
       <span class="exs-chip cream" id="exs-goal"></span>
+    </div>
+    <div class="exs-chips">
       <button type="button" class="exs-chip note" id="exs-note-btn" onclick="exsToggleNota()" style="display:none;">📝 Nota importante</button>
     </div>
     <div class="exs-nota-card" id="exs-nota-card" style="display:none;"></div>
-    <div class="exs-timer-row">
+    <div class="rtt-target" id="exs-dosis"></div>
+    <div class="exs-timer-row" style="display:none">
       <div class="exs-timer-ring-wrap">
         <svg viewBox="0 0 64 64"><circle class="exs-timer-ring-bg" cx="32" cy="32" r="28"/><circle class="ex-timer-ring-progress" id="exs-ring" cx="32" cy="32" r="28" stroke-width="4"/></svg>
         <div class="exs-timer-num" id="exs-num">0:00</div>
@@ -2186,7 +2190,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <button type="button" class="exs-timer-btn" id="exs-playbtn" onclick="exsPlayPause()">▶ Empezar</button>
     </div>
     <div class="exs-sets" id="exs-sets"></div>
-    <div class="exs-last" id="exs-last" style="display:none;">↗ La vez pasada: <b id="exs-last-val"></b></div>
+    <div class="exs-last" id="exs-last" style="display:none;justify-content:center;">↗ La vez pasada: <b id="exs-last-val"></b></div>
+    <button type="button" class="rtt-main-btn" style="margin-top:1rem;" onclick="exsEntrenarDesdeAqui()">▶ Entrenar desde aquí</button>
   </div>
 </div>
 
@@ -4368,9 +4373,31 @@ function openExSession(dayId, exId) {
   document.getElementById('exs-last').style.display = lastTxt ? '' : 'none';
   if (lastTxt) document.getElementById('exs-last-val').textContent = lastTxt;
 
-  exsRenderSets(prevReps);
-  exsRenderTimer();
+  // Pantalla de ejercicio con el diseño nuevo: video, lo que se pide y un
+  // botón para entrenar desde aquí en el modo entreno (que registra todo).
+  document.getElementById('exs-sets').innerHTML = '';
+  document.getElementById('exs-sets').style.display = 'none';
+  var nb = 0, nBloque = 0; (day.blocks || []).forEach(function(b) { if (b.exercises && b.exercises.length) { nb++; if (b === block) nBloque = nb; } });
+  var rondas = (block.exercises || []).reduce(function(m, e) { return Math.max(m, exsSeriesCount(e)); }, 1);
+  document.getElementById('exs-blk-pill').textContent = '';
+  document.getElementById('exs-chips-new').innerHTML = '<span class="rtt-chip">' + escapeHtml(rttBlockTxt(nBloque, block)) + '</span><span class="rtt-chip rtt-chip-cream">' + rondas + ' rondas</span>';
+  document.getElementById('exs-dosis').innerHTML = '<span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(block, ex)) + '</span>';
+  ['exs-ex-title', 'exs-video', 'exs-dosis'].forEach(function(id) { var el = document.getElementById(id); el.classList.remove('rtt-in'); void el.offsetWidth; el.classList.add('rtt-in'); });
+  if (!videoUrl) videoEl.innerHTML = '<div class="rtt-novideo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto</div>';
   document.getElementById('ex-session-modal').style.display = 'flex';
+}
+// Desde la pantalla de un ejercicio: abre el modo entreno en ese ejercicio
+// (el reloj arranca ahí mismo).
+function exsEntrenarDesdeAqui() {
+  if (!EXS) return;
+  var dayId = EXS.dayId, exId = EXS.exId;
+  EXS = null;
+  document.getElementById('ex-session-modal').style.display = 'none';
+  startGuidedWorkout(dayId);
+  if (!RTT) return;
+  var i = RTT.steps.findIndex(function(st) { return st.ex.id === exId; });
+  rttStart();
+  if (i > 0) { RTT.s = i; rttPaint(); }
 }
 
 function exsToggleNota() {
