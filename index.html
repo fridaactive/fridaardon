@@ -1214,6 +1214,11 @@
 .in-feel-tip{margin-top:.6rem;font-size:.75rem;line-height:1.45;background:rgba(255,255,255,.06);border-radius:12px;padding:.55rem .7rem}
 .in-feel-note{margin-top:.5rem;font-size:.66rem;opacity:.65}
 /* Pregunta diaria al entrar: "¿Cómo te sientes hoy?" encima de todo */
+.in-feel-mini{margin-top:.9rem;display:flex;align-items:center;gap:.6rem;padding:.55rem .6rem .55rem .75rem;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:.82rem}
+.in-feel-mini span:not(.in-feel-mini-ico){flex:1;min-width:0;opacity:.85}
+.in-feel-mini b{color:#F5ECCB}
+.in-feel-mini-ico{font-size:24px;line-height:1}
+.in-feel-mini button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:.35rem .75rem;font:700 .7rem 'DM Sans',sans-serif;cursor:pointer}
 .fa-sp{position:fixed;inset:0;z-index:10000;background:rgba(5,10,30,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.2rem;animation:faCelIn .25s ease}
 .fa-sp-card{width:100%;max-width:400px;background:linear-gradient(160deg,#16224A,#0B1229);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:1.5rem 1.1rem 1.2rem;color:#fff;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:faCelPop .35s cubic-bezier(.2,1.3,.4,1)}
 .fa-sp-tag{display:inline-block;background:#F5ECCB;color:#0D1B3E;font-weight:800;font-size:.66rem;letter-spacing:.06em;padding:.3rem .8rem;border-radius:999px;transform:rotate(-2deg)}
@@ -2770,6 +2775,8 @@ var FA_EMOJI = { dolor:'😖', nauseas:'🤢', cansada:'🥱', bien:'😊', cont
 function faCaraImg(id, cls) { return '<span class="' + (cls || 'fa-cara') + ' fa-emoji" aria-hidden="true">' + (FA_EMOJI[id] || '🙂') + '</span>'; }
 function sentirHtml() {
   var hoy = localKey(new Date()), sel = faSentirInfo(((CURRENT_PORTAL_DATA || {}).sentir || {})[hoy]);
+  // Ya respondió (la pregunta sale al entrar): aquí solo una línea discreta.
+  if (sel) return '<div class="in-feel-mini" title="' + escapeHtml(sel.tip) + '">' + faCaraImg(sel.id, 'in-feel-mini-ico') + '<span>Hoy te sientes <b>' + escapeHtml(sel.label) + '</b></span><button type="button" onclick="sentirPopupCheck(true)">Cambiar</button></div>';
   var h = '<div class="in-feel"><div class="in-feel-q">¿Cómo te sientes hoy?</div><div class="in-feel-row">';
   FA_SENTIR.forEach(function(si) {
     h += '<button type="button" class="' + (sel && sel.id === si.id ? 'sel' : '') + '" onclick="guardarSentir(\'' + si.id + '\')" aria-label="' + si.label + '">' + faCaraImg(si.id) + '<span>' + si.label + '</span></button>';
@@ -2779,11 +2786,11 @@ function sentirHtml() {
 }
 // La primera vez que entra en el día, la pregunta aparece encima de todo y
 // hay que responderla para seguir (así queda registrado su ánimo cada día).
-function sentirPopupCheck() {
+function sentirPopupCheck(force) {
   if (!currentUid || PLAN_LOCKED || !CURRENT_PORTAL_DATA) return;
   var dash = document.getElementById('screen-dashboard');
   if (!dash || !dash.classList.contains('active') || document.getElementById('fa-sp')) return;
-  if (((CURRENT_PORTAL_DATA.sentir || {})[localKey(new Date())])) return;
+  if (!force && ((CURRENT_PORTAL_DATA.sentir || {})[localKey(new Date())])) return;
   var nombre = ((CURRENT_PORTAL_DATA.perfil || {}).nombre || '').split(' ')[0];
   var w = document.createElement('div');
   w.id = 'fa-sp'; w.className = 'fa-sp';
