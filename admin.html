@@ -5493,6 +5493,7 @@ function renderClientsList() {
 // última vez (se completa solo cuando llegan los datos de Firebase).
 var SENTIR_EMOJI = { dolor: '😖', nauseas: '🤢', cansada: '🥱', bien: '😊', contodo: '🤩' };
 var SENTIR_LABELS = { dolor: 'Con dolor', nauseas: 'Con náuseas', cansada: 'Cansada', bien: 'Bien', contodo: '¡Con todo!' };
+var SUENO_LABELS = { menos5: 'menos de 5 h', '5a6': '5 a 6 h', '7a8': '7 a 8 h', mas8: 'más de 8 h' };
 var SENTIR_ORDEN = ['contodo', 'bien', 'cansada', 'nauseas', 'dolor'];
 
 function clientStatusChipsHtml(id, c) {
@@ -5514,6 +5515,8 @@ function fillClientActivity(ids) {
       var hoyK = new Date().getFullYear() + '-' + String(new Date().getMonth() + 1).padStart(2, '0') + '-' + String(new Date().getDate()).padStart(2, '0');
       var caraHoy = portal.sentir && portal.sentir[hoyK];
       if (SENTIR_LABELS[caraHoy]) out += '<span class="cst-chip feel ' + caraHoy + '"><span class="fa-emoji">' + SENTIR_EMOJI[caraHoy] + '</span>Hoy: ' + SENTIR_LABELS[caraHoy] + '</span>';
+      var suenoHoy = portal.sueno && portal.sueno[hoyK];
+      if (SUENO_LABELS[suenoHoy]) out += '<span class="cst-chip' + (suenoHoy === 'menos5' ? ' warn' : '') + '">😴 Durmió ' + SUENO_LABELS[suenoHoy] + '</span>';
       if (chatNeedsReply(portal.chat, portal.chatMeta)) out += '<span class="cst-chip msg">💬 Te escribió</span>';
       var alm = portal.alimentacion || {};
       if (alm.encuesta && !alm.guia) out += '<span class="cst-chip warn">🥗 Armar su guía</span>';

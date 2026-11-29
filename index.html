@@ -1230,6 +1230,8 @@
 .fa-sp-row button.sel{background:#F5ECCB;color:#0B1B3F;transform:translateY(-4px);box-shadow:0 4px 0 rgba(0,0,0,.3)}
 .fa-sp-row .fa-cara{width:46px;height:46px;font-size:38px}
 .fa-sp-row button span:not(.fa-cara){font-size:.6rem;font-weight:700;line-height:1.1}
+.fa-sp-q2{font-weight:800;font-size:.95rem;margin:1.1rem 0 .6rem}
+.fa-sp-zz button{padding:.75rem .15rem;font-size:.68rem;font-weight:800;white-space:nowrap}
 .fa-sp-tip{margin-top:1rem;font-size:.82rem;line-height:1.45;background:rgba(255,255,255,.07);border-radius:14px;padding:.7rem .8rem;text-align:left;animation:faUp .3s ease}
 .fa-sp-go{margin-top:.9rem;width:100%;border:0;border-radius:16px;padding:.85rem;background:#1C55E5;color:#fff;font:800 .95rem 'DM Sans',sans-serif;box-shadow:0 5px 0 #0F3FA8;cursor:pointer}
 .fa-sp-go:active{transform:translateY(4px);box-shadow:0 1px 0 #0F3FA8}
@@ -2776,7 +2778,8 @@ function faCaraImg(id, cls) { return '<span class="' + (cls || 'fa-cara') + ' fa
 function sentirHtml() {
   var hoy = localKey(new Date()), sel = faSentirInfo(((CURRENT_PORTAL_DATA || {}).sentir || {})[hoy]);
   // Ya respondió (la pregunta sale al entrar): aquí solo una línea discreta.
-  if (sel) return '<div class="in-feel-mini" title="' + escapeHtml(sel.tip) + '">' + faCaraImg(sel.id, 'in-feel-mini-ico') + '<span>Hoy te sientes <b>' + escapeHtml(sel.label) + '</b></span><button type="button" onclick="sentirPopupCheck(true)">Cambiar</button></div>';
+  if (sel) { var zz = faSuenoInfo(((CURRENT_PORTAL_DATA || {}).sueno || {})[hoy]);
+    return '<div class="in-feel-mini">' + faCaraImg(sel.id, 'in-feel-mini-ico') + '<span>Hoy: <b>' + escapeHtml(sel.label) + '</b>' + (zz ? ' · 😴 <b>' + escapeHtml(zz.label) + '</b>' : '') + '</span><button type="button" onclick="sentirPopupCheck(true)">Cambiar</button></div>'; }
   var h = '<div class="in-feel"><div class="in-feel-q">¿Cómo te sientes hoy?</div><div class="in-feel-row">';
   FA_SENTIR.forEach(function(si) {
     h += '<button type="button" class="' + (sel && sel.id === si.id ? 'sel' : '') + '" onclick="guardarSentir(\'' + si.id + '\')" aria-label="' + si.label + '">' + faCaraImg(si.id) + '<span>' + si.label + '</span></button>';
@@ -2786,11 +2789,36 @@ function sentirHtml() {
 }
 // La primera vez que entra en el día, la pregunta aparece encima de todo y
 // hay que responderla para seguir (así queda registrado su ánimo cada día).
+var FA_SUENO = [
+  { id:'menos5', label:'Menos de 5 h' }, { id:'5a6', label:'5 a 6 h' }, { id:'7a8', label:'7 a 8 h' }, { id:'mas8', label:'Más de 8 h' }
+];
+function faSuenoInfo(id) { for (var i = 0; i < FA_SUENO.length; i++) if (FA_SUENO[i].id === id) return FA_SUENO[i]; return null; }
+// Consejo del día juntando cómo se siente y cuánto durmió.
+function consejoDelDia(sentir, sueno) {
+  var poco = sueno === 'menos5', medio = sueno === '5a6';
+  if (sentir === 'dolor') return 'Hoy prioriza moverte suave: caminar, estirar o movilidad. Si el dolor es fuerte, descansa y consulta a tu médico.' + (poco || medio ? ' Y esta noche, a dormir temprano.' : '');
+  if (sentir === 'nauseas') return 'Toma agua a sorbos, come algo ligero y, si te animas, haz algo suave. No pasa nada si hoy solo descansas.';
+  if (poco) return 'Dormiste muy poco. Puedes entrenar, pero suave: baja el peso, haz una serie menos y no llegues al límite. Si sientes mareo o mucho cansancio, mejor camina o estira.';
+  if (medio) return sentir === 'cansada'
+    ? 'Entre el cansancio y pocas horas de sueño, hoy va una versión ligera: menos series o menos peso también suma. Y esta noche, a dormir temprano.'
+    : 'Te sientes bien, pero dormiste poco. Haz tu rutina normal sin buscar récords: deja 2 o 3 repeticiones en reserva.';
+  if (sentir === 'cansada') return 'Dormiste bien, pero hoy tienes poca energía. Calienta bien y ve de menos a más; si sigues sin energía, haz tu rutina más ligera.';
+  if (sentir === 'contodo') return '¡Descansaste y estás con todo! Hoy es un gran día para retarte: intenta subir un poquito el peso.';
+  return '¡Descansaste bien! Haz tu rutina normal y disfrútala.';
+}
+function guardarSueno(id) {
+  var hoy = localKey(new Date());
+  CURRENT_PORTAL_DATA.sueno = CURRENT_PORTAL_DATA.sueno || {};
+  CURRENT_PORTAL_DATA.sueno[hoy] = id;
+  db().ref('clientasPortal/' + currentUid + '/sueno/' + hoy).set(id).catch(function(e) { console.warn('guardarSueno', e.message); });
+}
+
 function sentirPopupCheck(force) {
   if (!currentUid || PLAN_LOCKED || !CURRENT_PORTAL_DATA) return;
   var dash = document.getElementById('screen-dashboard');
   if (!dash || !dash.classList.contains('active') || document.getElementById('fa-sp')) return;
-  if (!force && ((CURRENT_PORTAL_DATA.sentir || {})[localKey(new Date())])) return;
+  var hoyK = localKey(new Date()), yaSentir = (CURRENT_PORTAL_DATA.sentir || {})[hoyK], yaSueno = (CURRENT_PORTAL_DATA.sueno || {})[hoyK];
+  if (!force && yaSentir && yaSueno) return;
   var nombre = ((CURRENT_PORTAL_DATA.perfil || {}).nombre || '').split(' ')[0];
   var w = document.createElement('div');
   w.id = 'fa-sp'; w.className = 'fa-sp';
@@ -2798,17 +2826,35 @@ function sentirPopupCheck(force) {
     + '<div class="fa-sp-q" id="fa-sp-q">¿Cómo te sientes hoy' + (nombre ? ', ' + escapeHtml(nombre) : '') + '?</div>'
     + '<div class="fa-sp-sub">Así Frida te acompaña mejor 💙</div><div class="fa-sp-row">'
     + FA_SENTIR.map(function(si) { return '<button type="button" data-id="' + si.id + '" aria-label="' + si.label + '">' + faCaraImg(si.id) + '<span>' + si.label + '</span></button>'; }).join('')
-    + '</div><div id="fa-sp-after"></div></div>';
-  w.querySelectorAll('.fa-sp-row button').forEach(function(b) {
+    + '</div><div id="fa-sp-sleep" style="display:none"><div class="fa-sp-q2">¿Cuántas horas dormiste anoche? 😴</div><div class="fa-sp-row fa-sp-zz">'
+    + FA_SUENO.map(function(z) { return '<button type="button" data-z="' + z.id + '">' + z.label + '</button>'; }).join('')
+    + '</div></div><div id="fa-sp-after"></div></div>';
+  var elegido = force ? null : yaSentir;
+  function mostrarSueno() { var z = document.getElementById('fa-sp-sleep'); z.style.display = ''; z.style.animation = 'faUp .3s ease'; }
+  function terminar(zid) {
+    document.getElementById('fa-sp-after').innerHTML = '<div class="fa-sp-tip">💙 ' + escapeHtml(consejoDelDia(elegido, zid)) + '</div><button type="button" class="fa-sp-go">¡Vamos!</button>';
+    w.querySelector('.fa-sp-go').addEventListener('click', function() { w.remove(); renderInicioTab(); });
+  }
+  w.querySelectorAll('.fa-sp-row button[data-id]').forEach(function(b) {
+    if (elegido && b.getAttribute('data-id') === elegido) b.classList.add('sel');
     b.addEventListener('click', function() {
-      var id = b.getAttribute('data-id'), info = faSentirInfo(id);
-      w.querySelectorAll('.fa-sp-row button').forEach(function(x) { x.classList.toggle('sel', x === b); });
-      guardarSentir(id);
-      document.getElementById('fa-sp-after').innerHTML = '<div class="fa-sp-tip">💙 ' + escapeHtml(info ? info.tip : '') + '</div><button type="button" class="fa-sp-go">¡Vamos!</button>';
-      w.querySelector('.fa-sp-go').addEventListener('click', function() { w.remove(); renderInicioTab(); });
+      elegido = b.getAttribute('data-id');
+      w.querySelectorAll('.fa-sp-row button[data-id]').forEach(function(x) { x.classList.toggle('sel', x === b); });
+      guardarSentir(elegido);
+      var zz = (CURRENT_PORTAL_DATA.sueno || {})[hoyK];
+      if (zz && !force) terminar(zz); else mostrarSueno();
+    });
+  });
+  w.querySelectorAll('.fa-sp-zz button').forEach(function(b) {
+    b.addEventListener('click', function() {
+      if (!elegido) return;
+      w.querySelectorAll('.fa-sp-zz button').forEach(function(x) { x.classList.toggle('sel', x === b); });
+      guardarSueno(b.getAttribute('data-z'));
+      terminar(b.getAttribute('data-z'));
     });
   });
   document.body.appendChild(w);
+  if (elegido) mostrarSueno();
 }
 document.addEventListener('visibilitychange', function() { if (!document.hidden) sentirPopupCheck(); });
 
