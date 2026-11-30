@@ -1218,6 +1218,7 @@
 .in-feel-mini-top{display:flex;align-items:center;gap:.6rem}
 .in-feel-mini-top span:not(.in-feel-mini-ico){flex:1;min-width:0;opacity:.85}
 .in-feel-mini-tip{margin-top:.5rem;font-size:.76rem;line-height:1.45;opacity:.9;padding-left:.15rem}
+.cy-src{display:block;margin-top:.35rem;font-size:.62rem;opacity:.6}
 .in-feel-mini.nuevo{animation:faUp .45s cubic-bezier(.2,.8,.2,1);border-color:rgba(245,236,203,.5)}
 .fa-sp.out{opacity:0;transition:opacity .25s}
 .in-feel-mini b{color:#F5ECCB}
@@ -2791,7 +2792,7 @@ function sentirHtml() {
   // Ya respondió (la pregunta sale al entrar): aquí solo una línea discreta.
   if (sel) { var zz = faSuenoInfo(((CURRENT_PORTAL_DATA || {}).sueno || {})[hoy]);
     return '<div class="in-feel-mini"><div class="in-feel-mini-top">' + faCaraImg(sel.id, 'in-feel-mini-ico') + '<span>Hoy: <b>' + escapeHtml(sel.label) + '</b>' + (zz ? ' · 😴 <b>' + escapeHtml(zz.label) + '</b>' : '') + '</span><button type="button" onclick="sentirPopupCheck(true)">Cambiar</button></div>'
-      + '<div class="in-feel-mini-tip">' + escapeHtml(consejoDelDia(sel.id, zz ? zz.id : '')) + '</div></div>'; }
+      + (faseHoy() ? '<div class="in-feel-mini-tip">Tu consejo de hoy está en Mi ciclo 👇</div>' : '<div class="in-feel-mini-tip">' + escapeHtml(consejoDelDia(sel.id, zz ? zz.id : '', null)) + '</div>') + '</div>'; }
   var h = '<div class="in-feel"><div class="in-feel-q">¿Cómo te sientes hoy?</div><div class="in-feel-row">';
   FA_SENTIR.forEach(function(si) {
     h += '<button type="button" class="' + (sel && sel.id === si.id ? 'sel' : '') + '" onclick="guardarSentir(\'' + si.id + '\')" aria-label="' + si.label + '">' + faCaraImg(si.id) + '<span>' + si.label + '</span></button>';
@@ -2805,19 +2806,56 @@ var FA_SUENO = [
   { id:'menos5', label:'Menos de 5 h' }, { id:'5a6', label:'5 a 6 h' }, { id:'7a8', label:'7 a 8 h' }, { id:'mas8', label:'Más de 8 h' }
 ];
 function faSuenoInfo(id) { for (var i = 0; i < FA_SUENO.length; i++) if (FA_SUENO[i].id === id) return FA_SUENO[i]; return null; }
-// Consejo del día juntando cómo se siente y cuánto durmió.
-function consejoDelDia(sentir, sueno) {
-  var poco = sueno === 'menos5', medio = sueno === '5a6';
-  if (sentir === 'mal' || sentir === 'dolor' || sentir === 'nauseas') return 'Hoy cuídate: muévete suave (caminar, estirar) o descansa. Si te sientes enferma o con dolor fuerte, consulta a tu médico.' + (poco || medio ? ' Y esta noche, a dormir temprano.' : '');
-  if (sentir === 'triste') return 'Está bien no estar bien. Moverte un poquito puede ayudarte a sentirte mejor, sin exigirte nada.' + (poco ? ' Dormiste poco, así que hoy va algo suave.' : '') + ' Y si quieres hablar, escríbeme 💙';
-  if (poco) return 'Dormiste muy poco. Puedes entrenar, pero suave: baja el peso, haz una serie menos y no llegues al límite. Si sientes mareo o mucho cansancio, mejor camina o estira.';
-  if (medio) return (sentir === 'cansada' || sentir === 'sueno')
-    ? 'Entre el cansancio y pocas horas de sueño, hoy va una versión ligera: menos series o menos peso también suma. Y esta noche, a dormir temprano.'
-    : 'Te sientes bien, pero dormiste poco. Haz tu rutina normal sin buscar récords: deja 2 o 3 repeticiones en reserva.';
-  if (sentir === 'sueno') return 'Dormiste tus horas, pero amaneciste con sueño. Calienta bien y ve de menos a más: muchas veces el sueño se va al empezar a moverte.';
-  if (sentir === 'cansada') return 'Dormiste bien, pero hoy tienes poca energía. Calienta bien y ve de menos a más; si sigues sin energía, haz tu rutina más ligera.';
-  if (sentir === 'contodo') return '¡Descansaste y estás con todo! Hoy es un gran día para retarte: intenta subir un poquito el peso.';
-  return '¡Descansaste bien! Haz tu rutina normal y disfrútala.';
+// ── Un solo consejo del día: junta la fase del ciclo, cómo se siente y cuánto durmió ──
+// Así la tarjeta de Mi ciclo y el check-in nunca se contradicen.
+function faseHoy() {
+  var d = CURRENT_PORTAL_DATA || {};
+  if (((d.cuestionario || {}).genero) === 'Masculino') return null;
+  var reg = Object.keys(((d.ciclo || {}).registros) || {}).sort();
+  if (!reg.length) return null;
+  var last = new Date(reg[reg.length - 1] + 'T00:00:00'), t = new Date(); t.setHours(0, 0, 0, 0);
+  var largo = cicloAvgLength(reg), dia = (Math.floor((t - last) / 86400000) % largo) + 1;
+  return cicloFase(dia, largo);
+}
+var NIVELES = ['suave', 'ligera', 'normal', 'fuerte'];
+function nivelDelDia(fase, sentir, sueno) {
+  if (sentir === 'mal' || sentir === 'dolor' || sentir === 'nauseas' || sentir === 'triste' || sueno === 'menos5') return 'suave';
+  var n = { menstrual: 1, lutea: 2, folicular: 3, ovulacion: 3 }[fase];
+  if (n === undefined) n = 2;
+  var baja = sentir === 'cansada' || sentir === 'sueno' || sueno === '5a6';
+  var sube = sentir === 'contodo' && (sueno === '7a8' || sueno === 'mas8' || !sueno);
+  if (baja) n = Math.max(1, n - 1);
+  else if (sube) n = Math.min(3, n + 1);
+  else if (!fase && sentir === 'bien') n = 2;
+  return NIVELES[n];
+}
+var NIVEL_TXT = {
+  suave: { rec: 'Toca moverte suave: caminar, estirar o movilidad. Si entrenas, que sea ligero y sin llegar al límite.', ideal: 'Caminar, estirar o movilidad', dots: 1 },
+  ligera: { rec: 'Haz una versión ligera de tu rutina: menos peso o una serie menos también suma.', ideal: 'Tu rutina en versión ligera', dots: 2 },
+  normal: { rec: 'Haz tu rutina normal, a tu ritmo y sin buscar récords.', ideal: 'Tu rutina de siempre, a tu ritmo', dots: 3 },
+  fuerte: { rec: 'Hoy es un gran día para retarte: intenta subir un poquito el peso.', ideal: 'Un entreno intenso o subir el peso', dots: 5 }
+};
+function consejoDelDia(sentir, sueno, fase) {
+  if (fase === undefined) fase = faseHoy();
+  var nivel = nivelDelDia(fase, sentir, sueno), rec = NIVEL_TXT[nivel].rec;
+  var dormirTemprano = (sueno === 'menos5' || sueno === '5a6') ? ' Y esta noche, a dormir temprano.' : '';
+  if (sentir === 'mal' || sentir === 'dolor' || sentir === 'nauseas') return 'Hoy no te sientes bien: cuídate. ' + rec + ' Si te sientes enferma o con dolor fuerte, consulta a tu médico.';
+  if (sentir === 'triste') return 'Está bien no estar bien. Moverte un poquito puede ayudarte a sentirte mejor, sin exigirte nada.' + dormirTemprano + ' Y si quieres hablar, escríbeme 💙';
+  var faseAlta = fase === 'folicular' || fase === 'ovulacion', faseBaja = fase === 'menstrual';
+  var hoyBajo = [];
+  if (sueno === 'menos5') hoyBajo.push('dormiste muy poco'); else if (sueno === '5a6') hoyBajo.push('dormiste poco');
+  if (sentir === 'cansada') hoyBajo.push('te sientes cansada'); else if (sentir === 'sueno') hoyBajo.push('amaneciste con sueño');
+  var junta = function(a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0]; };
+  var frase;
+  if (faseAlta && hoyBajo.length) frase = 'Tu ciclo te da energía, pero hoy ' + junta(hoyBajo) + '. ';
+  else if (faseBaja && sentir === 'contodo') frase = 'Estás en tus días de período, pero te sientes con todo. Aprovéchalo sin forzar. ';
+  else if (fase === 'lutea' && sentir === 'contodo') frase = 'Aunque estás en tu fase lútea, hoy te sientes con todo. ¡Aprovéchalo! ';
+  else if (hoyBajo.length) frase = 'Hoy ' + junta(hoyBajo) + '. ';
+  else if (faseAlta) frase = sentir === 'contodo' ? '¡Tu ciclo y tu ánimo están a tope! ' : 'Tu ciclo te da energía y descansaste bien. ';
+  else if (faseBaja) frase = 'Estás en tus días de período: tu energía puede estar más baja. ';
+  else if (fase === 'lutea') frase = 'Tu energía va bajando poco a poco en esta fase. ';
+  else frase = sentir === 'contodo' ? '¡Descansaste y estás con todo! ' : (sueno ? '¡Descansaste bien! ' : '');
+  return frase + rec + dormirTemprano;
 }
 function guardarSueno(id) {
   var hoy = localKey(new Date());
@@ -2925,10 +2963,11 @@ function cicloFase(dia, largo) {
   if (dia <= ov + 1) return 'ovulacion';
   return 'lutea';
 }
-function cicloEnergia(dia, largo, sentir) {
+function cicloEnergia(dia, largo, sentir, sueno) {
   var f = CY_FASES[cicloFase(dia, largo)], e = f.base;
   var val = CY_SENTIR_VAL[sentir];
   if (val) e = Math.round(e * 0.4 + (val - 1) / 4 * 100 * 0.6); // lo que ella siente pesa más
+  if (sueno === 'menos5') e -= 20; else if (sueno === '5a6') e -= 10;
   return Math.max(8, Math.min(100, e));
 }
 function cicloBateriaSvg(pct, key, uid) {
@@ -2953,12 +2992,19 @@ function cicloBateriaSvg(pct, key, uid) {
 var CY_N = 0;
 function cicloCardHtml(o) {
   var dia = o.dia, largo = o.largo || 28, key = cicloFase(dia, largo), f = CY_FASES[key];
-  var pct = cicloEnergia(dia, largo, o.sentir), uid = ++CY_N, falta = largo - dia + 1;
+  var pct = cicloEnergia(dia, largo, o.sentir, o.sueno), uid = ++CY_N, falta = largo - dia + 1;
+  // Si ya hizo su check-in, el mensaje, lo ideal y la intensidad salen del mismo consejo del día.
+  var hoyHecho = !!o.sentir, nv = hoyHecho ? NIVEL_TXT[nivelDelDia(key, o.sentir, o.sueno)] : null;
+  var msg = hoyHecho ? consejoDelDia(o.sentir, o.sueno, key) : f.msg, ideal = nv ? nv.ideal : f.ideal, intens = nv ? nv.dots : f.intens;
+  // Si su día real no coincide con lo que "toca" en la fase, el título también cambia (para no decir "pico de poder" si durmió poco).
+  var nivelFase = { menstrual: 'ligera', lutea: 'normal', folicular: 'fuerte', ovulacion: 'fuerte' }[key];
+  var nivelHoy = hoyHecho ? nivelDelDia(key, o.sentir, o.sueno) : nivelFase;
+  var nombre = nivelHoy === nivelFase ? f.name : { suave: 'Hoy, <span>suavecito</span>', ligera: 'Hoy, <span>a tu ritmo</span>', normal: 'Hoy, <span>constante</span>', fuerte: 'Hoy, <span>a tope</span>' }[nivelHoy];
   var ov = largo - 14, seg = function(n, col) { return '<i style="width:' + (n / largo * 100) + '%;background:' + col + '"></i>'; };
   var h = '<div class="cy-card" style="--cy-glow:' + f.glow + ';--cy-accent:' + f.accent + ';--cy-chip:' + f.chip + ';--cy-ink:' + f.ink + '">';
   h += '<div class="cy-top"><div class="cy-batt">' + cicloBateriaSvg(pct, key, uid) + '<div class="cy-pct">' + pct + '<small>%</small></div></div>';
-  h += '<div class="cy-info"><span class="cy-tag">' + f.icon + ' ' + f.tag + '</span><div class="cy-name">' + f.name + '</div>';
-  h += '<div class="cy-msg">' + f.msg + '</div></div></div>';
+  h += '<div class="cy-info"><span class="cy-tag">' + f.icon + ' ' + f.tag + '</span><div class="cy-name">' + nombre + '</div>';
+  h += '<div class="cy-msg">' + escapeHtml(msg) + (hoyHecho ? '<small class="cy-src">Según tu ciclo, cómo te sientes y cuánto dormiste</small>' : '') + '</div></div></div>';
   // Lo demás va plegado en "Ver más" para que la tarjeta no se vea saturada.
   h += '<details class="cy-more"><summary><span>Ver más sobre tu ciclo</span><b>▾</b></summary>';
   h += '<div class="cy-day" style="margin-top:.7rem">Día ' + dia + ' de ' + largo + ' · tu período llega en ' + falta + (falta === 1 ? ' día' : ' días') + ' <button type="button" class="cy-edit" onclick="openCicloModal()">Editar fecha</button></div>';
@@ -2966,10 +3012,10 @@ function cicloCardHtml(o) {
   h += '<div class="cy-now" style="left:' + ((dia - 0.5) / largo * 100) + '%">' + f.icon + '</div></div>';
   var lg = function(txt, col, k) { return '<span class="' + (k === key ? 'on' : '') + '"><i style="background:' + col + '"></i>' + txt + '</span>'; };
   h += '<div class="cy-legend">' + lg('Menstrual', '#E8546A', 'menstrual') + lg('Folicular', '#3A6CF0', 'folicular') + lg('Ovulación', '#F4C542', 'ovulacion') + lg('Lútea', '#C98A4E', 'lutea') + '</div>';
-  var dots = ''; for (var i = 1; i <= 5; i++) dots += '<i class="' + (i <= f.intens ? 'on' : '') + '"></i>';
-  h += '<div class="cy-plan"><div class="cy-box"><b>Ideal para hoy</b><span>' + f.ideal + '</span><div class="cy-dots">' + dots + '</div></div>';
+  var dots = ''; for (var i = 1; i <= 5; i++) dots += '<i class="' + (i <= intens ? 'on' : '') + '"></i>';
+  h += '<div class="cy-plan"><div class="cy-box"><b>Ideal para hoy</b><span>' + ideal + '</span><div class="cy-dots">' + dots + '</div></div>';
   h += '<div class="cy-box"><b>Cuida</b><span>' + f.cuida + '</span></div></div>';
-  h += '<div class="cy-sci">🔬 ' + f.sci + ' Son guías generales: si algo no se siente bien, escucha a tu cuerpo. Tu batería se ajusta con la carita que marcaste arriba 💙</div>';
+  h += '<div class="cy-sci">🔬 ' + f.sci + ' Son guías generales: si algo no se siente bien, escucha a tu cuerpo. Tu batería y tu consejo de hoy se ajustan con cómo te sientes y cuánto dormiste 💙</div>';
   return h + '</details></div>';
 }
 
@@ -2986,7 +3032,8 @@ function cicloInicioHtml() {
   var dia = (daysSince % largo) + 1;
   var todayKey = localKey(today);
   var sentir = ((CURRENT_PORTAL_DATA.sentir || {})[todayKey]) || null;
-  return cicloCardHtml({ dia: dia, largo: largo, sentir: sentir });
+  var sueno = ((CURRENT_PORTAL_DATA.sueno || {})[todayKey]) || null;
+  return cicloCardHtml({ dia: dia, largo: largo, sentir: sentir, sueno: sueno });
 }
 
 function openCicloModal() {
