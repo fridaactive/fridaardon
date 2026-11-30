@@ -149,11 +149,13 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - Burrito de desayuno con frijoles: tortilla de harina, 2 huevos, frijoles y queso · 490 · 27
 
 ### Antes de entrenar
+- ⭐ 1 Yes 25 g Proteína + 1 banano con 1 cda de crema de maní · 360 · 30 (para llevar)
 - 1 banano + 1 cucharada de crema de maní · 200 · 5
 - 1 rebanada de pan integral con crema de maní y miel + 1 fruta · 290 · 7
 - ½ taza de yogurt griego con granola y banano · 295 · 14
 
 ### Almuerzo / después de entrenar
+- Pollo en salsa de tomate (120 g) + 2 papas medianas + verduras salteadas · 630 · 45
 - ⭐ Pollo a la plancha (120 g) + 1 taza de arroz + ensalada de papa (1 papa pequeña hervida, zanahoria rallada cruda, tomate picado, 1 cdita de aceite de oliva + 1 cdita de mayonesa o 1 cda de mayonesa light, sal y limón) + 1 fruta · 665 · 44
 - Bowl de meal prep: pollo (100 g) + 1½ taza de arroz + ½ taza de frijoles + vegetales + ¼ de aguacate · 670 · 44
 - Bowl: carne molida en salsa de tomate (100 g) + 1 taza de arroz + ensalada + fruta · 530 · 28 (con 1 papa mediana: 690 · 32)
@@ -174,6 +176,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - 1 fruta + 1 cuadrito de chocolate oscuro · 120 · 1
 
 ### Cena
+- ⭐ Enchiladas de huevo: 3 tostadas Milpa Real + ½ taza de frijoles molidos + 3 claras y 2 yemas revueltas con tomate y cebolla + 30 g de panela San Julián + ¼ de aguacate · 605 · 33
 - ⭐ Tilapia a la plancha (150 g) + 1 papa mediana + vegetales salteados · 420 · 43
 - Wrap de pollo rápido: 1 Rapiditas Wrap + 100 g de pollo del meal prep + lechuga, tomate y chile verde + 2 cdas de queso crema light Dos Pinos · 455 · 38
 - Sándwich de pollo cremoso · 540 · 43
