@@ -88,6 +88,8 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | Papaya | 1 taza | 60 | 1 | 15 | 0 |
 | Mandarina | 1 unidad | 45 | 1 | 11 | 0 |
 | Arándanos | ½ taza | 40 | 0.5 | 11 | 0 |
+| Dátiles medjool (grandes) | 2 dátiles (48 g) | 133 | 1 | 36 | 0 | 🔎 · dulces y naturales; con proteína y grasa (yogurt, maní) para no subir el azúcar de golpe |
+| Dátiles pequeños (deglet noor) | 4 dátiles (28 g) | 80 | 0.7 | 21 | 0 | 🔎 |
 | Kiwi | 1 unidad | 45 | 1 | 11 | 0 |
 | Banano | ½ mediano | 55 | 0.5 | 14 | 0 |
 
@@ -157,6 +159,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - Fajitas de pollo con chile verde y cebolla + 3 tortillas + guacamole · 600 · 38
 
 ### Merienda de la tarde / antojo dulce 🍫
+- ⭐ 1 Oikos Griego Selecto + 1 cda de crema de maní + 2 dátiles medjool picados · 370 · 17
 - ⭐ 2 paquetitos de galletas El Panal + 1 vasito de yogurt Yes Griego (o Oikos con proteína) + 1 fruta · 370 · 15
   - Variación: galletas El Panal + 1 cucharada de crema de maní o de almendra + fresas · 330 · 6
 - 2 tortitas de arroz con chocolate + 1 vasito de yogurt Yes Griego + 1 fruta · 350 · 14
