@@ -56,8 +56,8 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
 .cal span.on{background:var(--blue);color:#fff;font-weight:800}
 .cal span.per::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--c-mal)}
 
-.stack{display:flex;height:22px;border-radius:11px;overflow:hidden;gap:2px;margin:4px 0 10px}
-.stack i{display:block;height:100%;transition:flex .6s}
+.stack{display:flex;height:44px;border-radius:16px;overflow:hidden;gap:3px;margin:6px 0 12px}
+.stack i{display:grid;place-items:center;height:100%;transition:flex .6s;font-style:normal;font-size:22px;min-width:0;overflow:hidden}
 .leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
 .leg div{display:flex;align-items:center;gap:7px;font-size:12.5px}
 .leg div b{margin-left:auto;font-variant-numeric:tabular-nums}
@@ -173,11 +173,14 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
       +'<div class="cal">'+cal+'</div></div>';
     // Ánimo
     var tot=0,good=0,badN=0;FEEL.forEach(function(f){tot+=d.feel[f[0]]||0});good=(d.feel.bien||0)+(d.feel.contodo||0);badN=tot-good;
-    var stack=FEEL.map(function(f){var v=d.feel[f[0]]||0;return v?'<i style="flex:'+v+';background:var('+f[3]+')" title="'+f[2]+'"></i>':''}).join('');
-    var leg=FEEL.map(function(f){return '<div><em>'+f[1]+'</em>'+f[2]+'<b>'+(d.feel[f[0]]||0)+'</b></div>'}).join('');
-    var top=FEEL.slice().sort(function(a,b){return (d.feel[b[0]]||0)-(d.feel[a[0]]||0)})[0];
-    h+='<div class="card"><div class="lbl">😊 Cómo te sentiste<span style="color:var(--muted);letter-spacing:0;text-transform:none;font-weight:700">'+tot+' días</span></div><div class="stack">'+stack+'</div><div class="leg">'+leg+'</div>'
-      +'<div class="verdict">'+(good>=badN?'Este mes te sentiste <b>más bien que mal</b> 💙':'Este mes fue <b>más difícil</b>. Está bien, ya pasó 💙')+' Lo que más sentiste: '+top[1]+' '+top[2].toLowerCase()+'.</div></div>';
+    var stack=FEEL.map(function(f){var v=d.feel[f[0]]||0;return v?'<i style="flex:'+v+';background:var('+f[3]+')" title="'+f[2]+'">'+(v/tot>=0.06?f[1]:'')+'</i>':''}).join('');
+    var pct=good/tot, frase;
+    if(pct>=0.7) frase='¡Este mes tuviste el <b>ánimo arriba</b>! 🌟';
+    else if(pct>=0.5) frase='Fue un <b>buen mes</b>: tuviste más días buenos que difíciles 💙';
+    else if(pct>=0.35) frase='Fue un mes <b>de altibajos</b>. Escuchaste a tu cuerpo y seguiste 💙';
+    else frase='Fue un mes <b>más difícil</b>, y aun así aquí sigues. Eso también cuenta 💙';
+    h+='<div class="card"><div class="lbl">😊 Cómo te sentiste</div><div class="stack">'+stack+'</div>'
+      +'<div class="verdict">'+frase+'</div></div>';
     // Sueño
     var avg=d.sleep.reduce(function(a,b){return a+b},0)/d.sleep.length,max=9;
     var bars=d.sleep.map(function(v){return '<div class="bar"><small>'+v.toFixed(1)+'</small><i class="'+(v<6?'low':'')+'" style="height:'+(v/max*100)+'%"></i></div>'}).join('');
