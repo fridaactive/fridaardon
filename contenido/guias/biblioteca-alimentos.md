@@ -178,7 +178,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - 1 fruta + 1 cuadrito de chocolate oscuro · 120 · 1
 
 ### Cena
-- ⭐ Pollo cremoso con espinaca y mozzarella (100 g de pollo, 2 cdas de queso crema light Dos Pinos, espinaca, 20 g de mozzarella) + puré de papa (1 papa mediana + 2 cdas de leche Proteína Plus) · 530 · 43
+- ⭐ Pollo cremoso con espinaca y mozzarella (salsa de Frida: 2 cdas de queso crema light Dos Pinos + ¼ taza de leche Proteína Plus, dejar que se evapore un poco, gratinar con 20 g de mozzarella; sal y pimienta) + puré de papa (1 papa mediana + 1 cda de queso crema light o un chorrito de leche) · 585 · 47 · *si el cliente come hongos, cambiar la espinaca por hongos enlatados (más baratos)*
 - ⭐ Enchiladas de huevo: 3 tostadas Milpa Real + ½ taza de frijoles molidos + 3 claras y 2 yemas revueltas con tomate y cebolla + 30 g de panela San Julián + ¼ de aguacate · 605 · 33
 - ⭐ Tilapia a la plancha (150 g) + 1 papa mediana + vegetales salteados · 420 · 43
 - Wrap de pollo rápido: 1 Rapiditas Wrap + 100 g de pollo del meal prep + lechuga, tomate y chile verde + 2 cdas de queso crema light Dos Pinos · 455 · 38
