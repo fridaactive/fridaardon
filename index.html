@@ -2744,7 +2744,7 @@ function rewardsInicioHtml(c) {
   if (entrenoAutoMarcado()) {
     h += hoy
       ? '<div class="in-checkin done"><span class="in-checkin-ico">✅</span><span class="in-checkin-txt"><b>¡Hoy cuenta!</b><span>Terminaste tu entreno de hoy 💪</span></span></div>'
-      : '<button type="button" class="in-checkin" onclick="showTab(\'tab-rutina\')"><span class="in-checkin-ico">💪</span><span class="in-checkin-txt"><b>Tu entreno de hoy</b><span>Se marca solo cuando lo terminas</span></span><span class="in-checkin-btn">Ir ›</span></button>';
+      : '';
   } else if (hoy) {
     h += '<div class="in-checkin done"><span class="in-checkin-ico">✅</span><span class="in-checkin-txt"><b>¡Hoy cuenta!</b><span>Tu entreno de hoy ya está marcado 💪</span></span><button type="button" class="in-checkin-undo" onclick="checkInHoy(false)">Deshacer</button></div>';
   } else {
@@ -2792,7 +2792,7 @@ function sentirHtml() {
   // Ya respondió (la pregunta sale al entrar): aquí solo una línea discreta.
   if (sel) { var zz = faSuenoInfo(((CURRENT_PORTAL_DATA || {}).sueno || {})[hoy]);
     return '<div class="in-feel-mini"><div class="in-feel-mini-top">' + faCaraImg(sel.id, 'in-feel-mini-ico') + '<span>Hoy: <b>' + escapeHtml(sel.label) + '</b>' + (zz ? ' · 😴 <b>' + escapeHtml(zz.label) + '</b>' : '') + '</span><button type="button" onclick="sentirPopupCheck(true)">Cambiar</button></div>'
-      + (faseHoy() ? '<div class="in-feel-mini-tip">Tu consejo de hoy está en Mi ciclo 👇</div>' : '<div class="in-feel-mini-tip">' + escapeHtml(consejoDelDia(sel.id, zz ? zz.id : '', null)) + '</div>') + '</div>'; }
+      + (faseHoy() ? '' : '<div class="in-feel-mini-tip">' + escapeHtml(consejoDelDia(sel.id, zz ? zz.id : '', null)) + '</div>') + '</div>'; }
   var h = '<div class="in-feel"><div class="in-feel-q">¿Cómo te sientes hoy?</div><div class="in-feel-row">';
   FA_SENTIR.forEach(function(si) {
     h += '<button type="button" class="' + (sel && sel.id === si.id ? 'sel' : '') + '" onclick="guardarSentir(\'' + si.id + '\')" aria-label="' + si.label + '">' + faCaraImg(si.id) + '<span>' + si.label + '</span></button>';
