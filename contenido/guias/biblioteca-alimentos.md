@@ -136,6 +136,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - 1 tortilla con frijoles y queso + 1 fruta + puñito de maní · 430 · 20
 
 ### Desayuno
+- ⭐ Burrito de huevo con frijoles: 1 Rapiditas Wrap + 3 claras y 2 yemas con chile verde y tomate + ½ taza de frijoles molidos + 30 g de panela o mozzarella (o ¼ de aguacate) · 560 · 34
 - ⭐ 2 huevos revueltos + 2 rebanadas de pan de masa madre + ½ plátano cocido + queso (cottage, mozzarella o feta) · 600 · 30
 - Omelette de 2 huevos con espinaca y mozzarella + 2 rebanadas de masa madre · 490 · 27
 - Tostadas de masa madre con 2 huevos estrellados, 2 cdas de queso crema light Dos Pinos y feta · 550 · 30
@@ -177,6 +178,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - 1 fruta + 1 cuadrito de chocolate oscuro · 120 · 1
 
 ### Cena
+- ⭐ Pollo cremoso con espinaca y mozzarella (100 g de pollo, 2 cdas de queso crema light Dos Pinos, espinaca, 20 g de mozzarella) + puré de papa (1 papa mediana + 2 cdas de leche Proteína Plus) · 530 · 43
 - ⭐ Enchiladas de huevo: 3 tostadas Milpa Real + ½ taza de frijoles molidos + 3 claras y 2 yemas revueltas con tomate y cebolla + 30 g de panela San Julián + ¼ de aguacate · 605 · 33
 - ⭐ Tilapia a la plancha (150 g) + 1 papa mediana + vegetales salteados · 420 · 43
 - Wrap de pollo rápido: 1 Rapiditas Wrap + 100 g de pollo del meal prep + lechuga, tomate y chile verde + 2 cdas de queso crema light Dos Pinos · 455 · 38
