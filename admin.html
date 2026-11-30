@@ -2623,6 +2623,64 @@ function bancoBuscar(nombre) {
   return id || null;
 }
 
+// ── Guías de alimentación que publica Claude (automático) ──
+// Igual que las rutinas: Claude deja las guías aprobadas en
+// contenido/guias/publicar.json + contenido/guias/clientes/{archivo}.
+// Cada guía va cifrada (AES-GCM) con una llave que sale del nombre del
+// cliente, y se identifica por la misma huella SHA-256 del nombre, para que
+// en la página pública no se lea nada. Al abrir el panel, si hay una versión
+// nueva para un cliente con cuenta, se publica sola en su portal. Si Frida
+// pega una guía a mano después, no se pisa (conserva la versión).
+function guiaLlave(nombre) {
+  var enc = new TextEncoder();
+  return crypto.subtle.importKey('raw', enc.encode(rutinaNombreNorm(nombre)), 'PBKDF2', false, ['deriveKey']).then(function(base) {
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc.encode('fridaactive-guias'), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  });
+}
+function guiaB64(b64) { var bin = atob(b64), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+function guiaDescifrar(nombre, pack) {
+  return guiaLlave(nombre).then(function(k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: guiaB64(pack.iv) }, k, guiaB64(pack.data)); })
+    .then(function(buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+}
+function guiasAutoSync() {
+  if (!window.crypto || !crypto.subtle || !window.fetch) return;
+  fetch('contenido/guias/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) {
+    if (!man || !Array.isArray(man.guias) || !man.guias.length) return;
+    var ids = Object.keys(CLIENTS || {});
+    return Promise.all(ids.map(function(id) { return rutinaHuella(CLIENTS[id] && CLIENTS[id].name).then(function(h) { return [h, id]; }); })).then(function(pares) {
+      var porHuella = {}; pares.forEach(function(p) { porHuella[p[0]] = p[1]; });
+      man.guias.forEach(function(item) {
+        var id = porHuella[item.clave], uid = id && CLIENT_LINKS[id];
+        if (!uid || !item.archivo || !item.version) return;
+        withAdminAuth(function() {
+          fbGet('clientasPortal/' + uid + '/alimentacion/guia', function(actual) {
+            if (actual && (parseInt(actual.versionClaude, 10) || 0) >= item.version) return;
+            fetch('contenido/guias/' + item.archivo + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(pack) {
+              return guiaDescifrar(CLIENTS[id].name, pack);
+            }).then(function(g) {
+              if (!g || !(g.menus || g.comidas) || !g.porciones) return;
+              g.versionClaude = item.version;
+              if (!g.actualizada) { var d = new Date(); g.actualizada = d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
+              g.publicadaEn = new Date().toISOString();
+              return getDB().ref('clientasPortal/' + uid + '/alimentacion/guia').set(g).then(function() {
+                if (acpState.clientId === id && acpState.portal) { acpState.portal.alimentacion = Object.assign({}, acpState.portal.alimentacion || {}, { guia: g }); }
+                guiaAvisoAuto((CLIENTS[id] && CLIENTS[id].name) || 'tu cliente', !!actual);
+              });
+            }).catch(function(e) { console.warn('guia auto', e); });
+          });
+        });
+      });
+    });
+  }).catch(function(e) { console.warn('guias auto', e); });
+}
+function guiaAvisoAuto(nombre, actualizada) {
+  var el = document.createElement('div');
+  el.className = 'rt-auto-aviso';
+  el.textContent = '🥗 ' + (actualizada ? 'Se actualizó' : 'Se publicó') + ' la guía de alimentación de ' + nombre;
+  document.body.appendChild(el);
+  setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500);
+}
+
 // ── Pestaña Alimentación: encuesta de la clienta, copiar datos para Claude,
 // pegar la guía (JSON que arma Claude) y publicarla en su cuenta.
 var AL_LABELS = {
@@ -2704,6 +2762,8 @@ function alGuardarGuia(clientId) {
   if (!g || !(g.menus || g.comidas) || !g.porciones) { msg.style.color = '#c44'; msg.textContent = 'Ese texto no parece una guía. Pídele a Claude que te la vuelva a dar.'; return; }
   if (!g.actualizada) { var d = new Date(); g.actualizada = d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
   g.publicadaEn = new Date().toISOString();
+  var previa = ((acpState.portal || {}).alimentacion || {}).guia;
+  if (previa && previa.versionClaude && !g.versionClaude) g.versionClaude = previa.versionClaude; // que la automática no pise lo pegado a mano
   var uid = acpState.uid;
   getDB().ref('clientasPortal/' + uid + '/alimentacion/guia').set(g).then(function() {
     acpState.portal.alimentacion = Object.assign({}, acpState.portal.alimentacion || {}, { guia: g });
@@ -6169,6 +6229,7 @@ function syncAllFirebaseData() {
       if (completedRequests >= totalRequests) {
         showScreen('dashboard');
         setTimeout(rutinasAutoSync, 1500);
+        setTimeout(guiasAutoSync, 2500);
       }
     }
 

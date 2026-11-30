@@ -11,6 +11,13 @@ Este archivo es para el chat "Guía de alimentación", que arma las guías y tam
    - "LE GUSTÓ": los platos que marcó con ❤️ en su guía anterior (cuando es una actualización).
 3. El chat devuelve UN bloque JSON (desde `{` hasta `}`). Frida lo pega en la misma pestaña → "Publicar guía en su cuenta" y el cliente la ve al instante en su pestaña Bienestar.
 
+## Publicación automática (sin que Frida pegue nada)
+
+1. Con la guía aprobada por Frida, guardarla en el scratchpad (nunca en el repositorio sin cifrar).
+2. `node dev/publicar-guia.js "Nombre exacto como sale en 'Copiar datos'" guia.json` → la cifra en `contenido/guias/clientes/` y sube la versión en `contenido/guias/publicar.json`.
+3. Commit y push a main. La próxima vez que Frida abra su panel, la guía se publica sola en la cuenta del cliente (aviso "🥗 Se publicó la guía…"). El cliente necesita tener cuenta vinculada.
+4. Para cambios: volver a correr el script (sube la versión). Si Frida pegó una guía a mano después, no se pisa hasta una versión mayor.
+
 ## Reglas de contenido
 
 - Se llama **"Guía de alimentación"**. Nunca "plan de alimentación", "dieta", "nutricionista" ni "app" (es su página web).
