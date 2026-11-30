@@ -2875,7 +2875,7 @@ function sentirPopupCheck(force) {
   w.id = 'fa-sp'; w.className = 'fa-sp';
   w.innerHTML = '<div class="fa-sp-card" role="dialog" aria-modal="true" aria-labelledby="fa-sp-q"><span class="fa-sp-tag">TU CHECK-IN DE HOY</span>'
     + '<div class="fa-sp-q" id="fa-sp-q">¿Cómo te sientes hoy' + (nombre ? ', ' + escapeHtml(nombre) : '') + '?</div>'
-    + '<div class="fa-sp-sub">Así Frida te acompaña mejor 💙</div><div class="fa-sp-row">'
+    + '<div class="fa-sp-sub">Cada detalle sobre ti es importante 💙</div><div class="fa-sp-row">'
     + FA_SENTIR.map(function(si) { return '<button type="button" data-id="' + si.id + '" aria-label="' + si.label + '">' + faCaraImg(si.id) + '<span>' + si.label + '</span></button>'; }).join('')
     + '</div><div id="fa-sp-sleep" style="display:none"><div class="fa-sp-q2">¿Cuántas horas dormiste anoche? 😴</div><div class="fa-sp-row fa-sp-zz">'
     + FA_SUENO.map(function(z) { return '<button type="button" data-z="' + z.id + '">' + z.label + '</button>'; }).join('')
@@ -5122,7 +5122,7 @@ function renderRutinaTab() {
   el.querySelectorAll('.rt-day[open]').forEach(function(d) { if (d.dataset.dayId) openDayIds[d.dataset.dayId] = true; });
 
   if (currentRutinaData.mensajeInicial) {
-    html += '<div class="rt-msg-card"><div class="rt-msg-label">Mensaje de Frida</div><div class="rt-msg-text">' + escapeHtml(currentRutinaData.mensajeInicial) + '</div></div>';
+    html += '<div class="rt-msg-card"><div class="rt-msg-label">Mi mensaje para ti</div><div class="rt-msg-text">' + escapeHtml(currentRutinaData.mensajeInicial) + '</div></div>';
   }
 
   if (currentRutinaData.aclaraciones && currentRutinaData.aclaraciones.length) {
@@ -6519,7 +6519,7 @@ function renderPlanLockedCard() {
     + fila('3 meses', 'Te queda a $45 por mes', '$135', 'Hola Frida, quiero el plan de 3 meses de rutina personalizada.')
     + fila('6 meses', 'Te queda a $40 por mes', '$240', 'Hola Frida, quiero el plan de 6 meses de rutina personalizada.')
     + '</div>'
-    + '<a class="pf-locked-wa" href="' + planWaLink('Hola Frida, quiero información sobre los planes.') + '" target="_blank" rel="noopener">💬 Escribirle a Frida por WhatsApp</a>'
+    + '<a class="pf-locked-wa" href="' + planWaLink('Hola Frida, quiero información sobre los planes.') + '" target="_blank" rel="noopener">💬 Escríbeme por WhatsApp</a>'
     + '<div class="pf-locked-more">¿Prefieres entrenar por videollamada o a domicilio? Escríbeme y te cuento.</div>'
     + '</div>';
 }
@@ -6744,7 +6744,7 @@ function renderChatMessages() {
   var entries = Object.keys(CHAT_MESSAGES).map(function(k) { return CHAT_MESSAGES[k]; });
   entries.sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); });
   if (!entries.length) {
-    el.innerHTML = '<div class="empty-note">Escribile a Frida por acá — te va a responder en cuanto pueda.</div>';
+    el.innerHTML = '<div class="empty-note">Escríbeme por aquí, te respondo en cuanto pueda 💙</div>';
     return;
   }
   var html = '';
