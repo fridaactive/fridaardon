@@ -51,6 +51,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | Mozzarella | 30 g (puñito rallado) | 85 | 6 | 1 | 6 | 🔎 · se derrite en huevos · **20 g (2 cucharadas colmadas rallada) ≈ ¼ de aguacate** (≈ 57 cal) |
 | Feta | 30 g | 75 | 4 | 1 | 6 | 🔎 · mucho sabor, poca cantidad |
 | Queso fresco | 30 g (1 rodaja) | 80 | 6 | 1 | 6 | 🔎 |
+| ⭐ **Queso panela San Julián** (tarro 454 g) | 30 g (1 rodaja) | ≈ 75 | ≈ 6 | ≈ 1 | ≈ 5 | 🧮 falta tabla · queso fresco blando semidescremado · ≈ $4.50 · fácil de encontrar, sirve en lugar de queso fresco |
 | **Queso crema light Dos Pinos** (210 g, 7 porciones) | 1 cucharada (15 g) | 35 | 0.5 | 1.5 | 3 | ✅ etiqueta: 30 g = 70 cal, 6 g grasa, 3 g carbohidratos, 1 g proteína · Super Selectos $2.35 · **2 cucharadas ≈ ¼ de aguacate** en calorías |
 
 ### Carbohidratos
@@ -59,6 +60,9 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | Pan de masa madre | 1 rebanada mediana (50 g) | 130 | 5 | 25 | 1 | 🔎 |
 | Pan integral | 1 rebanada | 80 | 4 | 14 | 1 | 🔎 |
 | Tortilla de maíz | 1 mediana | 70 | 2 | 14 | 1 | 🔎 |
+| ⭐ **Tortillas de maíz Milpa Real** (bolsa 288 g, 24 unidades, tamaño taco) | 1 tortilla (12 g) | 31 | 0.7 | 6 | 0.2 | ✅ etiqueta del frente (31 kcal, sodio 18 mg) · Maxi Despensa · **ideales para tacos: 4 tacos ≈ 125 cal** |
+| Tortillas de maíz Milpa Real (bolsa 310 g, 14 unidades, tamaño normal) | 1 tortilla (≈ 22 g) | ≈ 57 | 1.2 | 11 | 0.6 | ✅ etiqueta del frente (porción de 22 g) · más grande que la de 24 unidades |
+| **Tostadas Milpa Real Onduladas** (bolsa 360 g, 30 piezas, tamaño tortilla) | 1 tostada (12 g) | ≈ 58 | 1 | 7 | 3 | 🧮 falta tabla nutricional · Maxi Despensa y Super Selectos · 2 tostadas ≈ 1 rebanada de masa madre |
 | **Rapiditas Bimbo Clásicas** (12 piezas, 312 g) | 1 tortilla (26 g, mediana) | ≈ 80 | 2 | 13 | 2 | 🧮 · Super Selectos ≈ $2.20 · [link](https://www.superselectos.com/?productId=9876) · para tacos |
 | **Rapiditas Bimbo Wraps** (5 piezas, 320 g) | 1 wrap (64 g, grande) | ≈ 200 | 5 | 33 | 5 | 🧮 · Super Selectos ≈ $2.40 · [link](https://www.superselectos.com/products?category=039111&productId=12484) · para burritos |
 | Rapiditas Bimbo Integrales / Light / Burritos (250 a 260 g) | revisar piezas en el paquete | ≈ 300 cal por 100 g | | | | 🧮 · Super Selectos ≈ $2.20 a $2.30 |
@@ -86,6 +90,8 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | Papaya | 1 taza | 60 | 1 | 15 | 0 |
 | Mandarina | 1 unidad | 45 | 1 | 11 | 0 |
 | Arándanos | ½ taza | 40 | 0.5 | 11 | 0 |
+| Dátiles medjool (grandes) | 2 dátiles (48 g) | 133 | 1 | 36 | 0 | 🔎 · dulces y naturales; con proteína y grasa (yogurt, maní) para no subir el azúcar de golpe |
+| Dátiles pequeños (deglet noor) | 4 dátiles (28 g) | 80 | 0.7 | 21 | 0 | 🔎 |
 | Kiwi | 1 unidad | 45 | 1 | 11 | 0 |
 | Banano | ½ mediano | 55 | 0.5 | 14 | 0 |
 
@@ -97,6 +103,8 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | Crema de almendra | 1 cucharada | 100 | 3.5 | 3 | 9 |
 | Maní natural | 1 puñito (28 g) | 160 | 7 | 5 | 14 |
 | Aceite de oliva | 1 cucharadita | 40 | 0 | 0 | 4.5 |
+| Mayonesa | 1 cucharadita | 33 | 0 | 0 | 3.7 |
+| Mayonesa light | 1 cucharada | ≈ 45 | 0 | 1 | 4.5 |
 
 ### Bebidas
 | Producto | Porción | cal | P | C | G | Notas |
@@ -141,11 +149,14 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - Burrito de desayuno con frijoles: tortilla de harina, 2 huevos, frijoles y queso · 490 · 27
 
 ### Antes de entrenar
+- ⭐ 1 Yes 25 g Proteína + 1 banano con 1 cda de crema de maní · 360 · 30 (para llevar)
 - 1 banano + 1 cucharada de crema de maní · 200 · 5
 - 1 rebanada de pan integral con crema de maní y miel + 1 fruta · 290 · 7
 - ½ taza de yogurt griego con granola y banano · 295 · 14
 
 ### Almuerzo / después de entrenar
+- Pollo en salsa de tomate (120 g) + 2 papas medianas + verduras salteadas · 630 · 45
+- ⭐ Pollo a la plancha (120 g) + 1 taza de arroz + ensalada de papa (1 papa pequeña hervida, zanahoria rallada cruda, tomate picado, 1 cdita de aceite de oliva + 1 cdita de mayonesa o 1 cda de mayonesa light, sal y limón) + 1 fruta · 665 · 44
 - Bowl de meal prep: pollo (100 g) + 1½ taza de arroz + ½ taza de frijoles + vegetales + ¼ de aguacate · 670 · 44
 - Bowl: carne molida en salsa de tomate (100 g) + 1 taza de arroz + ensalada + fruta · 530 · 28 (con 1 papa mediana: 690 · 32)
 - Pollo a la plancha (120 g) + 1 taza de arroz con ½ taza de frijoles + ensalada + fruta · 640 · 42
@@ -154,6 +165,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - Fajitas de pollo con chile verde y cebolla + 3 tortillas + guacamole · 600 · 38
 
 ### Merienda de la tarde / antojo dulce 🍫
+- ⭐ 1 Oikos Griego Selecto + 1 cda de crema de maní + 2 dátiles medjool picados · 370 · 17
 - ⭐ 2 paquetitos de galletas El Panal + 1 vasito de yogurt Yes Griego (o Oikos con proteína) + 1 fruta · 370 · 15
   - Variación: galletas El Panal + 1 cucharada de crema de maní o de almendra + fresas · 330 · 6
 - 2 tortitas de arroz con chocolate + 1 vasito de yogurt Yes Griego + 1 fruta · 350 · 14
@@ -164,6 +176,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - 1 fruta + 1 cuadrito de chocolate oscuro · 120 · 1
 
 ### Cena
+- ⭐ Enchiladas de huevo: 3 tostadas Milpa Real + ½ taza de frijoles molidos + 3 claras y 2 yemas revueltas con tomate y cebolla + 30 g de panela San Julián + ¼ de aguacate · 605 · 33
 - ⭐ Tilapia a la plancha (150 g) + 1 papa mediana + vegetales salteados · 420 · 43
 - Wrap de pollo rápido: 1 Rapiditas Wrap + 100 g de pollo del meal prep + lechuga, tomate y chile verde + 2 cdas de queso crema light Dos Pinos · 455 · 38
 - Sándwich de pollo cremoso · 540 · 43
