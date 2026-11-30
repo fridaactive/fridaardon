@@ -59,6 +59,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | Pan de masa madre | 1 rebanada mediana (50 g) | 130 | 5 | 25 | 1 | 🔎 |
 | Pan integral | 1 rebanada | 80 | 4 | 14 | 1 | 🔎 |
 | Tortilla de maíz | 1 mediana | 70 | 2 | 14 | 1 | 🔎 |
+| Tostada horneada de maíz (tamaño tortilla) | 1 tostada (≈ 13 g) | ≈ 55 | 1 | 10 | 1.5 | 🔎 promedio (tipo Charras/Sanissimo horneadas) · Super Selectos · falta foto de la marca que venden |
 | **Rapiditas Bimbo Clásicas** (12 piezas, 312 g) | 1 tortilla (26 g, mediana) | ≈ 80 | 2 | 13 | 2 | 🧮 · Super Selectos ≈ $2.20 · [link](https://www.superselectos.com/?productId=9876) · para tacos |
 | **Rapiditas Bimbo Wraps** (5 piezas, 320 g) | 1 wrap (64 g, grande) | ≈ 200 | 5 | 33 | 5 | 🧮 · Super Selectos ≈ $2.40 · [link](https://www.superselectos.com/products?category=039111&productId=12484) · para burritos |
 | Rapiditas Bimbo Integrales / Light / Burritos (250 a 260 g) | revisar piezas en el paquete | ≈ 300 cal por 100 g | | | | 🧮 · Super Selectos ≈ $2.20 a $2.30 |
