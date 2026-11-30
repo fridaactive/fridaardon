@@ -1,0 +1,142 @@
+<title>Beneficios FridaActive</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: two interactive phones side by side (stack on phones), each a version of the Beneficios tab in the portal's dark look. */
+:root{
+  --night:#070B1A; --surface:#111A36; --surface-2:#0B1229; --border:#22305C;
+  --text:#F3F5FB; --muted:#A3B0D1; --cream:#F5ECCB; --ink:#0D1B3E;
+  --blue:#1C55E5; --blue-dk:#0F3FA8; --blue-lt:#8FB0FF; --ok:#8EF0BF;
+  --display:"Archivo Black","Arial Black",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.fa-tag{display:inline-block;font-weight:800;font-size:11px;letter-spacing:.06em;background:var(--cream);color:var(--ink);padding:4px 11px;border-radius:999px;transform:rotate(-2deg)}
+h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(24px,4.6vw,34px);line-height:1.02;margin:12px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:26px;align-items:start}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.col h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:20px;margin:0}
+.col p{color:var(--muted);margin:0;font-size:14px;max-width:390px}
+.phone{width:100%;max-width:390px;height:780px;max-height:86vh;min-height:600px;background:var(--night);border:1px solid var(--border);border-radius:38px;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 6px #0e1530}
+.scr{position:absolute;inset:0;overflow-y:auto;padding:18px 16px 30px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+@keyframes faUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ttl{font-family:var(--display);text-transform:uppercase;font-size:24px;line-height:1;margin:2px 0 4px}
+.ttl span{color:var(--cream)}
+.sub{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+/* Banda de categorías */
+.band{position:sticky;top:-18px;z-index:5;background:var(--night);margin:0 -16px 12px;padding:10px 16px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.band::-webkit-scrollbar{display:none}
+.pill{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 13px;font:800 12.5px var(--body);cursor:pointer;transition:transform .15s,background .2s}
+.pill:active{transform:scale(.94)}
+.pill.on{background:var(--cream);color:var(--ink);border-color:var(--cream);box-shadow:0 4px 0 #C9BB8A}
+.pill em{font-style:normal;font-size:15px}
+/* Destacada */
+.feat{position:relative;border-radius:24px;overflow:hidden;height:190px;margin-bottom:14px;background:#222 url(hero-frida.jpg) center 30%/cover;cursor:pointer;animation:faUp .4s ease both}
+.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,26,0) 25%,rgba(7,11,26,.92) 100%)}
+.feat .tag{position:absolute;left:14px;top:14px;z-index:2;background:var(--cream);color:var(--ink);font:800 10px var(--body);letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.feat .lg{position:absolute;right:14px;top:14px;z-index:2;width:44px;height:44px;border-radius:12px;background:#fff;padding:5px;object-fit:contain}
+.feat .info{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+.feat b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:20px;line-height:1}
+.feat .dc{display:inline-block;margin-top:6px;background:var(--blue);color:#fff;font:800 12px var(--body);padding:5px 11px;border-radius:999px;box-shadow:0 3px 0 var(--blue-dk)}
+/* Versión 1: grilla con portada */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bc{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;cursor:pointer;animation:faUp .4s ease both;transition:transform .15s}
+.bc:active{transform:scale(.97)}
+.bc .cv{height:92px;background:#1b2a66 center/cover}
+.bc .lg{position:absolute;left:10px;top:66px;width:42px;height:42px;border-radius:12px;background:#fff;padding:4px;object-fit:contain;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.bc .ini{position:absolute;left:10px;top:66px;width:42px;height:42px;border-radius:12px;background:var(--cream);color:var(--ink);display:grid;place-items:center;font:800 14px var(--body);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.bc .bd{padding:26px 10px 11px}
+.bc b{display:block;font-size:13.5px;line-height:1.2}
+.bc small{display:block;font-size:11px;color:var(--muted);margin:2px 0 7px}
+.bc .dc{display:inline-block;background:rgba(245,236,203,.12);color:var(--cream);font:800 11px var(--body);padding:4px 9px;border-radius:999px}
+.bc.used .dc{background:rgba(142,240,191,.12);color:var(--ok)}
+.bc.used::after{content:"✓";position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;background:#34C77B;color:#06261a;display:grid;place-items:center;font:800 13px var(--body)}
+/* Versión 2: lista tipo vitrina */
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:10px;cursor:pointer;animation:faUp .4s ease both;transition:transform .15s}
+.row:active{transform:scale(.98)}
+.row .ph{position:relative;width:86px;height:86px;flex:none;border-radius:16px;background:#1b2a66 center/cover}
+.row .ph .lg{position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;border-radius:10px;background:#fff;padding:3px;object-fit:contain;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.row .ph .ini{position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;border-radius:10px;background:var(--cream);color:var(--ink);display:grid;place-items:center;font:800 12px var(--body)}
+.row .tx{flex:1;min-width:0}
+.row b{display:block;font-size:14.5px;line-height:1.2}
+.row small{display:block;font-size:11.5px;color:var(--muted);margin:2px 0 7px}
+.row .big{font-family:var(--display);font-size:20px;line-height:1;color:var(--cream)}
+.row .big span{font-family:var(--body);font-weight:700;font-size:11px;color:var(--muted);margin-left:4px}
+.row .go{color:var(--muted);font-size:20px}
+.cnt{font-size:11.5px;color:var(--muted);margin:-4px 0 10px}
+.note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+</style>
+
+<div class="wrap">
+  <span class="fa-tag">PROPUESTA · PESTAÑA BENEFICIOS</span>
+  <h1>Todas tus marcas a la vista</h1>
+  <p class="lead">Al entrar se ven todas las marcas de una vez. Arriba, una banda de categorías filtra con un toque y se queda fija al bajar. Las dos versiones se pueden tocar. Las marcas son de ejemplo.</p>
+
+  <div class="grid">
+    <div class="col">
+      <h2>1 · Vitrina en cuadrícula</h2>
+      <p>Una marca destacada grande arriba y las demás en tarjetas con su foto y su logo. Es la más visual y la que más luce a tus marcas aliadas.</p>
+      <div class="phone"><div class="scr">
+        <div class="ttl">Tus <span>beneficios</span></div>
+        <p class="sub">Descuentos exclusivos por entrenar conmigo. Se renuevan cada mes.</p>
+        <div class="band" data-v="1"></div>
+        <div class="feat" id="feat1"></div>
+        <div class="cnt" id="cnt1"></div>
+        <div class="g2" id="list1"></div>
+      </div></div>
+    </div>
+    <div class="col">
+      <h2>2 · Vitrina en lista</h2>
+      <p>Una marca por fila, con foto, logo y el descuento en grande. Es más fácil de leer cuando hay muchas marcas y el descuento resalta más.</p>
+      <div class="phone"><div class="scr">
+        <div class="ttl">Tus <span>beneficios</span></div>
+        <p class="sub">Descuentos exclusivos por entrenar conmigo. Se renuevan cada mes.</p>
+        <div class="band" data-v="2"></div>
+        <div class="cnt" id="cnt2"></div>
+        <div class="list" id="list2"></div>
+        <div class="note">✓ verde = ya lo usaste este mes</div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var CATS=[['Todas','✨'],['Comida','🥗'],['Suplementos','💊'],['Ropa','👟'],['Belleza','💆‍♀️'],['Salud','🩺']];
+  var B=[
+    {m:'Productos Tu Madre',c:'Comida',d:'15%',dt:'en bowls y shakes',logo:'FA_logozul-07.png',foto:'hero-frida.jpg',hue:0,feat:true},
+    {m:'Fuerza Nutrición',c:'Suplementos',d:'12%',dt:'en proteína',hue:200},
+    {m:'Gym Wear SV',c:'Ropa',d:'10%',dt:'en leggings y tops',hue:320,used:true},
+    {m:'Spa Luna',c:'Belleza',d:'20%',dt:'en masajes',hue:260},
+    {m:'Clínica Vital',c:'Salud',d:'15%',dt:'en consulta',hue:150},
+    {m:'Green Bowl',c:'Comida',d:'2x1',dt:'los martes',hue:100},
+    {m:'Run Shop',c:'Ropa',d:'10%',dt:'en tenis',hue:30},
+    {m:'Piel Clara',c:'Belleza',d:'10%',dt:'en tratamientos',hue:340}
+  ];
+  var sel={1:'Todas',2:'Todas'};
+  function ini(m){return m.split(' ').map(function(w){return w[0]}).slice(0,2).join('')}
+  function cover(b){return b.foto?"url('"+b.foto+"')":'linear-gradient(135deg,hsl('+b.hue+',55%,38%),hsl('+(b.hue+40)+',60%,22%))'}
+  function logo(b,cls){return b.logo?'<img class="lg" src="'+b.logo+'" alt="">':'<span class="ini">'+ini(b.m)+'</span>'}
+  function render(v){
+    var cat=sel[v],items=B.filter(function(b){return cat==='Todas'||b.c===cat});
+    document.querySelector('.band[data-v="'+v+'"]').innerHTML=CATS.map(function(c){return '<button type="button" class="pill'+(c[0]===cat?' on':'')+'" data-c="'+c[0]+'"><em>'+c[1]+'</em>'+c[0]+'</button>'}).join('');
+    document.getElementById('cnt'+v).textContent=items.length+' marca'+(items.length===1?'':'s')+(cat==='Todas'?' aliadas':' en '+cat.toLowerCase());
+    if(v===1){
+      var f=items.filter(function(b){return b.feat})[0];
+      var fe=document.getElementById('feat1');
+      if(f){fe.style.display='';fe.innerHTML='<span class="tag">⭐ DESTACADA</span>'+(f.logo?'<img class="lg" src="'+f.logo+'" alt="">':'')+'<div class="info"><b>'+f.m+'</b><span class="dc">'+f.d+' '+f.dt+'</span></div>'}else fe.style.display='none';
+      document.getElementById('list1').innerHTML=items.filter(function(b){return !b.feat}).map(function(b,i){return '<div class="bc'+(b.used?' used':'')+'" style="animation-delay:'+(i*40)+'ms"><div class="cv" style="background-image:'+cover(b)+'"></div>'+logo(b)+'<div class="bd"><b>'+b.m+'</b><small>'+b.c+'</small><span class="dc">'+b.d+' '+b.dt+'</span></div></div>'}).join('');
+    } else {
+      document.getElementById('list2').innerHTML=items.map(function(b,i){return '<div class="row" style="animation-delay:'+(i*40)+'ms"><div class="ph" style="background-image:'+cover(b)+'">'+logo(b)+'</div><div class="tx"><b>'+b.m+(b.used?' <span style="color:var(--ok)">✓</span>':'')+'</b><small>'+b.c+(b.feat?' · ⭐ Destacada':'')+'</small><div class="big">'+b.d+'<span>'+b.dt+'</span></div></div><span class="go">›</span></div>'}).join('');
+    }
+  }
+  document.querySelectorAll('.band').forEach(function(el){el.addEventListener('click',function(ev){var p=ev.target.closest('.pill');if(!p)return;var v=+el.dataset.v;sel[v]=p.dataset.c;render(v)})});
+  render(1);render(2);
+})();
+</script>
