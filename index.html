@@ -1246,19 +1246,30 @@
 .in-feel-note{margin-top:.5rem;font-size:.66rem;opacity:.65}
 
 /* ══ Mi progreso mensual (Perfil) ══ */
-.pf-rings{gap:.55rem!important}
-.pf-ring-progress,.pf-ring-liquid{width:4.1rem!important;height:4.1rem!important}
-.pf-ring-go{border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
-.pf-ring-prog{position:relative;width:4.1rem;height:4.1rem;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;
- background:radial-gradient(circle at 30% 25%,#4C7DFF,#1C55E5 55%,#0F3FA8);box-shadow:0 4px 0 #0A2C78}
-.pf-ring-prog::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #F5ECCB;opacity:.9;animation:pfPulse 2.2s ease-out infinite}
-@keyframes pfPulse{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.15);opacity:0}100%{opacity:0}}
-.pf-ring-go:active .pf-ring-prog{transform:translateY(3px);box-shadow:0 1px 0 #0A2C78}
-.pf-ring-go .pf-ring-label{color:#F5ECCB!important}
-@media (prefers-reduced-motion:reduce){.pf-ring-prog::after{animation:none}}
+/* ══ Mi progreso mensual: acceso desde Perfil ══ */
 .rs-hist-btn{display:flex;align-items:center;gap:.5rem;width:calc(100% - 2.5rem);margin:.1rem 1.25rem .8rem;border:1px solid rgba(245,236,203,.35);background:rgba(245,236,203,.08);color:#F5ECCB;border-radius:14px;padding:.6rem .8rem;font:800 .8rem 'DM Sans',sans-serif;cursor:pointer;text-align:left}
 .rs-hist-btn b{margin-left:auto;font-size:1rem}
-.rs-hist-btn:active{transform:scale(.98)}
+/* A · tira con mini gráfica */
+.pfp-a{display:flex;align-items:center;gap:.8rem;width:100%;margin-top:1rem;border:0;cursor:pointer;text-align:left;border-radius:18px;padding:.7rem .8rem;color:#fff;font-family:'DM Sans',sans-serif;
+ background:linear-gradient(135deg,rgba(28,85,229,.35),rgba(15,63,168,.15));box-shadow:inset 0 0 0 1px rgba(143,176,255,.35);transition:transform .15s}
+.pfp-a:active{transform:scale(.98)}
+.pfp-a .bars{display:flex;align-items:flex-end;gap:4px;height:38px;padding:4px 6px;border-radius:10px;background:rgba(7,11,26,.45)}
+.pfp-a .bars i{width:7px;border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,#F5ECCB,#8FB0FF);transform-origin:bottom;animation:pfpGrow .8s cubic-bezier(.2,.9,.3,1.2) both}
+.pfp-a .bars i:nth-child(2){animation-delay:.08s}.pfp-a .bars i:nth-child(3){animation-delay:.16s}.pfp-a .bars i:nth-child(4){animation-delay:.24s}.pfp-a .bars i:nth-child(5){animation-delay:.32s}
+@keyframes pfpGrow{from{transform:scaleY(.1)}to{transform:none}}
+.pfp-a .t{flex:1;min-width:0}
+.pfp-a small{display:block;font-size:.6rem;font-weight:800;letter-spacing:.12em;color:#8FB0FF}
+.pfp-a b{display:block;font-size:.88rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfp-a .ar{width:30px;height:30px;border-radius:50%;background:#F5ECCB;color:#0D1B3E;display:grid;place-items:center;font-weight:800;box-shadow:0 3px 0 #C9BB8A}
+/* B · hoja de calendario */
+.pfp-b{display:flex;align-items:center;gap:.85rem;width:100%;margin-top:1rem;border:1px dashed rgba(245,236,203,.45);background:rgba(245,236,203,.06);cursor:pointer;text-align:left;border-radius:18px;padding:.65rem .8rem;color:#fff;font-family:'DM Sans',sans-serif}
+.pfp-b .leaf{width:50px;flex:none;border-radius:10px;overflow:hidden;background:#F5ECCB;color:#0D1B3E;text-align:center;box-shadow:0 4px 0 #C9BB8A;transform:rotate(-5deg)}
+.pfp-b .leaf span{display:block;background:#E8546A;color:#fff;font:800 .55rem 'DM Sans',sans-serif;letter-spacing:.08em;padding:3px 0}
+.pfp-b .leaf b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1.3rem;line-height:1.25}
+.pfp-b .t{flex:1;min-width:0}
+.pfp-b .t b{display:block;font-size:.92rem}
+.pfp-b .t small{font-size:.72rem;color:var(--muted)}
+.pfp-b .ar{color:#F5ECCB;font-size:1.3rem;font-weight:800}
 /* ══ Mi resumen del mes (Perfil) ══ */
 .rs-cta{position:relative;display:block;width:100%;border:0;text-align:left;cursor:pointer;border-radius:24px;padding:16px;color:#fff;overflow:hidden;margin:0 0 1rem;font-family:'DM Sans',sans-serif;
  background:radial-gradient(90% 120% at 100% 0%,#4C7DFF 0%,rgba(76,125,255,0) 55%),linear-gradient(135deg,#1C55E5 0%,#0F3FA8 100%);box-shadow:0 6px 0 #0A2C78;transition:transform .15s}
@@ -2020,11 +2031,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             </div>
             <div class="pf-ring-label">Programa</div>
           </div>
-          <button type="button" class="pf-ring-wrap pf-ring-go" onclick="rsAbrir()" aria-label="Ver mi progreso mensual">
-            <div class="pf-ring-prog"><span>📊</span></div>
-            <div class="pf-ring-label">Mi progreso ›</div>
-          </button>
         </div>
+        <div id="pf-prog-entry"></div>
 
         <div class="pf-complete-wrap" id="pf-complete-wrap" style="display:none;">
           <div class="pf-complete-label"><span>Tu perfil</span><span class="pf-complete-pct" id="pf-complete-pct">0%</span></div>
@@ -2834,7 +2842,20 @@ function perfilExtrasHtml() {
   }
   return h;
 }
+function pfProgEntryHtml(estilo) {
+  if (!currentUid || PLAN_LOCKED) return '';
+  var t = new Date(), r = rsDatos(t.getFullYear(), t.getMonth()), mes = RS_MESES[t.getMonth()];
+  if (estilo === 'b') return '<button type="button" class="pfp-b" onclick="rsAbrir()"><span class="leaf"><span>' + mes.slice(0, 3).toUpperCase() + '</span><b>' + r.dias.length + '</b></span>'
+    + '<span class="t"><b>Mi progreso mensual</b><small>Entrenos, ánimo, sueño' + (rsEsMujer() ? ' y ciclo' : '') + '</small></span><span class="ar">›</span></button>';
+  // Mini gráfica: entrenos por semana del mes
+  var sem = [0, 0, 0, 0, 0]; r.dias.forEach(function(k) { sem[Math.min(4, Math.floor((parseInt(k.slice(8), 10) - 1) / 7))]++; });
+  var mx = Math.max(1, Math.max.apply(null, sem));
+  var bars = sem.map(function(v) { return '<i style="height:' + Math.max(12, v / mx * 100) + '%"></i>'; }).join('');
+  return '<button type="button" class="pfp-a" onclick="rsAbrir()"><span class="bars">' + bars + '</span><span class="t"><small>MI PROGRESO</small><b>' + mes + ' · ' + r.dias.length + ' entreno' + (r.dias.length === 1 ? '' : 's') + '</b></span><span class="ar">›</span></button>';
+}
 function renderPerfilExtras() {
+  var pe = document.getElementById('pf-prog-entry');
+  if (pe) pe.innerHTML = pfProgEntryHtml('a');
   var el = document.getElementById('perfil-extras');
   if (el) el.innerHTML = perfilExtrasHtml();
 }
