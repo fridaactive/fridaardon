@@ -1,0 +1,212 @@
+<title>Mi resumen del mes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: interactive phone (portal look) on the left, short notes on the right; stacks on phones. Single dark look, same tokens as body.portal-dark. */
+:root{
+  --night:#070B1A; --surface:#111A36; --surface-2:#0B1229; --border:#22305C;
+  --text:#F3F5FB; --muted:#A3B0D1; --cream:#F5ECCB; --ink:#0D1B3E;
+  --blue:#1C55E5; --blue-dk:#0F3FA8; --blue-lt:#8FB0FF;
+  --c-mal:#E8546A; --c-triste:#9C7CF0; --c-cansada:#F0A35A; --c-sueno:#5BC0DE; --c-bien:#34C77B; --c-contodo:#F4C542;
+  --display:"Archivo Black","Arial Black",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.fa-tag{display:inline-block;font-weight:800;font-size:11px;letter-spacing:.06em;background:var(--cream);color:var(--ink);padding:4px 11px;border-radius:999px;transform:rotate(-2deg)}
+h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(24px,4.6vw,34px);line-height:1.02;margin:12px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:60ch;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:36px;margin-top:26px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+.phone{width:100%;max-width:390px;margin:0 auto;height:820px;max-height:88vh;min-height:620px;background:var(--night);border:1px solid var(--border);border-radius:38px;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 6px #0e1530}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:18px 16px 40px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+@keyframes faUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.anim>*{animation:faUp .45s cubic-bezier(.2,.8,.2,1) both}
+.anim>*:nth-child(2){animation-delay:.05s}.anim>*:nth-child(3){animation-delay:.1s}.anim>*:nth-child(4){animation-delay:.15s}.anim>*:nth-child(5){animation-delay:.2s}.anim>*:nth-child(6){animation-delay:.25s}
+
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.top small{color:var(--muted);font-size:12px}
+.title{font-family:var(--display);text-transform:uppercase;font-size:22px;line-height:1;margin:4px 0 14px}
+.title span{color:var(--cream)}
+.month{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:6px;margin-bottom:14px}
+.month button{width:40px;height:40px;border-radius:12px;border:0;background:var(--surface-2);color:var(--text);font:800 18px var(--body);cursor:pointer;transition:transform .15s}
+.month button:active{transform:scale(.92)}
+.month button:disabled{opacity:.3;cursor:default}
+.month b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:16px;letter-spacing:.02em}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:14px;margin-bottom:12px}
+.lbl{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.lbl .chip{letter-spacing:0;text-transform:none;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(52,199,123,.15);color:#8EF0BF}
+.lbl .chip.down{background:rgba(232,84,106,.15);color:#FF9AA5}
+
+.big{display:flex;align-items:baseline;gap:8px}
+.big b{font-family:var(--display);font-size:44px;line-height:1;font-weight:400}
+.big small{color:var(--muted);font-size:13px}
+.goal{height:8px;border-radius:8px;background:var(--surface-2);overflow:hidden;margin:10px 0 4px}
+.goal i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cream));border-radius:8px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.goalt{font-size:12px;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.cal span{aspect-ratio:1;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;font-size:11px;color:var(--muted);position:relative}
+.cal span.h{background:none;color:var(--muted);font-size:10px;font-weight:700;aspect-ratio:auto;padding-bottom:2px}
+.cal span.e{background:transparent}
+.cal span.on{background:var(--blue);color:#fff;font-weight:800}
+.cal span.per::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--c-mal)}
+
+.stack{display:flex;height:22px;border-radius:11px;overflow:hidden;gap:2px;margin:4px 0 10px}
+.stack i{display:block;height:100%;transition:flex .6s}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.leg div{display:flex;align-items:center;gap:7px;font-size:12.5px}
+.leg div b{margin-left:auto;font-variant-numeric:tabular-nums}
+.leg em{font-style:normal;font-size:16px}
+.verdict{margin-top:10px;background:var(--surface-2);border-radius:14px;padding:9px 11px;font-size:13px}
+.verdict b{color:var(--cream)}
+
+.bars{display:flex;align-items:flex-end;gap:10px;height:110px;margin:8px 0 6px;padding:0 4px;border-bottom:1px solid var(--border);position:relative}
+.bars .ref{position:absolute;left:0;right:0;border-top:1px dashed rgba(245,236,203,.4)}
+.bars .ref span{position:absolute;right:0;top:-16px;font-size:10px;color:var(--cream)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.bar i{width:100%;max-width:38px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,var(--blue-lt),var(--blue));transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.bar i.low{background:linear-gradient(180deg,#FFB3BE,var(--c-mal))}
+.bar small{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.barx{display:flex;gap:10px;padding:0 4px}
+.barx span{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mini{background:var(--surface-2);border-radius:14px;padding:9px 10px}
+.mini b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.1}
+.mini small{font-size:11px;color:var(--muted)}
+
+.cyrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.cyrow:last-child{border-bottom:0}
+.cyrow em{font-style:normal;font-size:22px;width:30px;text-align:center}
+.cyrow div{flex:1;min-width:0}
+.cyrow b{display:block;font-size:14px}
+.cyrow small{color:var(--muted);font-size:12px}
+.next{background:linear-gradient(135deg,rgba(232,84,106,.22),rgba(232,84,106,.08));border:1px solid rgba(232,84,106,.35);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:13px}
+.next b{color:#FFC2CA}
+
+.refl{background:linear-gradient(160deg,#1C55E5,#0F3FA8);border:0}
+.refl .lbl{color:var(--cream)}
+.refl p{margin:0 0 8px;font-size:13.5px;line-height:1.5}
+.refl p:last-child{margin-bottom:0}
+.share{width:100%;margin-top:4px;border:0;border-radius:16px;padding:12px;background:var(--cream);color:var(--ink);font:800 14px var(--body);box-shadow:0 5px 0 #C9BB8A;cursor:pointer}
+.share:active{transform:translateY(4px);box-shadow:0 1px 0 #C9BB8A}
+
+.notes{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ncard{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px}
+.ncard h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:17px;margin:0 0 8px;line-height:1.1}
+.ncard p,.ncard li{color:var(--muted);margin:0}
+.ncard ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.ncard li b{color:var(--text)}
+.demo{margin-top:12px;background:linear-gradient(160deg,#16224A,#0B1229);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:14px;text-align:center}
+.demo .q{font-family:var(--display);text-transform:uppercase;font-size:15px;margin:6px 0 10px}
+.demo .opts{display:flex;gap:8px}
+.demo .opts span{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 4px;font-weight:800;font-size:13px}
+</style>
+
+<div class="wrap">
+  <span class="fa-tag">DISEÑO DE PRUEBA · PERFIL</span>
+  <h1>Mi resumen del mes</h1>
+  <p class="lead">Así se vería dentro de Perfil. Usa las flechas para moverte entre septiembre, octubre y noviembre. Los datos son de ejemplo.</p>
+
+  <div class="layout">
+    <div class="phone"><div class="screen" id="scr">
+      <div class="top"><small>‹ Perfil</small><small>Andrea M.</small></div>
+      <div class="title">Mi <span>resumen</span></div>
+      <div class="month"><button type="button" id="prev" aria-label="Mes anterior">‹</button><b id="mname">Noviembre 2026</b><button type="button" id="next" aria-label="Mes siguiente">›</button></div>
+      <div id="content" class="anim"></div>
+    </div></div>
+
+    <aside class="notes">
+      <div class="ncard">
+        <h3>Qué tiene cada mes</h3>
+        <ul>
+          <li><b>Entrenos:</b> cuántos hizo, su meta, la comparación con el mes anterior y el calendario. El puntito rojo marca los días de periodo.</li>
+          <li><b>Ánimo:</b> la barra de colores con cuántos días se sintió de cada forma, y si fue un mes "más bien que mal".</li>
+          <li><b>Sueño:</b> promedio por semana. Las barras rojas son semanas de menos de 6 horas. También cuenta las noches de menos de 5 h.</li>
+          <li><b>Ciclo:</b> cuándo le vino, cuántos días le duró, el largo de su ciclo y cuándo le toca el próximo.</li>
+          <li><b>Reflexión:</b> 2 o 3 frases automáticas que juntan todo.</li>
+        </ul>
+      </div>
+      <div class="ncard">
+        <h3>Para saber cuánto dura el periodo</h3>
+        <p>En los días de periodo, el check-in agrega una pregunta más:</p>
+        <div class="demo"><span class="fa-tag">DÍA 4 DE TU PERIODO</span><div class="q">¿Sigues con tu periodo?</div><div class="opts"><span>🩸 Sí</span><span>✅ Ya terminó</span></div></div>
+      </div>
+      <div class="ncard">
+        <h3>En tu panel</h3>
+        <p>Tú verías exactamente este mismo resumen de cada clienta, con su selector de meses, para tus seguimientos y para ajustar su siguiente rutina.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  var M=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  var FEEL=[['bien','😊','Bien','--c-bien'],['contodo','🤩','¡Con todo!','--c-contodo'],['cansada','😮‍💨','Cansada','--c-cansada'],['sueno','🥱','Con sueño','--c-sueno'],['triste','😢','Triste','--c-triste'],['mal','🤒','Mal','--c-mal']];
+  // Datos de ejemplo por mes: [año, mes(0-11), entrenos(días), meta, ánimo{}, sueño por semana (h), noches<5, periodo inicio, duración, largo ciclo]
+  var DATA=[
+    {y:2026,m:8,days:[1,3,5,8,10,15,17,22,24,29],meta:12,feel:{bien:9,contodo:3,cansada:7,sueno:5,triste:2,mal:2},sleep:[6.2,5.6,6.4,6.0],low5:4,per:{d:19,len:6},ciclo:29},
+    {y:2026,m:9,days:[1,2,6,8,9,13,15,16,20,22,23,27,29],meta:12,feel:{bien:11,contodo:4,cansada:6,sueno:4,triste:1,mal:1},sleep:[6.6,6.1,7.0,6.8],low5:2,per:{d:17,len:5},ciclo:28},
+    {y:2026,m:10,days:[2,3,5,6,9,10,12,13,16,17,19,20,23,24,26,27],meta:12,feel:{bien:13,contodo:6,cansada:4,sueno:3,triste:1,mal:0},sleep:[7.1,6.8,5.5,7.3],low5:1,per:{d:14,len:5},ciclo:28}
+  ];
+  var idx=DATA.length-1;
+  function fmtH(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);return hh+' h'+(mm?' '+mm:'');}
+  function render(){
+    var d=DATA[idx],prev=DATA[idx-1];
+    document.getElementById('mname').textContent=M[d.m]+' '+d.y;
+    document.getElementById('prev').disabled=idx===0;
+    document.getElementById('next').disabled=idx===DATA.length-1;
+    var n=d.days.length,diff=prev?n-prev.days.length:null,h='';
+    // Entrenos
+    var first=new Date(d.y,d.m,1).getDay(),dim=new Date(d.y,d.m+1,0).getDate();
+    var cal=['D','L','M','M','J','V','S'].map(function(x){return '<span class="h">'+x+'</span>'}).join('');
+    for(var i=0;i<first;i++)cal+='<span class="e"></span>';
+    for(var day=1;day<=dim;day++){var per=day>=d.per.d&&day<d.per.d+d.per.len;cal+='<span class="'+(d.days.indexOf(day)>-1?'on':'')+(per?' per':'')+'">'+day+'</span>'}
+    h+='<div class="card"><div class="lbl">💪 Entrenos'+(diff!==null?'<span class="chip'+(diff<0?' down':'')+'">'+(diff>=0?'+':'')+diff+' vs '+M[prev.m].toLowerCase()+(diff>0?' 🔥':'')+'</span>':'')+'</div>'
+      +'<div class="big"><b>'+n+'</b><small>entrenos este mes</small></div>'
+      +'<div class="goal"><i style="width:'+Math.min(100,n/d.meta*100)+'%"></i></div><div class="goalt">'+(n>=d.meta?'✅ ¡Cumpliste tu meta de '+d.meta+'!':'Meta: '+d.meta+' · te faltaron '+(d.meta-n))+'</div>'
+      +'<div class="cal">'+cal+'</div></div>';
+    // Ánimo
+    var tot=0,good=0,badN=0;FEEL.forEach(function(f){tot+=d.feel[f[0]]||0});good=(d.feel.bien||0)+(d.feel.contodo||0);badN=tot-good;
+    var stack=FEEL.map(function(f){var v=d.feel[f[0]]||0;return v?'<i style="flex:'+v+';background:var('+f[3]+')" title="'+f[2]+'"></i>':''}).join('');
+    var leg=FEEL.map(function(f){return '<div><em>'+f[1]+'</em>'+f[2]+'<b>'+(d.feel[f[0]]||0)+'</b></div>'}).join('');
+    var top=FEEL.slice().sort(function(a,b){return (d.feel[b[0]]||0)-(d.feel[a[0]]||0)})[0];
+    h+='<div class="card"><div class="lbl">😊 Cómo te sentiste<span style="color:var(--muted);letter-spacing:0;text-transform:none;font-weight:700">'+tot+' días</span></div><div class="stack">'+stack+'</div><div class="leg">'+leg+'</div>'
+      +'<div class="verdict">'+(good>=badN?'Este mes te sentiste <b>más bien que mal</b> 💙':'Este mes fue <b>más difícil</b>. Está bien, ya pasó 💙')+' Lo que más sentiste: '+top[1]+' '+top[2].toLowerCase()+'.</div></div>';
+    // Sueño
+    var avg=d.sleep.reduce(function(a,b){return a+b},0)/d.sleep.length,max=9;
+    var bars=d.sleep.map(function(v){return '<div class="bar"><small>'+v.toFixed(1)+'</small><i class="'+(v<6?'low':'')+'" style="height:'+(v/max*100)+'%"></i></div>'}).join('');
+    var trend=d.sleep[d.sleep.length-1]-d.sleep[0];
+    h+='<div class="card"><div class="lbl">😴 Tu sueño</div><div class="big"><b>'+fmtH(avg)+'</b><small>promedio por noche</small></div>'
+      +'<div class="bars"><div class="ref" style="bottom:'+(7/max*100)+'%"><span>7 h</span></div>'+bars+'</div><div class="barx"><span>Sem 1</span><span>Sem 2</span><span>Sem 3</span><span>Sem 4</span></div>'
+      +'<div class="row2"><div class="mini"><b>'+d.low5+'</b><small>noches de menos de 5 h</small></div><div class="mini"><b>'+(trend>=0?'↗ Mejoró':'↘ Bajó')+'</b><small>de la semana 1 a la 4</small></div></div></div>';
+    // Ciclo
+    var start=new Date(d.y,d.m,d.per.d),nextD=new Date(start.getTime()+d.ciclo*86400000);
+    h+='<div class="card"><div class="lbl">🌸 Tu ciclo</div>'
+      +'<div class="cyrow"><em>🩸</em><div><b>'+d.per.d+' de '+M[d.m].toLowerCase()+'</b><small>Te vino el periodo</small></div></div>'
+      +'<div class="cyrow"><em>⏳</em><div><b>'+d.per.len+' días</b><small>Te duró</small></div></div>'
+      +'<div class="cyrow"><em>🔄</em><div><b>'+d.ciclo+' días</b><small>Largo de tu ciclo'+(prev?' (el anterior: '+prev.ciclo+')':'')+'</small></div></div>'
+      +'<div class="next">Tu próximo periodo llega alrededor del <b>'+nextD.getDate()+' de '+M[nextD.getMonth()].toLowerCase()+'</b></div></div>';
+    // Reflexión
+    var r=[];
+    var goodWeeks=d.sleep.filter(function(v){return v>=7}).length;
+    if(goodWeeks&&goodWeeks<d.sleep.length)r.push('Las semanas que dormiste 7 horas o más te sentiste con más energía y entrenaste más seguido.');
+    else if(!goodWeeks)r.push('Ninguna semana llegaste a 7 horas de sueño. Dormir un poquito más es lo que más te puede ayudar el próximo mes.');
+    else r.push('¡Dormiste bien todo el mes! Se nota en tus entrenos.');
+    if((d.feel.cansada||0)+(d.feel.sueno||0)>=8)r.push('Tus días más cansados coincidieron con tu fase lútea y tu periodo. Es normal, no es falta de ganas.');
+    r.push(n>=d.meta?'Cumpliste tu meta: ¡'+n+' entrenos! El próximo mes, a mantener ese ritmo 💪':'Te faltaron '+(d.meta-n)+' entrenos para tu meta. El próximo mes, intenta agendarlos desde el lunes.');
+    h+='<div class="card refl"><div class="lbl">💭 Tu reflexión del mes</div>'+r.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>';
+    h+='<button type="button" class="share">📸 Compartir mi resumen</button>';
+    var c=document.getElementById('content');c.innerHTML=h;c.classList.remove('anim');void c.offsetWidth;c.classList.add('anim');
+    document.getElementById('scr').scrollTop=0;
+  }
+  document.getElementById('prev').addEventListener('click',function(){if(idx>0){idx--;render()}});
+  document.getElementById('next').addEventListener('click',function(){if(idx<DATA.length-1){idx++;render()}});
+  render();
+})();
+</script>
