@@ -65,6 +65,80 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
 .permark.on{background:var(--c-mal);color:#fff;border-color:var(--c-mal)}
 .markhint{font-size:11.5px;color:#FFC2CA;margin-top:8px;display:none}
 .marking+.markhint{display:block}
+/* Perfil (punto de entrada) */
+#perfil{position:absolute;inset:0;overflow-y:auto;padding:18px 16px 40px;z-index:2;background:var(--night)}
+#perfil[hidden]{display:none}
+.pf-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 14px}
+.pf-av{width:84px;height:84px;border-radius:50%;background:#16224A;border:3px solid var(--blue);display:grid;place-items:center;font:800 28px var(--body)}
+.pf-name{font-family:var(--display);text-transform:uppercase;font-size:20px;margin-top:10px}
+.pf-sub{font-size:12px;color:var(--muted)}
+.resumen-cta{position:relative;width:100%;border:0;text-align:left;cursor:pointer;border-radius:24px;padding:16px;color:#fff;overflow:hidden;margin:6px 0 12px;
+ background:radial-gradient(90% 120% at 100% 0%,#4C7DFF 0%,rgba(76,125,255,0) 55%),linear-gradient(135deg,#1C55E5 0%,#0F3FA8 100%);box-shadow:0 6px 0 #0A2C78;transition:transform .15s}
+.resumen-cta:active{transform:translateY(4px);box-shadow:0 2px 0 #0A2C78}
+.resumen-cta .tg{display:inline-block;background:var(--cream);color:var(--ink);font:800 10px var(--body);letter-spacing:.06em;padding:3px 9px;border-radius:999px}
+.resumen-cta .new{position:absolute;right:14px;top:14px;background:#E8546A;color:#fff;font:800 10px var(--body);padding:3px 8px;border-radius:999px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(232,84,106,.25)}}
+.resumen-cta h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:22px;line-height:1;margin:10px 0 4px}
+.resumen-cta h3 span{color:var(--cream)}
+.resumen-cta p{margin:0;font-size:12.5px;opacity:.9}
+.resumen-cta .row{display:flex;gap:8px;margin-top:12px;padding-right:44px}
+.resumen-cta .row div{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:7px 8px;font-size:10.5px;font-weight:700}
+.resumen-cta .row b{display:block;font-family:var(--display);font-weight:400;font-size:18px}
+.resumen-cta .go{position:absolute;right:16px;bottom:16px;width:34px;height:34px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;font:800 18px var(--body)}
+.pf-ghost{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px 14px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.pf-ghost b{color:var(--text);display:block;font-size:14px}
+.back{border:0;background:none;color:var(--muted);font:600 12px var(--body);cursor:pointer;padding:0}
+/* Stickers para historias */
+.stk-sec{margin-top:40px}
+.stk-sec h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(22px,4vw,30px);margin:10px 0 6px}
+.stk-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.stk-tools button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font:700 13px var(--body);cursor:pointer}
+.stk-tools button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.stk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.stk-item{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stk-item h4{margin:0;font-size:15px}
+.stk-item p{margin:0;color:var(--muted);font-size:13px}
+.ig{position:relative;width:100%;max-width:270px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#222 url(foto-ejemplo.jpg) center/cover;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.nobg .ig{background:repeating-conic-gradient(#d9d9d9 0 25%,#f2f2f2 0 50%) 0 0/18px 18px}
+.ig .sk{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.sh{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.nobg .sh{text-shadow:0 2px 10px rgba(0,0,0,.35)}
+/* A: estadísticas tipo deportivo */
+.skA{bottom:9%;flex-direction:column;align-items:flex-start;padding:0 18px;color:#fff;gap:10px}
+.skA .lg{font:800 12px var(--body);letter-spacing:.02em;opacity:.95}
+.skA .lg span{font-weight:500}
+.skA .st small{display:block;font:800 9px var(--body);letter-spacing:.16em;opacity:.85}
+.skA .st b{display:block;font-family:var(--display);font-weight:400;font-size:38px;line-height:.95;letter-spacing:-.01em}
+.skA .st b i{font-style:normal;font-size:16px;margin-left:3px}
+.nobg .skA{color:#0D1B3E}
+/* B: sello / medalla */
+.skB{bottom:8%}
+.seal{width:170px;height:170px;border-radius:50%;position:relative;display:grid;place-items:center;text-align:center;color:#fff;
+ background:radial-gradient(circle at 30% 25%,#4C7DFF,#1C55E5 45%,#0F3FA8);box-shadow:0 0 0 6px var(--cream),0 0 0 9px #1C55E5,0 14px 30px rgba(0,0,0,.35)}
+.seal svg{position:absolute;inset:-2px;width:174px;height:174px}
+.seal .in small{display:block;font:800 9px var(--body);letter-spacing:.14em;color:var(--cream)}
+.seal .in b{display:block;font-family:var(--display);font-weight:400;font-size:54px;line-height:.9}
+.seal .in em{display:block;font-style:normal;font:800 10px var(--body);letter-spacing:.1em}
+/* C: calendario del mes */
+.skC{bottom:10%;flex-direction:column;align-items:center;gap:8px;color:#fff}
+.skC .h{font-family:var(--display);text-transform:uppercase;font-size:20px;line-height:1}
+.skC .h span{color:var(--cream)}
+.nobg .skC{color:#0D1B3E}
+.nobg .skC .h span{color:#1C55E5}
+.dots{display:grid;grid-template-columns:repeat(7,16px);gap:5px}
+.dots i{width:16px;height:16px;border-radius:5px;background:rgba(255,255,255,.28)}
+.dots i.on{background:var(--cream);box-shadow:0 0 10px rgba(245,236,203,.6)}
+.dots i.e{background:none}
+.nobg .dots i{background:rgba(13,27,62,.15)}
+.nobg .dots i.on{background:#1C55E5;box-shadow:none}
+.skC .ft{font:800 10px var(--body);letter-spacing:.12em;opacity:.9}
+/* D: frase grande */
+.skD{top:10%;right:auto;flex-direction:column;align-items:flex-start;padding:0 18px;color:#fff}
+.skD .bigtxt{font-family:var(--display);text-transform:uppercase;font-size:26px;line-height:.95}
+.skD .bigtxt span{color:var(--cream)}
+.skD .pill{margin-top:10px;background:var(--cream);color:var(--ink);font:800 10px var(--body);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.nobg .skD{color:#0D1B3E}
+.nobg .skD .bigtxt span{color:#1C55E5}
 /* Compartir */
 .shov{position:absolute;inset:0;background:rgba(3,6,18,.85);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;animation:faUp .3s ease}
 .shov[hidden]{display:none}
@@ -153,8 +227,18 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
   <p class="lead">Así se vería dentro de Perfil. Usa las flechas para moverte entre septiembre, octubre y noviembre. Los datos son de ejemplo.</p>
 
   <div class="layout">
-    <div class="phone"><div class="screen" id="scr">
-      <div class="top"><small>‹ Perfil</small><small>Andrea M.</small></div>
+    <div class="phone">
+    <div id="perfil">
+      <div class="pf-head"><div class="pf-av">AM</div><div class="pf-name">Andrea Martínez</div><div class="pf-sub">Rutina personalizada · mes 3</div></div>
+      <button type="button" class="resumen-cta" id="openres"><span class="tg">📊 MI RESUMEN</span><span class="new">NUEVO</span>
+        <h3>Tu <span>noviembre</span> en números</h3><p>Entrenos, ánimo, sueño y tu ciclo, mes a mes.</p>
+        <div class="row"><div><b>16</b>entrenos</div><div><b>6 h 40</b>de sueño</div><div><b>😊</b>buen mes</div></div><span class="go">›</span></button>
+      <div class="pf-ghost"><b>🏅 Mis insignias</b>Bronce, plata, oro…</div>
+      <div class="pf-ghost"><b>📋 Mi ficha</b>Tus datos y medidas</div>
+      <div class="pf-ghost"><b>📸 Mi progreso</b>Fotos del mes</div>
+    </div>
+    <div class="screen" id="scr">
+      <div class="top"><button type="button" class="back" id="backpf">‹ Perfil</button><small>Andrea M.</small></div>
       <div class="title">Mi <span>resumen</span></div>
       <div class="month"><button type="button" id="prev" aria-label="Mes anterior">‹</button><b id="mname">Noviembre 2026</b><button type="button" id="next" aria-label="Mes siguiente">›</button></div>
       <div id="content" class="anim"></div>
@@ -181,8 +265,8 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
         <p>Toca <b style="color:var(--text)">🩸 Marcar periodo</b> y luego los días en que lo tuviste. Se pintan de rosado con borde rojo. Si ese día también entrenó, queda azul con el borde rojo. Con eso calculamos cuánto le duró y cuándo le toca el próximo. También lo puede marcar día a día en el calendario de Inicio.</p>
       </div>
       <div class="ncard">
-        <h3>Compartir mi resumen</h3>
-        <p>Toca <b style="color:var(--text)">📸 Compartir mi resumen</b> abajo del todo. Sale una historia lista para Instagram, en azul o crema, con lo bonito del mes: sus entrenos, su sueño, su ánimo y su sello de meta cumplida. Nada del ciclo, que es privado. Al final dice <b style="color:var(--text)">"Entreno con @fridaactive"</b>, así cada clienta que la comparte te hace publicidad.</p>
+        <h3>¿Dónde está?</h3>
+        <p>En la pestaña <b style="color:var(--text)">Perfil</b>, lo primero debajo de su nombre: una tarjeta azul grande <b style="color:var(--text)">"📊 Mi resumen · Tu noviembre en números"</b>. Al tocarla se abre el resumen. El día 1 de cada mes lleva la etiqueta <b style="color:var(--text)">NUEVO</b> y les sale un aviso al entrar.</p>
       </div>
       <div class="ncard">
         <h3>En tu panel</h3>
@@ -190,6 +274,34 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
       </div>
     </aside>
   </div>
+
+  <section class="stk-sec" id="stickers">
+    <span class="fa-tag">COMPARTIR EN HISTORIAS</span>
+    <h2>Stickers sin fondo</h2>
+    <p class="lead">Se descargan como PNG transparente. La clienta los pega encima de su propia foto o video del gym, como en las apps deportivas. El ejemplo usa una foto tuya; con "Ver sin fondo" ves cómo es el sticker solo.</p>
+    <div class="stk-tools"><button type="button" class="on" data-bg="si">Sobre una foto</button><button type="button" data-bg="no">Ver sin fondo</button></div>
+    <div class="stk-grid" id="stkgrid">
+      <div class="stk-item"><div class="ig"><div class="sk skA sh">
+        <div class="lg">frida<span>active</span> · NOVIEMBRE</div>
+        <div class="st"><small>ENTRENOS</small><b>16</b></div>
+        <div class="st"><small>TIEMPO ENTRENANDO</small><b>17<i>h</i> 20<i>min</i></b></div>
+        <div class="st"><small>CALORÍAS (ESTIMADO)</small><b>4,850<i>kcal</i></b></div>
+      </div></div><h4>A · Mis números</h4><p>Estilo app deportiva: datos grandes y limpios. El tiempo sale del cronómetro del modo entreno, y las calorías se estiman con ese tiempo.</p></div>
+
+      <div class="stk-item"><div class="ig"><div class="sk skB">
+        <div class="seal"><svg viewBox="0 0 174 174"><defs><path id="circ" d="M87,87 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs><text font-family="DM Sans" font-weight="800" font-size="11" letter-spacing="3.4" fill="#F5ECCB"><textPath href="#circ">META CUMPLIDA · NOVIEMBRE 2026 · FRIDAACTIVE ·</textPath></text></svg>
+          <div class="in"><small>ENTRENOS</small><b>16</b><em>DE 12 ✓</em></div></div>
+      </div></div><h4>B · Sello de meta cumplida</h4><p>Como una medalla. Solo aparece si cumplió su meta del mes, así tiene más valor compartirla.</p></div>
+
+      <div class="stk-item"><div class="ig"><div class="sk skC sh">
+        <div class="h">Mi <span>noviembre</span></div><div class="dots" id="dotsC"></div><div class="ft">16 DÍAS ENTRENADOS · @FRIDAACTIVE</div>
+      </div></div><h4>C · Mi mes en puntitos</h4><p>Cada cuadrito es un día y los que entrenó brillan. Se ve la constancia de un vistazo.</p></div>
+
+      <div class="stk-item"><div class="ig"><div class="sk skD sh">
+        <div class="bigtxt">16 días<br>diciendo<br><span>sí a mí</span></div><div class="pill">💪 NOVIEMBRE CON @FRIDAACTIVE</div>
+      </div></div><h4>D · Frase de orgullo</h4><p>Un solo dato con una frase grande. La frase cambia según su mes ("Mes completo", "+3 que octubre"…).</p></div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -262,7 +374,7 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
     keepScroll=false;
     document.getElementById('permark').onclick=function(){marking=!marking;keepScroll=true;render()};
     document.getElementById('cal').onclick=function(ev){if(!marking)return;var t=ev.target.closest('[data-d]');if(!t)return;var day=+t.dataset.d,a=DATA[idx].perDays,k=a.indexOf(day);if(k>-1)a.splice(k,1);else a.push(day);keepScroll=true;render()};
-    document.getElementById('sharebtn').onclick=openShare;
+    document.getElementById('sharebtn').onclick=function(){document.getElementById('stickers').scrollIntoView({behavior:'smooth'})};
   }
   var keepScroll=false;
   function openShare(){
@@ -280,6 +392,16 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
     document.getElementById('shov').hidden=false;
   }
   document.getElementById('shx').onclick=function(){document.getElementById('shov').hidden=true};
+  document.getElementById('openres').onclick=function(){document.getElementById('perfil').hidden=true;document.getElementById('scr').scrollTop=0};
+  document.getElementById('backpf').onclick=function(){document.getElementById('perfil').hidden=false};
+  // Stickers
+  (function(){
+    var d=DATA[DATA.length-1],first=new Date(d.y,d.m,1).getDay(),dim=new Date(d.y,d.m+1,0).getDate(),dots='';
+    for(var i=0;i<first;i++)dots+='<i class="e"></i>';
+    for(var k=1;k<=dim;k++)dots+='<i class="'+(d.days.indexOf(k)>-1?'on':'')+'"></i>';
+    document.getElementById('dotsC').innerHTML=dots;
+    document.querySelectorAll('.stk-tools button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.stk-tools button').forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('stkgrid').classList.toggle('nobg',b.dataset.bg==='no')}});
+  })();
   document.querySelectorAll('.shov .opts button').forEach(function(b){b.onclick=function(){STYLE=b.dataset.st;document.querySelectorAll('.shov .opts button').forEach(function(x){x.classList.toggle('on',x===b)});openShare()}});
   document.getElementById('prev').addEventListener('click',function(){if(idx>0){idx--;render()}});
   document.getElementById('next').addEventListener('click',function(){if(idx<DATA.length-1){idx++;render()}});
