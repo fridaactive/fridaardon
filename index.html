@@ -267,6 +267,31 @@
   .rtt-next-t b { color:#fff; font-size:0.9rem; }
   .rtt-next-t small { color:rgba(255,255,255,0.65); font-size:0.68rem; }
   .rtt-start { display:flex; flex-direction:column; padding-top:0.8rem; }
+  .rtt-hero-bottom { display:flex; align-items:flex-end; justify-content:space-between; gap:0.8rem; }
+  .rtt-hero-play { display:none; flex-direction:column; align-items:center; gap:0.25rem; flex-shrink:0; width:5.2rem; height:5.2rem; border-radius:50%; border:none; background:var(--blue); color:#fff; cursor:pointer; justify-content:center; box-shadow:0 0 0 7px rgba(28,85,229,0.35), 0 6px 0 #0F3FA8; animation:fa-chat-pulse 2s ease-in-out infinite; }
+  .rtt-hero-play svg { width:26px; height:26px; } .rtt-hero-play span { font:800 0.6rem 'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.06em; }
+  .rtt-go-top { display:none; background:var(--cream) !important; color:#0D1B3E !important; box-shadow:0 6px 0 #C9B57A !important; margin:0 0 1rem; justify-content:flex-start !important; padding:0.85rem 1.1rem !important; animation:rttRespira 2.4s ease-in-out infinite; }
+  .rtt-go-top .rtt-go-ico { background:rgba(13,27,62,0.1) !important; }
+  .rtt-go-txt { display:flex; flex-direction:column; align-items:flex-start; text-transform:none; letter-spacing:0; }
+  .rtt-go-txt b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.1rem; } .rtt-go-txt small { font:700 0.72rem 'DM Sans',sans-serif; opacity:0.7; }
+  @keyframes rttRespira { 0%,100% { transform:scale(1); } 50% { transform:scale(1.02); } }
+  .rtt-go-sticky { position:sticky; bottom:0; padding:0.8rem 0 0.4rem; background:linear-gradient(180deg, rgba(7,11,26,0), var(--night) 40%); margin-top:auto; }
+  .rtt-go-sticky .rtt-go { margin-top:0; box-shadow:0 0 22px rgba(28,85,229,0.55), 0 5px 0 #0F3FA8; }
+  .rtt-sb-hint { font-size:0.7rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin:0.2rem 0 0.55rem; }
+  .rtt-sb { flex-direction:column; align-items:stretch !important; padding:0 !important; overflow:hidden; }
+  .rtt-sb-head { display:flex; align-items:center; gap:0.8rem; width:100%; background:none; border:none; padding:0.75rem 0.9rem; cursor:pointer; text-align:left; color:inherit; font-family:'DM Sans',sans-serif; }
+  .rtt-sb-chev { color:var(--muted); transition:transform .2s; } .rtt-sb.open .rtt-sb-chev { transform:rotate(180deg); }
+  .rtt-sb-list { display:none; padding:0 0.9rem 0.6rem; } .rtt-sb.open .rtt-sb-list { display:block; animation:faExpand .3s ease; }
+  .rtt-sb.open .rtt-sb-t small { display:none; }
+  .rtt-sbx { border-top:1px solid var(--border); }
+  .rtt-sbx-row { display:flex; align-items:center; gap:0.7rem; width:100%; background:none; border:none; padding:0.6rem 0; cursor:pointer; text-align:left; color:var(--text); font-family:'DM Sans',sans-serif; }
+  .rtt-sbx-t { display:flex; flex-direction:column; gap:0.1rem; } .rtt-sbx-t b { font-size:0.86rem; } .rtt-sbx-t small { font-size:0.72rem; color:var(--muted); }
+  .rtt-sbx.open .rtt-sbx-video { padding-bottom:0.6rem; }
+  /* Variantes del botón Comenzar */
+  #rtt-start-view .rtt-go-top, #rtt-start-view .rtt-hero-play { display:none; }
+  #rtt-start-view.rtt-v-a .rtt-hero-play { display:flex; } #rtt-start-view.rtt-v-a .rtt-go-sticky { display:none; }
+  #rtt-start-view.rtt-v-b .rtt-go-top { display:flex; } #rtt-start-view.rtt-v-b .rtt-go-sticky { display:none; }
+  #rtt-start-view.rtt-v-c .rtt-hero-play { display:flex; }
   .rtt-start-hero { position:relative; min-height:230px; border-radius:28px; overflow:hidden; padding:1rem 1.1rem 1.2rem; margin-bottom:1rem; display:flex; flex-direction:column; justify-content:space-between;
     background:linear-gradient(180deg, rgba(15,63,168,0.1) 20%, rgba(7,11,26,0.92) 100%), url('hero-frida.jpg') center 30%/cover no-repeat, var(--blue); box-shadow:0 6px 0 #0F3FA8; animation:faUp 0.45s cubic-bezier(0.2,0.8,0.2,1); }
   .rtt-tilt { transform:rotate(-3deg); box-shadow:0 3px 0 #C9B57A; }
@@ -2300,16 +2325,19 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 <!-- ══════════ MODO ENTRENO GUIADO ══════════ -->
 <div id="rt-train-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
   <!-- 1. Portada del día: se revisa el plan y se toca Comenzar (ahí arranca el reloj) -->
-  <div id="rtt-start-view" class="exs-body rtt-start">
+  <div id="rtt-start-view" class="exs-body rtt-start rtt-v-c">
     <div class="rtt-bar-top"><button class="exs-close" onclick="rttExit()">✕ Salir</button></div>
-    <div class="rtt-start-hero">
+    <div class="rtt-start-hero" id="rtt-start-hero">
       <svg class="fa-sticker fa-sticker-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-      <span class="in-hero-tag rtt-tilt">▶ MODO ENTRENO</span>
-      <div><h2 class="rtt-start-title" id="rtt-start-title"></h2>
+      <div class="rtt-hero-bottom"><div><h2 class="rtt-start-title" id="rtt-start-title"></h2>
       <div class="rtt-start-meta" id="rtt-start-meta"></div></div>
+      <button type="button" class="rtt-hero-play" onclick="rttStart()" aria-label="Comenzar"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg><span>Comenzar</span></button></div>
     </div>
+    <button type="button" class="rtt-go rtt-go-top" onclick="rttStart()"><span class="rtt-go-ico"><svg viewBox="0 0 24 24" fill="#0D1B3E"><path d="M8 5v14l11-7z"/></svg></span><span class="rtt-go-txt"><b>Comenzar entreno</b><small id="rtt-go-sub"></small></span></button>
+    <div id="rtt-start-mat"></div>
+    <div class="rtt-sb-hint">O mira los ejercicios de cada bloque</div>
     <div class="rtt-start-blocks" id="rtt-start-blocks"></div>
-    <button type="button" class="rtt-go" onclick="rttStart()"><span class="rtt-go-ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>Comenzar</button>
+    <div class="rtt-go-sticky"><button type="button" class="rtt-go" onclick="rttStart()"><span class="rtt-go-ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>Comenzar entreno</button></div>
   </div>
   <!-- 2. Entreno por rondas -->
   <div id="rtt-train-view" class="exs-body" style="display:none;padding-top:0.8rem;position:relative;">
@@ -4922,7 +4950,7 @@ function rttSteps(day) {
   });
   return out;
 }
-function rttBlockLabel(b) { var l = String(b.name || '').split('·')[0].trim(); return /^bloque(\s*\d+)?$/i.test(l) ? '' : l; }
+function rttBlockLabel(b) { var l = String(b.name || '').split('·')[0].replace(/\(?\s*\d+\s*rondas?\s*\)?/ig, '').replace(/^\s*bloque\s*\d*\s*[-:]?\s*/i, '').trim(); return l; }
 function rttBlockTxt(n, b) { var l = rttBlockLabel(b); return 'Bloque ' + n + (l ? ' · ' + l : ''); }
 function startGuidedWorkout(dayId) {
   if (PLAN_LOCKED) { alert('Tu programa caducó. Adquirí un nuevo plan para seguir registrando tus sesiones.'); return; }
@@ -4937,12 +4965,30 @@ function startGuidedWorkout(dayId) {
   var nEx = 0, blocks = (day.blocks || []).filter(function(b) { return b.exercises && b.exercises.length; });
   blocks.forEach(function(b) { nEx += b.exercises.length; });
   document.getElementById('rtt-start-meta').textContent = nEx + ' ejercicios · ' + blocks.length + ' bloques' + (RTT.meta ? ' · meta ' + RTT.meta + ' min' : '');
+  document.getElementById('rtt-go-sub').textContent = nEx + ' ejercicios' + (RTT.meta ? ' · ' + RTT.meta + ' min' : '');
+  // Foto de arriba: la imagen del primer video de ese día (si no hay, la de Frida).
+  var thumb = null;
+  blocks.some(function(b) { return b.exercises.some(function(e) { var bi = findExerciseBankItem(e.name); if (bi && bi.video) { thumb = getYouTubeThumbnailUrl(bi.video); } return !!thumb; }); });
+  document.getElementById('rtt-start-hero').style.backgroundImage = thumb ? "linear-gradient(180deg, rgba(15,63,168,0.1) 20%, rgba(7,11,26,0.92) 100%), url('" + thumb + "')" : '';
+  document.getElementById('rtt-start-mat').innerHTML = rtMaterialHtml(day);
   document.getElementById('rtt-start-blocks').innerHTML = blocks.map(function(b, i) {
     var rondas = b.exercises.reduce(function(m, e) { return Math.max(m, exsSeriesCount(e)); }, 1);
-    return '<div class="rtt-sb" style="animation-delay:' + (0.12 + i * 0.08).toFixed(2) + 's"><span class="rtt-sb-n">' + String(i + 1).padStart(2, '0') + '</span><span class="rtt-sb-t"><b>' + escapeHtml(rttBlockTxt(i + 1, b)) + '</b><small>' + b.exercises.map(function(e) { return escapeHtml(e.name); }).join(' · ') + '</small></span><span class="rtt-sb-r">' + rondas + ' rondas</span></div>';
+    var lista = b.exercises.map(function(e, k) {
+      var bi = findExerciseBankItem(e.name), v = bi && bi.video, th = v ? getYouTubeThumbnailUrl(v) : null;
+      return '<div class="rtt-sbx" data-v="' + (v ? jsAttrEscape(v) : '') + '"><button type="button" class="rtt-sbx-row" onclick="rttVerEjercicio(this)">'
+        + '<span class="rt-ex-thumb">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>'
+        + '<span class="rtt-sbx-t"><b>' + escapeHtml(e.name) + '</b><small>' + escapeHtml(exDosisTxt(b, e)) + '</small></span></button><div class="rtt-sbx-video"></div></div>';
+    }).join('');
+    return '<div class="rtt-sb" style="animation-delay:' + (0.12 + i * 0.08).toFixed(2) + 's"><button type="button" class="rtt-sb-head" onclick="this.parentNode.classList.toggle(\'open\')"><span class="rtt-sb-n">' + String(i + 1).padStart(2, '0') + '</span><span class="rtt-sb-t"><b>' + escapeHtml(rttBlockTxt(i + 1, b)) + '</b><small>' + b.exercises.map(function(e) { return escapeHtml(e.name); }).join(' · ') + '</small></span><span class="rtt-sb-r">' + rondas + ' rondas</span><span class="rtt-sb-chev">▾</span></button><div class="rtt-sb-list">' + lista + '</div></div>';
   }).join('');
   rttShow('start');
   document.getElementById('rt-train-modal').style.display = 'flex';
+}
+function rttVerEjercicio(btn) {
+  var it = btn.parentNode, box = it.querySelector('.rtt-sbx-video'), v = it.getAttribute('data-v');
+  var abrir = !it.classList.contains('open');
+  it.classList.toggle('open', abrir);
+  box.innerHTML = abrir ? (v ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(v) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' : '<div class="mov-nov">🎥 Video muy pronto</div>') : '';
 }
 function rttShow(v) {
   document.getElementById('rtt-start-view').style.display = v === 'start' ? '' : 'none';
