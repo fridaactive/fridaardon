@@ -54,7 +54,47 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
 .cal span.h{background:none;color:var(--muted);font-size:10px;font-weight:700;aspect-ratio:auto;padding-bottom:2px}
 .cal span.e{background:transparent}
 .cal span.on{background:var(--blue);color:#fff;font-weight:800}
-.cal span.per::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--c-mal)}
+.cal span.per{box-shadow:inset 0 0 0 2px var(--c-mal);background:rgba(232,84,106,.18);color:#FFC2CA}
+.cal span.on.per{background:var(--blue);color:#fff;box-shadow:inset 0 0 0 2px var(--c-mal)}
+.cal.marking span:not(.h):not(.e){cursor:pointer}
+.cal.marking span:not(.h):not(.e):active{transform:scale(.9)}
+.calbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.calleg{display:flex;gap:12px;font-size:11px;color:var(--muted)}
+.calleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.permark{border:1px solid rgba(232,84,106,.5);background:rgba(232,84,106,.12);color:#FFC2CA;border-radius:999px;padding:6px 11px;font:800 11.5px var(--body);cursor:pointer;white-space:nowrap}
+.permark.on{background:var(--c-mal);color:#fff;border-color:var(--c-mal)}
+.markhint{font-size:11.5px;color:#FFC2CA;margin-top:8px;display:none}
+.marking+.markhint{display:block}
+/* Compartir */
+.shov{position:absolute;inset:0;background:rgba(3,6,18,.85);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;animation:faUp .3s ease}
+.shov[hidden]{display:none}
+.story{width:250px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;color:#fff;padding:18px 16px;display:flex;flex-direction:column;
+ background:radial-gradient(80% 50% at 90% 6%,#3A6CF0 0%,rgba(58,108,240,0) 60%),radial-gradient(70% 45% at 0% 100%,#0B2C8F 0%,rgba(11,44,143,0) 70%),linear-gradient(170deg,#0F3FA8 0%,#1C55E5 55%,#0F3FA8 100%);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.story .lg{font:800 13px var(--body);color:var(--cream);letter-spacing:-.01em}
+.story .lg span{font-weight:500}
+.story h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:21px;line-height:.95;margin:14px 0 2px}
+.story h4 span{color:var(--cream)}
+.story .who{font-size:10px;opacity:.8}
+.story .num{margin-top:14px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px}
+.story .num b{font-family:var(--display);font-weight:400;font-size:46px;line-height:.9;display:block}
+.story .num small{font-size:10.5px;font-weight:700}
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.story .grid div{background:rgba(255,255,255,.12);border-radius:14px;padding:8px 10px}
+.story .grid b{display:block;font-family:var(--display);font-weight:400;font-size:18px;line-height:1.05}
+.story .grid small{font-size:9.5px;font-weight:700;opacity:.9}
+.story .sbar{display:flex;height:26px;border-radius:10px;overflow:hidden;gap:2px;margin-top:8px}
+.story .sbar i{display:grid;place-items:center;font-style:normal;font-size:13px;min-width:0;overflow:hidden}
+.story .badge{position:absolute;right:12px;bottom:58px;width:64px;height:64px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;text-align:center;font:800 9px/1.1 var(--body);transform:rotate(10deg);box-shadow:0 5px 0 rgba(8,25,80,.35)}
+.story .badge b{display:block;font-size:20px;line-height:1}
+.story .phrase{margin-top:auto;font-size:11.5px;font-weight:700;line-height:1.35;padding-right:70px}
+.story .ft{margin-top:8px;font-size:10px;opacity:.85;font-weight:700}
+.shov .opts{display:flex;gap:6px}
+.shov .opts button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 12px;font:700 12px var(--body);cursor:pointer}
+.shov .opts button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.shov .acts{display:flex;gap:8px;width:250px}
+.shov .acts button{flex:1;border:0;border-radius:14px;padding:11px;font:800 13px var(--body);cursor:pointer}
+.shov .acts .dl{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-dk)}
+.shov .acts .x{background:var(--surface);color:var(--text)}
 
 .stack{display:flex;height:44px;border-radius:16px;overflow:hidden;gap:3px;margin:6px 0 12px}
 .stack i{display:grid;place-items:center;height:100%;transition:flex .6s;font-style:normal;font-size:22px;min-width:0;overflow:hidden}
@@ -118,6 +158,11 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
       <div class="title">Mi <span>resumen</span></div>
       <div class="month"><button type="button" id="prev" aria-label="Mes anterior">‹</button><b id="mname">Noviembre 2026</b><button type="button" id="next" aria-label="Mes siguiente">›</button></div>
       <div id="content" class="anim"></div>
+    </div>
+    <div class="shov" id="shov" hidden>
+      <div class="opts"><button type="button" class="on" data-st="blue">Azul</button><button type="button" data-st="cream">Crema</button></div>
+      <div class="story" id="story"></div>
+      <div class="acts"><button type="button" class="x" id="shx">Cerrar</button><button type="button" class="dl">⬇ Guardar imagen</button></div>
     </div></div>
 
     <aside class="notes">
@@ -132,9 +177,12 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
         </ul>
       </div>
       <div class="ncard">
-        <h3>Para saber cuánto dura el periodo</h3>
-        <p>En los días de periodo, el check-in agrega una pregunta más:</p>
-        <div class="demo"><span class="fa-tag">DÍA 4 DE TU PERIODO</span><div class="q">¿Sigues con tu periodo?</div><div class="opts"><span>🩸 Sí</span><span>✅ Ya terminó</span></div></div>
+        <h3>Marcar el periodo en el calendario</h3>
+        <p>Toca <b style="color:var(--text)">🩸 Marcar periodo</b> y luego los días en que lo tuviste. Se pintan de rosado con borde rojo. Si ese día también entrenó, queda azul con el borde rojo. Con eso calculamos cuánto le duró y cuándo le toca el próximo. También lo puede marcar día a día en el calendario de Inicio.</p>
+      </div>
+      <div class="ncard">
+        <h3>Compartir mi resumen</h3>
+        <p>Toca <b style="color:var(--text)">📸 Compartir mi resumen</b> abajo del todo. Sale una historia lista para Instagram, en azul o crema, con lo bonito del mes: sus entrenos, su sueño, su ánimo y su sello de meta cumplida. Nada del ciclo, que es privado. Al final dice <b style="color:var(--text)">"Entreno con @fridaactive"</b>, así cada clienta que la comparte te hace publicidad.</p>
       </div>
       <div class="ncard">
         <h3>En tu panel</h3>
@@ -154,7 +202,7 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
     {y:2026,m:9,days:[1,2,6,8,9,13,15,16,20,22,23,27,29],meta:12,feel:{bien:11,contodo:4,cansada:6,sueno:4,triste:1,mal:1},sleep:[6.6,6.1,7.0,6.8],low5:2,per:{d:17,len:5},ciclo:28},
     {y:2026,m:10,days:[2,3,5,6,9,10,12,13,16,17,19,20,23,24,26,27],meta:12,feel:{bien:13,contodo:6,cansada:4,sueno:3,triste:1,mal:0},sleep:[7.1,6.8,5.5,7.3],low5:1,per:{d:14,len:5},ciclo:28}
   ];
-  var idx=DATA.length-1;
+  var idx=DATA.length-1, marking=false, LAST=null, STYLE='blue';
   function fmtH(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);return hh+' h'+(mm?' '+mm:'');}
   function render(){
     var d=DATA[idx],prev=DATA[idx-1];
@@ -166,11 +214,13 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
     var first=new Date(d.y,d.m,1).getDay(),dim=new Date(d.y,d.m+1,0).getDate();
     var cal=['D','L','M','M','J','V','S'].map(function(x){return '<span class="h">'+x+'</span>'}).join('');
     for(var i=0;i<first;i++)cal+='<span class="e"></span>';
-    for(var day=1;day<=dim;day++){var per=day>=d.per.d&&day<d.per.d+d.per.len;cal+='<span class="'+(d.days.indexOf(day)>-1?'on':'')+(per?' per':'')+'">'+day+'</span>'}
+    if(!d.perDays){d.perDays=[];for(var q=0;q<d.per.len;q++)d.perDays.push(d.per.d+q);}
+    for(var day=1;day<=dim;day++){var per=d.perDays.indexOf(day)>-1;cal+='<span data-d="'+day+'" class="'+(d.days.indexOf(day)>-1?'on':'')+(per?' per':'')+'">'+day+'</span>'}
     h+='<div class="card"><div class="lbl">💪 Entrenos'+(diff!==null?'<span class="chip'+(diff<0?' down':'')+'">'+(diff>=0?'+':'')+diff+' vs '+M[prev.m].toLowerCase()+(diff>0?' 🔥':'')+'</span>':'')+'</div>'
       +'<div class="big"><b>'+n+'</b><small>entrenos este mes</small></div>'
       +'<div class="goal"><i style="width:'+Math.min(100,n/d.meta*100)+'%"></i></div><div class="goalt">'+(n>=d.meta?'✅ ¡Cumpliste tu meta de '+d.meta+'!':'Meta: '+d.meta+' · te faltaron '+(d.meta-n))+'</div>'
-      +'<div class="cal">'+cal+'</div></div>';
+      +'<div class="calbar"><div class="calleg"><span><i style="background:var(--blue)"></i>Entrené</span><span><i style="background:rgba(232,84,106,.3);box-shadow:inset 0 0 0 2px var(--c-mal)"></i>Periodo</span></div><button type="button" class="permark'+(marking?' on':'')+'" id="permark">'+(marking?'✓ Listo':'🩸 Marcar periodo')+'</button></div>'
+      +'<div class="cal'+(marking?' marking':'')+'" id="cal">'+cal+'</div><div class="markhint">Toca los días que tuviste tu periodo. Tócalos de nuevo para quitarlos.</div></div>';
     // Ánimo
     var tot=0,good=0,badN=0;FEEL.forEach(function(f){tot+=d.feel[f[0]]||0});good=(d.feel.bien||0)+(d.feel.contodo||0);badN=tot-good;
     var stack=FEEL.map(function(f){var v=d.feel[f[0]]||0;return v?'<i style="flex:'+v+';background:var('+f[3]+')" title="'+f[2]+'">'+(v/tot>=0.06?f[1]:'')+'</i>':''}).join('');
@@ -189,10 +239,11 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
       +'<div class="bars"><div class="ref" style="bottom:'+(7/max*100)+'%"><span>7 h</span></div>'+bars+'</div><div class="barx"><span>Sem 1</span><span>Sem 2</span><span>Sem 3</span><span>Sem 4</span></div>'
       +'<div class="row2"><div class="mini"><b>'+d.low5+'</b><small>noches de menos de 5 h</small></div><div class="mini"><b>'+(trend>=0?'↗ Mejoró':'↘ Bajó')+'</b><small>de la semana 1 a la 4</small></div></div></div>';
     // Ciclo
-    var start=new Date(d.y,d.m,d.per.d),nextD=new Date(start.getTime()+d.ciclo*86400000);
+    var pd=d.perDays.slice().sort(function(a,b){return a-b}),pStart=pd.length?pd[0]:d.per.d,pLen=pd.length||d.per.len;
+    var start=new Date(d.y,d.m,pStart),nextD=new Date(start.getTime()+d.ciclo*86400000);
     h+='<div class="card"><div class="lbl">🌸 Tu ciclo</div>'
-      +'<div class="cyrow"><em>🩸</em><div><b>'+d.per.d+' de '+M[d.m].toLowerCase()+'</b><small>Te vino el periodo</small></div></div>'
-      +'<div class="cyrow"><em>⏳</em><div><b>'+d.per.len+' días</b><small>Te duró</small></div></div>'
+      +'<div class="cyrow"><em>🩸</em><div><b>'+pStart+' de '+M[d.m].toLowerCase()+'</b><small>Te vino el periodo</small></div></div>'
+      +'<div class="cyrow"><em>⏳</em><div><b>'+pLen+' días</b><small>Te duró (según los días que marcaste)</small></div></div>'
       +'<div class="cyrow"><em>🔄</em><div><b>'+d.ciclo+' días</b><small>Largo de tu ciclo'+(prev?' (el anterior: '+prev.ciclo+')':'')+'</small></div></div>'
       +'<div class="next">Tu próximo periodo llega alrededor del <b>'+nextD.getDate()+' de '+M[nextD.getMonth()].toLowerCase()+'</b></div></div>';
     // Reflexión
@@ -204,10 +255,32 @@ h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size
     if((d.feel.cansada||0)+(d.feel.sueno||0)>=8)r.push('Tus días más cansados coincidieron con tu fase lútea y tu periodo. Es normal, no es falta de ganas.');
     r.push(n>=d.meta?'Cumpliste tu meta: ¡'+n+' entrenos! El próximo mes, a mantener ese ritmo 💪':'Te faltaron '+(d.meta-n)+' entrenos para tu meta. El próximo mes, intenta agendarlos desde el lunes.');
     h+='<div class="card refl"><div class="lbl">💭 Tu reflexión del mes</div>'+r.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>';
-    h+='<button type="button" class="share">📸 Compartir mi resumen</button>';
+    h+='<button type="button" class="share" id="sharebtn">📸 Compartir mi resumen</button>';
+    LAST={d:d,n:n,diff:diff,prev:prev,avg:avg,good:good,tot:tot,frase:frase,stack:stack};
     var c=document.getElementById('content');c.innerHTML=h;c.classList.remove('anim');void c.offsetWidth;c.classList.add('anim');
-    document.getElementById('scr').scrollTop=0;
+    if(!keepScroll)document.getElementById('scr').scrollTop=0;
+    keepScroll=false;
+    document.getElementById('permark').onclick=function(){marking=!marking;keepScroll=true;render()};
+    document.getElementById('cal').onclick=function(ev){if(!marking)return;var t=ev.target.closest('[data-d]');if(!t)return;var day=+t.dataset.d,a=DATA[idx].perDays,k=a.indexOf(day);if(k>-1)a.splice(k,1);else a.push(day);keepScroll=true;render()};
+    document.getElementById('sharebtn').onclick=openShare;
   }
+  var keepScroll=false;
+  function openShare(){
+    var L=LAST,d=L.d,cream=STYLE==='cream';
+    var st=document.getElementById('story');
+    st.style.background=cream?'#F5ECCB':'';st.style.color=cream?'#0D1B3E':'#fff';
+    var box=cream?'background:rgba(13,27,62,.07)':'';
+    st.innerHTML='<div class="lg" style="'+(cream?'color:#0D1B3E':'')+'">frida<span>active</span></div>'
+      +'<h4>Mi <span style="'+(cream?'color:#1C55E5':'')+'">'+M[d.m].toLowerCase()+'</span><br>entrenando</h4><div class="who">Andrea · mi plan a mi medida</div>'
+      +(L.n>=d.meta?'<div class="badge"><div><b>✓</b>META<br>CUMPLIDA</div></div>':'')
+      +'<div class="num" style="'+box+'"><b>'+L.n+'</b><small>entrenos este mes'+(L.diff>0?' · +'+L.diff+' que el anterior 🔥':'')+'</small></div>'
+      +'<div class="grid"><div style="'+box+'"><b>'+fmtH(L.avg)+'</b><small>de sueño promedio</small></div><div style="'+box+'"><b>'+Math.round(L.good/L.tot*100)+'%</b><small>días con buen ánimo</small></div></div>'
+      +'<div class="sbar">'+L.stack+'</div>'
+      +'<div class="phrase">'+L.frase.replace(/<\/?b>/g,'')+'</div><div class="ft">Entreno con @fridaactive · fridaactive.com</div>';
+    document.getElementById('shov').hidden=false;
+  }
+  document.getElementById('shx').onclick=function(){document.getElementById('shov').hidden=true};
+  document.querySelectorAll('.shov .opts button').forEach(function(b){b.onclick=function(){STYLE=b.dataset.st;document.querySelectorAll('.shov .opts button').forEach(function(x){x.classList.toggle('on',x===b)});openShare()}});
   document.getElementById('prev').addEventListener('click',function(){if(idx>0){idx--;render()}});
   document.getElementById('next').addEventListener('click',function(){if(idx<DATA.length-1){idx++;render()}});
   render();
