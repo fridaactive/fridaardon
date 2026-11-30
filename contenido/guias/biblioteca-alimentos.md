@@ -90,7 +90,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | Papaya | 1 taza | 60 | 1 | 15 | 0 |
 | Mandarina | 1 unidad | 45 | 1 | 11 | 0 |
 | Arándanos | ½ taza | 40 | 0.5 | 11 | 0 |
-| Dátiles medjool (grandes) | 2 dátiles (48 g) | 133 | 1 | 36 | 0 | 🔎 · dulces y naturales; con proteína y grasa (yogurt, maní) para no subir el azúcar de golpe |
+| Dátiles medjool (grandes) | 2 dátiles (48 g) | 133 | 1 | 36 | 0 | 🔎 · dulces y naturales; con proteína y grasa (yogurt, maní) para no subir el azúcar de golpe · solo bolsa grande: Super Selectos ≈ $17 (dato de Frida) o *Natural Delights* 2 lb (908 g, ≈ 37 dátiles) en PriceSmart, precio por confirmar · una bolsa dura ≈ 1 mes |
 | Dátiles pequeños (deglet noor) | 4 dátiles (28 g) | 80 | 0.7 | 21 | 0 | 🔎 |
 | Kiwi | 1 unidad | 45 | 1 | 11 | 0 |
 | Banano | ½ mediano | 55 | 0.5 | 14 | 0 |
