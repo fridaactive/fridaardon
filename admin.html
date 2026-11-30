@@ -473,7 +473,20 @@
   .grab-name { flex:1; font-size:0.86rem; font-weight:700; color:var(--text); cursor:pointer; line-height:1.3; }
   .grab-row.ok .grab-name { color:var(--muted); text-decoration:line-through; }
   .grab-ref { flex-shrink:0; font-size:0.72rem; font-weight:800; color:#fff; background:#E5383B; border-radius:999px; padding:0.32rem 0.7rem; text-decoration:none; box-shadow:0 2px 0 #9E1F22; }
-  .grab-tip { font-size:0.7rem; color:var(--muted); margin-top:0.8rem; line-height:1.4; }
+  .grab-sub { font-size:0.7rem; color:var(--muted); margin-bottom:0.4rem; }
+  .grab-grupo span { font-family:'DM Sans',sans-serif; color:var(--muted); font-size:0.7rem; }
+  .grab-edit { flex-shrink:0; background:none; border:none; font-size:0.95rem; cursor:pointer; padding:0.2rem; opacity:0.75; }
+  .grab-add { width:100%; margin:0.6rem 0 0.2rem; background:#fff; border:1.5px dashed var(--blue); color:var(--blue); border-radius:12px; padding:0.6rem; font:800 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
+  .grab-form { display:flex; flex-direction:column; gap:0.45rem; width:100%; background:#F4F7FF; border-radius:14px; padding:0.7rem; margin:0.5rem 0; box-sizing:border-box; }
+  .grab-form input, .grab-form select { width:100%; box-sizing:border-box; border:1.5px solid var(--border); border-radius:10px; padding:0.55rem 0.65rem; font:0.82rem 'DM Sans',sans-serif; background:#fff; }
+  .grab-form-row { display:flex; gap:0.4rem; justify-content:flex-end; }
+  .grab-form-row button { border:none; border-radius:10px; padding:0.5rem 0.8rem; font:800 0.76rem 'DM Sans',sans-serif; cursor:pointer; }
+  .grab-save { background:var(--blue); color:#fff; box-shadow:0 3px 0 #0F3FA8; } .grab-cancel { background:#fff; color:var(--muted); } .grab-del { background:#FDECEC; color:#C62828; margin-right:auto; }
+  .grab-orig { font-size:0.7rem; color:var(--muted); line-height:1.4; }
+  .grab-row.editing { display:block; border-top:none; padding:0; }
+  .grab-hechos-hdr { display:flex; justify-content:space-between; width:100%; margin-top:1rem; background:#F4F7FF; border:none; border-radius:12px; padding:0.6rem 0.8rem; font:800 0.78rem 'DM Sans',sans-serif; color:var(--text); cursor:pointer; }
+  .grab-vacio { text-align:center; padding:1rem; font-weight:700; color:var(--blue); }
+    .grab-tip { font-size:0.7rem; color:var(--muted); margin-top:0.8rem; line-height:1.4; }
   .content-intro { font-size:0.75rem; color:var(--muted); margin-bottom:0.9rem; line-height:1.5; }
   .content-week-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:1.1rem 0 0.5rem; }
   .content-card { display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--border-b,#ccdaf5); border-radius:14px; padding:0.9rem 1rem; margin-bottom:0.6rem; cursor:pointer; font-family:'DM Sans',sans-serif; }
@@ -6584,39 +6597,108 @@ function switchPlanTab(tab) {
 }
 
 // ── EJERCICIOS POR GRABAR (videos de técnica para las rutinas) ──
-// La lista vive en contenido/rutinas/grabar.json (la arma Claude). Frida
-// marca cada uno al grabarlo; el check se guarda en Firebase en
-// contentStatus/ej-<id> (mismo lugar que el estado de los videos).
-var GRAB_LIST = [], GRAB_OPEN = true;
+// La lista base vive en contenido/rutinas/grabar.json (la arma Claude).
+// Frida puede marcar (contentStatus/ej-<id> = true), agregar, renombrar y
+// eliminar. Sus cambios se guardan en contentEdits/_ejercicios/<id>
+// = { nombre, ref, grupo, nuevo, borrado } y se aplican encima de la lista.
+var GRAB_LIST = [], GRAB_OPEN = true, GRAB_HECHOS_OPEN = false, GRAB_EDIT = null, GRAB_ADD = false;
+var GRAB_GRUPOS = ['Movilidad', 'Fuerza y peso corporal', 'Banco', 'Estiramientos'];
 function grabCargar() {
   fetch('contenido/rutinas/grabar.json?v=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; })
-    .then(function(d) { GRAB_LIST = (d && d.items) || []; grabRender(); }).catch(function() {});
+    .then(function(d) { GRAB_LIST = (d && d.items) || []; grabRender(); }).catch(function() { grabRender(); });
+}
+function grabCambios() { return (CONTENT_EDITS && CONTENT_EDITS._ejercicios) || {}; }
+function grabItems() {
+  var cam = grabCambios(), out = [];
+  GRAB_LIST.forEach(function(it) {
+    var c = cam[it.id] || {};
+    if (c.borrado) return;
+    out.push({ id: it.id, nombre: c.nombre || it.nombre, original: c.nombre && c.nombre !== it.nombre ? it.nombre : '', ref: c.ref || it.ref, grupo: c.grupo || it.grupo });
+  });
+  Object.keys(cam).forEach(function(id) { var c = cam[id]; if (c && c.nuevo && !c.borrado) out.push({ id: id, nombre: c.nombre, original: '', ref: c.ref || ('https://www.youtube.com/results?search_query=' + encodeURIComponent(c.nombre + ' técnica')), grupo: c.grupo || 'Fuerza y peso corporal' }); });
+  return out;
+}
+function grabGuardarCambio(id, datos) {
+  CONTENT_EDITS._ejercicios = CONTENT_EDITS._ejercicios || {};
+  if (datos === null) delete CONTENT_EDITS._ejercicios[id]; else CONTENT_EDITS._ejercicios[id] = datos;
+  localStorage.setItem('fa_content_edits', JSON.stringify(CONTENT_EDITS));
+  withAdminAuth(function() { fbSet('contentEdits/_ejercicios/' + id, datos); });
 }
 function grabHecho(id) { return !!(CONTENT_STATUS && CONTENT_STATUS['ej-' + id]); }
 function grabToggle(id) {
   var v = !grabHecho(id);
-  CONTENT_STATUS['ej-' + id] = v || null;
-  if (!v) delete CONTENT_STATUS['ej-' + id];
+  if (v) CONTENT_STATUS['ej-' + id] = true; else delete CONTENT_STATUS['ej-' + id];
   localStorage.setItem('fa_content_status', JSON.stringify(CONTENT_STATUS));
   withAdminAuth(function() { fbSet('contentStatus/ej-' + id, v ? true : null); });
   grabRender();
 }
+function grabEditar(id) { GRAB_EDIT = id; GRAB_ADD = false; grabRender(); var i = document.getElementById('grab-in-nombre'); if (i) i.focus(); }
+function grabGuardarEdicion(id) {
+  var nombre = (document.getElementById('grab-in-nombre').value || '').trim(); if (!nombre) return;
+  var ref = (document.getElementById('grab-in-ref').value || '').trim(), grupo = document.getElementById('grab-in-grupo').value;
+  var cam = grabCambios()[id] || {}, base = GRAB_LIST.find(function(x) { return x.id === id; });
+  var datos = Object.assign({}, cam, { nombre: nombre, grupo: grupo });
+  if (ref) datos.ref = ref; else delete datos.ref;
+  if (base && nombre === base.nombre && grupo === base.grupo && !ref && !cam.nuevo) datos = null;
+  grabGuardarCambio(id, datos); GRAB_EDIT = null; grabRender();
+}
+function grabEliminar(id) {
+  var it = grabItems().find(function(x) { return x.id === id; }); if (!it) return;
+  if (!confirm('¿Eliminar "' + it.nombre + '" de tu lista?')) return;
+  var cam = grabCambios()[id] || {};
+  grabGuardarCambio(id, cam.nuevo ? null : Object.assign({}, cam, { borrado: true }));
+  GRAB_EDIT = null; grabRender();
+}
+function grabAgregar() {
+  var nombre = (document.getElementById('grab-in-nombre').value || '').trim(); if (!nombre) return;
+  var ref = (document.getElementById('grab-in-ref').value || '').trim(), grupo = document.getElementById('grab-in-grupo').value;
+  var id = 'f' + Date.now().toString(36);
+  var datos = { nombre: nombre, grupo: grupo, nuevo: true }; if (ref) datos.ref = ref;
+  grabGuardarCambio(id, datos); GRAB_ADD = false; grabRender();
+}
+function grabFormHtml(it) {
+  var g = (it && it.grupo) || 'Fuerza y peso corporal';
+  return '<div class="grab-form"><input id="grab-in-nombre" type="text" placeholder="Nombre del ejercicio" value="' + escHtml(it ? it.nombre : '') + '">'
+    + '<select id="grab-in-grupo">' + GRAB_GRUPOS.map(function(x) { return '<option' + (x === g ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>'
+    + '<input id="grab-in-ref" type="text" placeholder="Link de referencia (opcional)" value="' + escHtml(it && it.ref && it.ref.indexOf('results?search_query') === -1 ? it.ref : '') + '">'
+    + '<div class="grab-form-row">' + (it ? '<button type="button" class="grab-del" onclick="grabEliminar(\'' + it.id + '\')">🗑 Eliminar</button>' : '')
+    + '<button type="button" class="grab-cancel" onclick="GRAB_EDIT=null;GRAB_ADD=false;grabRender()">Cancelar</button>'
+    + '<button type="button" class="grab-save" onclick="' + (it ? 'grabGuardarEdicion(\'' + it.id + '\')' : 'grabAgregar()') + '">Guardar</button></div>'
+    + (it && it.original ? '<div class="grab-orig">En la rutina se llama: <b>' + escHtml(it.original) + '</b>. Si quieres que también cambie ahí, pídeselo a Claude.</div>' : '') + '</div>';
+}
+function grabFilaHtml(it, n) {
+  if (GRAB_EDIT === it.id) return '<div class="grab-row editing">' + grabFormHtml(it) + '</div>';
+  var ok = grabHecho(it.id);
+  return '<div class="grab-row' + (ok ? ' ok' : '') + '"><button type="button" class="grab-check" onclick="grabToggle(\'' + it.id + '\')" aria-label="Marcar ' + escHtml(it.nombre) + '">' + (ok ? '✓' : '') + '</button>'
+    + (n ? '<span class="grab-n">' + n + '</span>' : '') + '<span class="grab-name" onclick="grabToggle(\'' + it.id + '\')">' + escHtml(it.nombre) + '</span>'
+    + '<a class="grab-ref" href="' + escHtml(it.ref) + '" target="_blank" rel="noopener">▶ Ver</a>'
+    + '<button type="button" class="grab-edit" onclick="grabEditar(\'' + it.id + '\')" aria-label="Editar">✏️</button></div>';
+}
 function grabRender() {
-  var el = document.getElementById('grab-card'); if (!el || !GRAB_LIST.length) return;
-  var hechos = GRAB_LIST.filter(function(it) { return grabHecho(it.id); }).length, total = GRAB_LIST.length;
+  var el = document.getElementById('grab-card'); if (!el) return;
+  var items = grabItems(), pend = items.filter(function(it) { return !grabHecho(it.id); }), hechos = items.filter(function(it) { return grabHecho(it.id); });
+  var total = items.length || 1;
   var h = '<div class="grab-card"><button type="button" class="grab-hdr" onclick="GRAB_OPEN=!GRAB_OPEN;grabRender()">'
-    + '<span class="grab-tag">🎥 Ejercicios por grabar</span><span class="grab-count"><b>' + hechos + '</b>/' + total + '</span><span class="grab-chev">' + (GRAB_OPEN ? '▴' : '▾') + '</span></button>'
-    + '<div class="grab-bar"><i style="width:' + Math.round(hechos / total * 100) + '%"></i></div>';
+    + '<span class="grab-tag">🎥 Ejercicios por grabar</span><span class="grab-count"><b>' + pend.length + '</b> pendientes</span><span class="grab-chev">' + (GRAB_OPEN ? '▴' : '▾') + '</span></button>'
+    + '<div class="grab-bar"><i style="width:' + Math.round(hechos.length / total * 100) + '%"></i></div>'
+    + '<div class="grab-sub">' + hechos.length + ' de ' + items.length + ' grabados</div>';
   if (GRAB_OPEN) {
-    var grupo = '';
-    GRAB_LIST.forEach(function(it, i) {
-      if (it.grupo !== grupo) { grupo = it.grupo; h += '<div class="grab-grupo">' + escHtml(grupo) + '</div>'; }
-      var ok = grabHecho(it.id);
-      h += '<div class="grab-row' + (ok ? ' ok' : '') + '"><button type="button" class="grab-check" onclick="grabToggle(\'' + it.id + '\')" aria-label="Marcar ' + escHtml(it.nombre) + '">' + (ok ? '✓' : '') + '</button>'
-        + '<span class="grab-n">' + (i + 1) + '</span><span class="grab-name" onclick="grabToggle(\'' + it.id + '\')">' + escHtml(it.nombre) + '</span>'
-        + '<a class="grab-ref" href="' + escHtml(it.ref) + '" target="_blank" rel="noopener">▶ Ver</a></div>';
+    h += GRAB_ADD ? grabFormHtml(null) : '<button type="button" class="grab-add" onclick="GRAB_ADD=true;GRAB_EDIT=null;grabRender()">+ Agregar ejercicio</button>';
+    var n = 0;
+    GRAB_GRUPOS.forEach(function(g) {
+      var del = pend.filter(function(it) { return it.grupo === g; });
+      if (!del.length) return;
+      h += '<div class="grab-grupo">' + escHtml(g) + ' <span>' + del.length + '</span></div>';
+      del.forEach(function(it) { n++; h += grabFilaHtml(it, n); });
     });
-    h += '<div class="grab-tip">Toca ▶ Ver para ver una referencia en YouTube. Al subir tu video, ponle en el banco el mismo nombre exacto.</div>';
+    var otros = pend.filter(function(it) { return GRAB_GRUPOS.indexOf(it.grupo) === -1; });
+    if (otros.length) { h += '<div class="grab-grupo">Otros</div>'; otros.forEach(function(it) { n++; h += grabFilaHtml(it, n); }); }
+    if (!pend.length) h += '<div class="grab-vacio">🎉 ¡No te falta ninguno!</div>';
+    if (hechos.length) {
+      h += '<button type="button" class="grab-hechos-hdr" onclick="GRAB_HECHOS_OPEN=!GRAB_HECHOS_OPEN;grabRender()">✓ Ya grabados (' + hechos.length + ') <span>' + (GRAB_HECHOS_OPEN ? '▴' : '▾') + '</span></button>';
+      if (GRAB_HECHOS_OPEN) hechos.forEach(function(it) { h += grabFilaHtml(it, 0); });
+    }
+    h += '<div class="grab-tip">Toca el cuadrito cuando lo grabes y se pasa a "Ya grabados". ✏️ para cambiar el nombre o eliminarlo. Al subir tu video al banco, usa el mismo nombre que tiene en la rutina.</div>';
   }
   el.innerHTML = h + '</div>';
 }
