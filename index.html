@@ -1245,6 +1245,20 @@
 .in-feel-tip{margin-top:.6rem;font-size:.75rem;line-height:1.45;background:rgba(255,255,255,.06);border-radius:12px;padding:.55rem .7rem}
 .in-feel-note{margin-top:.5rem;font-size:.66rem;opacity:.65}
 
+/* ══ Mi progreso mensual (Perfil) ══ */
+.pf-rings{gap:.55rem!important}
+.pf-ring-progress,.pf-ring-liquid{width:4.1rem!important;height:4.1rem!important}
+.pf-ring-go{border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.pf-ring-prog{position:relative;width:4.1rem;height:4.1rem;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;
+ background:radial-gradient(circle at 30% 25%,#4C7DFF,#1C55E5 55%,#0F3FA8);box-shadow:0 4px 0 #0A2C78}
+.pf-ring-prog::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #F5ECCB;opacity:.9;animation:pfPulse 2.2s ease-out infinite}
+@keyframes pfPulse{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.15);opacity:0}100%{opacity:0}}
+.pf-ring-go:active .pf-ring-prog{transform:translateY(3px);box-shadow:0 1px 0 #0A2C78}
+.pf-ring-go .pf-ring-label{color:#F5ECCB!important}
+@media (prefers-reduced-motion:reduce){.pf-ring-prog::after{animation:none}}
+.rs-hist-btn{display:flex;align-items:center;gap:.5rem;width:calc(100% - 2.5rem);margin:.1rem 1.25rem .8rem;border:1px solid rgba(245,236,203,.35);background:rgba(245,236,203,.08);color:#F5ECCB;border-radius:14px;padding:.6rem .8rem;font:800 .8rem 'DM Sans',sans-serif;cursor:pointer;text-align:left}
+.rs-hist-btn b{margin-left:auto;font-size:1rem}
+.rs-hist-btn:active{transform:scale(.98)}
 /* ══ Mi resumen del mes (Perfil) ══ */
 .rs-cta{position:relative;display:block;width:100%;border:0;text-align:left;cursor:pointer;border-radius:24px;padding:16px;color:#fff;overflow:hidden;margin:0 0 1rem;font-family:'DM Sans',sans-serif;
  background:radial-gradient(90% 120% at 100% 0%,#4C7DFF 0%,rgba(76,125,255,0) 55%),linear-gradient(135deg,#1C55E5 0%,#0F3FA8 100%);box-shadow:0 6px 0 #0A2C78;transition:transform .15s}
@@ -2006,6 +2020,10 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             </div>
             <div class="pf-ring-label">Programa</div>
           </div>
+          <button type="button" class="pf-ring-wrap pf-ring-go" onclick="rsAbrir()" aria-label="Ver mi progreso mensual">
+            <div class="pf-ring-prog"><span>📊</span></div>
+            <div class="pf-ring-label">Mi progreso ›</div>
+          </button>
         </div>
 
         <div class="pf-complete-wrap" id="pf-complete-wrap" style="display:none;">
@@ -2059,6 +2077,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
               <span class="track-summary-chevron">▾</span>
             </span>
           </summary>
+          <button type="button" class="rs-hist-btn" onclick="rsAbrir()"><span>📊</span>Ver mi progreso mensual<b>›</b></button>
           <div class="track-body">
             <div class="track-stat" style="display:none;">
               <div class="track-stat-box"><div class="track-stat-num" id="track-mes">0</div><div class="track-stat-label">Este mes</div></div>
@@ -2505,7 +2524,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 <div id="rs-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
   <div class="exs-body" style="padding-top:0.8rem;">
     <div class="rtt-bar-top"><button class="exs-close" onclick="rsCerrar()">‹ Perfil</button></div>
-    <div class="rs-title">Mi <span>resumen</span></div>
+    <div class="rs-title">Mi progreso <span>mensual</span></div>
     <div class="rs-month"><button type="button" id="rs-prev" onclick="rsMover(-1)" aria-label="Mes anterior">‹</button><b id="rs-mname"></b><button type="button" id="rs-next" onclick="rsMover(1)" aria-label="Mes siguiente">›</button></div>
     <div id="rs-content"></div>
   </div>
@@ -2798,7 +2817,7 @@ function medallasEstado() {
 
 // Perfil: medallas y avisos (foto del mes, perfil incompleto), antes estaban en Inicio.
 function perfilExtrasHtml() {
-  var h = rsCtaHtml();
+  var h = '';
   // 3. Medallas
   var meds = medallasEstado(), nOk = meds.filter(function(m) { return m.ok; }).length;
   h += '<div class="in-section"><span class="fa-marker">TUS</span> MEDALLAS <span class="in-med-count">' + nOk + '/' + meds.length + '</span></div>';
