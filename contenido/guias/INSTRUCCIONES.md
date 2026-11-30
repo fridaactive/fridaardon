@@ -89,6 +89,7 @@ Este archivo es para el chat "Guía de alimentación", que arma las guías y tam
 - Huevos: escribir en claras y yemas cuando se mezclan ("3 claras + 2 yemas"), no "2 huevos + 1 clara".
 - Yogurt: "1 tarro de yogurt griego natural sin azúcar (*Yes Griego* u *Oikos Griego Selecto*)", no una sola marca.
 - Fotos de productos del súper: `fotos/productos/` (tomadas por Frida) y la lista `AL_FOTO_PRODUCTO` en index.html. No copiar fotos de páginas de tiendas.
+- Porciones de fruta: la guía muestra una tira "1 porción de fruta =" (manzana, 2 kiwis, ½ taza de arándanos…). Se puede mandar `frutas: [{icono, nombre, porcion}]` para cambiarla; en los menús basta con escribir "1 fruta".
 - `foto`: ruta de una imagen guardada en la página (Frida manda la foto en el chat y se guarda en `fotos/comidas/`). Si no hay, sale el dibujito.
 - `calorias`, `macros`, `icono` y `cal`/`prot`/`carb`/`grasa` son opcionales. Sin `calorias`, el anillo de arriba cuenta comidas. Si no hay `icono`, la página pone uno según el momento (🍳 desayuno, 🍎 merienda, 🍗 almuerzo, 🍌 antes de entrenar, 🥗 cena) o el producto del súper.
 - Lo que ve el cliente: anillo "Hoy llevas X de [meta] cal" que se llena al marcar ✓ cada comida, barras de proteína/carbohidratos/grasas, su mantenimiento, la semana L-D con su menú, las comidas con dibujito y calorías, la lista de súper con ✓, postres y tips. Las ✓ se guardan solo en su celular.

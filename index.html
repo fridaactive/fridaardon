@@ -1553,6 +1553,12 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-marca{font-weight:800;color:#6E9BFF}
 .al-li-n b.al-marca,.al-li-n small b.al-marca{display:inline}
 .al-li-foto{width:2.6rem;height:2.6rem;border-radius:10px;object-fit:cover;flex-shrink:0;background:#fff}
+.al-frutas{display:flex;gap:.5rem;overflow-x:auto;margin:0 -1.1rem;padding:0 1.1rem .4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.al-frutas::-webkit-scrollbar{display:none}
+.al-fruta{flex-shrink:0;width:5.6rem;background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:.6rem .4rem .55rem;text-align:center}
+.al-fruta span{display:block;font-size:1.6rem;line-height:1.1}
+.al-fruta b{display:block;font-size:.74rem;margin-top:.3rem;line-height:1.2}
+.al-fruta small{display:block;font-size:.62rem;opacity:.6;margin-top:.1rem}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -4345,7 +4351,7 @@ function openGuiaAlimentacion() {
   h += '<div class="guia-hero"><span class="fa-tag">TU GUÍA</span><h2>La comida es <span>tu aliada</span></h2>' + (g.objetivo ? '<p>' + escapeHtml(g.objetivo) + '</p>' : '') + (g.actualizada ? '<small>Actualizada: ' + escapeHtml(g.actualizada) + '</small>' : '') + '</div>';
   if (g.alerta) h += '<div class="guia-alerta">💙 ' + escapeHtml(g.alerta) + '</div>';
   if (g.menus && g.menus.length) {
-    h += alResumenHtml(g) + alAtajosHtml(g);
+    h += alResumenHtml(g) + alAtajosHtml(g) + alFrutasHtml(g);
     var hoyIdx = (new Date().getDay() + 6) % 7;
     var sel = (typeof AL_DIA_SEL === 'number') ? AL_DIA_SEL : hoyIdx;
     var dias = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'], nombres = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -4423,6 +4429,13 @@ function alSuperCuenta(g) {
   try { checks = JSON.parse(localStorage.getItem('fa_super_' + currentUid) || '{}'); } catch (e) {}
   ((g.super || {}).secciones || []).forEach(function(sec, si) { (sec.items || []).forEach(function(it, ii) { total++; if (checks[si + '-' + ii]) listos++; }); });
   return { checks: checks, total: total, listos: listos };
+}
+// 🍎 Porciones de fruta (≈ 60 cal cada una). La guía puede traer `frutas`; si no, salen estas.
+var AL_FRUTAS = [{ icono: '🍎', nombre: 'Manzana', porcion: '1 mediana' }, { icono: '🥝', nombre: 'Kiwi', porcion: '2 unidades' }, { icono: '🫐', nombre: 'Arándanos', porcion: '½ taza' }, { icono: '🍓', nombre: 'Fresas', porcion: '1 taza' }, { icono: '🍌', nombre: 'Banano', porcion: '1 pequeño' }, { icono: '🍊', nombre: 'Mandarina', porcion: '2 unidades' }, { icono: '🍍', nombre: 'Piña', porcion: '1 taza' }, { icono: '🥭', nombre: 'Mango', porcion: '½ mediano' }, { icono: '🍉', nombre: 'Sandía o melón', porcion: '1½ taza' }, { icono: '🍐', nombre: 'Pera', porcion: '1 pequeña' }, { icono: '🍇', nombre: 'Uvas', porcion: '15 uvas' }, { icono: '🥭', nombre: 'Papaya', porcion: '1 taza' }];
+function alFrutasHtml(g) {
+  var fr = (g.frutas && g.frutas.length) ? g.frutas : AL_FRUTAS;
+  return '<div class="guia-sec">1 porción de fruta =</div><div class="al-hint">Cuando tu guía dice "1 fruta", escoge la que más te guste (≈ 60 cal).</div><div class="al-frutas">'
+    + fr.map(function(f) { return '<div class="al-fruta"><span>' + (f.icono || '🍎') + '</span><b>' + escapeHtml(f.porcion || '') + '</b><small>' + escapeHtml(f.nombre || '') + '</small></div>'; }).join('') + '</div>';
 }
 function alAtajosHtml(g) {
   var h = '<div class="al-atajos">';
