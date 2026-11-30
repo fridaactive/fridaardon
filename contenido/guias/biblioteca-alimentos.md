@@ -22,6 +22,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | Carne molida de res 90/10 (cocida) | 100 g | 210 | 26 | 0 | 11 | 🔎 |
 | Bistec de res magro (cocido) | 100 g | 185 | 28 | 0 | 8 | 🔎 |
 | **Posta de res** (bistec de posta, a la plancha) | 120 g cocido (≈ 150 g crudo) | 200 | 34 | 0 | 6 | 🔎 · corte magro y económico; también: lomo de aguja o solomo (más grasa) · lomito es el más magro pero caro |
+| **Posta negra** o **lomito de aguja** (para bistec) | 120 g cocido | ≈ 200 | ≈ 33 | 0 | ≈ 7 | 🔎 · en la lista del súper: "Carne: posta negra o lomito de aguja" (que escoja una) |
 | Jamón de pavo | 2 lonjas (40 g) | 45 | 7 | 1 | 1 | 🔎 |
 | Yogurt griego natural genérico | ½ taza (120 g) | 70 | 11 | 4 | 0.5 | 🔎 · mejor usar una marca de abajo |
 | Proteína en polvo (whey) | 1 scoop (30 g) | 120 | 24 | 3 | 1.5 | 🔎 promedio |
