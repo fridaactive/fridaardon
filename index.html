@@ -1213,6 +1213,81 @@
 .in-feel-row button.sel .fa-cara{transform:scale(1.15) rotate(-6deg)}
 .in-feel-tip{margin-top:.6rem;font-size:.75rem;line-height:1.45;background:rgba(255,255,255,.06);border-radius:12px;padding:.55rem .7rem}
 .in-feel-note{margin-top:.5rem;font-size:.66rem;opacity:.65}
+
+/* ══ Mi resumen del mes (Perfil) ══ */
+.rs-cta{position:relative;display:block;width:100%;border:0;text-align:left;cursor:pointer;border-radius:24px;padding:16px;color:#fff;overflow:hidden;margin:0 0 1rem;font-family:'DM Sans',sans-serif;
+ background:radial-gradient(90% 120% at 100% 0%,#4C7DFF 0%,rgba(76,125,255,0) 55%),linear-gradient(135deg,#1C55E5 0%,#0F3FA8 100%);box-shadow:0 6px 0 #0A2C78;transition:transform .15s}
+.rs-cta:active{transform:translateY(4px);box-shadow:0 2px 0 #0A2C78}
+.rs-cta .tg{display:inline-block;background:#F5ECCB;color:#0D1B3E;font-weight:800;font-size:.62rem;letter-spacing:.06em;padding:.2rem .6rem;border-radius:999px}
+.rs-cta .nw{position:absolute;right:14px;top:14px;background:#E8546A;color:#fff;font-weight:800;font-size:.6rem;padding:.2rem .5rem;border-radius:999px}
+.rs-cta h3{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.3rem;line-height:1;margin:.6rem 0 .25rem}
+.rs-cta h3 span{color:#F5ECCB}
+.rs-cta p{margin:0;font-size:.76rem;opacity:.9}
+.rs-cta .rw{display:flex;gap:.45rem;margin-top:.75rem;padding-right:2.6rem}
+.rs-cta .rw div{flex:1;min-width:0;background:rgba(255,255,255,.14);border-radius:12px;padding:.4rem .5rem;font-size:.62rem;font-weight:700}
+.rs-cta .rw b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1.05rem}
+.rs-cta .go{position:absolute;right:16px;bottom:16px;width:32px;height:32px;border-radius:50%;background:#F5ECCB;color:#0D1B3E;display:grid;place-items:center;font-weight:800;font-size:1.1rem}
+#rs-modal .rs-title{font-family:'Archivo Black','DM Sans',sans-serif;text-transform:uppercase;font-size:1.4rem;line-height:1;margin:.3rem 0 .9rem;color:#fff}
+#rs-modal .rs-title span{color:#F5ECCB}
+.rs-month{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:6px;margin-bottom:.9rem}
+.rs-month button{width:40px;height:40px;border-radius:12px;border:0;background:var(--surface-2);color:#fff;font-weight:800;font-size:1.1rem;cursor:pointer}
+.rs-month button:disabled{opacity:.3;cursor:default}
+.rs-month b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1rem;color:#fff}
+.rs-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:14px;margin-bottom:.75rem;color:#fff;animation:faUp .4s ease both}
+.rs-lbl{font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8FB0FF;margin-bottom:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.rs-chip{letter-spacing:0;text-transform:none;font-size:.68rem;padding:.15rem .55rem;border-radius:999px;background:rgba(52,199,123,.15);color:#8EF0BF}
+.rs-chip.down{background:rgba(232,84,106,.15);color:#FF9AA5}
+.rs-big{display:flex;align-items:baseline;gap:.5rem}
+.rs-big b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:2.6rem;line-height:1}
+.rs-big small{color:var(--muted);font-size:.8rem}
+.rs-goal{height:8px;border-radius:8px;background:var(--surface-2);overflow:hidden;margin:.6rem 0 .3rem}
+.rs-goal i{display:block;height:100%;background:linear-gradient(90deg,#1C55E5,#F5ECCB);border-radius:8px}
+.rs-goalt{font-size:.74rem;color:var(--muted)}
+.rs-calbar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.75rem}
+.rs-leg{display:flex;gap:.7rem;font-size:.66rem;color:var(--muted)}
+.rs-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.rs-pm{border:1px solid rgba(232,84,106,.5);background:rgba(232,84,106,.12);color:#FFC2CA;border-radius:999px;padding:.35rem .7rem;font:800 .7rem 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.rs-pm.on{background:#E8546A;color:#fff;border-color:#E8546A}
+.rs-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:.6rem}
+.rs-cal span{aspect-ratio:1;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;font-size:.68rem;color:var(--muted)}
+.rs-cal span.h{background:none;font-size:.6rem;font-weight:700;aspect-ratio:auto;padding-bottom:2px}
+.rs-cal span.e{background:transparent}
+.rs-cal span.on{background:#1C55E5;color:#fff;font-weight:800}
+.rs-cal span.per{box-shadow:inset 0 0 0 2px #E8546A;background:rgba(232,84,106,.18);color:#FFC2CA}
+.rs-cal span.on.per{background:#1C55E5;color:#fff}
+.rs-cal.marking span[data-d]{cursor:pointer}
+.rs-hint{font-size:.7rem;color:#FFC2CA;margin-top:.5rem}
+.rs-stack{display:flex;height:44px;border-radius:16px;overflow:hidden;gap:3px;margin:.35rem 0 .75rem}
+.rs-stack i{display:grid;place-items:center;font-style:normal;font-size:22px;min-width:0;overflow:hidden}
+.rs-verdict{background:var(--surface-2);border-radius:14px;padding:.55rem .7rem;font-size:.8rem}
+.rs-verdict b{color:#F5ECCB}
+.rs-bars{display:flex;align-items:flex-end;gap:10px;height:110px;margin:.5rem 0 .35rem;padding:0 4px;border-bottom:1px solid var(--border);position:relative}
+.rs-bars .ref{position:absolute;left:0;right:0;border-top:1px dashed rgba(245,236,203,.4)}
+.rs-bars .ref span{position:absolute;right:0;top:-15px;font-size:.6rem;color:#F5ECCB}
+.rs-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.rs-bar i{width:100%;max-width:38px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#8FB0FF,#1C55E5)}
+.rs-bar i.low{background:linear-gradient(180deg,#FFB3BE,#E8546A)}
+.rs-bar small{font-size:.62rem;font-weight:700}
+.rs-barx{display:flex;gap:10px;padding:0 4px}
+.rs-barx span{flex:1;text-align:center;font-size:.6rem;color:var(--muted)}
+.rs-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.6rem}
+.rs-mini{background:var(--surface-2);border-radius:14px;padding:.55rem .6rem}
+.rs-mini b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1.2rem;line-height:1.1}
+.rs-mini small{font-size:.66rem;color:var(--muted)}
+.rs-cy{display:flex;align-items:center;gap:.75rem;padding:.5rem 0;border-bottom:1px solid var(--border)}
+.rs-cy:last-child{border-bottom:0}
+.rs-cy em{font-style:normal;font-size:1.3rem;width:30px;text-align:center}
+.rs-cy b{display:block;font-size:.86rem}
+.rs-cy small{color:var(--muted);font-size:.72rem}
+.rs-next{background:linear-gradient(135deg,rgba(232,84,106,.22),rgba(232,84,106,.08));border:1px solid rgba(232,84,106,.35);border-radius:14px;padding:.6rem .75rem;margin-top:.5rem;font-size:.8rem}
+.rs-next b{color:#FFC2CA}
+.rs-refl{background:linear-gradient(160deg,#1C55E5,#0F3FA8);border:0}
+.rs-refl .rs-lbl{color:#F5ECCB}
+.rs-refl p{margin:0 0 .5rem;font-size:.82rem;line-height:1.5}
+.rs-refl p:last-child{margin-bottom:0}
+.rs-empty{color:var(--muted);font-size:.8rem}
+.rs-share{width:100%;margin-top:.2rem;border:0;border-radius:16px;padding:.85rem;background:#F5ECCB;color:#0D1B3E;font:800 .9rem 'DM Sans',sans-serif;box-shadow:0 5px 0 #C9BB8A;cursor:pointer}
+.rs-share:active{transform:translateY(4px);box-shadow:0 1px 0 #C9BB8A}
 /* Pregunta diaria al entrar: "¿Cómo te sientes hoy?" encima de todo */
 .in-feel-mini{margin-top:.9rem;padding:.6rem .6rem .7rem .75rem;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:.82rem}
 .in-feel-mini-top{display:flex;align-items:center;gap:.6rem}
@@ -2383,6 +2458,14 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 
 <!-- ══════════ PROGRESO DE UN EJERCICIO (historial de carga/reps) ══════════ -->
 <!-- ══════════ MOVILIDAD ARTICULAR (general, para todas) ══════════ -->
+<div id="rs-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
+  <div class="exs-body" style="padding-top:0.8rem;">
+    <div class="rtt-bar-top"><button class="exs-close" onclick="rsCerrar()">‹ Perfil</button></div>
+    <div class="rs-title">Mi <span>resumen</span></div>
+    <div class="rs-month"><button type="button" id="rs-prev" onclick="rsMover(-1)" aria-label="Mes anterior">‹</button><b id="rs-mname"></b><button type="button" id="rs-next" onclick="rsMover(1)" aria-label="Mes siguiente">›</button></div>
+    <div id="rs-content"></div>
+  </div>
+</div>
 <div id="mov-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
   <div class="exs-body" style="padding-top:0.8rem;">
     <div class="rtt-bar-top"><button class="exs-close" onclick="movCerrar()">✕ Cerrar</button></div>
@@ -2671,7 +2754,7 @@ function medallasEstado() {
 
 // Perfil: medallas y avisos (foto del mes, perfil incompleto), antes estaban en Inicio.
 function perfilExtrasHtml() {
-  var h = '';
+  var h = rsCtaHtml();
   // 3. Medallas
   var meds = medallasEstado(), nOk = meds.filter(function(m) { return m.ok; }).length;
   h += '<div class="in-section"><span class="fa-marker">TUS</span> MEDALLAS <span class="in-med-count">' + nOk + '/' + meds.length + '</span></div>';
@@ -2800,6 +2883,179 @@ function sentirHtml() {
   h += '</div>' + (sel ? '<div class="in-feel-tip">💙 ' + sel.tip + '</div>' : '<div class="in-feel-note">Veré tu carita para acompañarte mejor 💙</div>') + '</div>';
   return h;
 }
+
+// ══════════ MI RESUMEN DEL MES (Perfil) ══════════
+// Todo sale de lo que ya se guarda con fecha: diasEntrenados, sentir, sueno,
+// ciclo (registros + dias de periodo marcados) y entrenoLogs (duración).
+var RS_MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+var RS_COLORES = { bien:'#34C77B', contodo:'#F4C542', cansada:'#F0A35A', sueno:'#5BC0DE', triste:'#9C7CF0', mal:'#E8546A', dolor:'#E8546A', nauseas:'#E8546A' };
+var RS_HORAS = { menos5:4.5, '5a6':5.5, '7a8':7.5, mas8:8.5 };
+var RS = { y:0, m:0, marking:false };
+function rsKeyMes(y, m) { return y + '-' + String(m + 1).padStart(2, '0'); }
+function rsEsMujer() { return (((CURRENT_PORTAL_DATA || {}).cuestionario || {}).genero) !== 'Masculino'; }
+function rsPrimerMes() {
+  var d = CURRENT_PORTAL_DATA || {}, keys = [];
+  [CURRENT_DIAS_ENTRENADOS, d.sentir, d.sueno, (d.ciclo || {}).registros, (d.ciclo || {}).dias].forEach(function(o) { if (o) keys = keys.concat(Object.keys(o)); });
+  Object.keys(CURRENT_ENTRENO_LOGS || {}).forEach(function(k) { var f = (CURRENT_ENTRENO_LOGS[k] || {}).fecha; if (f) keys.push(f); });
+  keys = keys.filter(function(k) { return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort();
+  var t = new Date(), first = keys[0] ? new Date(keys[0] + 'T00:00:00') : t;
+  return { y: first.getFullYear(), m: first.getMonth() };
+}
+function rsDiasDe(obj, mk) { return Object.keys(obj || {}).filter(function(k) { return obj[k] && k.indexOf(mk) === 0; }); }
+function rsPeriodoDias(mk) {
+  var c = (CURRENT_PORTAL_DATA || {}).ciclo || {};
+  var s = {}; rsDiasDe(c.dias, mk).forEach(function(k) { s[k] = 1; }); rsDiasDe(c.registros, mk).forEach(function(k) { s[k] = 1; });
+  return Object.keys(s).sort();
+}
+function rsDatos(y, m) {
+  var mk = rsKeyMes(y, m), d = CURRENT_PORTAL_DATA || {};
+  var dias = rsDiasDe(CURRENT_DIAS_ENTRENADOS, mk);
+  var feel = {}; rsDiasDe(d.sentir, mk).forEach(function(k) { var v = d.sentir[k]; feel[v] = (feel[v] || 0) + 1; });
+  var semanas = [[], [], [], []], horas = [];
+  rsDiasDe(d.sueno, mk).forEach(function(k) { var h = RS_HORAS[d.sueno[k]]; if (!h) return; horas.push(h); semanas[Math.min(3, Math.floor((parseInt(k.slice(8), 10) - 1) / 7))].push(h); });
+  var seg = 0; Object.keys(CURRENT_ENTRENO_LOGS || {}).forEach(function(k) { var e = CURRENT_ENTRENO_LOGS[k] || {}; if (e.fecha && e.fecha.indexOf(mk) === 0 && e.duracionSeg) seg += e.duracionSeg; });
+  return { mk: mk, dias: dias, feel: feel, horas: horas, semanas: semanas.map(function(a) { return a.length ? a.reduce(function(x, z) { return x + z; }, 0) / a.length : null; }),
+    low5: rsDiasDe(d.sueno, mk).filter(function(k) { return d.sueno[k] === 'menos5'; }).length, seg: seg, periodo: rsPeriodoDias(mk) };
+}
+function rsFmtH(h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0; } return hh + ' h' + (mm ? ' ' + mm : ''); }
+function rsKcal(seg) {
+  var lb = Number((((CURRENT_PORTAL_DATA || {}).cuestionario || {}).pesoLb)) || 140;
+  return Math.round(5 * (lb / 2.2) * (seg / 3600) / 10) * 10; // MET de pesas ≈ 5
+}
+function rsFraseAnimo(feel) {
+  var tot = 0, good = (feel.bien || 0) + (feel.contodo || 0); Object.keys(feel).forEach(function(k) { tot += feel[k]; });
+  if (!tot) return '';
+  var p = good / tot;
+  if (p >= 0.7) return '¡Este mes tuviste el <b>ánimo arriba</b>! 🌟';
+  if (p >= 0.5) return 'Fue un <b>buen mes</b>: tuviste más días buenos que difíciles 💙';
+  if (p >= 0.35) return 'Fue un mes <b>de altibajos</b>. Escuchaste a tu cuerpo y seguiste 💙';
+  return 'Fue un mes <b>más difícil</b>, y aun así aquí sigues. Eso también cuenta 💙';
+}
+function rsCtaHtml() {
+  if (!currentUid || PLAN_LOCKED) return '';
+  var t = new Date(), r = rsDatos(t.getFullYear(), t.getMonth());
+  var avg = r.horas.length ? rsFmtH(r.horas.reduce(function(a, b) { return a + b; }, 0) / r.horas.length) : '—';
+  var fr = rsFraseAnimo(r.feel), emo = !fr ? '—' : (fr.indexOf('arriba') > -1 || fr.indexOf('buen') > -1 ? '😊' : '💙');
+  var nuevo = t.getDate() <= 3;
+  return '<button type="button" class="rs-cta" onclick="rsAbrir()"><span class="tg">📊 MI RESUMEN</span>' + (nuevo ? '<span class="nw">NUEVO</span>' : '')
+    + '<h3>Tu <span>' + RS_MESES[t.getMonth()].toLowerCase() + '</span> en números</h3><p>Entrenos, ánimo, sueño' + (rsEsMujer() ? ' y tu ciclo' : '') + ', mes a mes.</p>'
+    + '<div class="rw"><div><b>' + r.dias.length + '</b>entrenos</div><div><b>' + avg + '</b>de sueño</div><div><b>' + emo + '</b>ánimo</div></div><span class="go">›</span></button>';
+}
+function rsAbrir() { var t = new Date(); RS.y = t.getFullYear(); RS.m = t.getMonth(); RS.marking = false; document.getElementById('rs-modal').style.display = 'flex'; rsRender(); }
+function rsCerrar() { document.getElementById('rs-modal').style.display = 'none'; RS.marking = false; renderPerfilExtras(); }
+function rsMover(n) { var d = new Date(RS.y, RS.m + n, 1); RS.y = d.getFullYear(); RS.m = d.getMonth(); RS.marking = false; rsRender(); document.querySelector('#rs-modal .exs-body').scrollTop = 0; }
+function rsRender() {
+  var y = RS.y, m = RS.m, r = rsDatos(y, m), pm = new Date(y, m - 1, 1), prev = rsDatos(pm.getFullYear(), pm.getMonth());
+  var first = rsPrimerMes(), t = new Date();
+  document.getElementById('rs-mname').textContent = RS_MESES[m] + ' ' + y;
+  document.getElementById('rs-prev').disabled = (y < first.y) || (y === first.y && m <= first.m);
+  document.getElementById('rs-next').disabled = (y > t.getFullYear()) || (y === t.getFullYear() && m >= t.getMonth());
+  var n = r.dias.length, diff = n - prev.dias.length, meta = metaDelMes(), h = '';
+  // Entrenos + calendario (con días de periodo)
+  var fd = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
+  var cal = ['D','L','M','M','J','V','S'].map(function(x) { return '<span class="h">' + x + '</span>'; }).join('');
+  for (var i = 0; i < fd; i++) cal += '<span class="e"></span>';
+  for (var day = 1; day <= dim; day++) { var k = r.mk + '-' + String(day).padStart(2, '0'); cal += '<span data-d="' + k + '" class="' + (r.dias.indexOf(k) > -1 ? 'on' : '') + (r.periodo.indexOf(k) > -1 ? ' per' : '') + '">' + day + '</span>'; }
+  h += '<div class="rs-card"><div class="rs-lbl">💪 Entrenos' + (prev.dias.length || diff ? '<span class="rs-chip' + (diff < 0 ? ' down' : '') + '">' + (diff >= 0 ? '+' : '') + diff + ' vs ' + RS_MESES[pm.getMonth()].toLowerCase() + (diff > 0 ? ' 🔥' : '') + '</span>' : '') + '</div>'
+    + '<div class="rs-big"><b>' + n + '</b><small>entreno' + (n === 1 ? '' : 's') + ' este mes</small></div>'
+    + '<div class="rs-goal"><i style="width:' + Math.min(100, n / meta * 100) + '%"></i></div><div class="rs-goalt">' + (n >= meta ? '✅ ¡Cumpliste tu meta de ' + meta + '!' : 'Meta: ' + meta + ' · ' + (meta - n) + ' por completar') + '</div>'
+    + '<div class="rs-calbar"><div class="rs-leg"><span><i style="background:#1C55E5"></i>Entrené</span>' + (rsEsMujer() ? '<span><i style="background:rgba(232,84,106,.3);box-shadow:inset 0 0 0 2px #E8546A"></i>Periodo</span>' : '') + '</div>'
+    + (rsEsMujer() ? '<button type="button" class="rs-pm' + (RS.marking ? ' on' : '') + '" onclick="rsToggleMarcar()">' + (RS.marking ? '✓ Listo' : '🩸 Marcar periodo') + '</button>' : '') + '</div>'
+    + '<div class="rs-cal' + (RS.marking ? ' marking' : '') + '" onclick="rsTocarDia(event)">' + cal + '</div>'
+    + (RS.marking ? '<div class="rs-hint">Toca los días que tuviste tu periodo. Tócalos de nuevo para quitarlos.</div>' : '') + '</div>';
+  // Ánimo
+  var tot = 0; Object.keys(r.feel).forEach(function(k) { tot += r.feel[k]; });
+  if (tot) {
+    var orden = ['bien','contodo','cansada','sueno','triste','mal','dolor','nauseas'];
+    var stack = orden.map(function(k) { var v = r.feel[k] || 0; return v ? '<i style="flex:' + v + ';background:' + RS_COLORES[k] + '">' + (v / tot >= 0.06 ? (FA_EMOJI[k] || '') : '') + '</i>' : ''; }).join('');
+    h += '<div class="rs-card"><div class="rs-lbl">😊 Cómo te sentiste</div><div class="rs-stack">' + stack + '</div><div class="rs-verdict">' + rsFraseAnimo(r.feel) + '</div></div>';
+  } else h += '<div class="rs-card"><div class="rs-lbl">😊 Cómo te sentiste</div><div class="rs-empty">Aún no hay check-ins este mes.</div></div>';
+  // Sueño
+  if (r.horas.length) {
+    var avg = r.horas.reduce(function(a, b) { return a + b; }, 0) / r.horas.length, max = 9;
+    var bars = r.semanas.map(function(v) { return '<div class="rs-bar"><small>' + (v ? v.toFixed(1) : '') + '</small>' + (v ? '<i class="' + (v < 6 ? 'low' : '') + '" style="height:' + (v / max * 100) + '%"></i>' : '') + '</div>'; }).join('');
+    var sv = r.semanas.filter(function(v) { return v; }), tr = sv.length > 1 ? sv[sv.length - 1] - sv[0] : 0;
+    h += '<div class="rs-card"><div class="rs-lbl">😴 Tu sueño</div><div class="rs-big"><b>' + rsFmtH(avg) + '</b><small>promedio por noche</small></div>'
+      + '<div class="rs-bars"><div class="ref" style="bottom:' + (7 / max * 100) + '%"><span>7 h</span></div>' + bars + '</div><div class="rs-barx"><span>Sem 1</span><span>Sem 2</span><span>Sem 3</span><span>Sem 4</span></div>'
+      + '<div class="rs-row2"><div class="rs-mini"><b>' + r.low5 + '</b><small>noches de menos de 5 h</small></div><div class="rs-mini"><b>' + (sv.length < 2 ? '—' : tr >= 0 ? '↗ Mejoró' : '↘ Bajó') + '</b><small>de la primera a la última semana</small></div></div></div>';
+  } else h += '<div class="rs-card"><div class="rs-lbl">😴 Tu sueño</div><div class="rs-empty">Aún no hay horas de sueño registradas este mes.</div></div>';
+  // Ciclo
+  if (rsEsMujer()) {
+    var reg = Object.keys(((CURRENT_PORTAL_DATA || {}).ciclo || {}).registros || {}).sort(), cy = '';
+    var per = r.periodo;
+    if (per.length) {
+      var ini = new Date(per[0] + 'T00:00:00');
+      cy += '<div class="rs-cy"><em>🩸</em><div><b>' + ini.getDate() + ' de ' + RS_MESES[m].toLowerCase() + '</b><small>Te vino el periodo</small></div></div>';
+      var marcados = rsDiasDe(((CURRENT_PORTAL_DATA || {}).ciclo || {}).dias, r.mk).length;
+      cy += '<div class="rs-cy"><em>⏳</em><div><b>' + (marcados ? per.length + ' día' + (per.length === 1 ? '' : 's') : '—') + '</b><small>' + (marcados ? 'Te duró (según los días que marcaste)' : 'Marca tus días de periodo para saber cuánto te duró') + '</small></div></div>';
+    }
+    if (reg.length) {
+      var largo = cicloAvgLength(reg), ult = new Date(reg[reg.length - 1] + 'T00:00:00'), prox = new Date(ult.getTime() + largo * 86400000);
+      while (prox < new Date(t.getFullYear(), t.getMonth(), t.getDate())) prox = new Date(prox.getTime() + largo * 86400000);
+      cy += '<div class="rs-cy"><em>🔄</em><div><b>' + largo + ' días</b><small>Largo de tu ciclo (promedio)</small></div></div>';
+      cy += '<div class="rs-next">Tu próximo periodo llega alrededor del <b>' + prox.getDate() + ' de ' + RS_MESES[prox.getMonth()].toLowerCase() + '</b></div>';
+    }
+    h += '<div class="rs-card"><div class="rs-lbl">🌸 Tu ciclo</div>' + (cy || '<div class="rs-empty">Marca tus días de periodo en el calendario de arriba para ver tu ciclo.</div>') + '</div>';
+  }
+  // Reflexión
+  var rf = [];
+  if (r.horas.length) {
+    var buenas = r.semanas.filter(function(v) { return v && v >= 7; }).length, conDato = r.semanas.filter(function(v) { return v; }).length;
+    if (!buenas) rf.push('Este mes no llegaste a 7 horas de sueño en promedio. Dormir un poquito más es lo que más te puede ayudar.');
+    else if (buenas === conDato) rf.push('¡Dormiste bien todo el mes! Se nota en tu energía.');
+    else rf.push('Las semanas que dormiste 7 horas o más te sentiste con más energía.');
+  }
+  if (((r.feel.cansada || 0) + (r.feel.sueno || 0)) >= 6 && rsEsMujer()) rf.push('Si tus días más cansados coincidieron con tu periodo o tu fase lútea, es normal: no es falta de ganas.');
+  rf.push(n >= meta ? 'Cumpliste tu meta: ¡' + n + ' entrenos! El próximo mes, a mantener ese ritmo 💪' : (y === t.getFullYear() && m === t.getMonth() ? 'Vas en ' + n + ' de ' + meta + ' entrenos este mes. ¡Tú puedes! 💪' : 'Te faltaron ' + (meta - n) + ' entrenos para tu meta. El próximo mes, agéndalos desde el lunes.'));
+  h += '<div class="rs-card rs-refl"><div class="rs-lbl">💭 Tu reflexión del mes</div>' + rf.map(function(x) { return '<p>' + x + '</p>'; }).join('') + '</div>';
+  if (n) h += '<button type="button" class="rs-share" onclick="rsSticker()">📸 Compartir mis números</button>';
+  document.getElementById('rs-content').innerHTML = h;
+}
+function rsToggleMarcar() { RS.marking = !RS.marking; rsRender(); }
+function rsTocarDia(ev) {
+  if (!RS.marking) return;
+  var el = ev.target.closest('[data-d]'); if (!el) return;
+  var k = el.getAttribute('data-d');
+  var c = CURRENT_PORTAL_DATA.ciclo = CURRENT_PORTAL_DATA.ciclo || {};
+  c.dias = c.dias || {}; c.registros = c.registros || {};
+  var up = {}, base = 'clientasPortal/' + currentUid + '/ciclo/';
+  if (c.dias[k] || c.registros[k]) {
+    delete c.dias[k]; up[base + 'dias/' + k] = null;
+    if (c.registros[k]) { delete c.registros[k]; up[base + 'registros/' + k] = null; }
+  } else {
+    c.dias[k] = true; up[base + 'dias/' + k] = true;
+    // Si es el primer día de un periodo nuevo, también cuenta como inicio de ciclo.
+    var ayer = localKey(new Date(new Date(k + 'T00:00:00').getTime() - 86400000));
+    var cerca = Object.keys(c.registros).some(function(r) { return Math.abs(new Date(r + 'T00:00:00') - new Date(k + 'T00:00:00')) < 10 * 86400000; });
+    if (!c.dias[ayer] && !cerca) { c.registros[k] = true; up[base + 'registros/' + k] = true; }
+  }
+  db().ref().update(up).catch(function(e) { console.warn('rsTocarDia', e.message); });
+  rsRender();
+}
+// Sticker "Mis números" en PNG sin fondo para pegarlo en historias.
+function rsSticker() {
+  var r = rsDatos(RS.y, RS.m), W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d'), L = 90, yy = r.seg >= 600 ? 860 : 1300;
+  x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 28; x.textBaseline = 'alphabetic';
+  x.font = '800 40px "DM Sans", sans-serif'; x.fillText('fridaactive · ' + RS_MESES[RS.m].toUpperCase(), L, yy);
+  var stat = function(lbl, val, unit) {
+    yy += 120; x.font = '800 30px "DM Sans", sans-serif'; if (x.letterSpacing !== undefined) x.letterSpacing = '6px'; x.fillText(lbl, L, yy); if (x.letterSpacing !== undefined) x.letterSpacing = '0px';
+    yy += 150; x.font = '400 150px "Archivo Black", sans-serif'; x.fillText(val, L, yy);
+    if (unit) { var w = x.measureText(val).width; x.font = '800 56px "DM Sans", sans-serif'; x.fillText(unit, L + w + 16, yy); }
+  };
+  stat('ENTRENOS', String(r.dias.length));
+  if (r.seg >= 600) {
+    var hh = Math.floor(r.seg / 3600), mm = Math.round((r.seg % 3600) / 60);
+    stat('TIEMPO ENTRENANDO', hh ? hh + 'h ' + mm : String(mm), hh ? 'min' : 'min');
+    stat('CALORÍAS (ESTIMADO)', rsKcal(r.seg).toLocaleString('en-US'), 'kcal');
+  }
+  cv.toBlob(function(blob) {
+    var file = new File([blob], 'mis-numeros-' + r.mk + '.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function() {}); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  }, 'image/png');
+}
+
 // La primera vez que entra en el día, la pregunta aparece encima de todo y
 // hay que responderla para seguir (así queda registrado su ánimo cada día).
 var FA_SUENO = [
