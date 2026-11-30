@@ -148,6 +148,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - ½ taza de yogurt griego con granola y banano · 295 · 14
 
 ### Almuerzo / después de entrenar
+- ⭐ Pollo a la plancha (120 g) + 1 taza de arroz + ensalada de papa, zanahoria y tomate (1 papa pequeña, 1 cdita de aceite de oliva y limón) + 1 fruta · 630 · 44
 - Bowl de meal prep: pollo (100 g) + 1½ taza de arroz + ½ taza de frijoles + vegetales + ¼ de aguacate · 670 · 44
 - Bowl: carne molida en salsa de tomate (100 g) + 1 taza de arroz + ensalada + fruta · 530 · 28 (con 1 papa mediana: 690 · 32)
 - Pollo a la plancha (120 g) + 1 taza de arroz con ½ taza de frijoles + ensalada + fruta · 640 · 42
