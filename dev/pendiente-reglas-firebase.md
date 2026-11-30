@@ -14,3 +14,7 @@ los otros chats (Alimentación, Rutinas) fueron agregando mientras tanto:
   al pedir que lo vuelva a responder).
 - `clientasPortal/{uid}/sueno/{fecha}` — escribe la propia clienta (como
   `sentir/{fecha}`), la admin solo lee.
+- `clientasPortal/{uid}/ciclo/dias/{fecha}` — escribe y borra la propia
+  clienta (días de periodo, desde "Mi resumen" en Perfil), la admin solo lee.
+- `clientasPortal/{uid}/ciclo/registros/{fecha}` — escribe y borra la propia
+  clienta, la admin solo lee.
