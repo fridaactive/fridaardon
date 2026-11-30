@@ -3158,6 +3158,9 @@ function sentirPopupCheck(force) {
   if (!currentUid || PLAN_LOCKED || !CURRENT_PORTAL_DATA) return;
   var dash = document.getElementById('screen-dashboard');
   if (!dash || !dash.classList.contains('active') || document.getElementById('fa-sp')) return;
+  // No interrumpir el modo entreno: la pregunta sale cuando termina o sale.
+  var rtm = document.getElementById('rt-train-modal');
+  if (rtm && rtm.style.display === 'flex') return;
   var hoyK = localKey(new Date()), yaSentir = (CURRENT_PORTAL_DATA.sentir || {})[hoyK], yaSueno = (CURRENT_PORTAL_DATA.sueno || {})[hoyK];
   if (!force && yaSentir && yaSueno) return;
   var nombre = ((CURRENT_PORTAL_DATA.perfil || {}).nombre || '').split(' ')[0];
