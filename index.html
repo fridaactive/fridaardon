@@ -4455,8 +4455,8 @@ function alVistaHtml(g) {
   } else {
     var i = +v.split(':')[1], ps = alPostresDe(g)[i] || {};
     h += '<div class="al-rec-img c' + (i % 4) + ' faUp">' + (ps.icono || '🍫') + '</div><div class="al-rec-h"><h2>' + escapeHtml(ps.nombre || '') + '</h2>' + alLikeBtn(ps.nombre) + '</div>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' de proteína aprox.</span>' : '');
-    h += '<div class="guia-sec">Ingredientes</div><div class="al-list faUp">' + (ps.ingredientes || []).map(function(x) { return '<div class="al-li"><span class="al-li-e">•</span><span class="al-li-n">' + escapeHtml(x) + '</span></div>'; }).join('') + '</div>';
-    h += '<div class="guia-sec">Cómo se hace</div><div class="al-rec-p faUp">' + escapeHtml(ps.pasos || '') + '</div>';
+    h += '<div class="guia-sec">Ingredientes</div><div class="al-ing faUp">' + (ps.ingredientes || []).map(function(x) { return '<span>' + alTxt(x) + '</span>'; }).join('') + '</div>';
+    h += '<div class="guia-sec">Cómo se hace</div><div class="al-rec-p faUp">' + alTxt(ps.pasos || '') + '</div>';
   }
   return h + '</div>';
 }
