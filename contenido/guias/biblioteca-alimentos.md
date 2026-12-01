@@ -172,7 +172,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - Fajitas de pollo con chile verde y cebolla + 3 tortillas + guacamole · 600 · 38
 
 ### Merienda de la tarde / antojo dulce 🍫
-- ⭐ 1 tarro de yogurt griego + 4 galletas Tosh María Sin Azúcar + ¼ taza de arándanos y 1 cdita de miel (o ½ banano machacado, o 1 cuadrito de chocolate oscuro 70 %) · 250 · 14 · *sencillo, sin armar*
+- ⭐ Yogurt con galletas María · 250 · 14 — formato: 1) 1 tarrito de yogurt griego, 2) 1 paquetito de galletas Tosh María Sin Azúcar (4), 3) Topping: ¼ taza de arándanos + 1 cdita de miel. Otros toppings: ½ banano machacado o 1 cuadrito de chocolate oscuro.
 - ⭐ 1 Oikos Griego Selecto + 1 cda de crema de maní + 2 dátiles medjool picados · 370 · 17
 - ⭐ 2 paquetitos de galletas El Panal + 1 vasito de yogurt Yes Griego (o Oikos con proteína) + 1 fruta · 370 · 15
   - Variación: galletas El Panal + 1 cucharada de crema de maní o de almendra + fresas · 330 · 6
@@ -207,4 +207,4 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - 2 a 4 pupusas (frijol con queso o revueltas) con bastante curtido
 
 ### Postres con proteína (para `postres`)
-- ⭐ 🍰 **Cheesecake de arándanos en vaso** · ≈ 300 cal · 14 g: 1 tarro de yogurt griego + 1 cda de queso crema light Dos Pinos + 2 cdas de syrup Great Value Sugar Free + vainilla; 4 galletas Tosh María Sin Azúcar desmoronadas en capas; ¼ taza de arándanos; 10 g de chocolate oscuro 70 % rallado o en pedacitos encima. 5 minutos.
+- ⭐ 🍰 **Cheesecake de arándanos en vaso** · ≈ 385 cal · 27 g: crema de 1 tarro de yogurt griego + ½ scoop de proteína en polvo de vainilla + 1 cda de queso crema light Dos Pinos + gotitas de vainilla; en capas con 4 galletas Tosh María Sin Azúcar desmoronadas; ¼ taza de arándanos en medio y arriba; 10 g de chocolate oscuro 70 % rallado o en pedacitos encima. 5 minutos. *Sin proteína en polvo: endulzar con 2 cdas de syrup Great Value Sugar Free (≈ 310 cal · 15 g).*
