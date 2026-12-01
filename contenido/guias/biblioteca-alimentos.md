@@ -82,6 +82,9 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | Special K Proteína Chocolate | 1 barrita (45 g) | ≈ 180 | ≈ 10 | ≈ 20 | ≈ 6 | 🧮 falta etiqueta · Super Selectos ≈ $1.75 · [link](https://www.superselectos.com/products?category=0313136&productId=115612) |
 | Barra de granola normal | 1 unidad | 120 | 2 | 20 | 4 | 🔎 promedio · poca proteína, mejor una de proteína |
 | Barra de cereal Tosh (varios sabores) | 1 barra (23 g) | 70 a 100 | 1 | 15 a 18 | 1 a 3 | 🔎 FatSecret · baratas y ligeras, casi sin proteína · buenas junto a un batido |
+| ⭐ **Galletas Tosh María Sin Azúcar** (168 g) | 4 galletas | ≈ 80 | 1.5 | 13 | 2.5 | 🧮 falta etiqueta · Super Selectos ≈ $1.80 · la mejor para snacks y el cheesecake en vaso |
+| Galletas Tosh Avena Granola y Arándano (156 g) | 3 galletas | ≈ 110 | 2 | 17 | 4 | 🧮 · Super Selectos ≈ $2.50 · más azúcar |
+| Galleta de avena Quaker Granola (38 g) | 1 paquetito | ≈ 170 | 3 | 25 | 6 | 🧮 · Super Selectos ≈ $0.41 · poca avena integral |
 
 ### Frutas
 | Alimento | Porción | cal | P | C | G |
@@ -169,6 +172,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - Fajitas de pollo con chile verde y cebolla + 3 tortillas + guacamole · 600 · 38
 
 ### Merienda de la tarde / antojo dulce 🍫
+- ⭐ 1 tarro de yogurt griego + 4 galletas Tosh María Sin Azúcar + ¼ taza de arándanos y 1 cdita de miel (o ½ banano machacado, o 1 cuadrito de chocolate oscuro 70 %) · 250 · 14 · *sencillo, sin armar*
 - ⭐ 1 Oikos Griego Selecto + 1 cda de crema de maní + 2 dátiles medjool picados · 370 · 17
 - ⭐ 2 paquetitos de galletas El Panal + 1 vasito de yogurt Yes Griego (o Oikos con proteína) + 1 fruta · 370 · 15
   - Variación: galletas El Panal + 1 cucharada de crema de maní o de almendra + fresas · 330 · 6
@@ -201,3 +205,6 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - Desayuno típico con calma: huevos, frijoles, plátano, queso y tortillas
 - Comida en familia: la mitad del plato con verduras + porción de proteína + carbohidrato
 - 2 a 4 pupusas (frijol con queso o revueltas) con bastante curtido
+
+### Postres con proteína (para `postres`)
+- ⭐ 🍰 **Cheesecake de arándanos en vaso** · ≈ 300 cal · 14 g: 1 tarro de yogurt griego + 1 cda de queso crema light Dos Pinos + 2 cdas de syrup Great Value Sugar Free + vainilla; 4 galletas Tosh María Sin Azúcar desmoronadas en capas; ¼ taza de arándanos; 10 g de chocolate oscuro 70 % rallado o en pedacitos encima. 5 minutos.
