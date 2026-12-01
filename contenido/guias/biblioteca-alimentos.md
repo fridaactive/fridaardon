@@ -60,6 +60,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 |---|---|---|---|---|---|---|
 | Pan de masa madre | 1 rebanada mediana (50 g) | 130 | 5 | 25 | 1 | 🔎 |
 | Pan integral | 1 rebanada | 80 | 4 | 14 | 1 | 🔎 |
+| ⭐ **Pan árabe Joseph Gyro Jumbo** (bolsa 300 g, 5 unidades; 0 % grasa, sin manteca ni aceite) | 1 pan (60 g) | ≈ 160 | ≈ 5.5 | ≈ 33 | ≈ 0.5 | 🧮 falta tabla (la porción de la etiqueta es ½ pan de 30 g) · Super Selectos · **base para pizza fit** |
 | Tortilla de maíz | 1 mediana | 70 | 2 | 14 | 1 | 🔎 |
 | ⭐ **Tortillas de maíz Milpa Real** (bolsa 288 g, 24 unidades, tamaño taco) | 1 tortilla (12 g) | 31 | 0.7 | 6 | 0.2 | ✅ etiqueta del frente (31 kcal, sodio 18 mg) · Maxi Despensa · **ideales para tacos: 4 tacos ≈ 125 cal** |
 | Tortillas de maíz Milpa Real (bolsa 310 g, 14 unidades, tamaño normal) | 1 tortilla (≈ 22 g) | ≈ 57 | 1.2 | 11 | 0.6 | ✅ etiqueta del frente (porción de 22 g) · más grande que la de 24 unidades |
@@ -178,6 +179,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - 1 fruta + 1 cuadrito de chocolate oscuro · 120 · 1
 
 ### Cena
+- ⭐ Pizza fit en pan árabe: 1 pan árabe Joseph + salsa de tomate + 80 g de pollo desmenuzado + 50 g de mozzarella + chile verde y cebolla · 470 · 41
 - ⭐ Pollo cremoso con espinaca y mozzarella (salsa de Frida: 2 cdas de queso crema light Dos Pinos + ¼ taza de leche Proteína Plus, dejar que se evapore un poco, gratinar con 20 g de mozzarella; sal y pimienta) + puré de papa (1 papa mediana + 1 cda de queso crema light o un chorrito de leche) · 585 · 47 · *si el cliente come hongos, cambiar la espinaca por hongos enlatados (más baratos)*
 - ⭐ Enchiladas de huevo: 3 tostadas Milpa Real + ½ taza de frijoles molidos + 3 claras y 2 yemas revueltas con tomate y cebolla + 30 g de panela San Julián + ¼ de aguacate · 605 · 33
 - ⭐ Tilapia a la plancha (150 g) + 1 papa mediana + vegetales salteados · 420 · 43
