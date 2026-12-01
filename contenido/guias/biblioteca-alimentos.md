@@ -60,6 +60,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 |---|---|---|---|---|---|---|
 | Pan de masa madre | 1 rebanada mediana (50 g) | 130 | 5 | 25 | 1 | 🔎 |
 | Pan integral | 1 rebanada | 80 | 4 | 14 | 1 | 🔎 |
+| **Pan de hamburguesa Bimbo con ajonjolí, tamaño chica** (bolsa 450 g, 8 piezas) | 1 pan (≈ 56 g) | ≈ 150 | 5 | 27 | 2.5 | 🧮 falta tabla · Super Selectos $2.15 · el "CH chica" es el tamaño para la hamburguesa fit |
 | ⭐ **Pan árabe Joseph Gyro Jumbo** (bolsa 300 g, 5 unidades; 0 % grasa, sin manteca ni aceite) | 1 pan (60 g) | 160 | 6 | 30 | 1.5 | ✅ etiqueta: ½ pan (30 g) = 80 kcal, 3 g proteína, 15 g carbohidratos, <1 g grasa, 1 g fibra · Super Selectos · **base para pizza fit** |
 | Tortilla de maíz | 1 mediana | 70 | 2 | 14 | 1 | 🔎 |
 | ⭐ **Tortillas de maíz Milpa Real** (bolsa 288 g, 24 unidades, tamaño taco) | 1 tortilla (12 g) | 31 | 0.7 | 6 | 0.2 | ✅ etiqueta del frente (31 kcal, sodio 18 mg) · Maxi Despensa · **ideales para tacos: 4 tacos ≈ 125 cal** |
@@ -184,6 +185,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - 1 fruta + 1 cuadrito de chocolate oscuro · 120 · 1
 
 ### Cena
+- ⭐ Hamburguesa fit de carne: torta de 125 g de carne molida magra cruda (≈ 100 g cocida) + 1 pan de hamburguesa Bimbo chica + 20 g de mozzarella + vegetales a tu gusto (lechuga, tomate y cebolla) + mostaza; papas al horno (1 papa pequeña, sal y paprika, sin aceite) · 540 · 38
 - ⭐ Pizza fit en pan árabe: 1 pan árabe Joseph + salsa de tomate + 80 g de pollo desmenuzado + 50 g de mozzarella + chile verde y cebolla · 470 · 41
 - ⭐ Pollo cremoso con espinaca y mozzarella (salsa de Frida: 2 cdas de queso crema light Dos Pinos + ¼ taza de leche Proteína Plus, dejar que se evapore un poco, gratinar con 20 g de mozzarella; sal y pimienta) + puré de papa (1 papa mediana + 1 cda de queso crema light o un chorrito de leche) · 585 · 47 · *si el cliente come hongos, cambiar la espinaca por hongos enlatados (más baratos)*
 - ⭐ Enchiladas de huevo: 3 tostadas Milpa Real + ½ taza de frijoles molidos + 3 claras y 2 yemas revueltas con tomate y cebolla + 30 g de panela San Julián + ¼ de aguacate · 605 · 33
