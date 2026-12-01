@@ -187,6 +187,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - 1 fruta + 1 cuadrito de chocolate oscuro · 120 · 1
 
 ### Cena
+- ⭐ Nuggets de pollo al horno: 120 g de pechuga en trocitos + 1 huevo batido + ¼ taza de avena molida (o pan rallado: ≈ +35 cal) con sal, ajo y paprika + papas en gajos + ketchup + ensalada; horno 200 °C 15-18 min o freidora de aire 190 °C 12 min · 485 · 49 · tip: empanizar 2 veces (+2 cdas de avena, ≈ +40 cal)
 - ⭐ Hamburguesa fit de carne: torta de 125 g de carne molida magra cruda (≈ 100 g cocida) + 1 pan de hamburguesa Bimbo chica + 20 g de mozzarella + vegetales a tu gusto (lechuga, tomate y cebolla) + mostaza; papas al horno (1 papa pequeña, sal y paprika, sin aceite) · 540 · 38
 - ⭐ Pizza fit en pan árabe: 1 pan árabe Joseph + salsa de tomate + 80 g de pollo desmenuzado + 50 g de mozzarella + chile verde y cebolla · 470 · 41
 - ⭐ Pollo cremoso con espinaca y mozzarella (salsa de Frida: 2 cdas de queso crema light Dos Pinos + ¼ taza de leche Proteína Plus, dejar que se evapore un poco, gratinar con 20 g de mozzarella; sal y pimienta) + puré de papa (1 papa mediana + 1 cda de queso crema light o un chorrito de leche) · 585 · 47 · *si el cliente come hongos, cambiar la espinaca por hongos enlatados (más baratos)*
