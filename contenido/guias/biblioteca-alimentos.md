@@ -60,7 +60,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 |---|---|---|---|---|---|---|
 | Pan de masa madre | 1 rebanada mediana (50 g) | 130 | 5 | 25 | 1 | 🔎 |
 | Pan integral | 1 rebanada | 80 | 4 | 14 | 1 | 🔎 |
-| ⭐ **Pan árabe Joseph Gyro Jumbo** (bolsa 300 g, 5 unidades; 0 % grasa, sin manteca ni aceite) | 1 pan (60 g) | ≈ 160 | ≈ 5.5 | ≈ 33 | ≈ 0.5 | 🧮 falta tabla (la porción de la etiqueta es ½ pan de 30 g) · Super Selectos · **base para pizza fit** |
+| ⭐ **Pan árabe Joseph Gyro Jumbo** (bolsa 300 g, 5 unidades; 0 % grasa, sin manteca ni aceite) | 1 pan (60 g) | 160 | 6 | 30 | 1.5 | ✅ etiqueta: ½ pan (30 g) = 80 kcal, 3 g proteína, 15 g carbohidratos, <1 g grasa, 1 g fibra · Super Selectos · **base para pizza fit** |
 | Tortilla de maíz | 1 mediana | 70 | 2 | 14 | 1 | 🔎 |
 | ⭐ **Tortillas de maíz Milpa Real** (bolsa 288 g, 24 unidades, tamaño taco) | 1 tortilla (12 g) | 31 | 0.7 | 6 | 0.2 | ✅ etiqueta del frente (31 kcal, sodio 18 mg) · Maxi Despensa · **ideales para tacos: 4 tacos ≈ 125 cal** |
 | Tortillas de maíz Milpa Real (bolsa 310 g, 14 unidades, tamaño normal) | 1 tortilla (≈ 22 g) | ≈ 57 | 1.2 | 11 | 0.6 | ✅ etiqueta del frente (porción de 22 g) · más grande que la de 24 unidades |
