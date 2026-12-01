@@ -119,6 +119,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | **El Panal galletas de arroz y amaranto con chocolate** (bolsa 198 g, 9 paquetitos de 2) | 1 paquetito (2 galletas) | ≈ 90 | 1 | 18 | 2 | 🧮 la tienda dice 40 cal por 12 g; se usa 90 para no quedarse corto · Super Selectos ≈ $3.35 · falta foto de etiqueta |
 | Tortitas de arroz integral con chocolate negro (tipo Bicentury) | 1 tortita (16 g) | 76 | 1 | 10 | 3.5 | 🔎 FatSecret |
 | Miel | 1 cucharadita | 20 | 0 | 6 | 0 | 🔎 |
+| ⭐ **Salsa de tomate Prego Tradicional** (frasco 680 g) | ½ taza (125 g) | 70 | 2 | 13 | 1.5 | 🔎 etiqueta EE. UU. (falta foto de la de aquí) · trae ≈ 10 g de azúcar por ½ taza: usar porciones medidas · 3 cucharadas (para pizza) ≈ 25 cal · la que usa Frida |
 | ⭐ **Syrup Great Value Sugar Free** (sirope libre de azúcar, 24 porciones) | 2 cucharadas (30 ml) | 15 | 0 | 5 (alcohol de azúcar) | 0 | ✅ etiqueta El Salvador · Walmart · ¼ taza (60 ml) = 30 cal · para waffles y pancakes, el favorito de los clientes |
 | Chocolate oscuro 70 % | 1 cuadrito (10 g) | 60 | 1 | 4 | 4 | 🔎 |
 

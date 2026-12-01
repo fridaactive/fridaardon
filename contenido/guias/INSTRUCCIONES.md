@@ -100,6 +100,7 @@ Este archivo es para el chat "Guía de alimentación", que arma las guías y tam
 - `ingredientes` se ven numerados: ordenarlos del principal (la proteína) al secundario (verduras, grasas, condimentos). `preparacion` con pasos detallados (tiempos, fuego, cómo saber que está listo).
 - Ensaladas: decir siempre qué lleva (p. ej. "lechuga, tomate y pepino con sal y limón"). Evitar detalles que la gente no sigue, como "1 cucharadita de aceite" en la ensalada.
 - Vegetales: escribir "vegetales a tu gusto: (sugerencia)", p. ej. "vegetales a tu gusto: tomate y cebolla". No imponer chile verde ni otros.
+- Salsa de tomate: siempre "salsa de tomate *Prego* Tradicional" con su medida (½ taza para guisos, 3 cucharadas para pizza).
 - `foto`: ruta de una imagen guardada en la página (Frida manda la foto en el chat y se guarda en `fotos/comidas/`). Si no hay, sale el dibujito.
 - `calorias`, `macros`, `icono` y `cal`/`prot`/`carb`/`grasa` son opcionales. Sin `calorias`, el anillo de arriba cuenta comidas. Si no hay `icono`, la página pone uno según el momento (🍳 desayuno, 🍎 merienda, 🍗 almuerzo, 🍌 antes de entrenar, 🥗 cena) o el producto del súper.
 - Lo que ve el cliente: anillo "Hoy llevas X de [meta] cal" que se llena al marcar ✓ cada comida, barras de proteína/carbohidratos/grasas, su mantenimiento, la semana L-D con su menú, las comidas con dibujito y calorías, la lista de súper con ✓, postres y tips. Las ✓ se guardan solo en su celular.
