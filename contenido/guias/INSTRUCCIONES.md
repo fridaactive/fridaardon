@@ -101,6 +101,9 @@ Este archivo es para el chat "Guía de alimentación", que arma las guías y tam
 - Ensaladas: decir siempre qué lleva (p. ej. "lechuga, tomate y pepino con sal y limón"). Evitar detalles que la gente no sigue, como "1 cucharadita de aceite" en la ensalada.
 - Vegetales: escribir "vegetales a tu gusto: (sugerencia)", p. ej. "vegetales a tu gusto: tomate y cebolla". No imponer chile verde ni otros.
 - Salsa de tomate: siempre "salsa de tomate *Prego* Tradicional" con su medida (½ taza para guisos, 3 cucharadas para pizza).
+- Tortillas Milpa Real: solo para tacos (en El Salvador no se acompaña la comida con ese tipo de tortilla).
+- Presupuesto bajo: cortes económicos (posta negra), no lomito de aguja.
+- Verduras: dar varias opciones (zanahoria, cebolla, chile verde, zucchini, güisquil…).
 - `foto`: ruta de una imagen guardada en la página (Frida manda la foto en el chat y se guarda en `fotos/comidas/`). Si no hay, sale el dibujito.
 - `calorias`, `macros`, `icono` y `cal`/`prot`/`carb`/`grasa` son opcionales. Sin `calorias`, el anillo de arriba cuenta comidas. Si no hay `icono`, la página pone uno según el momento (🍳 desayuno, 🍎 merienda, 🍗 almuerzo, 🍌 antes de entrenar, 🥗 cena) o el producto del súper.
 - Lo que ve el cliente: anillo "Hoy llevas X de [meta] cal" que se llena al marcar ✓ cada comida, barras de proteína/carbohidratos/grasas, su mantenimiento, la semana L-D con su menú, las comidas con dibujito y calorías, la lista de súper con ✓, postres y tips. Las ✓ se guardan solo en su celular.

@@ -163,6 +163,8 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - ½ taza de yogurt griego con granola y banano · 295 · 14
 
 ### Almuerzo / después de entrenar
+- ⭐ Pollo guisado en salsa Prego: 120 g de pollo + ½ taza de salsa Prego Tradicional + 1 papa mediana + verduras a tu gusto (güisquil, zucchini, zanahoria, cebolla), todo hervido junto en la salsa · 470 · 42
+- Bistec encebollado de posta negra (120 g) + 1 taza de arroz + verduras salteadas a tu gusto (zanahoria, cebolla, chile verde, zucchini) · 440 · 37
 - Pollo en salsa de tomate (120 g) + 2 papas medianas + verduras salteadas · 630 · 45
 - ⭐ Pollo a la plancha (120 g) + 1 taza de arroz + ensalada de papa (1 papa pequeña hervida, zanahoria rallada cruda, tomate picado, 1 cdita de aceite de oliva + 1 cdita de mayonesa o 1 cda de mayonesa light, sal y limón) + 1 fruta · 665 · 44
 - Bowl de meal prep: pollo (100 g) + 1½ taza de arroz + ½ taza de frijoles + vegetales + ¼ de aguacate · 670 · 44
