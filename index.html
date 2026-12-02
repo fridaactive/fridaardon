@@ -493,6 +493,15 @@
   .rtt-done-scr h2 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.6rem; line-height:1; margin:0; color:var(--text); }
 
   /* ── RUTINA: mensaje + días desplegables ── */
+  .con-portada { background:var(--blue) !important; }
+  .con-portada > *:not(.portada-capa) { position:relative; z-index:1; }
+  .con-portada > .fa-sticker { position:absolute; }
+  .portada-capa { position:absolute; inset:0; z-index:0; overflow:hidden; border-radius:inherit; pointer-events:none; }
+  .portada-capa i { position:absolute; display:block; }
+  .pc-fondo { inset:-30px; background:center/240% auto no-repeat; filter:blur(22px) brightness(0.55) saturate(1.2); }
+  .pc-figura { top:0; bottom:0; left:50%; aspect-ratio:9/16; transform:translateX(-50%); background:center/auto 100% no-repeat; box-shadow:0 0 40px rgba(0,0,0,0.45); }
+  .pc-grad { inset:0; }
+  .rtt-start-hero .pc-figura { left:auto; right:6%; transform:none; }
   .in-ig-pill { position:relative; overflow:hidden; display:flex; align-items:center; gap:0.6rem; width:100%; border:1.5px solid rgba(221,42,123,0.55); background:rgba(221,42,123,0.08); animation:igPill 3.2s ease-in-out infinite; color:var(--text); border-radius:999px; padding:0.55rem 0.9rem 0.55rem 0.55rem; margin:-0.3rem 0 0.9rem; font:700 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
   .in-ig-pill .ig-dot { width:1.9rem; height:1.9rem; border-radius:50%; background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
   .in-ig-pill .ig-dot svg { width:16px; height:16px; }
@@ -5375,7 +5384,7 @@ function startGuidedWorkout(dayId) {
   document.getElementById('rtt-go-sub').textContent = nEx + ' ejercicios' + (RTT.meta ? ' · ' + RTT.meta + ' min' : '');
   // Foto de arriba: la imagen del primer video de ese día (si no hay, la de Frida).
   var heroEl = document.getElementById('rtt-start-hero'), thumb = rtPortadaDia(day);
-  heroEl.style.backgroundImage = ''; heroEl.style.backgroundSize = ''; heroEl.style.backgroundPosition = '';
+  var capaVieja = heroEl.querySelector('.portada-capa'); if (capaVieja) capaVieja.remove(); heroEl.classList.remove('con-portada');
   if (thumb) setTimeout(function() { rtPintarPortada(heroEl, thumb, 'rgba(15,63,168,0.1) 20%, rgba(7,11,26,0.92) 100%'); }, 0);
   document.getElementById('rtt-start-mat').innerHTML = (day.notaAdmin ? '<div class="rt-msg-card"><div class="rt-msg-label">Nota del día</div><div class="rt-msg-text">' + escapeHtml(day.notaAdmin) + '</div></div>' : '') + rtMaterialHtml(day);
   document.getElementById('rtt-start-blocks').innerHTML = blocks.map(function(b, i) {
@@ -6102,15 +6111,19 @@ function rtPortadaDia(day) {
   ((day && day.blocks) || []).some(function(b) { return (b.exercises || []).some(function(e) { var bi = findExerciseBankItem(e.name); if (bi && bi.video) v = bi.video; return !!v; }); });
   return v;
 }
-// Los videos son verticales: YouTube entrega la portada en 4:3 con barras
-// negras a los lados, así que se agranda para que la persona llene la tarjeta.
+// Los videos son verticales y YouTube entrega la portada con barras negras a
+// los lados. Se muestra el video completo al centro (de pies a cabeza, sin
+// cortar a la persona) y a los lados la misma imagen difuminada.
 function rtPintarPortada(el, video, grad) {
   var m = (video || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
   if (!m || !el) return;
+  var capa = el.querySelector(':scope > .portada-capa');
+  if (!capa) { capa = document.createElement('span'); capa.className = 'portada-capa'; capa.innerHTML = '<i class="pc-fondo"></i><i class="pc-figura"></i><i class="pc-grad"></i>'; el.insertBefore(capa, el.firstChild); }
+  el.classList.add('con-portada');
+  capa.querySelector('.pc-grad').style.background = 'linear-gradient(180deg, ' + grad + ')';
   var poner = function(src) {
-    el.style.backgroundImage = 'linear-gradient(180deg, ' + grad + '), url(\'' + src + '\')';
-    el.style.backgroundSize = 'auto, ' + Math.round((el.clientWidth || 360) / 0.42) + 'px auto';
-    el.style.backgroundPosition = 'center, center 35%';
+    capa.querySelector('.pc-fondo').style.backgroundImage = "url('" + src + "')";
+    capa.querySelector('.pc-figura').style.backgroundImage = "url('" + src + "')";
   };
   var hq = 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg', sd = 'https://img.youtube.com/vi/' + m[1] + '/sddefault.jpg';
   poner(hq);
