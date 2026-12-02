@@ -630,9 +630,11 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .portada-capa { position:absolute; inset:0; z-index:0; overflow:hidden; border-radius:inherit; pointer-events:none; }
   .portada-capa i { position:absolute; display:block; }
   .pc-fondo { inset:-30px; background:center/240% auto no-repeat; filter:blur(22px) brightness(0.55) saturate(1.2); }
-  .pc-figura { top:0; bottom:0; left:50%; aspect-ratio:9/16; transform:translateX(-50%); background:center/auto 100% no-repeat; box-shadow:0 0 40px rgba(0,0,0,0.45); }
+  .pc-fondo { display:none; }
+  .pc-figura { inset:0; background:center 9%/calc(100% / 0.42) auto no-repeat; }
+  .in-hero.con-portada { height:380px; }
+  .rtt-start-hero.con-portada { min-height:320px; }
   .pc-grad { inset:0; }
-  .rtt-start-hero .pc-figura { left:auto; right:6%; transform:none; }
   .in-ig-pill { position:relative; overflow:hidden; display:flex; align-items:center; gap:0.6rem; width:100%; border:1.5px solid rgba(221,42,123,0.55); background:rgba(221,42,123,0.08); animation:igPill 3.2s ease-in-out infinite; color:var(--text); border-radius:999px; padding:0.55rem 0.9rem 0.55rem 0.55rem; margin:-0.3rem 0 0.9rem; font:700 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
   .in-ig-pill .ig-dot { width:1.9rem; height:1.9rem; border-radius:50%; background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
   .in-ig-pill .ig-dot svg { width:16px; height:16px; }
@@ -6243,8 +6245,9 @@ function rtPortadaDia(day) {
   return v;
 }
 // Los videos son verticales y YouTube entrega la portada con barras negras a
-// los lados. Se muestra el video completo al centro (de pies a cabeza, sin
-// cortar a la persona) y a los lados la misma imagen difuminada.
+// los lados. La imagen se agranda para llenar toda la tarjeta (sin barras) y
+// se alinea arriba: siempre se ve la cabeza y el tronco; lo que se corta son
+// las piernas. La tarjeta crece un poco para que se vea más de la persona.
 function rtPintarPortada(el, video, grad) {
   var m = (video || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
   if (!m || !el) return;
