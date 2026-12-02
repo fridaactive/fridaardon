@@ -404,9 +404,13 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rtt-vnone svg { width:26px; height:26px; }
   /* Pantallas anchas (iPad / computadora): una columna centrada y el video más alto */
   @media (min-width: 700px) {
-    #rtt-train-view, #rtt-start-view, #rtt-end-view { width:100%; max-width:560px; margin:0 auto; box-sizing:border-box; }
+    #rtt-train-view:not(.rtt-ancha), #rtt-start-view, #rtt-end-view { width:100%; max-width:560px; margin:0 auto; box-sizing:border-box; }
     .rtt-tv-1 .rtt-vframe { height:min(52vh, 620px); }
   }
+  /* Pantalla ancha: diseño anterior (video horizontal), en una columna amplia */
+  #rtt-train-view.rtt-ancha { width:100%; max-width:980px; margin:0 auto; box-sizing:border-box; }
+  #rtt-train-view.rtt-ancha .rtt-stage { display:block; }
+  #rtt-train-view.rtt-ancha .rtt-strip { display:none; }
   .rtt-poster { display:block; padding:0; border:none; cursor:pointer; }
   .rtt-poster img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .rtt-poster-play { position:absolute; left:50%; top:50%; width:4.2rem; height:4.2rem; margin:-2.1rem 0 0 -2.1rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 8px rgba(28,85,229,0.35), 0 6px 0 #0F3FA8; animation:fa-chat-pulse 2s ease-in-out infinite; }
@@ -5304,21 +5308,7 @@ function rttPaint() {
   var tEl = document.getElementById('rtt-ex-title'); tEl.textContent = ex.name;
   ['rtt-ex-title', 'rtt-target', 'rtt-video'].forEach(function(id) { var el = document.getElementById(id); el.classList.remove('rtt-in'); void el.offsetWidth; el.classList.add('rtt-in'); });
   var videoUrl = bankItem && bankItem.video;
-  // El video se ve primero como tarjeta (miniatura + play). Al tocarlo se
-  // acerca y crece (rttZoom) y ahí empieza a reproducirse.
-  rttZoomCerrar(true);
-  var thumbV = videoUrl ? getYouTubeThumbnailUrl(videoUrl) : null;
-  document.getElementById('rtt-video').innerHTML = videoUrl
-    ? '<button type="button" class="rtt-vframe rtt-poster" onclick="rttZoom(this)" aria-label="Ver video">' + (thumbV ? '<img src="' + jsAttrEscape(thumbV) + '" alt="">' : '') + '<span class="rtt-poster-play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></button>'
-    : '<div class="rtt-vframe"><div class="rtt-vnone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto</div></div>';
-  RTT.videoUrl = videoUrl || null;
-  // Tira con los ejercicios de este bloque en esta ronda: hechos, actual y siguientes.
-  var enRonda = RTT.steps.filter(function(x) { return x.block === block && x.r === st.r; });
-  document.getElementById('rtt-strip').innerHTML = enRonda.map(function(x) {
-    var bi = findExerciseBankItem(x.ex.name), th = bi && bi.video ? getYouTubeThumbnailUrl(bi.video) : null;
-    var est = x.i < st.i ? 'hecho' : (x.i === st.i ? 'actual' : '');
-    return '<div class="rtt-sc ' + est + '"><span class="rtt-sc-img">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '') + '<span class="rtt-sc-n">' + (est === 'hecho' ? '✓' : (x.i + 1)) + '</span></span><span class="rtt-sc-t">' + escapeHtml(x.ex.name) + '</span></div>';
-  }).join('');
+  rttPintarVideo(st, videoUrl);
   document.getElementById('rtt-target').innerHTML = '<span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(block, ex)) + '</span>';
   var esTiempo = tipo === 'tiempo';
   document.getElementById('rtt-timer').hidden = !esTiempo;
@@ -5353,6 +5343,44 @@ function rttPaintTimer() {
   document.getElementById('rtt-timer-lado').textContent = RTT.lado ? (RTT.lado === 1 ? 'Lado 1' : 'Lado 2') : '';
   var zt = document.getElementById('rttz-t'); if (zt) zt.textContent = fmtMinSec(Math.max(0, RTT.timerLeft)) + (RTT.lado ? ' · lado ' + RTT.lado : '');
 }
+// ── Diseño según la pantalla ──
+// Pantalla vertical (celular, iPad parado): video vertical como tarjeta que
+// se acerca al tocar play + tira con los ejercicios del bloque.
+// Pantalla ancha (computadora, tele, iPad acostado): el diseño anterior,
+// con el video horizontal ancho que se reproduce ahí mismo.
+function rttEsAncha() { return !!(window.matchMedia && window.matchMedia('(min-width: 900px) and (orientation: landscape)').matches); }
+function rttPintarVideo(st, videoUrl) {
+  var block = st.block, ancha = rttEsAncha();
+  RTT.videoUrl = videoUrl || null; RTT.ancha = ancha;
+  rttZoomCerrar(true);
+  document.getElementById('rtt-train-view').classList.toggle('rtt-ancha', ancha);
+  var nada = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto';
+  if (ancha) {
+    document.getElementById('rtt-video').innerHTML = videoUrl
+      ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(videoUrl) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>'
+      : '<div class="rtt-novideo">' + nada + '</div>';
+    document.getElementById('rtt-strip').innerHTML = '';
+    return;
+  }
+  var thumbV = videoUrl ? getYouTubeThumbnailUrl(videoUrl) : null;
+  document.getElementById('rtt-video').innerHTML = videoUrl
+    ? '<button type="button" class="rtt-vframe rtt-poster" onclick="rttZoom(this)" aria-label="Ver video">' + (thumbV ? '<img src="' + jsAttrEscape(thumbV) + '" alt="">' : '') + '<span class="rtt-poster-play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></button>'
+    : '<div class="rtt-vframe"><div class="rtt-vnone">' + nada + '</div></div>';
+  var enRonda = RTT.steps.filter(function(x) { return x.block === block && x.r === st.r; });
+  document.getElementById('rtt-strip').innerHTML = enRonda.map(function(x) {
+    var bi = findExerciseBankItem(x.ex.name), th = bi && bi.video ? getYouTubeThumbnailUrl(bi.video) : null;
+    var est = x.i < st.i ? 'hecho' : (x.i === st.i ? 'actual' : '');
+    return '<div class="rtt-sc ' + est + '"><span class="rtt-sc-img">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '') + '<span class="rtt-sc-n">' + (est === 'hecho' ? '✓' : (x.i + 1)) + '</span></span><span class="rtt-sc-t">' + escapeHtml(x.ex.name) + '</span></div>';
+  }).join('');
+}
+// Si gira el iPad (o cambia el tamaño) en medio del entreno, se cambia el
+// diseño del video sin tocar el reloj ni la cuenta.
+window.addEventListener('resize', function() {
+  if (!RTT || !RTT.startTs || RTT.finished || RTT.ancha === rttEsAncha()) return;
+  var st = RTT.steps[RTT.s]; if (!st) return;
+  var bi = findExerciseBankItem(st.ex.name);
+  rttPintarVideo(st, bi && bi.video);
+});
 // ── Video que se acerca y crece al tocar play ──
 function rttZoom(poster) {
   if (!RTT || !RTT.videoUrl || document.getElementById('rtt-zoom')) return;
