@@ -9,7 +9,7 @@ Este archivo es para el chat "Guía de alimentación", que arma las guías y tam
    - Su cuestionario de bienvenida: edad, sexo, peso en lbs, estatura, objetivo, nivel, días y tiempo de entreno, actividad diaria, ocupación, lesiones, etc.
    - La encuesta de alimentación: hora de despertar y de dormir, hora de entreno, comidas al día, tipo de alimentación (de todo / sin carnes rojas / vegetariana / vegana), alimentos que no come, alergias, condiciones de salud, relación con la comida, si cocina, cuántas veces come fuera, supermercados, presupuesto semanal, agua, suplementos y antojos.
    - "LE GUSTÓ": los platos que marcó con ❤️ en su guía anterior (cuando es una actualización).
-3. El chat devuelve UN bloque JSON (desde `{` hasta `}`). Frida lo pega en la misma pestaña → "Publicar guía en su cuenta" y el cliente la ve al instante en su pestaña Bienestar.
+3. El chat arma la guía con Frida y la publica solo con `dev/publicar-guia.js` (ver "Publicación automática"). Ya no existe el cuadro para pegar la guía en el panel.
 
 ## Publicación automática (sin que Frida pegue nada)
 

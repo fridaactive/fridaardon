@@ -2782,11 +2782,10 @@ function renderAcpAlimentacionHtml(clientId, c) {
     var coms = alComentarios(al);
     if (coms.length) html += '<div style="margin-top:0.7rem;"><div style="font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;">✏️ No le gustó / cambiaría</div>' + coms.map(function(x) { return '<div style="font-size:0.75rem;padding:0.35rem 0;border-bottom:1px solid var(--border);"><b>' + escapeHtmlAdmin(x.menu) + ':</b> ' + escapeHtmlAdmin(x.texto) + (x.fecha ? ' <span style="color:var(--muted);font-size:0.66rem;">· ' + new Date(x.fecha).toLocaleDateString('es-SV') + '</span>' : '') + '</div>'; }).join('') + '</div>';
     html += '<button type="button" class="al-btn" onclick="alCopiarDatos()">📋 Copiar datos para Claude</button>';
-    html += '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.4rem;">Pégalos en el chat de Guía de alimentación y Claude te devuelve la guía lista.</div></div>';
+    html += '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.4rem;">Pégalos en el chat de Guía de alimentación: Claude arma la guía contigo y la sube sola.</div></div>';
   }
-  html += '<div class="card"><div class="card-label">' + (g ? '✏️ Actualizar guía' : '📥 Pegar la guía que te dio Claude') + '</div>'
-    + '<textarea id="al-guia-input" rows="5" placeholder="Pega aquí el texto que empieza con { y termina con }" style="width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:10px;padding:0.6rem;font-size:0.72rem;font-family:monospace;"></textarea>'
-    + '<button type="button" class="al-btn" onclick="alGuardarGuia(\'' + clientId + '\')">Publicar guía en su cuenta</button><div id="al-guia-msg" style="font-size:0.72rem;margin-top:0.4rem;"></div></div>';
+  // La guía la publica Claude sola (contenido/guias/publicar.json); ya no se pega a mano.
+  if (!g && enc) html += '<div style="font-size:0.72rem;color:var(--muted);text-align:center;margin:-0.2rem 0 0.8rem;">Cuando Claude termine su guía, se publica sola al abrir tu panel.</div>';
   return html;
 }
 function alCopiarDatos() {
