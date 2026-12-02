@@ -1756,7 +1756,8 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-beb-btn-a{font-size:1.4rem;font-weight:800;opacity:.6}
 .al-beb-list{background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:.2rem .9rem}
 .al-beb-it{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-top:1px solid rgba(255,255,255,.1)}.al-beb-it:first-child{border-top:0}
-.al-beb-ft{width:58px;height:58px;border-radius:16px;background:#F5ECCB center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.al-beb-ft{width:58px;height:58px;border-radius:16px;background:#fff center/contain no-repeat;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.al-beb-ft.dos{display:flex;padding:3px}.al-beb-ft.dos i{flex:1;align-self:stretch;background:center/contain no-repeat}
 .al-beb-it .al-li-n>b{display:block;font-size:.88rem}.al-beb-it .al-li-n b.al-marca{display:inline}.al-beb-it .al-li-n small{display:block;font-size:.72rem;opacity:.65;line-height:1.35;margin-top:.1rem}
 .bw-beb2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
 .bw-b2{border-radius:24px;padding:.95rem .9rem;text-align:left;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;min-height:150px}
@@ -4772,12 +4773,12 @@ function alFrutaEnComidaHtml(g, c) {
 // 🥤 Bebidas: la guía puede traer `bebidas` [{icono, nombre, nota, grupo, foto, carrusel}] para esa clienta; si no, salen estas.
 // grupo: 'mejor' (sin sabor, la principal) · 'cero' (con sabor, sin azúcar) · 'azucar' (con sabor, trae azúcar: de último).
 var AL_BEBIDAS = [
-  { icono: '🫧', nombre: 'Agua mineral *Salutaris* natural', nota: 'Sin sabor: no trae nada. Es tu mejor opción después del agua.', grupo: 'mejor', foto: 'fotos/productos/agua-salutaris.jpg', carrusel: 1 },
-  { icono: '✨', nombre: '*Sparkling Ice*', nota: 'Agua con gas de sabor, sin azúcar.', grupo: 'cero', carrusel: 1 },
-  { icono: '🫧', nombre: 'Agua gasificada de sabor *Dos Pinos*', nota: 'Con sabor y 0 calorías.', grupo: 'cero', carrusel: 1 },
-  { icono: '🧃', nombre: '*Be Light*', nota: 'Bebida de sabor, sin azúcar.', grupo: 'cero', carrusel: 1 },
-  { icono: '🥤', nombre: '*Coca-Cola Sin Azúcar* o *Pepsi Light*', nota: 'Si se te antoja una gaseosa, que sea de estas.', grupo: 'cero', carrusel: 1 },
-  { icono: '🍋', nombre: '*Salutaris* de sabor', nota: 'Limón, mandarina, toronja o frutos rojos. Esta sí trae azúcar: tómala de vez en cuando.', grupo: 'azucar', foto: 'fotos/productos/agua-salutaris.jpg' }
+  { icono: '🫧', nombre: 'Agua mineral *Salutaris* natural', nota: 'Sin sabor: no trae nada. Es tu mejor opción después del agua.', grupo: 'mejor', foto: 'fotos/productos/bebida-salutaris-natural.jpg', carrusel: 1 },
+  { icono: '✨', nombre: '*Sparkling Ice*', nota: 'Agua con gas de sabor, sin azúcar.', grupo: 'cero', foto: 'fotos/productos/bebida-sparkling-ice.jpg', carrusel: 1 },
+  { icono: '🫧', nombre: 'Bebida *Sparkling Dos Pinos*', nota: 'Agua con gas de sabor (fresa-kiwi y más), 0 calorías.', grupo: 'cero', carrusel: 1 },
+  { icono: '🧃', nombre: '*Be Light*', nota: 'Bebida de sabor, sin azúcar.', grupo: 'cero', foto: 'fotos/productos/bebida-be-light.jpg', carrusel: 1 },
+  { icono: '🥤', nombre: '*Coca-Cola Sin Azúcar* o *Pepsi Light*', nota: 'Si se te antoja una gaseosa, que sea de estas.', grupo: 'cero', foto: 'fotos/productos/bebida-coca-sin-azucar.jpg', foto2: 'fotos/productos/bebida-pepsi-light.jpg', carrusel: 1 },
+  { icono: '🍋', nombre: '*Salutaris* de sabor', nota: 'Limón, mandarina, toronja o frutos rojos. Esta sí trae azúcar: tómala de vez en cuando.', grupo: 'azucar', foto: 'fotos/productos/bebida-salutaris-sabor.jpg' }
 ];
 function alBebidasDe(g) { return (g.bebidas && g.bebidas.length) ? g.bebidas : AL_BEBIDAS; }
 // Dentro del almuerzo y la cena: botón que lleva a las bebidas sugeridas.
@@ -4785,7 +4786,7 @@ function alTomarEnComidaHtml(g, c) {
   if (!c.bebida && !/almuerzo|cena/i.test(c.momento || '')) return '';
   return '<button type="button" class="al-beb-btn faUp" onclick="alIr(\'bebidas\')"><span class="al-beb-btn-e">🥤</span><span class="al-beb-btn-x"><b>Bebidas sugeridas</b><small>' + (c.bebida ? alTxt(c.bebida) : 'Qué tomar con tu comida') + '</small></span><span class="al-beb-btn-a">›</span></button>';
 }
-function alBebFoto(b) { var u = alUrl(b.foto); return u ? '<span class="al-beb-ft" style="background-image:url(\'' + u + '\')"></span>' : '<span class="al-beb-ft">' + (b.icono || '🥤') + '</span>'; }
+function alBebFoto(b) { var u = alUrl(b.foto), u2 = alUrl(b.foto2); if (u && u2) return '<span class="al-beb-ft dos"><i style="background-image:url(\'' + u + '\')"></i><i style="background-image:url(\'' + u2 + '\')"></i></span>'; return u ? '<span class="al-beb-ft" style="background-image:url(\'' + u + '\')"></span>' : '<span class="al-beb-ft">' + (b.icono || '🥤') + '</span>'; }
 function alBebidasHtml(g) {
   var todas = alBebidasDe(g);
   var h = '<div class="guia-hero"><span class="fa-tag">BEBIDAS SUGERIDAS</span><h2>Qué tomar <span>en tu día</span></h2><p>Tu bebida principal es el agua: por lo menos 3 litros al día. Para cuando quieras algo diferente, aquí van mis sugerencias.</p></div>';
