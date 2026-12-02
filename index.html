@@ -5227,7 +5227,7 @@ function rttZoom(poster) {
     + '<div class="rttz-top"><b>' + escapeHtml(st.ex.name) + '</b><span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(st.block, st.ex)) + '</span></div>'
     + '<div class="rttz-frame" id="rttz-frame"><img src="' + jsAttrEscape(poster.querySelector('img') ? poster.querySelector('img').src : '') + '" alt=""></div>'
     + (tiempo ? '<div class="rttz-timer" id="rttz-t"></div>' : '')
-    + '<div class="rttz-bottom"><button type="button" class="rttz-min" onclick="rttZoomCerrar()">↙ Achicar</button>'
+    + '<div class="rttz-bottom"><button type="button" class="rttz-min" onclick="rttZoomCerrar()">‹ Volver</button>'
     + '<button type="button" class="rtt-main-btn rttz-go" onclick="rttZoomListo()">' + (tiempo ? '⏸ Pausar' : '✓ Siguiente ejercicio') + '</button></div>';
   document.getElementById('rt-train-modal').appendChild(z);
   var f = document.getElementById('rttz-frame');
