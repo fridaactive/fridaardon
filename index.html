@@ -266,6 +266,50 @@
   .rtt-clock b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.35rem; color:var(--text); letter-spacing:0.02em; }
   .rtt-clock small { font-size:0.62rem; color:var(--muted); font-weight:700; margin-top:0.2rem; }
   .rtt-clock.over b { color:var(--cream); }
+  /* ── Modo entreno vertical ── */
+  .rtt-vframe { position:relative; aspect-ratio:9/16; border-radius:22px; overflow:hidden; background:#000; box-shadow:0 0 0 3px var(--blue), 0 10px 26px rgba(0,0,0,0.45); }
+  .rtt-vframe iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+  .rtt-vnone { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; color:var(--muted); font-size:0.75rem; font-weight:700; background:var(--surface); }
+  .rtt-vnone svg { width:26px; height:26px; }
+  .rtt-sc { display:flex; align-items:center; gap:0.5rem; opacity:0.55; transition:opacity .2s, transform .2s; }
+  .rtt-sc.actual { opacity:1; } .rtt-sc.hecho { opacity:0.4; }
+  .rtt-sc-img { position:relative; flex-shrink:0; width:2.6rem; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:var(--blue); border:2px solid transparent; }
+  .rtt-sc.actual .rtt-sc-img { border-color:var(--cream); box-shadow:0 4px 0 #C9B57A; }
+  .rtt-sc-img img { width:100%; height:100%; object-fit:cover; }
+  .rtt-sc-n { position:absolute; top:0.2rem; left:0.2rem; width:1.05rem; height:1.05rem; border-radius:50%; background:var(--cream); color:#0D1B3E; font:800 0.58rem 'DM Sans',sans-serif; display:flex; align-items:center; justify-content:center; }
+  .rtt-sc.hecho .rtt-sc-n { background:#34C77B; color:#fff; }
+  .rtt-sc-t { font-size:0.7rem; font-weight:700; color:var(--text); line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .rtt-sc.actual .rtt-sc-t { color:var(--cream); }
+  /* Propuesta 1: video grande al centro y la tira del bloque abajo */
+  .rtt-tv-1 .rtt-stage { display:flex; flex-direction:column; align-items:center; gap:0.7rem; margin-bottom:0.6rem; }
+  .rtt-tv-1 .rtt-vframe { height:min(44vh, 520px); }
+  .rtt-tv-1 .rtt-strip { display:flex; gap:0.5rem; justify-content:center; width:100%; }
+  .rtt-tv-1 .rtt-sc { flex-direction:column; gap:0.25rem; width:4.4rem; text-align:center; }
+  .rtt-tv-1 .rtt-sc-img { width:3rem; }
+  .rtt-tv-1 .rtt-sc-t { font-size:0.62rem; }
+  /* Propuesta 2: video a la izquierda y el bloque en columna a la derecha */
+  .rtt-tv-2 .rtt-stage { display:flex; gap:0.8rem; align-items:stretch; margin-bottom:0.6rem; }
+  .rtt-tv-2 #rtt-video { flex:0 0 56%; }
+  .rtt-tv-2 .rtt-strip { flex:1; display:flex; flex-direction:column; justify-content:center; gap:0.6rem; min-width:0; }
+  .rtt-tv-2 .rtt-sc.actual { transform:translateX(-3px); }
+  .rtt-tv-2 .rtt-sc-img { width:2.8rem; }
+  /* Propuesta 3: video de fondo, pantalla completa, con la info encima */
+  #rtt-train-view.rtt-tv-3 { padding:0 1rem !important; }
+  #rtt-train-view.rtt-tv-3 #rtt-video { position:absolute; inset:0; z-index:0; }
+  .rtt-tv-3 #rtt-video .rtt-vframe { position:absolute; inset:0; aspect-ratio:auto; border-radius:0; box-shadow:none; }
+  .rtt-tv-3::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg, rgba(7,11,26,0.85) 0%, rgba(7,11,26,0) 28%, rgba(7,11,26,0) 45%, rgba(7,11,26,0.92) 70%); }
+  #rtt-train-view.rtt-tv-3 > *:not(#rtt-rest):not(.rtt-stage) { position:relative; z-index:2; }
+  #rtt-train-view.rtt-tv-3 .rtt-stage { position:static; }
+  .rtt-tv-3 .rtt-bar-top { margin-top:0.8rem; }
+  .rtt-tv-3 .rtt-stage { position:static; display:block; margin-top:0.6rem; }
+  .rtt-tv-3 .rtt-stop { margin-bottom:1rem !important; }
+  .rtt-tv-3 .rtt-strip { position:relative; z-index:2; display:flex; gap:0.4rem; }
+  .rtt-tv-3 .rtt-sc { flex-direction:column; gap:0.2rem; width:3.6rem; text-align:center; opacity:0.75; }
+  .rtt-tv-3 .rtt-sc-img { width:2.4rem; border-radius:50%; aspect-ratio:1; }
+  .rtt-tv-3 .rtt-sc-t { font-size:0.58rem; -webkit-line-clamp:1; }
+  .rtt-tv-3 .exs-ex-title, .rtt-tv-3 .rtt-target, .rtt-tv-3 .rtt-timer, .rtt-tv-3 .rtt-big, .rtt-tv-3 .rtt-main-btn, .rtt-tv-3 .rtt-sub-row, .rtt-tv-3 .rtt-stop { order:1; }
+  .rtt-tv-3 .exs-ex-title { margin-top:auto; text-shadow:0 2px 10px rgba(0,0,0,0.6); }
+  .rtt-tv-3 .rtt-big .rtt-stepper { background:rgba(18,26,54,0.75); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
   .rtt-chips { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.5rem; }
   .rtt-chip { font-size:0.62rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.65rem; border-radius:999px; background:var(--blue); color:#fff; }
   .rtt-chip-cream { background:var(--cream); color:#0D1B3E; }
@@ -2413,7 +2457,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="rtt-go-sticky"><button type="button" class="rtt-go" onclick="rttStart()"><span class="rtt-go-ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>Comenzar entreno</button></div>
   </div>
   <!-- 2. Entreno por rondas -->
-  <div id="rtt-train-view" class="exs-body" style="display:none;padding-top:0.8rem;position:relative;">
+  <div id="rtt-train-view" class="exs-body rtt-tv-1" style="display:none;padding-top:0.8rem;position:relative;">
     <div class="rtt-bar-top">
       <button class="exs-close" onclick="rttExit()">✕ Salir</button>
       <div class="rtt-clock" id="rtt-clock-box"><b id="rtt-clock">00:00</b><small id="rtt-clock-meta"></small></div>
@@ -2421,7 +2465,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="rtt-progress"><i id="rtt-bar" style="width:0%"></i></div>
     <div class="rtt-chips"><span class="rtt-chip" id="rtt-blk"></span><span class="rtt-chip rtt-chip-cream" id="rtt-ronda"></span><span class="rtt-exn" id="rtt-exn"></span></div>
     <div class="exs-ex-title" id="rtt-ex-title"></div>
-    <div id="rtt-video"></div>
+    <div class="rtt-stage"><div id="rtt-video"></div><div class="rtt-strip" id="rtt-strip"></div></div>
     <div class="rtt-target" id="rtt-target"></div>
     <div class="rtt-timer" id="rtt-timer" hidden>
       <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="rtt-timer-ring" cx="32" cy="32" r="27"/></svg><div class="rtt-timer-t" id="rtt-timer-t">0:40</div></div>
@@ -5147,9 +5191,16 @@ function rttPaint() {
   var tEl = document.getElementById('rtt-ex-title'); tEl.textContent = ex.name;
   ['rtt-ex-title', 'rtt-target', 'rtt-video'].forEach(function(id) { var el = document.getElementById(id); el.classList.remove('rtt-in'); void el.offsetWidth; el.classList.add('rtt-in'); });
   var videoUrl = bankItem && bankItem.video;
-  document.getElementById('rtt-video').innerHTML = videoUrl
-    ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(videoUrl) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>'
-    : '<div class="rtt-novideo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto</div>';
+  document.getElementById('rtt-video').innerHTML = '<div class="rtt-vframe">' + (videoUrl
+    ? '<iframe src="' + getYouTubeEmbedUrl(videoUrl) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>'
+    : '<div class="rtt-vnone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto</div>') + '</div>';
+  // Tira con los ejercicios de este bloque en esta ronda: hechos, actual y siguientes.
+  var enRonda = RTT.steps.filter(function(x) { return x.block === block && x.r === st.r; });
+  document.getElementById('rtt-strip').innerHTML = enRonda.map(function(x) {
+    var bi = findExerciseBankItem(x.ex.name), th = bi && bi.video ? getYouTubeThumbnailUrl(bi.video) : null;
+    var est = x.i < st.i ? 'hecho' : (x.i === st.i ? 'actual' : '');
+    return '<div class="rtt-sc ' + est + '"><span class="rtt-sc-img">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '') + '<span class="rtt-sc-n">' + (est === 'hecho' ? '✓' : (x.i + 1)) + '</span></span><span class="rtt-sc-t">' + escapeHtml(x.ex.name) + '</span></div>';
+  }).join('');
   document.getElementById('rtt-target').innerHTML = '<span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(block, ex)) + '</span>';
   var esTiempo = tipo === 'tiempo';
   document.getElementById('rtt-timer').hidden = !esTiempo;
