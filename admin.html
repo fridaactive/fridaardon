@@ -946,7 +946,16 @@
 .leads-archivo-item{border-top:1px solid var(--border);padding:.6rem 0;font-size:.75rem;display:flex;flex-direction:column;gap:.15rem}
 .leads-archivo-item span{color:var(--muted);font-size:.7rem}
 .leads-archivo-item details summary{font-size:.7rem;font-weight:700;color:var(--blue);cursor:pointer;margin-top:.2rem}
-.al-vista-tel{width:100%;max-width:375px;height:680px;margin:0 auto;border:8px solid #0B1B3F;border-radius:36px;overflow:hidden;background:#07122E;box-shadow:0 10px 30px rgba(11,27,63,.25)}
+.al-vista-btn{display:flex;align-items:center;gap:0.75rem;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:0.85rem 0.9rem;margin-bottom:0.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 3px 0 rgba(15,63,168,.12)}
+.al-vista-btn-e{font-size:1.6rem}
+.al-vista-btn-t{flex:1;min-width:0}.al-vista-btn-t>b{display:block;font-size:0.88rem;color:var(--text,#0B1B3F)}.al-vista-btn-t small{font-size:0.7rem;color:var(--muted)}
+.al-vista-btn-go{background:var(--blue);color:#fff;font-weight:700;font-size:0.75rem;border-radius:100px;padding:0.4rem 0.8rem;box-shadow:0 3px 0 #0F3FA8}
+.al-vista-ov{display:none;position:fixed;inset:0;z-index:10000;background:rgba(7,18,46,.92);align-items:center;justify-content:center;padding:12px}
+.al-vista-box{display:flex;flex-direction:column;align-items:center;max-height:100%}
+.al-vista-head{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:375px;color:#fff;margin-bottom:8px;font-size:0.85rem}
+.al-vista-head button{background:#F5ECCB;color:#0B1B3F;border:none;border-radius:50%;width:2rem;height:2rem;font-weight:800;cursor:pointer}
+.al-vista-nota{font-size:0.7rem;color:rgba(255,255,255,.75);text-align:center;margin-top:8px;max-width:340px}
+.al-vista-tel{width:100%;max-width:375px;height:min(680px,calc(100vh - 110px));margin:0 auto;border:8px solid #0B1B3F;border-radius:36px;overflow:hidden;background:#07122E;box-shadow:0 10px 30px rgba(11,27,63,.25)}
 .al-vista-tel iframe{width:100%;height:100%;border:0;display:block}
 .al-btn{display:block;width:100%;margin-top:0.7rem;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.7rem;font-weight:700;font-size:0.8rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0F3FA8}
 .acp-tabs{display:flex;gap:0.35rem;background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:0.35rem;margin-bottom:1.1rem;box-shadow:0 2px 14px rgba(15,63,168,0.06);}
@@ -2732,12 +2741,20 @@ function alGuiaAdminHtml(g) {
   if (cal.meta) datos.push('<b>' + cal.meta + '</b> cal meta');
   if (cal.mantenimiento) datos.push(cal.mantenimiento + ' mantenimiento');
   if (mac.proteina || g.proteinaG) datos.push((mac.proteina || g.proteinaG) + ' g proteína');
-  var h = '<div class="card"><div class="card-label">👀 Así la ve tu cliente</div>';
-  if (datos.length) h += '<div style="font-size:0.78rem;text-align:center;margin-bottom:0.6rem;">' + datos.join(' · ') + '</div>';
-  h += '<div class="al-vista-tel"><iframe id="al-vista-frame" src="index.html?vistaGuia=1" title="Vista previa de la guía" onload="alVistaEnviar()"></iframe></div>';
-  h += '<div style="font-size:0.7rem;color:var(--muted);text-align:center;margin-top:0.5rem;">Es su guía real: toca los días, las comidas, Mi súper y Postres. Aquí no se guarda nada.</div>';
-  return h + '</div>';
+  var h = '<button type="button" class="al-vista-btn" onclick="alVistaAbrir()"><span class="al-vista-btn-e">🥗</span><span class="al-vista-btn-t"><b>Guía de alimentación</b><small>' + (datos.length ? datos.join(' · ') : 'Ver cómo la ve tu cliente') + '</small></span><span class="al-vista-btn-go">Ver ›</span></button>';
+  return h;
 }
+// Vista ampliada: la guía real en un marco de celular, encima del panel.
+function alVistaAbrir() {
+  var ov = document.getElementById('al-vista-ov');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'al-vista-ov'; ov.className = 'al-vista-ov'; document.body.appendChild(ov); }
+  ov.innerHTML = '<div class="al-vista-box"><div class="al-vista-head"><b>👀 Así la ve tu cliente</b><button type="button" onclick="alVistaCerrar()" aria-label="Cerrar">✕</button></div>'
+    + '<div class="al-vista-tel"><iframe id="al-vista-frame" src="index.html?vistaGuia=1" title="Vista previa de la guía" onload="alVistaEnviar()"></iframe></div>'
+    + '<div class="al-vista-nota">Es su guía real: toca los días, las comidas, Mi súper y Postres. Aquí no se guarda nada.</div></div>';
+  ov.style.display = 'flex';
+  ov.onclick = function(e) { if (e.target === ov) alVistaCerrar(); };
+}
+function alVistaCerrar() { var ov = document.getElementById('al-vista-ov'); if (ov) { ov.style.display = 'none'; ov.innerHTML = ''; } }
 var ACP_VISTA_GUIA = null;
 function alVistaEnviar() {
   var f = document.getElementById('al-vista-frame');
