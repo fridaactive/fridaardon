@@ -1655,6 +1655,7 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-fruta span{display:block;font-size:1.6rem;line-height:1.1}
 .al-fruta b{display:block;font-size:.74rem;margin-top:.3rem;line-height:1.2}
 .al-fruta small{display:block;font-size:.62rem;opacity:.6;margin-top:.1rem}
+.al-pos-nota{display:flex;gap:.75rem;align-items:flex-start;background:#F5ECCB;color:#0B1B3F;border-radius:20px;padding:.85rem 1rem;margin:1rem 0 .3rem;box-shadow:0 5px 0 #D9C98E;font-size:.8rem;line-height:1.4}.al-pos-nota span{font-size:1.6rem;line-height:1}.al-pos-nota b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:.9rem;margin-bottom:.2rem}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -4591,7 +4592,8 @@ function alVistaHtml(g) {
     });
     h += '<button type="button" class="guia-reset" onclick="alResetSuper()">Desmarcar todo para la próxima compra</button>';
   } else if (v === 'postres') {
-    h += '<div class="guia-hero"><span class="fa-tag">PARA TUS ANTOJOS</span><h2>Postres <span>con proteína</span></h2><p>Ricos, fáciles y te ayudan con tu meta. Disfrútalos sin culpa.</p></div><div class="al-pos-grid">';
+    h += '<div class="guia-hero"><span class="fa-tag">PARA TUS ANTOJOS</span><h2>Postres <span>con proteína</span></h2><p>Ricos, fáciles y te ayudan con tu meta. Disfrútalos sin culpa.</p></div>'
+      + '<div class="al-pos-nota faUp"><span>🕐</span><div><b>No hay día ni hora para tu postre</b>Cómelo cuando se te antoje algo dulce. Para eso es este menú: para cuando te ataquen las ganas de algo rico.</div></div><div class="al-pos-grid">';
     alPostresDe(g).forEach(function(ps, i) {
       h += '<div class="al-pos faUp" style="animation-delay:' + (i * 60) + 'ms" onclick="alIr(\'postre:' + i + '\')" role="button" tabindex="0"><div class="al-pos-img c' + (i % 4) + '">' + (ps.icono || '🍫') + alLikeBtn(ps.nombre) + '</div><b>' + escapeHtml(ps.nombre || '') + '</b>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' prot</span>' : '') + '</div>';
     });
@@ -4653,6 +4655,7 @@ function alToggleComida(ci) {
 var AL_DIA_SEL = null;
 // Postres con proteína (se usan si la guía no trae los suyos).
 var AL_POSTRES = [
+  { icono: '🍰', nombre: 'Cheesecake de arándanos en vaso', proteina: '27 g', ingredientes: ['1 tarro de yogurt griego natural sin azúcar (*Yes Griego* u *Oikos Griego Selecto*)', '½ scoop de proteína en polvo de vainilla', '1 cucharada de queso crema light *Dos Pinos*', 'Unas gotitas de vainilla', '4 galletas *Tosh María Sin Azúcar*', '¼ de taza de arándanos', '1 cuadrito (10 g) de chocolate oscuro 70 %'], pasos: 'Mezcla el yogurt con la proteína, el queso crema y la vainilla hasta que quede cremoso. En un vaso pon una capa de galletas desmoronadas, luego la crema y unos arándanos. Repite las capas y termina con arándanos y el chocolate rallado o en pedacitos encima. Listo en 5 minutos. Si no tienes proteína en polvo, endulza la crema con 2 cucharadas de syrup *Great Value Sugar Free*.' },
   { icono: '🍫', nombre: 'Mug cake de chocolate', proteina: '25 g', ingredientes: ['1 scoop de proteína de chocolate', '2 cucharadas de avena molida', '1 huevo', '3 cucharadas de leche', '½ cucharadita de polvo de hornear', 'Opcional: chispas de chocolate oscuro'], pasos: 'Mezcla todo en una taza grande hasta que no queden grumos. Mete la taza al microondas de 60 a 90 segundos, hasta que esté esponjoso. Deja reposar un minuto y disfrútalo tibio.' },
   { icono: '🍌', nombre: 'Helado de banano y proteína', proteina: '22 g', ingredientes: ['2 bananos maduros en rodajas, congelados', '1 scoop de proteína de vainilla o chocolate', 'Un chorrito de leche', 'Opcional: 1 cucharada de crema de maní'], pasos: 'Licúa el banano congelado con la proteína y un chorrito de leche, solo lo necesario para que se mueva la licuadora. Queda cremoso como helado suave. Si lo quieres más firme, mételo al congelador 30 minutos.' },
   { icono: '🥜', nombre: 'Yogurt griego con maní y chocolate', proteina: '20 g', ingredientes: ['1 taza de yogurt griego natural', '1 cucharada de crema de maní', 'Unas fresas o banano en trocitos', 'Unas chispas de chocolate oscuro'], pasos: 'Pon el yogurt en un bowl, agrega la fruta, la crema de maní y las chispas encima. Si quieres, endulza con un poquito de miel. Listo en 2 minutos.' },
