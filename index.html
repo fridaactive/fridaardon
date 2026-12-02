@@ -149,6 +149,30 @@
   .rt-ex-thumb { width:2.9rem; height:2.9rem; border-radius:12px; flex-shrink:0; background:linear-gradient(180deg, rgba(15,63,168,0.2), rgba(7,11,26,0.7)), var(--blue); display:flex; align-items:center; justify-content:center; overflow:hidden; }
   .rt-ex-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .rt-ex-thumb svg { width:13px; height:13px; }
+  .mov-paso { margin-left:auto; font:800 0.75rem 'DM Sans',sans-serif; color:var(--cream); background:rgba(245,236,203,0.12); padding:0.3rem 0.7rem; border-radius:999px; }
+  .mov-head { text-align:center; }
+  .mov-head .mov-tag { display:inline-block; }
+  .mov-head .mov-title { font-size:1.6rem; margin:0.6rem 0 0.3rem; }
+  .mov-head .mov-sub { margin-bottom:0.9rem; }
+  .mov-player { display:flex; align-items:center; justify-content:center; gap:0.6rem; }
+  .mov-frame { position:relative; aspect-ratio:9/16; height:min(50vh, 560px); max-width:calc(100% - 5.5rem); border-radius:24px; overflow:hidden; background:#000; box-shadow:0 0 0 3px var(--blue), 0 12px 30px rgba(0,0,0,0.45); }
+  .mov-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+  .mov-frame .mov-nov { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; border:none; border-radius:0; }
+  .mov-nav { width:2.4rem; height:2.4rem; flex-shrink:0; border-radius:50%; border:none; background:var(--blue); color:#fff; font-size:1.4rem; line-height:1; cursor:pointer; box-shadow:0 4px 0 #0F3FA8; }
+  .mov-nav:disabled { opacity:0.25; cursor:default; }
+  .mov-actual { text-align:center; margin:0.8rem 0 0.9rem; display:flex; flex-direction:column; gap:0.15rem; }
+  .mov-actual b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.15rem; color:#fff; }
+  .mov-actual small { font-size:0.75rem; color:var(--muted); }
+  .mov-cards { display:flex; gap:0.5rem; padding:0.3rem 0 0.6rem; justify-content:center; }
+  .mov-cards::-webkit-scrollbar { display:none; }
+  .mov-card { flex:1 1 0; min-width:0; max-width:5.2rem; background:none; border:none; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:0.35rem; color:var(--text); font-family:'DM Sans',sans-serif; animation:faUp 0.4s cubic-bezier(0.2,0.8,0.2,1) both; }
+  .mov-card-img { position:relative; width:100%; aspect-ratio:9/16; border-radius:14px; overflow:hidden; background:var(--blue); display:flex; align-items:center; justify-content:center; border:2px solid transparent; transition:border-color .2s, transform .2s; }
+  .mov-card-img img { width:100%; height:100%; object-fit:cover; }
+  .mov-card-img svg { width:18px; height:18px; }
+  .mov-card-n { position:absolute; top:0.3rem; left:0.3rem; width:1.3rem; height:1.3rem; border-radius:50%; background:var(--cream); color:#0D1B3E; font:800 0.65rem 'DM Sans',sans-serif; display:flex; align-items:center; justify-content:center; }
+  .mov-card-t { font-size:0.7rem; font-weight:700; text-align:center; line-height:1.2; }
+  .mov-card.on .mov-card-img { border-color:var(--cream); transform:translateY(-3px); box-shadow:0 5px 0 #C9B57A; }
+  .mov-card.on .mov-card-t { color:var(--cream); }
   .mov-btn { position:relative; display:flex; align-items:center; gap:0.8rem; width:100%; text-align:left; border:none; cursor:pointer; color:#fff; font-family:'DM Sans',sans-serif; padding:0.95rem 1rem; margin:0 0 0.9rem; border-radius:22px; background:linear-gradient(135deg,#1C55E5,#0F3FA8); box-shadow:0 5px 0 #0A2C7A; transition:transform .12s, box-shadow .12s; animation:faUp 0.4s cubic-bezier(0.2,0.8,0.2,1) both; }
   .mov-btn:active { transform:translateY(4px); box-shadow:0 1px 0 #0A2C7A; }
   .mov-btn .fa-sticker-spark { width:22px; height:22px; top:8px; right:44px; }
@@ -186,6 +210,12 @@
   .rt-day-btn .rt-day-info { display:flex; flex-direction:column; flex:1; min-width:0; }
   .rt-day-go { width:2.4rem; height:2.4rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 3px 0 #0F3FA8; }
   .rt-day-go svg { width:15px; height:15px; margin-left:2px; }
+  .rt-acl-det > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:0.45rem; margin-bottom:0 !important; -webkit-tap-highlight-color:transparent; }
+  .rt-acl-det > summary::-webkit-details-marker { display:none; }
+  .rt-acl-n { background:var(--cream); color:#0D1B3E; font-size:0.62rem; font-weight:800; padding:0.1rem 0.5rem; border-radius:999px; letter-spacing:0; }
+  .rt-acl-chev { margin-left:auto; color:var(--muted); transition:transform .2s; }
+  .rt-acl-det[open] .rt-acl-chev { transform:rotate(180deg); }
+  .rt-acl-det[open] .rt-acl-body { margin-top:0.8rem; animation:faExpand .3s ease; }
   .rt-ex-t { flex:1; min-width:0; }
   .rt-ex-t .ex-name, .rt-ex-t .ex-prescribed { display:block; }
   .rt-ex-t .ex-prescribed { margin-bottom:0; }
@@ -1515,9 +1545,9 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-li input{width:1.15rem;height:1.15rem;accent-color:#F5ECCB;flex-shrink:0;margin:0}
 .al-li-e{font-size:1.1rem;width:1.5rem;text-align:center;flex-shrink:0}
 .al-li-n{flex:1;min-width:0}.al-li-n b{display:block;font-weight:600}.al-li-n small{display:block;opacity:.55;font-size:.66rem}
-.al-li em{font-style:normal;color:#F5ECCB;font-weight:800;font-size:.72rem;white-space:nowrap}
+.al-li em{font-style:normal;color:#F5ECCB;font-weight:800;font-size:.72rem;max-width:38%;text-align:right;line-height:1.25}
 .al-li.on .al-li-n,.al-li.on .al-li-e{opacity:.45}.al-li.on .al-li-n b{text-decoration:line-through}
-.al-atajos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
+.al-atajos{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-top:1rem}
 .al-atajo{border:none;border-radius:22px;padding:.9rem .9rem .85rem;text-align:left;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:.1rem;position:relative;overflow:hidden;transition:transform .15s}
 .al-atajo:active{transform:translateY(3px)}
 .al-atajo.sup{background:#F5ECCB;color:#0B1B3F;box-shadow:0 5px 0 #D9C98E}
@@ -2530,11 +2560,17 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 </div>
 <div id="mov-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
   <div class="exs-body" style="padding-top:0.8rem;">
-    <div class="rtt-bar-top"><button class="exs-close" onclick="movCerrar()">✕ Cerrar</button></div>
-    <span class="in-hero-tag mov-tag">🔄 ANTES DE ENTRENAR</span>
-    <h2 class="mov-title">Movilidad<br><span class="fa-marker">articular</span></h2>
-    <p class="mov-sub">Mueve cada articulación unos 30 segundos, suave y sin dolor.</p>
-    <div id="mov-list"></div>
+    <div class="rtt-bar-top"><button class="exs-close" onclick="movCerrar()">✕ Cerrar</button><span class="mov-paso" id="mov-paso"></span></div>
+    <div class="mov-head"><span class="in-hero-tag mov-tag">🔄 ANTES DE ENTRENAR</span>
+    <h2 class="mov-title">Movilidad <span class="fa-marker">articular</span></h2>
+    <p class="mov-sub">Mueve cada articulación unos 30 segundos, suave y sin dolor.</p></div>
+    <div class="mov-player">
+      <button type="button" class="mov-nav" id="mov-prev" onclick="movVer(MOV_I - 1)" aria-label="Anterior">‹</button>
+      <div class="mov-frame" id="mov-frame"></div>
+      <button type="button" class="mov-nav" id="mov-next" onclick="movVer(MOV_I + 1)" aria-label="Siguiente">›</button>
+    </div>
+    <div class="mov-actual" id="mov-actual"></div>
+    <div class="mov-cards" id="mov-list"></div>
   </div>
 </div>
 
@@ -4276,7 +4312,21 @@ var AL_QUESTIONS = [
 ];
 
 function alElegible() { return !!currentClientId && !PLAN_LOCKED && CURRENT_CLIENT_TYPE && CURRENT_CLIENT_TYPE !== 'presencial'; }
-function alData() { return (CURRENT_PORTAL_DATA && CURRENT_PORTAL_DATA.alimentacion) || {}; }
+// 👀 Vista previa para el panel de Frida: admin.html abre index.html?vistaGuia=1
+// en un marco de celular y le manda la guía; se muestra igual que en la cuenta
+// del cliente, pero sin guardar nada (ni ❤️, ni ✓, ni comentarios).
+var AL_PREVIEW = /[?&]vistaGuia=1/.test(location.search), AL_PREVIEW_DATA = null;
+if (AL_PREVIEW) {
+  window.addEventListener('message', function(e) {
+    if (e.origin !== location.origin || !e.data || e.data.tipo !== 'fa-vista-guia' || !e.data.guia) return;
+    AL_PREVIEW_DATA = { guia: e.data.guia, favoritos: {}, comentarios: {} };
+    AL_VISTA = null; AL_DIA_SEL = null; AL_SCROLL_G = 0;
+    try { localStorage.removeItem('fa_super_vista-previa'); } catch (err) {}
+    openGuiaAlimentacion();
+  });
+  window.addEventListener('load', function() { try { parent.postMessage({ tipo: 'fa-vista-lista' }, location.origin); } catch (err) {} });
+}
+function alData() { if (AL_PREVIEW_DATA) return AL_PREVIEW_DATA; return (CURRENT_PORTAL_DATA && CURRENT_PORTAL_DATA.alimentacion) || {}; }
 
 function startEncuestaAlimentacion() {
   CQ_SET = AL_QUESTIONS;
@@ -4317,7 +4367,7 @@ function alimentacionInicioHtml() {
 var AL_ICO_MOMENTO = { desayuno: '🍳', merienda: '🍎', almuerzo: '🍗', 'antes de entrenar': '🍌', 'después de entrenar': '🥤', cena: '🥗' };
 var AL_ICO_SUPER = [[/galleta|cookie/i, '🍪'], [/syrup|miel/i, '🍯'], [/huevo/i, '🥚'], [/pollo|pechuga|pavo/i, '🍗'], [/carne|\bres\b|molida|posta|bistec/i, '🥩'], [/atún|atun|sardina|tilapia|pescado|salmón|salmon/i, '🐟'], [/queso|mozzarella|feta|cottage|requesón/i, '🧀'], [/yogurt|leche/i, '🥛'], [/arroz/i, '🍚'], [/pasta|espagueti|fideo/i, '🍝'], [/avena|granola|cereal/i, '🥣'], [/wrap|rapiditas/i, '🌯'], [/pan/i, '🍞'], [/tortilla/i, '🫓'], [/frijol/i, '🫘'], [/papa|camote|yuca/i, '🥔'], [/plátano|platano|banano/i, '🍌'], [/aguacate/i, '🥑'], [/maní|mani|almendra|nuez|semilla/i, '🥜'], [/aceite/i, '🫒'], [/espinaca|lechuga|brócoli|brocoli|verdura|ensalada|pepino|tomate|güisquil|ejote/i, '🥬'], [/fresa|manzana|fruta|piña|papaya|mango|naranja/i, '🍓'], [/proteína|proteina|whey/i, '💪'], [/chocolate/i, '🍫']];
 // Fotos de productos (tomadas por Frida) que salen solas en la lista del súper.
-var AL_FOTO_PRODUCTO = [[/eggcelent|claras? de huevo pasteurizada/i, 'claras-eggcelent'], [/yes griego|yogurt griego/i, 'yes-griego'], [/oikos/i, 'oikos-griego-selecto'], [/salutaris/i, 'agua-salutaris'], [/yes 25|25 ?g prote/i, 'yes-25g-proteina'], [/queso crema/i, 'queso-crema-light-dos-pinos'], [/panela/i, 'queso-panela-san-julian'], [/tostada.*milpa|milpa.*tostada/i, 'tostadas-milpa-real'], [/tortilla.*milpa|milpa.*tortilla/i, 'tortillas-milpa-real']];
+var AL_FOTO_PRODUCTO = [[/eggcelent|claras? de huevo pasteurizada/i, 'claras-eggcelent'], [/yes griego|yogurt griego/i, 'yes-griego'], [/oikos/i, 'oikos-griego-selecto'], [/salutaris/i, 'agua-salutaris'], [/yes 25|25 ?g prote/i, 'yes-25g-proteina'], [/queso crema/i, 'queso-crema-light-dos-pinos'], [/panela/i, 'queso-panela-san-julian'], [/joseph|pan árabe|pan arabe/i, 'pan-arabe-joseph'], [/pan (de )?hamburguesa/i, 'pan-hamburguesa-bimbo'], [/tostada.*milpa|milpa.*tostada/i, 'tostadas-milpa-real'], [/tortilla.*milpa|milpa.*tortilla/i, 'tortillas-milpa-real']];
 function alFotoProducto(it) { var t = (it.producto || '') + ' ' + (it.marca || ''); for (var i = 0; i < AL_FOTO_PRODUCTO.length; i++) if (AL_FOTO_PRODUCTO[i][0].test(t)) return 'fotos/productos/' + AL_FOTO_PRODUCTO[i][1] + '.jpg'; return ''; }
 function alIcoSuper(it) { if (it.icono) return it.icono; var t = (it.producto || '') + ' ' + (it.marca || ''); for (var i = 0; i < AL_ICO_SUPER.length; i++) if (AL_ICO_SUPER[i][0].test(t)) return AL_ICO_SUPER[i][1]; return '🛒'; }
 // El dibujito sale del plato (para que nunca contradiga la comida); si no se reconoce, se usa el `icono` de la guía.
@@ -4330,7 +4380,7 @@ function alIcoComida(c) {
 function alNum(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
 function alRot(g) { return (g.rotacion && g.rotacion.length === 7) ? g.rotacion : [0, 1, 2, 0, 1, 2, 'libre']; }
 function alMenuDe(g, i) { var r = alRot(g)[i]; return r === 'libre' ? { nombre: 'Flexible', libre: true } : ((g.menus || [])[r] || (g.menus || [])[0] || { comidas: [] }); }
-function alComiKey() { return 'fa_comi_' + currentUid + '_' + localKey(new Date()); }
+function alComiKey() { return 'fa_comi_' + (AL_PREVIEW ? 'vista-previa' : currentUid) + '_' + localKey(new Date()); }
 function alComiChecks() { try { return JSON.parse(localStorage.getItem(alComiKey()) || '{}'); } catch (e) { return {}; } }
 // Lo que lleva hoy según las comidas marcadas.
 function alHoy(g) {
@@ -4448,11 +4498,12 @@ function alTxt(t) { return escapeHtml(String(t || '')).replace(/\*([^*]+)\*/g, '
 function alPlano(t) { return String(t || '').replace(/\*/g, ''); }
 function alUrl(u) { u = String(u || ''); return /^(https:\/\/|[\w\-\/.]+$)/.test(u) ? escapeHtml(u) : ''; }
 function alThumbHtml(c) { var u = alUrl(c.foto); return u ? '<div class="al-em al-em-foto" style="background-image:url(\'' + u + '\')"></div>' : '<div class="al-em">' + alIcoComida(c) + '</div>'; }
-function alCerrarGuia() { AL_DIA_SEL = null; AL_VISTA = null; AL_SCROLL_G = 0; var m = document.getElementById('guia-modal'); if (m) m.style.display = 'none'; renderBienestarTab(); }
+function alCerrarGuia() { if (AL_PREVIEW) { AL_VISTA = null; AL_DIA_SEL = null; AL_SCROLL_G = 0; AL_NUEVA = true; openGuiaAlimentacion(); return; }
+  AL_DIA_SEL = null; AL_VISTA = null; AL_SCROLL_G = 0; var m = document.getElementById('guia-modal'); if (m) m.style.display = 'none'; renderBienestarTab(); }
 function alPostresDe(g) { return (g.postres && g.postres.length) ? g.postres : AL_POSTRES; }
 function alSuperCuenta(g) {
   var checks = {}, total = 0, listos = 0;
-  try { checks = JSON.parse(localStorage.getItem('fa_super_' + currentUid) || '{}'); } catch (e) {}
+  try { checks = JSON.parse(localStorage.getItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)) || '{}'); } catch (e) {}
   ((g.super || {}).secciones || []).forEach(function(sec, si) { (sec.items || []).forEach(function(it, ii) { total++; if (checks[si + '-' + ii]) listos++; }); });
   return { checks: checks, total: total, listos: listos };
 }
@@ -4469,7 +4520,8 @@ function alAtajosHtml(g) {
     var sc = alSuperCuenta(g);
     h += '<button type="button" class="al-atajo sup faUp" onclick="alIr(\'super\')"><span class="al-atajo-e">🛒</span><b>Mi súper</b><small>' + (sc.listos ? sc.listos + ' de ' + sc.total + ' listos' : sc.total + ' productos') + '</small></button>';
   }
-  h += '<button type="button" class="al-atajo pos faUp" onclick="alIr(\'postres\')"><span class="al-atajo-e">🍫</span><b>Postres</b><small>con proteína</small></button>';
+  // Si la guía trae "postres": [] (vacío a propósito), no se muestra el botón de Postres.
+  if (!(Array.isArray(g.postres) && !g.postres.length)) h += '<button type="button" class="al-atajo pos faUp" onclick="alIr(\'postres\')"><span class="al-atajo-e">🍫</span><b>Postres</b><small>con proteína</small></button>';
   return h + '</div>';
 }
 function alVistaHtml(g) {
@@ -4516,6 +4568,7 @@ function alGuardarComent(mi) {
   var ta = document.getElementById('al-com-' + mi), msg = document.getElementById('al-com-msg-' + mi);
   var txt = (ta.value || '').trim().slice(0, 1000);
   var val = txt ? { texto: txt, fecha: new Date().toISOString() } : null;
+  if (AL_PREVIEW) { msg.textContent = 'Vista previa: aquí tu cliente te deja sus comentarios.'; return; }
   msg.textContent = 'Guardando…';
   db().ref('clientasPortal/' + currentUid + '/alimentacion/comentarios/' + mi).set(val).then(function() {
     CURRENT_PORTAL_DATA.alimentacion = CURRENT_PORTAL_DATA.alimentacion || {};
@@ -4573,6 +4626,7 @@ function alToggleLike(btn) {
   if (on) favs[k] = txt; else delete favs[k];
   document.querySelectorAll('.guia-like').forEach(function(b) { if (alKey(b.getAttribute('data-txt')) === k) { b.classList.toggle('on', on); b.textContent = on ? '❤️' : '🤍'; } });
   if (on && navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+  if (AL_PREVIEW) return;
   db().ref('clientasPortal/' + currentUid + '/alimentacion/favoritos/' + k).set(on ? txt : null).catch(function(e) { console.warn('like', e.message); });
 }
 function alVerDia(i) {
@@ -4582,13 +4636,13 @@ function alVerDia(i) {
 }
 function alToggleSuper(k, el) {
   var checks = {};
-  try { checks = JSON.parse(localStorage.getItem('fa_super_' + currentUid) || '{}'); } catch (e) {}
+  try { checks = JSON.parse(localStorage.getItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)) || '{}'); } catch (e) {}
   if (el.checked) checks[k] = 1; else delete checks[k];
   el.closest('.al-li').classList.toggle('on', el.checked);
-  try { localStorage.setItem('fa_super_' + currentUid, JSON.stringify(checks)); } catch (e) {}
+  try { localStorage.setItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid), JSON.stringify(checks)); } catch (e) {}
   var m = document.getElementById('guia-modal'), y = m ? m.scrollTop : 0; openGuiaAlimentacion(); if (m) m.scrollTop = y;
 }
-function alResetSuper() { try { localStorage.removeItem('fa_super_' + currentUid); } catch (e) {} openGuiaAlimentacion(); }
+function alResetSuper() { try { localStorage.removeItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)); } catch (e) {} openGuiaAlimentacion(); }
 
 // ── FOTO DE PERFIL ── (dos círculos la muestran: el del header y el de Perfil)
 var LAST_AVATAR_NOMBRE = '';
@@ -5388,26 +5442,33 @@ function movBotonHtml() {
     '<span class="mov-btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>' +
     '<span class="mov-btn-t"><b>Movilidad articular</b><small>Haz estos ejercicios antes de tu entrenamiento</small></span><span class="mov-btn-go">›</span></button>';
 }
+// Videos verticales (grabados con el celular): un reproductor vertical grande
+// y debajo las 5 articulaciones como tarjetitas para pasar de una a otra.
+var MOV_I = 0;
 function movAbrir() {
   document.getElementById('mov-list').innerHTML = MOV_ARTICULAR.map(function(m, i) {
     var b = findExerciseBankItem(m.nombre), v = b && b.video, th = v ? getYouTubeThumbnailUrl(v) : null;
-    return '<div class="mov-item" style="animation-delay:' + (0.08 + i * 0.07).toFixed(2) + 's" data-i="' + i + '"><button type="button" class="mov-row" onclick="movVer(' + i + ')">' +
-      '<span class="mov-n">' + String(i + 1).padStart(2, '0') + '</span>' +
-      '<span class="rt-ex-thumb">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>' +
-      '<span class="mov-row-t"><b>' + escapeHtml(m.parte) + '</b><small>' + escapeHtml(m.nombre) + ' · 30 s</small></span></button><div class="mov-video"></div></div>';
+    return '<button type="button" class="mov-card" data-i="' + i + '" onclick="movVer(' + i + ')" style="animation-delay:' + (0.06 + i * 0.06).toFixed(2) + 's">'
+      + '<span class="mov-card-img">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '<span class="mov-card-n">' + (i + 1) + '</span></span>'
+      + '<span class="mov-card-t">' + escapeHtml(m.parte) + '</span></button>';
   }).join('');
   document.getElementById('mov-modal').style.display = 'flex';
+  movVer(0);
 }
 function movVer(i) {
-  document.querySelectorAll('#mov-list .mov-item').forEach(function(it) {
-    var box = it.querySelector('.mov-video'), abrir = +it.dataset.i === i && !it.classList.contains('open');
-    it.classList.toggle('open', abrir);
-    if (!abrir) { box.innerHTML = ''; return; }
-    var b = findExerciseBankItem(MOV_ARTICULAR[i].nombre), v = b && b.video;
-    box.innerHTML = v ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(v) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' : '<div class="mov-nov">🎥 Video muy pronto</div>';
-  });
+  if (i < 0 || i >= MOV_ARTICULAR.length) return;
+  MOV_I = i;
+  var m = MOV_ARTICULAR[i], b = findExerciseBankItem(m.nombre), v = b && b.video;
+  var fr = document.getElementById('mov-frame');
+  fr.innerHTML = v ? '<iframe src="' + getYouTubeEmbedUrl(v) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>' : '<div class="mov-nov">🎥 Video muy pronto</div>';
+  fr.classList.remove('rtt-in'); void fr.offsetWidth; fr.classList.add('rtt-in');
+  document.getElementById('mov-actual').innerHTML = '<b>' + escapeHtml(m.parte) + '</b><small>' + escapeHtml(m.nombre) + ' · 30 s</small>';
+  document.getElementById('mov-paso').textContent = (i + 1) + ' de ' + MOV_ARTICULAR.length;
+  document.getElementById('mov-prev').disabled = i === 0;
+  document.getElementById('mov-next').disabled = i === MOV_ARTICULAR.length - 1;
+  document.querySelectorAll('#mov-list .mov-card').forEach(function(c) { c.classList.toggle('on', +c.dataset.i === i); });
 }
-function movCerrar() { document.getElementById('mov-modal').style.display = 'none'; document.getElementById('mov-list').innerHTML = ''; }
+function movCerrar() { document.getElementById('mov-modal').style.display = 'none'; document.getElementById('mov-list').innerHTML = ''; document.getElementById('mov-frame').innerHTML = ''; }
 
 function renderExerciseBlocksHtml(day) {
   var html = rtDayHeroHtml(day) + rtMaterialHtml(day);
@@ -5463,6 +5524,7 @@ function renderExerciseBlocksHtml(day) {
 // sola pregunta que va rotando.
 var DAY_COMMENT_PLACEHOLDER = '¿Cómo estuvo tu ánimo hoy? ¿Alguna duda de algún ejercicio? ¿Sentiste algún dolor o molestia?';
 
+var RT_ACL_OPEN = false;
 function renderRutinaTab() {
   var el = document.getElementById('rutina-content');
   var days = currentRutinaData.days;
@@ -5475,11 +5537,13 @@ function renderRutinaTab() {
   }
 
   if (currentRutinaData.aclaraciones && currentRutinaData.aclaraciones.length) {
-    html += '<div class="rt-acl-card"><div class="rt-acl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg> Antes de empezar</div>';
+    // Desplegable (cerrado al entrar) para que la lista no ocupe toda la pantalla.
+    var nAcl = currentRutinaData.aclaraciones.length;
+    html += '<details class="rt-acl-card rt-acl-det"' + (RT_ACL_OPEN ? ' open' : '') + ' ontoggle="RT_ACL_OPEN=this.open"><summary class="rt-acl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg> Antes de empezar <span class="rt-acl-n">' + nAcl + '</span><span class="rt-acl-chev">▾</span></summary><div class="rt-acl-body">';
     currentRutinaData.aclaraciones.forEach(function(item, i) {
       html += '<div class="rt-acl-item"><div class="rt-acl-num">' + (i + 1) + '</div><div class="rt-acl-text">' + escapeHtml(item) + '</div></div>';
     });
-    html += '</div>';
+    html += '</div></details>';
   }
 
   html += movBotonHtml();

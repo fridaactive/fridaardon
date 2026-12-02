@@ -858,6 +858,26 @@
 .rt-auto-aviso{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:10000;background:#0D1B3E;color:#F5ECCB;font:700 0.82rem 'DM Sans',sans-serif;padding:0.8rem 1.2rem;border-radius:999px;box-shadow:0 5px 0 #0F3FA8;animation:faUp .35s ease;transition:opacity .4s;max-width:90vw;text-align:center;}
 .rt-auto-aviso.out{opacity:0;}
 @keyframes faUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.bank-chips{display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.2rem 0 0.6rem;}
+.bank-chip{border:1.5px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:0.35rem 0.7rem;font:700 0.72rem 'DM Sans',sans-serif;cursor:pointer;}
+.bank-chip span{color:var(--muted);font-weight:600;}
+.bank-chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 #0F3FA8;} .bank-chip.on span{color:#C9D3EC;}
+.bank-resumen{font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;}
+.bank-row{display:flex;align-items:center;border-bottom:1px solid var(--border);}
+.bank-row.edit{background:#F4F7FF;border-radius:10px;}
+.bank-row-main{flex:1;display:flex;align-items:center;gap:0.5rem;background:none;border:none;padding:0.6rem 0.2rem;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;}
+.bank-row-t{flex:1;display:flex;flex-direction:column;gap:0.1rem;} .bank-row-t b{font-size:0.82rem;color:var(--text);} .bank-row-t small{font-size:0.68rem;color:var(--muted);}
+.bank-ok{color:#1E7A43;font-weight:700;} .bank-no{color:#C62828;font-weight:700;}
+.bank-row-ed{opacity:0.6;font-size:0.85rem;}
+.bank-row-del{background:none;border:none;color:#c44;font-size:0.85rem;cursor:pointer;padding:0.4rem;}
+.mov-bank-card{display:flex;align-items:center;gap:0.7rem;width:100%;text-align:left;background:linear-gradient(135deg,#1C55E5,#0F3FA8);color:#fff;border:none;border-radius:14px;padding:0.8rem 0.9rem;margin-bottom:1rem;cursor:pointer;box-shadow:0 4px 0 #0A2C7A;font-family:'DM Sans',sans-serif;font-size:1.1rem;}
+.mov-bank-t{flex:1;display:flex;flex-direction:column;} .mov-bank-t b{font-size:0.85rem;} .mov-bank-t small{font-size:0.7rem;color:#C9D3EC;}
+.mov-adm-row{border-top:1px solid var(--border);padding:0.7rem 0;}
+.mov-adm-top{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.45rem;}
+.mov-adm-n{font-family:'Archivo Black','DM Sans',sans-serif;color:var(--blue);min-width:1.2rem;}
+.mov-adm-t{flex:1;display:flex;flex-direction:column;} .mov-adm-t b{font-size:0.85rem;} .mov-adm-t small{font-size:0.7rem;color:var(--muted);}
+.mov-adm-st{font-size:0.65rem;font-weight:800;padding:0.2rem 0.55rem;border-radius:999px;background:#FDECEC;color:#C62828;white-space:nowrap;}
+.mov-adm-st.ok{background:#E6F6EC;color:#1E7A43;}
 .acp-rt-paste{margin-top:1rem;}
 .acp-rt-paste textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:12px;padding:0.7rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;resize:vertical;}
 .acp-rt-paste-msg{font-size:0.72rem;color:#c44;margin-top:0.35rem;min-height:0.9rem;}
@@ -946,6 +966,17 @@
 .leads-archivo-item{border-top:1px solid var(--border);padding:.6rem 0;font-size:.75rem;display:flex;flex-direction:column;gap:.15rem}
 .leads-archivo-item span{color:var(--muted);font-size:.7rem}
 .leads-archivo-item details summary{font-size:.7rem;font-weight:700;color:var(--blue);cursor:pointer;margin-top:.2rem}
+.al-vista-btn{display:flex;align-items:center;gap:0.75rem;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:0.85rem 0.9rem;margin-bottom:0.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 3px 0 rgba(15,63,168,.12)}
+.al-vista-btn-e{font-size:1.6rem}
+.al-vista-btn-t{flex:1;min-width:0}.al-vista-btn-t>b{display:block;font-size:0.88rem;color:var(--text,#0B1B3F)}.al-vista-btn-t small{font-size:0.7rem;color:var(--muted)}
+.al-vista-btn-go{background:var(--blue);color:#fff;font-weight:700;font-size:0.75rem;border-radius:100px;padding:0.4rem 0.8rem;box-shadow:0 3px 0 #0F3FA8}
+.al-vista-ov{display:none;position:fixed;inset:0;z-index:10000;background:rgba(7,18,46,.92);align-items:center;justify-content:center;padding:12px}
+.al-vista-box{display:flex;flex-direction:column;align-items:center;max-height:100%}
+.al-vista-head{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:375px;color:#fff;margin-bottom:8px;font-size:0.85rem}
+.al-vista-head button{background:#F5ECCB;color:#0B1B3F;border:none;border-radius:50%;width:2rem;height:2rem;font-weight:800;cursor:pointer}
+.al-vista-nota{font-size:0.7rem;color:rgba(255,255,255,.75);text-align:center;margin-top:8px;max-width:340px}
+.al-vista-tel{width:100%;max-width:375px;height:min(680px,calc(100vh - 110px));margin:0 auto;border:8px solid #0B1B3F;border-radius:36px;overflow:hidden;background:#07122E;box-shadow:0 10px 30px rgba(11,27,63,.25)}
+.al-vista-tel iframe{width:100%;height:100%;border:0;display:block}
 .al-btn{display:block;width:100%;margin-top:0.7rem;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.7rem;font-weight:700;font-size:0.8rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0F3FA8}
 .acp-tabs{display:flex;gap:0.35rem;background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:0.35rem;margin-bottom:1.1rem;box-shadow:0 2px 14px rgba(15,63,168,0.06);}
 .acp-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0.3rem;padding:0.6rem 0.3rem 0.55rem;background:none;border:none;border-radius:15px;color:#7A86A8;font-family:'Archivo Black','DM Sans',sans-serif;font-size:0.62rem;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .15s,box-shadow .2s;touch-action:manipulation;}
@@ -1717,6 +1748,8 @@
       <div class="pc-hub-lbl">Atender</div>
       <button type="button" class="pc-hub-card" onclick="pcOpen('chats')"><span class="pc-hub-ico">💬</span><span class="pc-hub-txt"><b>Mensajes</b><small id="pc-hub-chats-sub">Chats con tus clientes</small></span><span class="pc-tab-badge" id="pc-chats-badge" style="display:none;"></span><span class="pc-hub-arrow">›</span></button>
       <button type="button" class="pc-hub-card" onclick="pcOpen('solicitudes')"><span class="pc-hub-ico">🙋</span><span class="pc-hub-txt"><b>Solicitudes nuevas</b><small id="pc-hub-leads-sub">Personas que se registraron desde tu link</small></span><span class="pc-tab-badge" id="pc-leads-badge" style="display:none;"></span><span class="pc-hub-arrow">›</span></button>
+      <div class="pc-hub-lbl">Entrenamiento</div>
+      <button type="button" class="pc-hub-card pc-hub-banco" onclick="showExerciseBankModal()"><span class="pc-hub-ico">📚</span><span class="pc-hub-txt"><b>Banco de ejercicios</b><small id="pc-hub-banco-sub">Tus ejercicios y sus videos · movilidad articular</small></span><span class="pc-hub-arrow">›</span></button>
       <div class="pc-hub-lbl">Lo que ven en su cuenta</div>
       <button type="button" class="pc-hub-card" onclick="pcOpen('beneficios')"><span class="pc-hub-ico">🎁</span><span class="pc-hub-txt"><b>Beneficios de marcas</b><small id="pc-hub-benef-sub">Descuentos en la pestaña Beneficios</small></span><span class="pc-hub-arrow">›</span></button>
       <button type="button" class="pc-hub-card" onclick="pcOpen('anuncios')"><span class="pc-hub-ico">📣</span><span class="pc-hub-txt"><b>Anuncios</b><small id="pc-hub-anun-sub">Avisos arriba de su perfil</small></span><span class="pc-hub-arrow">›</span></button>
@@ -2495,6 +2528,7 @@ function renderAcpRutinaHtml(clientId, c) {
     html += '<div class="acp-rt-tools">';
     html += '<button type="button" onclick="rutinaCopiarDatos()">📋 Copiar datos para Claude</button>';
     html += '<button type="button" onclick="acpRepetirCuestionario()">🔁 Repetir cuestionario</button>';
+
     html += '</div>';
     html += '<div class="card acp-rt-paste" id="rt-paste" style="display:none;">'
       + '<div class="card-label">📥 Pegar la rutina que te dio Claude</div>'
@@ -2618,6 +2652,56 @@ function rutinaAvisoAuto(nombre, actualizada) {
   document.body.appendChild(el);
   setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500);
 }
+// ── Movilidad articular (botón general en la Rutina de las clientes) ──
+// Los nombres tienen que ser iguales a MOV_ARTICULAR del portal (index.html):
+// el video se busca en el banco de ejercicios por ese nombre.
+var MOV_ARTICULAR_ADMIN = [
+  { nombre: 'Movilidad de cuello', parte: 'Cuello' },
+  { nombre: 'Círculos de brazos', parte: 'Brazos y hombros' },
+  { nombre: 'Círculos de cadera', parte: 'Cadera' },
+  { nombre: 'Círculos de rodillas', parte: 'Rodillas' },
+  { nombre: 'Círculos de tobillos', parte: 'Tobillos' }
+];
+function movAdminAbrir() {
+  document.getElementById('mov-admin-list').innerHTML = MOV_ARTICULAR_ADMIN.map(function(m, i) {
+    var id = bancoBuscar(m.nombre), v = id && EXERCISE_BANK[id].video ? EXERCISE_BANK[id].video : '';
+    return '<div class="mov-adm-row"><div class="mov-adm-top"><span class="mov-adm-n">' + (i + 1) + '</span><span class="mov-adm-t"><b>' + escapeHtmlAdmin(m.parte) + '</b><small>' + escapeHtmlAdmin(m.nombre) + '</small></span>'
+      + '<span class="mov-adm-st' + (v ? ' ok' : '') + '">' + (v ? '✓ Con video' : 'Sin video') + '</span></div>'
+      + '<input type="text" id="mov-adm-' + i + '" class="fin-form-input" placeholder="Pega aquí el link de YouTube" value="' + escapeHtmlAdmin(v) + '"></div>';
+  }).join('');
+  document.getElementById('mov-admin-msg').textContent = '';
+  document.getElementById('mov-admin-modal').style.display = 'flex';
+}
+function movAdminResumen() {
+  var n = MOV_ARTICULAR_ADMIN.filter(function(m) { var id = bancoBuscar(m.nombre); return id && EXERCISE_BANK[id].video; }).length;
+  var t = n + ' de 5 con video · para todas';
+  ['pc-hub-mov-sub', 'mov-bank-sub'].forEach(function(i) { var el = document.getElementById(i); if (el) el.textContent = t; });
+}
+function movAdminCerrar() { document.getElementById('mov-admin-modal').style.display = 'none'; movAdminResumen(); }
+function movAdminGuardar() {
+  withAdminAuth(function() {
+    var db = getDB(); if (!db) { alert('No se pudo conectar con Firebase.'); return; }
+    var tareas = [];
+    MOV_ARTICULAR_ADMIN.forEach(function(m, i) {
+      var link = (document.getElementById('mov-adm-' + i).value || '').trim();
+      var id = bancoBuscar(m.nombre), actual = id ? (EXERCISE_BANK[id].video || '') : '';
+      if (link === actual) return;
+      if (id) {
+        tareas.push(db.ref('exerciseBank/' + id).update({ video: link || null }).then(function() { if (link) EXERCISE_BANK[id].video = link; else delete EXERCISE_BANK[id].video; }));
+      } else if (link) {
+        var item = { nombre: m.nombre, grupo: 'Movilidad', video: link }, r = db.ref('exerciseBank').push();
+        tareas.push(r.set(item).then(function() { EXERCISE_BANK[r.key] = item; }));
+      }
+    });
+    Promise.all(tareas).then(function() {
+      localStorage.setItem('fa_exercise_bank', JSON.stringify(EXERCISE_BANK));
+      renderExerciseBankDatalist();
+      movAdminAbrir();
+      document.getElementById('mov-admin-msg').textContent = tareas.length ? '✓ Guardado. Tus clientes ya ven los videos.' : 'No hubo cambios.';
+    }).catch(function(e) { alert('No se pudo guardar: ' + (e && e.message ? e.message : 'error')); });
+  });
+}
+
 function bancoBuscar(nombre) {
   var n = String(nombre || '').trim().toLowerCase();
   var id = Object.keys(EXERCISE_BANK).find(function(k) { return EXERCISE_BANK[k] && String(EXERCISE_BANK[k].nombre || '').trim().toLowerCase() === n; });
@@ -2723,6 +2807,34 @@ function alComentarios(al) {
     return { menu: (menus[k] && menus[k].nombre) || ('Menú ' + 'ABCDEFG'.charAt(+k)), texto: cm[k].texto, fecha: cm[k].fecha };
   });
 }
+// 👀 Vista de la guía publicada, para que Frida la revise desde su panel
+// (menús con recetas, súper, tips y postres). Solo lectura.
+function alGuiaAdminHtml(g) {
+  ACP_VISTA_GUIA = g;
+  var cal = g.calorias || {}, mac = g.macros || {}, datos = [];
+  if (cal.meta) datos.push('<b>' + cal.meta + '</b> cal meta');
+  if (cal.mantenimiento) datos.push(cal.mantenimiento + ' mantenimiento');
+  if (mac.proteina || g.proteinaG) datos.push((mac.proteina || g.proteinaG) + ' g proteína');
+  var h = '<button type="button" class="al-vista-btn" onclick="alVistaAbrir()"><span class="al-vista-btn-e">🥗</span><span class="al-vista-btn-t"><b>Guía de alimentación</b><small>' + (datos.length ? datos.join(' · ') : 'Ver cómo la ve tu cliente') + '</small></span><span class="al-vista-btn-go">Ver ›</span></button>';
+  return h;
+}
+// Vista ampliada: la guía real en un marco de celular, encima del panel.
+function alVistaAbrir() {
+  var ov = document.getElementById('al-vista-ov');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'al-vista-ov'; ov.className = 'al-vista-ov'; document.body.appendChild(ov); }
+  ov.innerHTML = '<div class="al-vista-box"><div class="al-vista-head"><b>👀 Así la ve tu cliente</b><button type="button" onclick="alVistaCerrar()" aria-label="Cerrar">✕</button></div>'
+    + '<div class="al-vista-tel"><iframe id="al-vista-frame" src="index.html?vistaGuia=1" title="Vista previa de la guía" onload="alVistaEnviar()"></iframe></div>'
+    + '<div class="al-vista-nota">Es su guía real: toca los días, las comidas, Mi súper y Postres. Aquí no se guarda nada.</div></div>';
+  ov.style.display = 'flex';
+  ov.onclick = function(e) { if (e.target === ov) alVistaCerrar(); };
+}
+function alVistaCerrar() { var ov = document.getElementById('al-vista-ov'); if (ov) { ov.style.display = 'none'; ov.innerHTML = ''; } }
+var ACP_VISTA_GUIA = null;
+function alVistaEnviar() {
+  var f = document.getElementById('al-vista-frame');
+  if (f && f.contentWindow && ACP_VISTA_GUIA) try { f.contentWindow.postMessage({ tipo: 'fa-vista-guia', guia: ACP_VISTA_GUIA }, location.origin); } catch (e) {}
+}
+window.addEventListener('message', function(e) { if (e.origin === location.origin && e.data && e.data.tipo === 'fa-vista-lista') alVistaEnviar(); });
 function renderAcpAlimentacionHtml(clientId, c) {
   var portal = acpState.portal || {}, al = portal.alimentacion || {}, enc = al.encuesta, g = al.guia;
   var html = '';
@@ -2731,6 +2843,7 @@ function renderAcpAlimentacionHtml(clientId, c) {
   html += '<div class="card"><div class="card-label">🥗 Guía de alimentación</div><div style="font-size:0.85rem;font-weight:700;">' + estado + '</div>';
   if (g && g.actualizada) html += '<div style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem;">Se actualiza una vez al mes.</div>';
   html += '</div>';
+  if (g) html += alGuiaAdminHtml(g);
   if (enc && alNecesitaProfesional(enc)) html += '<div class="card" style="background:#FFF6E0;border-color:#F0DFA0;font-size:0.8rem;">⚠️ Marcó una condición (diabetes, riñones, embarazo o trastorno alimentario). La guía debe ser muy general, sin calorías ni números, y recomendarle hablarlo con su médico.</div>';
   if (enc) {
     html += '<div class="card"><div class="card-label">📋 Sus respuestas</div>';
@@ -2743,11 +2856,10 @@ function renderAcpAlimentacionHtml(clientId, c) {
     var coms = alComentarios(al);
     if (coms.length) html += '<div style="margin-top:0.7rem;"><div style="font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;">✏️ No le gustó / cambiaría</div>' + coms.map(function(x) { return '<div style="font-size:0.75rem;padding:0.35rem 0;border-bottom:1px solid var(--border);"><b>' + escapeHtmlAdmin(x.menu) + ':</b> ' + escapeHtmlAdmin(x.texto) + (x.fecha ? ' <span style="color:var(--muted);font-size:0.66rem;">· ' + new Date(x.fecha).toLocaleDateString('es-SV') + '</span>' : '') + '</div>'; }).join('') + '</div>';
     html += '<button type="button" class="al-btn" onclick="alCopiarDatos()">📋 Copiar datos para Claude</button>';
-    html += '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.4rem;">Pégalos en el chat de Guía de alimentación y Claude te devuelve la guía lista.</div></div>';
+    html += '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.4rem;">Pégalos en el chat de Guía de alimentación: Claude arma la guía contigo y la sube sola.</div></div>';
   }
-  html += '<div class="card"><div class="card-label">' + (g ? '✏️ Actualizar guía' : '📥 Pegar la guía que te dio Claude') + '</div>'
-    + '<textarea id="al-guia-input" rows="5" placeholder="Pega aquí el texto que empieza con { y termina con }" style="width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:10px;padding:0.6rem;font-size:0.72rem;font-family:monospace;"></textarea>'
-    + '<button type="button" class="al-btn" onclick="alGuardarGuia(\'' + clientId + '\')">Publicar guía en su cuenta</button><div id="al-guia-msg" style="font-size:0.72rem;margin-top:0.4rem;"></div></div>';
+  // La guía la publica Claude sola (contenido/guias/publicar.json); ya no se pega a mano.
+  if (!g && enc) html += '<div style="font-size:0.72rem;color:var(--muted);text-align:center;margin:-0.2rem 0 0.8rem;">Cuando Claude termine su guía, se publica sola al abrir tu panel.</div>';
   return html;
 }
 function alCopiarDatos() {
@@ -3437,6 +3549,8 @@ function renderChatsInboxResults(results) {
 
 function renderPortalContentScreen() {
   pcOpen(null);
+  if (typeof movAdminResumen === 'function') movAdminResumen();
+  (function() { var el = document.getElementById('pc-hub-banco-sub'); if (!el) return; var t = Object.keys(EXERCISE_BANK).map(function(k) { return EXERCISE_BANK[k]; }).filter(function(x) { return x && x.nombre; }); var cv = t.filter(function(x) { return x.video; }).length; el.textContent = t.length ? cv + ' de ' + t.length + ' ejercicios con video' : 'Tus ejercicios y sus videos'; })();
   renderClientsProgressOverview();
   renderChatsInbox();
   renderLeadsSection();
@@ -4206,7 +4320,13 @@ var EXERCISE_BANK = JSON.parse(localStorage.getItem('fa_exercise_bank') || '{}')
 // hacía imposible filtrar de forma confiable (cada quien lo escribía
 // distinto). Con una lista fija, filtrar "Espalda" siempre encuentra todo
 // lo de espalda, sin importar cómo se haya escrito antes.
-var EXERCISE_GROUPS = ['Pierna', 'Glúteos', 'Espalda', 'Pecho', 'Hombros', 'Brazos', 'Bíceps', 'Tríceps', 'Isquiotibiales', 'Core/Abdomen', 'Cardio', 'Full body', 'Otro'];
+var EXERCISE_GROUPS = ['Movilidad', 'Pierna', 'Cuádriceps', 'Isquiotibiales', 'Glúteos', 'Espalda', 'Pecho', 'Hombros', 'Brazos', 'Bíceps', 'Tríceps', 'Core/Abdomen', 'Cardio', 'Full body', 'Estiramiento', 'Otro'];
+// Llena los selectores de grupo (banco y video) con la lista de arriba.
+function llenarGruposSelect(id) {
+  var sel = document.getElementById(id); if (!sel || sel.dataset.ok) return;
+  sel.innerHTML = '<option value="">— Elige un grupo —</option>' + EXERCISE_GROUPS.map(function(g) { return '<option>' + g + '</option>'; }).join('');
+  sel.dataset.ok = '1';
+}
 var currentClient = null;
 
 function countSessionsInCycle(id, c) {
@@ -8890,6 +9010,9 @@ function renderExerciseBankDatalist() {
 }
 
 function showExerciseBankModal() {
+  movAdminResumen();
+  llenarGruposSelect('eb-grupo');
+  BANK_EDIT = null; var sb = document.getElementById('eb-save-btn'); if (sb) sb.textContent = '+ Agregar al banco';
   document.getElementById('eb-nombre').value = '';
   document.getElementById('eb-grupo').value = '';
   document.getElementById('eb-video').value = '';
@@ -8911,25 +9034,47 @@ function bancoCopiarParaClaude() {
 function hideExerciseBankModal() {
   document.getElementById('exercise-bank-modal').style.display = 'none';
 }
+var BANK_FILTRO = 'Todos', BANK_EDIT = null;
+function bancoGrupoDe(d) {
+  if (d.grupo) return d.grupo;
+  var n = String(d.nombre || '').toLowerCase();
+  if (MOV_ARTICULAR_ADMIN.some(function(m) { return m.nombre.toLowerCase() === n; }) || /^movilidad|^c[ií]rculos de/.test(n)) return 'Movilidad';
+  if (/^estiramiento|postura del ni/.test(n)) return 'Estiramiento';
+  return '';
+}
 function renderExerciseBankList() {
   var el = document.getElementById('exercise-bank-list');
-  var items = Object.keys(EXERCISE_BANK).map(function(k) { return { id: k, data: EXERCISE_BANK[k] }; });
-  if (items.length === 0) {
-    el.innerHTML = '<div style="font-size:0.75rem;color:var(--muted);padding:0.5rem 0;">Sin ejercicios guardados todavía.</div>';
-    return;
-  }
-  items.sort(function(a,b) { return (a.data.nombre||'').localeCompare(b.data.nombre||''); });
-  var html = '';
-  items.forEach(function(it) {
-    html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0;border-bottom:1px solid var(--border);font-size:0.8rem;">';
-    html += '<div><div style="font-weight:600;">' + it.data.nombre + '</div>';
-    if (it.data.grupo) html += '<div style="font-size:0.68rem;color:var(--muted);">' + it.data.grupo + (it.data.video ? ' · 🎥 con video' : '') + '</div>';
-    else if (it.data.video) html += '<div style="font-size:0.68rem;color:var(--muted);">🎥 con video</div>';
-    html += '</div>';
-    html += '<button onclick="deleteExerciseBankItem(\'' + it.id + '\')" style="background:none;border:none;color:#c44;font-size:0.85rem;cursor:pointer;">✕</button>';
-    html += '</div>';
+  var items = Object.keys(EXERCISE_BANK).map(function(k) { return { id: k, data: EXERCISE_BANK[k] }; }).filter(function(it) { return it.data && it.data.nombre; });
+  if (items.length === 0) { el.innerHTML = '<div style="font-size:0.75rem;color:var(--muted);padding:0.5rem 0;">Sin ejercicios guardados todavía.</div>'; return; }
+  items.sort(function(a, b) { return (a.data.nombre || '').localeCompare(b.data.nombre || ''); });
+  var cuenta = { 'Todos': items.length };
+  items.forEach(function(it) { var g = bancoGrupoDe(it.data) || 'Sin categoría'; cuenta[g] = (cuenta[g] || 0) + 1; });
+  var chips = ['Todos'].concat(EXERCISE_GROUPS, ['Sin categoría']).filter(function(g) { return cuenta[g]; });
+  if (chips.indexOf(BANK_FILTRO) === -1) BANK_FILTRO = 'Todos';
+  var html = '<div class="bank-chips">' + chips.map(function(g) { return '<button type="button" class="bank-chip' + (g === BANK_FILTRO ? ' on' : '') + '" onclick="BANK_FILTRO=\'' + g + '\';renderExerciseBankList()">' + g + ' <span>' + cuenta[g] + '</span></button>'; }).join('') + '</div>';
+  var vis = items.filter(function(it) { return BANK_FILTRO === 'Todos' || (bancoGrupoDe(it.data) || 'Sin categoría') === BANK_FILTRO; });
+  var conVideo = vis.filter(function(it) { return it.data.video; }).length;
+  html += '<div class="bank-resumen">' + vis.length + ' ejercicios · ' + conVideo + ' con video</div>';
+  vis.forEach(function(it) {
+    var g = bancoGrupoDe(it.data);
+    html += '<div class="bank-row' + (BANK_EDIT === it.id ? ' edit' : '') + '"><button type="button" class="bank-row-main" onclick="bancoEditar(\'' + it.id + '\')">'
+      + '<span class="bank-row-t"><b>' + escapeHtmlAdmin(it.data.nombre) + '</b><small>' + (g ? escapeHtmlAdmin(g) + ' · ' : '') + (it.data.video ? '<span class="bank-ok">🎥 con video</span>' : '<span class="bank-no">sin video</span>') + '</small></span><span class="bank-row-ed">✏️</span></button>'
+      + '<button onclick="deleteExerciseBankItem(\'' + it.id + '\')" class="bank-row-del" aria-label="Eliminar">✕</button></div>';
   });
   el.innerHTML = html;
+}
+// Tocar un ejercicio lo carga arriba para cambiarle el grupo o pegarle el video.
+function bancoEditar(id) {
+  var d = EXERCISE_BANK[id]; if (!d) return;
+  BANK_EDIT = id;
+  llenarGruposSelect('eb-grupo');
+  document.getElementById('eb-nombre').value = d.nombre || '';
+  document.getElementById('eb-grupo').value = bancoGrupoDe(d) || '';
+  document.getElementById('eb-video').value = d.video || '';
+  document.getElementById('eb-vertical').checked = !!d.vertical;
+  var sb = document.getElementById('eb-save-btn'); if (sb) sb.textContent = 'Guardar cambios';
+  renderExerciseBankList();
+  document.getElementById('eb-nombre').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 // ── SELECTOR DE EJERCICIOS DEL BANCO (desde un bloque de la rutina) ──
@@ -9024,12 +9169,19 @@ function saveExerciseBankItem() {
   withAdminAuth(function() {
     var db = getDB();
     if (!db) { alert('No se pudo conectar con Firebase.'); return; }
-    var existente = bancoBuscar(nombre);
+    // Editando (se tocó un ejercicio de la lista): se guarda tal cual el
+    // formulario, también el nombre y quitar el video si se borró el link.
+    var editando = BANK_EDIT && EXERCISE_BANK[BANK_EDIT] ? BANK_EDIT : null;
+    var existente = editando || bancoBuscar(nombre);
+    var cambios = editando
+      ? { nombre: nombre, video: item.video || null, grupo: item.grupo || null, vertical: item.vertical || null }
+      : { video: item.video || (existente ? EXERCISE_BANK[existente].video : null) || null, grupo: item.grupo || (existente ? EXERCISE_BANK[existente].grupo : null) || null, vertical: item.vertical || null };
     var guardar = existente
-      ? db.ref('exerciseBank/' + existente).update({ video: item.video || EXERCISE_BANK[existente].video || null, grupo: item.grupo || EXERCISE_BANK[existente].grupo || null, vertical: item.vertical || null }).then(function() { return { key: existente }; })
+      ? db.ref('exerciseBank/' + existente).update(cambios).then(function() { return { key: existente }; })
       : (function() { var r = db.ref('exerciseBank').push(); return r.set(item).then(function() { return { key: r.key }; }); })();
     guardar.then(function(ref) {
-      EXERCISE_BANK[ref.key] = Object.assign({}, EXERCISE_BANK[ref.key] || {}, item, existente ? { video: item.video || EXERCISE_BANK[existente].video } : {});
+      if (existente) { var d = Object.assign({}, EXERCISE_BANK[ref.key] || {}); Object.keys(cambios).forEach(function(k) { if (cambios[k] == null) delete d[k]; else d[k] = cambios[k]; }); EXERCISE_BANK[ref.key] = d; }
+      else EXERCISE_BANK[ref.key] = item;
       localStorage.setItem('fa_exercise_bank', JSON.stringify(EXERCISE_BANK));
       renderExerciseBankDatalist();
       renderExerciseBankList();
@@ -9037,6 +9189,8 @@ function saveExerciseBankItem() {
       document.getElementById('eb-grupo').value = '';
       document.getElementById('eb-video').value = '';
       document.getElementById('eb-vertical').checked = false;
+      BANK_EDIT = null; var sb = document.getElementById('eb-save-btn'); if (sb) sb.textContent = '+ Agregar al banco';
+      renderExerciseBankList();
     }).catch(function(e) { alert('No se pudo guardar: ' + e.message); });
   });
 }
@@ -9083,6 +9237,7 @@ function getYouTubeEmbedUrl(url) {
 var evModalExerciseName = null;
 
 function openExerciseVideoModal(name) {
+  llenarGruposSelect('ev-grupo');
   if (!name) return;
   evModalExerciseName = name;
   document.getElementById('ev-modal-title').textContent = '🎥 ' + name;
@@ -10027,6 +10182,7 @@ function renderAhorrosMes() {
     <div class="back-row">
       <button class="back-btn" id="rutina-back-btn">← Volver</button>
       <div class="sub-brand">fridaactive</div>
+      <button onclick="movAdminAbrir()" class="rv-edit-btn" style="margin-right:0.4rem;">🔄 Movilidad</button>
       <button onclick="showExerciseBankModal()" class="rv-edit-btn" style="margin-right:0.4rem;">📚 Banco</button>
       <button onclick="showTemplateModal()" class="rv-edit-btn" style="margin-right:0.4rem;">📋 Plantillas</button>
       <button id="rutina-mode-btn" class="rv-edit-btn">✏️ Editar</button>
@@ -10061,18 +10217,32 @@ function renderAhorrosMes() {
 </div>
 
 <!-- ══════════ MODAL BANCO DE EJERCICIOS ══════════ -->
+<div id="mov-admin-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9999;align-items:flex-end;justify-content:center;overflow-y:auto;">
+  <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+      <div style="font-size:1rem;font-weight:700;color:var(--text);">🔄 Movilidad articular</div>
+      <button onclick="movAdminCerrar()" style="background:none;border:none;font-size:1.2rem;color:var(--muted);cursor:pointer;">✕</button>
+    </div>
+    <div style="font-size:0.75rem;color:var(--muted);margin-bottom:1rem;line-height:1.45;">Son los 5 videos del botón "Movilidad articular" que ven todas tus clientes en su Rutina, antes de entrenar. Pega el link de YouTube de cada uno y toca Guardar.</div>
+    <div id="mov-admin-list"></div>
+    <button type="button" onclick="movAdminGuardar()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:0.85rem;font-weight:700;font-size:0.85rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 #0F3FA8;margin-top:0.6rem;">Guardar</button>
+    <div id="mov-admin-msg" style="font-size:0.75rem;text-align:center;margin-top:0.6rem;color:var(--blue);font-weight:700;"></div>
+  </div>
+</div>
+
 <div id="exercise-bank-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9999;align-items:flex-end;justify-content:center;overflow-y:auto;">
   <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
       <div style="font-size:1rem;font-weight:700;color:var(--text);">📚 Banco de ejercicios</div>
       <button onclick="hideExerciseBankModal()" style="background:none;border:none;font-size:1.2rem;color:var(--muted);cursor:pointer;">✕</button>
     </div>
+    <button type="button" class="mov-bank-card" onclick="hideExerciseBankModal();movAdminAbrir()"><span>🔄</span><span class="mov-bank-t"><b>Movilidad articular</b><small id="mov-bank-sub">Los 5 videos que ven antes de entrenar</small></span><span>›</span></button>
     <div style="font-size:0.72rem;color:var(--muted);margin-bottom:1rem;">Los ejercicios que agregués acá aparecen como sugerencia al escribir el nombre en cualquier rutina.</div>
     <div class="fin-form-row"><div class="fin-form-label">Nombre del ejercicio</div><input class="fin-form-input" id="eb-nombre" type="text" placeholder="Ej: Sentadilla búlgara"></div>
     <div class="fin-form-row"><div class="fin-form-label">Grupo muscular (opcional)</div><select class="fin-form-input" id="eb-grupo"><option value="">— Elegí un grupo —</option><option>Pierna</option><option>Glúteos</option><option>Espalda</option><option>Pecho</option><option>Hombros</option><option>Brazos</option><option>Bíceps</option><option>Tríceps</option><option>Isquiotibiales</option><option>Core/Abdomen</option><option>Cardio</option><option>Full body</option><option>Otro</option></select></div>
     <div class="fin-form-row"><div class="fin-form-label">Video de YouTube (opcional)</div><input class="fin-form-input" id="eb-video" type="text" placeholder="Pegá el link — subilo como 'No listado' en YouTube"></div>
     <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--text);margin:-0.4rem 0 1rem;cursor:pointer;"><input type="checkbox" id="eb-vertical" style="width:1.1rem;height:1.1rem;"> Video vertical (grabado con el celular)</label>
-    <button onclick="saveExerciseBankItem()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.75rem;font-weight:700;font-size:0.82rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:0.6rem;">+ Agregar al banco</button>
+    <button id="eb-save-btn" onclick="saveExerciseBankItem()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.75rem;font-weight:700;font-size:0.82rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:0.6rem;">+ Agregar al banco</button>
     <button onclick="bancoCopiarParaClaude()" style="width:100%;background:none;color:var(--blue);border:1.5px solid var(--blue);border-radius:10px;padding:0.65rem;font-weight:700;font-size:0.78rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:1.25rem;">📋 Copiar banco para Claude (qué videos tengo)</button>
     <div id="exercise-bank-list"></div>
   </div>
