@@ -858,6 +858,12 @@
 .rt-auto-aviso{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:10000;background:#0D1B3E;color:#F5ECCB;font:700 0.82rem 'DM Sans',sans-serif;padding:0.8rem 1.2rem;border-radius:999px;box-shadow:0 5px 0 #0F3FA8;animation:faUp .35s ease;transition:opacity .4s;max-width:90vw;text-align:center;}
 .rt-auto-aviso.out{opacity:0;}
 @keyframes faUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.mov-adm-row{border-top:1px solid var(--border);padding:0.7rem 0;}
+.mov-adm-top{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.45rem;}
+.mov-adm-n{font-family:'Archivo Black','DM Sans',sans-serif;color:var(--blue);min-width:1.2rem;}
+.mov-adm-t{flex:1;display:flex;flex-direction:column;} .mov-adm-t b{font-size:0.85rem;} .mov-adm-t small{font-size:0.7rem;color:var(--muted);}
+.mov-adm-st{font-size:0.65rem;font-weight:800;padding:0.2rem 0.55rem;border-radius:999px;background:#FDECEC;color:#C62828;white-space:nowrap;}
+.mov-adm-st.ok{background:#E6F6EC;color:#1E7A43;}
 .acp-rt-paste{margin-top:1rem;}
 .acp-rt-paste textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:12px;padding:0.7rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;resize:vertical;}
 .acp-rt-paste-msg{font-size:0.72rem;color:#c44;margin-top:0.35rem;min-height:0.9rem;}
@@ -2505,6 +2511,7 @@ function renderAcpRutinaHtml(clientId, c) {
     html += '<div class="acp-rt-tools">';
     html += '<button type="button" onclick="rutinaCopiarDatos()">📋 Copiar datos para Claude</button>';
     html += '<button type="button" onclick="acpRepetirCuestionario()">🔁 Repetir cuestionario</button>';
+    html += '</div><div class="acp-rt-tools" style="margin-top:0.6rem;"><button type="button" onclick="movAdminAbrir()">🔄 Videos de movilidad articular (para todas)</button>';
     html += '</div>';
     html += '<div class="card acp-rt-paste" id="rt-paste" style="display:none;">'
       + '<div class="card-label">📥 Pegar la rutina que te dio Claude</div>'
@@ -2628,6 +2635,51 @@ function rutinaAvisoAuto(nombre, actualizada) {
   document.body.appendChild(el);
   setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500);
 }
+// ── Movilidad articular (botón general en la Rutina de las clientes) ──
+// Los nombres tienen que ser iguales a MOV_ARTICULAR del portal (index.html):
+// el video se busca en el banco de ejercicios por ese nombre.
+var MOV_ARTICULAR_ADMIN = [
+  { nombre: 'Movilidad de cuello', parte: 'Cuello' },
+  { nombre: 'Círculos de brazos', parte: 'Brazos y hombros' },
+  { nombre: 'Círculos de cadera', parte: 'Cadera' },
+  { nombre: 'Círculos de rodillas', parte: 'Rodillas' },
+  { nombre: 'Círculos de tobillos', parte: 'Tobillos' }
+];
+function movAdminAbrir() {
+  document.getElementById('mov-admin-list').innerHTML = MOV_ARTICULAR_ADMIN.map(function(m, i) {
+    var id = bancoBuscar(m.nombre), v = id && EXERCISE_BANK[id].video ? EXERCISE_BANK[id].video : '';
+    return '<div class="mov-adm-row"><div class="mov-adm-top"><span class="mov-adm-n">' + (i + 1) + '</span><span class="mov-adm-t"><b>' + escapeHtmlAdmin(m.parte) + '</b><small>' + escapeHtmlAdmin(m.nombre) + '</small></span>'
+      + '<span class="mov-adm-st' + (v ? ' ok' : '') + '">' + (v ? '✓ Con video' : 'Sin video') + '</span></div>'
+      + '<input type="text" id="mov-adm-' + i + '" class="fin-form-input" placeholder="Pega aquí el link de YouTube" value="' + escapeHtmlAdmin(v) + '"></div>';
+  }).join('');
+  document.getElementById('mov-admin-msg').textContent = '';
+  document.getElementById('mov-admin-modal').style.display = 'flex';
+}
+function movAdminCerrar() { document.getElementById('mov-admin-modal').style.display = 'none'; }
+function movAdminGuardar() {
+  withAdminAuth(function() {
+    var db = getDB(); if (!db) { alert('No se pudo conectar con Firebase.'); return; }
+    var tareas = [];
+    MOV_ARTICULAR_ADMIN.forEach(function(m, i) {
+      var link = (document.getElementById('mov-adm-' + i).value || '').trim();
+      var id = bancoBuscar(m.nombre), actual = id ? (EXERCISE_BANK[id].video || '') : '';
+      if (link === actual) return;
+      if (id) {
+        tareas.push(db.ref('exerciseBank/' + id).update({ video: link || null }).then(function() { if (link) EXERCISE_BANK[id].video = link; else delete EXERCISE_BANK[id].video; }));
+      } else if (link) {
+        var item = { nombre: m.nombre, grupo: 'Movilidad', video: link }, r = db.ref('exerciseBank').push();
+        tareas.push(r.set(item).then(function() { EXERCISE_BANK[r.key] = item; }));
+      }
+    });
+    Promise.all(tareas).then(function() {
+      localStorage.setItem('fa_exercise_bank', JSON.stringify(EXERCISE_BANK));
+      renderExerciseBankDatalist();
+      movAdminAbrir();
+      document.getElementById('mov-admin-msg').textContent = tareas.length ? '✓ Guardado. Tus clientes ya ven los videos.' : 'No hubo cambios.';
+    }).catch(function(e) { alert('No se pudo guardar: ' + (e && e.message ? e.message : 'error')); });
+  });
+}
+
 function bancoBuscar(nombre) {
   var n = String(nombre || '').trim().toLowerCase();
   var id = Object.keys(EXERCISE_BANK).find(function(k) { return EXERCISE_BANK[k] && String(EXERCISE_BANK[k].nombre || '').trim().toLowerCase() === n; });
@@ -10062,6 +10114,7 @@ function renderAhorrosMes() {
     <div class="back-row">
       <button class="back-btn" id="rutina-back-btn">← Volver</button>
       <div class="sub-brand">fridaactive</div>
+      <button onclick="movAdminAbrir()" class="rv-edit-btn" style="margin-right:0.4rem;">🔄 Movilidad</button>
       <button onclick="showExerciseBankModal()" class="rv-edit-btn" style="margin-right:0.4rem;">📚 Banco</button>
       <button onclick="showTemplateModal()" class="rv-edit-btn" style="margin-right:0.4rem;">📋 Plantillas</button>
       <button id="rutina-mode-btn" class="rv-edit-btn">✏️ Editar</button>
@@ -10096,6 +10149,19 @@ function renderAhorrosMes() {
 </div>
 
 <!-- ══════════ MODAL BANCO DE EJERCICIOS ══════════ -->
+<div id="mov-admin-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9999;align-items:flex-end;justify-content:center;overflow-y:auto;">
+  <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+      <div style="font-size:1rem;font-weight:700;color:var(--text);">🔄 Movilidad articular</div>
+      <button onclick="movAdminCerrar()" style="background:none;border:none;font-size:1.2rem;color:var(--muted);cursor:pointer;">✕</button>
+    </div>
+    <div style="font-size:0.75rem;color:var(--muted);margin-bottom:1rem;line-height:1.45;">Son los 5 videos del botón "Movilidad articular" que ven todas tus clientes en su Rutina, antes de entrenar. Pega el link de YouTube de cada uno y toca Guardar.</div>
+    <div id="mov-admin-list"></div>
+    <button type="button" onclick="movAdminGuardar()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:0.85rem;font-weight:700;font-size:0.85rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 #0F3FA8;margin-top:0.6rem;">Guardar</button>
+    <div id="mov-admin-msg" style="font-size:0.75rem;text-align:center;margin-top:0.6rem;color:var(--blue);font-weight:700;"></div>
+  </div>
+</div>
+
 <div id="exercise-bank-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9999;align-items:flex-end;justify-content:center;overflow-y:auto;">
   <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
