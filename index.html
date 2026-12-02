@@ -4781,7 +4781,7 @@ var AL_BEBIDAS = [
   { icono: '🧃', nombre: '*Be Light*', nota: 'Bebida de sabor.', grupo: 'top', foto: 'fotos/productos/bebida-be-light.jpg' },
   { icono: '🥤', nombre: '*Coca-Cola Sin Azúcar*', nota: 'Para cuando se te antoje una gaseosa.', grupo: 'top', foto: 'fotos/productos/bebida-coca-sin-azucar.jpg' },
   { icono: '🥤', nombre: '*Pepsi Light*', nota: 'Para cuando se te antoje una gaseosa.', grupo: 'top', foto: 'fotos/productos/bebida-pepsi-light.jpg' },
-  { icono: '🍋', nombre: '*Salutaris* de sabor', nota: 'Limón, mandarina, toronja o frutos rojos.', grupo: 'gustito', foto: 'fotos/productos/bebida-salutaris-sabor.jpg' }
+  { icono: '🍋', nombre: '*Salutaris* de sabor', nota: 'Limón, mandarina, toronja o frutos rojos. Tiene mucho menos azúcar que una gaseosa normal.', tag: 'Un poquito de azúcar', grupo: 'gustito', foto: 'fotos/productos/bebida-salutaris-sabor.jpg' }
 ];
 function alBebidasDe(g) { return (g.bebidas && g.bebidas.length) ? g.bebidas : AL_BEBIDAS; }
 // Dentro de cada comida salada: botón que lleva a las bebidas sugeridas.
@@ -4798,7 +4798,7 @@ function alBebidasHtml(g) {
   var m = de('mejor'), t = de('top'), gu = de('gustito');
   if (m.length) h += '<div class="guia-sec">🫧 Mi favorita, sin sabor</div><div class="al-beb-list faUp">' + m.map(function(b) { return item(b); }).join('') + '</div>';
   if (t.length) h += '<div class="guia-sec">⭐ Mi top ' + t.length + ' con sabor y sin azúcar</div><div class="al-beb-list faUp">' + t.map(function(b, i) { return item(b, i + 1); }).join('') + '</div>';
-  if (gu.length) h += '<div class="guia-sec">💛 También te puedes dar el gustito</div><div class="al-beb-list faUp">' + gu.map(function(b) { return item(b, 0, 'Trae azúcar'); }).join('') + '</div>';
+  if (gu.length) h += '<div class="guia-sec">💛 También te puedes dar el gustito</div><div class="al-beb-list faUp">' + gu.map(function(b) { return item(b, 0, b.tag || 'Un poquito de azúcar'); }).join('') + '</div>';
   return h;
 }
 function alAtajosHtml(g) {
