@@ -1592,6 +1592,16 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-fruta span{display:block;font-size:1.6rem;line-height:1.1}
 .al-fruta b{display:block;font-size:.74rem;margin-top:.3rem;line-height:1.2}
 .al-fruta small{display:block;font-size:.62rem;opacity:.6;margin-top:.1rem}
+.al-atajos{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1rem}
+.al-atajo{padding:.75rem .8rem .7rem!important}
+.al-atajo-e{font-size:1.5rem!important;margin-bottom:.25rem!important}
+.al-atajo b{font-size:.9rem!important}
+.al-atajo.beb{background:#1C55E5;color:#fff;box-shadow:0 5px 0 #0F3FA8}
+.al-atajo.fru{background:#F5ECCB;color:#0B1B3F;box-shadow:0 5px 0 #D9C98E}
+.al-fr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem}
+.al-fr-grid .al-fruta{width:auto}
+.al-agua{display:flex;align-items:center;gap:.8rem;margin-top:1rem;background:#F5ECCB;color:#0B1B3F;border-radius:20px;padding:.85rem 1rem;box-shadow:0 5px 0 #D9C98E}
+.al-agua span{font-size:2rem}.al-agua b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1.05rem}.al-agua small{font-size:.7rem;font-weight:700;opacity:.7}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -4413,7 +4423,7 @@ function openGuiaAlimentacion() {
   h += '<div class="guia-hero"><span class="fa-tag">TU GUÍA</span><h2>La comida es <span>tu aliada</span></h2>' + (g.objetivo ? '<p>' + escapeHtml(g.objetivo) + '</p>' : '') + (g.actualizada ? '<small>Actualizada: ' + escapeHtml(g.actualizada) + '</small>' : '') + '</div>';
   if (g.alerta) h += '<div class="guia-alerta">💙 ' + escapeHtml(g.alerta) + '</div>';
   if (g.menus && g.menus.length) {
-    h += alResumenHtml(g) + alAtajosHtml(g) + alFrutasHtml(g);
+    h += alResumenHtml(g) + alAtajosHtml(g);
     var hoyIdx = (new Date().getDay() + 6) % 7;
     var sel = (typeof AL_DIA_SEL === 'number') ? AL_DIA_SEL : hoyIdx;
     var dias = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'], nombres = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -4510,12 +4520,28 @@ function alAtajosHtml(g) {
   }
   // Si la guía trae "postres": [] (vacío a propósito), no se muestra el botón de Postres.
   if (!(Array.isArray(g.postres) && !g.postres.length)) h += '<button type="button" class="al-atajo pos faUp" onclick="alIr(\'postres\')"><span class="al-atajo-e">🍫</span><b>Postres</b><small>con proteína</small></button>';
+  h += '<button type="button" class="al-atajo beb faUp" onclick="alIr(\'bebidas\')"><span class="al-atajo-e">🥤</span><b>Bebidas</b><small>qué tomar</small></button>';
+  h += '<button type="button" class="al-atajo fru faUp" onclick="alIr(\'frutas\')"><span class="al-atajo-e">🍎</span><b>Frutas</b><small>1 porción =</small></button>';
   return h + '</div>';
+}
+// 🥤 Bebidas: la guía puede traer `bebidas` {agua, diario, antojo, moderacion}; si no, salen estas.
+var AL_BEBIDAS = {
+  agua: '8 vasos (2 litros) al día',
+  diario: [{ icono: '💧', nombre: 'Agua natural', nota: 'Tu bebida principal. Lleva tu termo a todos lados.' }, { icono: '🍋', nombre: 'Agua con limón, pepino o hierbabuena', nota: 'Para darle sabor sin azúcar.' }, { icono: '☕', nombre: 'Café negro o con leche *Dos Pinos +Proteína Plus*', nota: 'Sin azúcar, o con un poquito de endulzante.' }, { icono: '🍵', nombre: 'Té o infusiones sin azúcar', nota: 'Manzanilla, jamaica, canela… frías o calientes.' }],
+  antojo: [{ icono: '🫧', nombre: 'Agua mineral *Salutaris* con limón', nota: 'Burbujas como la gaseosa, sin calorías.' }, { icono: '🥤', nombre: 'Gaseosa sin azúcar (versión cero)', nota: 'Si se te antoja, mejor esta; poco a poco cámbiala por agua mineral.' }],
+  moderacion: [{ icono: '🧃', nombre: 'Jugos, aunque sean naturales', nota: 'Mejor come la fruta entera: llena más.' }, { icono: '🥤', nombre: 'Gaseosas normales y bebidas energéticas', nota: 'Tienen mucha azúcar.' }, { icono: '🍹', nombre: 'Alcohol', nota: 'De vez en cuando, y con agua entre cada bebida.' }]
+};
+function alBebidasHtml(g) {
+  var b = g.bebidas || AL_BEBIDAS;
+  var lista = function(t, arr) { return (arr && arr.length) ? '<div class="guia-sec">' + t + '</div><div class="al-list faUp">' + arr.map(function(x) { return '<div class="al-li"><span class="al-li-e">' + (x.icono || '🥤') + '</span><span class="al-li-n"><b>' + alTxt(x.nombre || '') + '</b>' + (x.nota ? '<small>' + alTxt(x.nota) + '</small>' : '') + '</span></div>'; }).join('') + '</div>' : ''; };
+  var h = '<div class="guia-hero"><span class="fa-tag">TUS BEBIDAS</span><h2>Toma rico, <span>sin azúcar</span></h2><p>Lo que te recomiendo tomar en el día y cómo cambiar la gaseosa poco a poco.</p></div>';
+  h += '<div class="al-agua faUp"><span>💧</span><div><b>' + escapeHtml(b.agua || AL_BEBIDAS.agua) + '</b><small>Tu meta de agua</small></div></div>';
+  return h + lista('✅ Para todos los días', b.diario) + lista('🫧 Para tu antojo de gaseosa', b.antojo) + lista('⚠️ Con moderación', b.moderacion);
 }
 function alVistaHtml(g) {
   var v = AL_VISTA, back = 'alIr(' + (v.indexOf('postre:') === 0 ? '\'postres\'' : '') + ')';
   if (v.indexOf('comida:') === 0) return alComidaHtml(g, +v.split(':')[1]);
-  var titulo = v === 'super' ? 'Mi súper' : 'Postres con proteína';
+  var titulo = v === 'super' ? 'Mi súper' : v === 'bebidas' ? 'Bebidas' : v === 'frutas' ? 'Frutas' : 'Postres con proteína';
   var h = '<div class="guia-top"><button type="button" class="guia-back" onclick="' + back + '">←</button><span>' + titulo + '</span></div><div class="guia-body">';
   if (v === 'super') {
     var sp = g.super || {}, sc = alSuperCuenta(g);
@@ -4530,6 +4556,12 @@ function alVistaHtml(g) {
       h += '</div>';
     });
     h += '<button type="button" class="guia-reset" onclick="alResetSuper()">Desmarcar todo para la próxima compra</button>';
+  } else if (v === 'bebidas') {
+    h += alBebidasHtml(g);
+  } else if (v === 'frutas') {
+    var fr = (g.frutas && g.frutas.length) ? g.frutas : AL_FRUTAS;
+    h += '<div class="guia-hero"><span class="fa-tag">TUS FRUTAS</span><h2>1 porción <span>de fruta =</span></h2><p>Cuando tu guía dice "1 fruta", escoge la que más te guste. Cada una tiene unas 60 calorías.</p></div><div class="al-fr-grid">'
+      + fr.map(function(f, i) { return '<div class="al-fruta faUp" style="animation-delay:' + (i * 40) + 'ms"><span>' + (f.icono || '🍎') + '</span><b>' + escapeHtml(f.porcion || '') + '</b><small>' + escapeHtml(f.nombre || '') + '</small></div>'; }).join('') + '</div>';
   } else if (v === 'postres') {
     h += '<div class="guia-hero"><span class="fa-tag">PARA TUS ANTOJOS</span><h2>Postres <span>con proteína</span></h2><p>Ricos, fáciles y te ayudan con tu meta. Disfrútalos sin culpa.</p></div><div class="al-pos-grid">';
     alPostresDe(g).forEach(function(ps, i) {
