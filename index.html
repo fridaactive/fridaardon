@@ -493,6 +493,10 @@
   .rtt-done-scr h2 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.6rem; line-height:1; margin:0; color:var(--text); }
 
   /* ── RUTINA: mensaje + días desplegables ── */
+  .rt-hoy-story { margin-bottom:1.1rem; animation:rtHoyIn .5s cubic-bezier(.2,.8,.2,1) both; }
+  .rt-hoy-story .rtt-story-btn { background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); color:#fff; box-shadow:0 5px 0 #6B2490; }
+  .rt-hoy-story .rsb-ico { background:rgba(255,255,255,0.2); }
+  @keyframes rtHoyIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
   .rt-msg-card { background:var(--grad); border:1.5px solid var(--border); border-radius:16px; padding:1.15rem 1.25rem; margin-bottom:1.1rem; position:relative; overflow:hidden; }
   .rt-msg-label { font-size:0.6rem; text-transform:uppercase; letter-spacing:0.18em; color:var(--blue); font-weight:700; margin-bottom:0.5rem; }
   .rt-msg-text { font-size:0.85rem; color:var(--text); line-height:1.6; font-weight:400; white-space:pre-wrap; }
@@ -5520,6 +5524,24 @@ function rtsDatos() {
   var st = d.stats || {};
   return { dia: (d.day && d.day.name) || 'Mi entreno', seg: d.duracion || 0, ejercicios: nEx, mes: mes, meta: meta, series: st.series || 0, libras: st.libras || 0, antes: !!d.terminadoAntes, fecha: hoy };
 }
+// Si ya entrenó hoy y cerró la pantalla final, puede volver a armar y
+// compartir su historia desde la pestaña Rutina (con el último entreno de hoy).
+function rtUltimoLogHoy() {
+  var hoy = localKey(new Date()), ult = null;
+  Object.keys(CURRENT_ENTRENO_LOGS || {}).forEach(function(k) { var l = CURRENT_ENTRENO_LOGS[k]; if (l && l.fecha === hoy && (!ult || (l.ts || 0) >= (ult.ts || 0))) ult = l; });
+  return ult;
+}
+function rtHoyStoryHtml() {
+  var l = rtUltimoLogHoy(); if (!l) return '';
+  var min = Math.max(1, Math.round((l.duracionSeg || 0) / 60));
+  return '<div class="rt-hoy-story"><button type="button" class="rtt-story-btn" onclick="rtsDesdeHoy()"><span class="rsb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="rsb-t"><b>Comparte tu entreno de hoy</b><small>' + escapeHtml(l.dayName || 'Tu entreno') + ' · ' + min + ' min</small></span></button></div>';
+}
+function rtsDesdeHoy() {
+  var l = rtUltimoLogHoy(); if (!l) return;
+  var day = ((currentRutinaData && currentRutinaData.days) || []).filter(function(d) { return d.id === l.dayId; })[0] || { name: l.dayName, blocks: [] };
+  RTS.ultimo = { day: day, duracion: l.duracionSeg || 0, terminadoAntes: !!l.terminadoAntes, stats: {} };
+  rtsAbrir();
+}
 function rtsAbrir() {
   if (RTT) RTS.ultimo = { day: RTT.day, duracion: RTT.duracion, terminadoAntes: RTT.terminadoAntes, stats: RTT.stats };
   document.getElementById('rts-modal').style.display = 'flex';
@@ -6028,6 +6050,7 @@ function renderRutinaTab() {
   }
 
   html += movBotonHtml();
+  html += rtHoyStoryHtml();
 
   // Cada día es una tarjeta: al tocarla se abre directo la pantalla del
   // entreno de ese día (bloques, equipo y Comenzar).
