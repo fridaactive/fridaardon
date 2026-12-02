@@ -1736,6 +1736,16 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-box-link{background:none;border:0;padding:0;margin-top:.7rem;color:#6E9BFF;font-family:inherit;font-weight:800;font-size:.76rem;cursor:pointer}
 .al-agua{display:flex;align-items:center;gap:.8rem;margin-top:1rem;background:#F5ECCB;color:#0B1B3F;border-radius:20px;padding:.85rem 1rem;box-shadow:0 5px 0 #D9C98E}
 .al-agua span{font-size:2rem}.al-agua b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1.05rem}.al-agua small{font-size:.7rem;font-weight:700;opacity:.7}
+.bw-carr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.1rem;padding:.2rem 1.1rem .5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bw-carr::-webkit-scrollbar{display:none}
+.bw-cc{flex:0 0 78%;scroll-snap-align:start;scroll-margin-left:1.1rem;border:0;text-align:left;font-family:inherit;cursor:pointer;border-radius:22px;padding:1rem 1.05rem;background:#F5ECCB;color:#0B1B3F;box-shadow:0 5px 0 #D9C98E;display:flex;flex-direction:column;align-items:flex-start}
+.bw-cc.bl{background:#1C55E5;color:#fff;box-shadow:0 5px 0 #0F3FA8}
+.bw-cc small{font-size:.64rem;font-weight:800;letter-spacing:.08em;opacity:.75;text-transform:uppercase}
+.bw-cc b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.05rem;line-height:1.1;margin:.3rem 0 .35rem}
+.bw-cc p{margin:0;font-size:.76rem;line-height:1.4;opacity:.9}
+.bw-cc-bt{margin-top:.65rem;font-size:.7rem;font-weight:800;border-radius:100px;padding:.3rem .75rem;background:#0B1B3F;color:#F5ECCB}
+.bw-cc.bl .bw-cc-bt{background:#F5ECCB;color:#0B1B3F}
+.bw-dots{display:flex;gap:.3rem;justify-content:center;margin-top:.5rem}.bw-dots i{width:7px;height:7px;border-radius:7px;background:rgba(255,255,255,.25);transition:all .2s}.bw-dots i.on{background:#F5ECCB;width:18px}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -3082,8 +3092,23 @@ function alPortadaHtml(g) {
   h += '<div class="bw-tiles">';
   if (g.super && g.super.secciones) { var sc = alSuperCuenta(g); h += '<button type="button" class="bw-tile sup faUp' + (sinPostres ? ' full' : '') + '" onclick="alIr(\'super\')"><b>Mi súper</b><small>' + (sc.listos ? sc.listos + ' de ' + sc.total + ' listos' : sc.total + ' productos') + '</small><span class="bw-tile-bar"><i style="width:' + (sc.total ? Math.round(sc.listos / sc.total * 100) : 0) + '%"></i></span><span class="bw-tile-ill">🛒</span></button>'; }
   if (!sinPostres) h += '<button type="button" class="bw-tile pos faUp" onclick="alIr(\'postres\')"><b>Postres</b><small>con proteína</small><span class="bw-tile-ill">🍫</span></button>';
-  h += '</div><button type="button" class="bw-beb faUp" onclick="alIr(\'bebidas\')"><span class="bw-beb-e">🫧</span><span class="bw-beb-x"><b>Bebidas sin azúcar</b><small>Para tu antojo de gaseosa</small></span><span class="bw-pa-ar">›</span></button>';
+  h += '</div>' + alParaHoyHtml(g);
   return h;
+}
+// "Para hoy": tarjetas que se deslizan con el agua (solo sugerencia) y las bebidas recomendadas.
+function alParaHoyHtml(g) {
+  var cards = [{ k: '💧 Tu agua', t: g.agua || 'Por lo menos 3 litros al día', n: 'Lleva tu termo a todos lados y ve tomando durante el día.' }]
+    .concat(alBebidasDe(g).map(function(b) { return { k: (b.icono || '🥤') + ' Para tomar', t: alPlano(b.nombre), n: alPlano(b.nota || '') }; }));
+  var h = '<div class="bw-sec">Para hoy</div><div class="bw-carr" onscroll="alCarrDots(this)">' + cards.map(function(c, i) {
+    return '<button type="button" class="bw-cc' + (i % 2 ? '' : ' bl') + '" onclick="alIr(\'bebidas\')"><small>' + escapeHtml(c.k) + '</small><b>' + escapeHtml(c.t) + '</b><p>' + escapeHtml(c.n) + '</p>' + (i ? '<span class="bw-cc-bt">Ver todas ›</span>' : '') + '</button>';
+  }).join('') + '</div><div class="bw-dots">' + cards.map(function(c, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>';
+  return h;
+}
+function alCarrDots(el) {
+  var d = el.nextElementSibling; if (!d) return;
+  var w = el.firstElementChild ? el.firstElementChild.offsetWidth + 10 : 1, n = Math.round(el.scrollLeft / w);
+  if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) n = d.children.length - 1;
+  Array.prototype.forEach.call(d.children, function(x, i) { x.className = i === n ? 'on' : ''; });
 }
 
 // Premio del mes: entrenos del mes + perfil completo + foto de progreso del mes.
@@ -4720,7 +4745,7 @@ function alTomarEnComidaHtml(g, c) {
 }
 function alBebidasHtml(g) {
   var h = '<div class="guia-hero"><span class="fa-tag">TUS BEBIDAS</span><h2>Con sabor, <span>sin azúcar</span></h2><p>Para cuando se te antoje una gaseosa o algo diferente al agua.</p></div>';
-  h += '<div class="al-agua faUp"><span>💧</span><div><b>' + escapeHtml(g.agua || '8 vasos de agua al día') + '</b><small>Tu meta de agua: lleva tu termo a todos lados</small></div></div>';
+  h += '<div class="al-agua faUp"><span>💧</span><div><b>' + escapeHtml(g.agua || 'Por lo menos 3 litros al día') + '</b><small>De agua: lleva tu termo a todos lados</small></div></div>';
   h += '<div class="guia-sec">Te recomiendo</div><div class="al-list faUp">' + alBebidasDe(g).map(function(b) { return '<div class="al-li"><span class="al-li-e">' + (b.icono || '🥤') + '</span><span class="al-li-n"><b>' + alTxt(b.nombre || '') + '</b>' + (b.nota ? '<small>' + alTxt(b.nota) + '</small>' : '') + '</span></div>'; }).join('') + '</div>';
   return h + '<div class="al-hint" style="margin-top:.8rem">Y siempre: agua natural, café o té sin azúcar ☕</div>';
 }
