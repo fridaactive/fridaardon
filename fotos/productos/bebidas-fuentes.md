@@ -11,10 +11,4 @@ Todas las imágenes vienen del catálogo de Walmart El Salvador (walmart.com.sv)
 | bebida-coca-sin-azucar.jpg | Coca-Cola Sin Azúcar, 1.5 L | https://walmartsv.vtexassets.com/arquivos/ids/595275/86900_01.jpg |
 | bebida-pepsi-light.jpg | Pepsi Light, lata 355 ml | https://walmartsv.vtexassets.com/arquivos/ids/582230/45836_01.jpg |
 
-## Falta: bebida-dos-pinos-gas.jpg
-
-No encontré una foto que se pudiera usar de la bebida gasificada 0 calorías de Dos Pinos (Alma Sparkling / "Bebida Sparkling Dos Pinos": Fresa-Kiwi, Toronja-Lima, Pitahaya-Hierbabuena).
-- Súper Selectos vende "Bebida Sparkling Dos Pinos Fresa Kiwi" en 355 ml y 2000 ml, pero el producto no tiene imagen ("ImageNotAvailable").
-- Walmart SV y La Colonia no tienen el producto en su catálogo.
-- Open Food Facts respondió 503 (servicio no disponible) en todas las búsquedas.
-- La red de esta sesión no permitía conectarse a dospinos.com (redirige a cooperativadospinos.com), automercado.cr, walmart.co.cr ni larepublica.net.
+| bebida-dos-pinos-alma.jpg | Alma Sparkling Dos Pinos Fresa Kiwi, lata 355 ml | foto enviada por Frida |
