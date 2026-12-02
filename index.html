@@ -4798,7 +4798,7 @@ function alBebidasHtml(g) {
   var m = de('mejor'), t = de('top'), gu = de('gustito');
   if (m.length) h += '<div class="guia-sec">🫧 Mi favorita, sin sabor</div><div class="al-beb-list faUp">' + m.map(function(b) { return item(b); }).join('') + '</div>';
   if (t.length) h += '<div class="guia-sec">⭐ Mi top ' + t.length + ' con sabor y sin azúcar</div><div class="al-beb-list faUp">' + t.map(function(b, i) { return item(b, i + 1); }).join('') + '</div>';
-  if (gu.length) h += '<div class="guia-sec">💛 También te puedes dar el gustito</div><div class="al-beb-list faUp">' + gu.map(function(b) { return item(b, 0, b.tag || 'Un poquito de azúcar'); }).join('') + '</div>';
+  if (gu.length) h += '<div class="guia-sec">También te puedes dar el gustito</div><div class="al-beb-list faUp">' + gu.map(function(b) { return item(b, 0, b.tag || 'Un poquito de azúcar'); }).join('') + '</div>';
   return h;
 }
 function alAtajosHtml(g) {
