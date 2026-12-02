@@ -1812,6 +1812,7 @@
         <option value="Otros">Otros</option>
       </select>
     </div>
+    <div class="fin-form-row"><label style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;cursor:pointer;"><input type="checkbox" id="bn-destacada" style="width:1.1rem;height:1.1rem;"> Destacar esta marca (aparece grande arriba en Beneficios — debería haber solo una)</label></div>
     <div class="fin-form-row"><div class="fin-form-label">Quiénes son (descripción)</div><textarea class="fin-form-input" id="bn-descripcion" rows="2" placeholder="Quiénes son, dónde usarlo..." style="resize:vertical;"></textarea></div>
     <div class="fin-form-row"><div class="fin-form-label">Qué venden / servicios (opcional)</div><textarea class="fin-form-input" id="bn-servicios" rows="2" placeholder="Ej: Consultas quiroprácticas, masajes, terapia física..." style="resize:vertical;"></textarea></div>
     <div class="fin-form-row">
@@ -3584,6 +3585,7 @@ function renderPortalContentScreen() {
         html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:var(--blue-lt);color:var(--blue);">' + (it.data.categoria || 'Otros') + '</span>';
         html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:' + (vencido ? '#fff0f0;color:#c44' : '#F0FFF0;color:#2a7a2a') + ';">' + (vencido ? 'Vencido' : (it.data.vencimiento ? 'Vence ' + it.data.vencimiento : 'Sin vencimiento')) + '</span>';
         html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:var(--blue-lt);color:var(--blue);">' + canjesCount + ' canje' + (canjesCount !== 1 ? 's' : '') + '</span>';
+        if (it.data.destacada) html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:#FFF6E0;color:#9a7700;">⭐ Destacada</span>';
         html += '</div>';
         html += '</div>'; // close text-column
         html += '</div>'; // close avatar+text flex
@@ -3680,6 +3682,7 @@ function showBeneficioModal(id) {
   document.getElementById('bn-aplica').value = data.detalleDescuento || '';
   document.getElementById('bn-limite-num').value = data.limiteUsos || '';
   document.getElementById('bn-categoria').value = data.categoria || 'Fitness y deporte';
+  document.getElementById('bn-destacada').checked = !!data.destacada;
   document.getElementById('bn-descripcion').value = data.descripcion || '';
   document.getElementById('bn-servicios').value = data.servicios || '';
   document.getElementById('bn-logo').value = data.logoUrl || '';
@@ -3798,6 +3801,7 @@ function saveBeneficio() {
     detalleDescuento: document.getElementById('bn-aplica').value.trim() || null,
     limiteUsos: limiteUsos,
     categoria: document.getElementById('bn-categoria').value,
+    destacada: document.getElementById('bn-destacada').checked || null,
     descripcion: document.getElementById('bn-descripcion').value.trim(),
     servicios: document.getElementById('bn-servicios').value.trim() || null,
     vencimiento: vencimiento || null,

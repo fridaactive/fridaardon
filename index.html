@@ -474,32 +474,41 @@
   .rt-day-comment:focus { border-color:var(--blue); }
 
   /* ── BENEFICIOS ── */
-  #beneficios-list, #bc-list { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; }
-  .benef-cat-tile { aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.55rem; border:1px solid var(--border); border-radius:18px; background:#fff; cursor:pointer; padding:0.75rem; text-align:center; box-shadow:0 2px 10px rgba(10,22,40,0.05); transition:transform 0.18s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease; }
-  .benef-cat-tile.hero { border-color:transparent; box-shadow:0 6px 16px rgba(28,85,229,0.28); }
-  .benef-cat-tile:active { transform:scale(0.93); box-shadow:0 1px 4px rgba(10,22,40,0.08); }
-  .benef-cat-tile:active .benef-cat-tile-icon { transform:scale(1.12) rotate(-4deg); }
-  @media (hover:hover) {
-    .benef-cat-tile:hover { transform:translateY(-3px); box-shadow:0 10px 20px rgba(10,22,40,0.09); }
-    .benef-cat-tile.hero:hover { box-shadow:0 10px 24px rgba(28,85,229,0.32); }
-  }
-  .benef-cat-tile-icon { width:2.7rem; height:2.7rem; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:transform 0.18s ease; }
-  .benef-cat-tile-icon svg { width:21px; height:21px; }
-  .benef-cat-tile-name { font-size:0.76rem; font-weight:800; line-height:1.25; }
-  .benef-cat-tile-count { font-size:0.6rem; font-weight:700; padding:0.15rem 0.55rem; border-radius:100px; }
-  .benef-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.4rem; border:1px solid var(--border); border-radius:16px; padding:1.1rem 0.7rem 0.85rem; cursor:pointer; background:#fff; transition:transform 0.15s ease, box-shadow 0.15s ease; height:100%; box-sizing:border-box; }
-  .benef-card:active { transform:scale(0.96); }
-  .benef-card.is-vencida { opacity:0.55; }
-  .benef-logo { width:3.1rem; height:3.1rem; border-radius:50%; object-fit:cover; border:1px solid var(--border); flex-shrink:0; }
-  .benef-logo-fallback { width:3.1rem; height:3.1rem; border-radius:50%; background:var(--blue-lt); color:var(--blue); font-weight:700; font-size:1.05rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .benef-check-badge { position:absolute; top:0.55rem; right:0.55rem; width:1.3rem; height:1.3rem; border-radius:50%; background:#2a7a2a; color:#fff; display:flex; align-items:center; justify-content:center; }
-  .benef-check-badge svg { width:10px; height:10px; }
-  .benef-marca { font-size:0.76rem; font-weight:700; line-height:1.25; min-height:1.9rem; }
-  .benef-marca-text { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .benef-descuento-pill { font-size:0.64rem; font-weight:700; color:#2a7a2a; background:#F0FFF0; border:1px solid #cdeed9; border-radius:10px; padding:0.2rem 0.6rem; min-height:1.7rem; }
-  .benef-descuento-pill-text { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .benef-descuento-pill.muted { color:var(--muted); background:#f2f2f2; border-color:var(--border); }
-  .benef-status-txt { font-size:0.6rem; color:var(--muted); margin-top:auto; padding-top:0.2rem; }
+  /* Todas las marcas a la vista: banda de categorías fija + destacada + grilla.
+     La pestaña solo se ve dentro del dashboard (siempre oscuro), así que va
+     directo al estilo real en vez de un base claro que nunca se muestra. */
+  .benef-band { position:sticky; top:0; z-index:5; background:var(--night); margin:0 -1.25rem; padding:0.6rem 1.25rem 0.5rem; display:flex; gap:0.5rem; overflow-x:auto; scrollbar-width:none; }
+  .benef-band::-webkit-scrollbar { display:none; }
+  .benef-pill { flex-shrink:0; display:flex; align-items:center; gap:0.35rem; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:100px; padding:0.5rem 0.8rem; font:800 0.72rem 'DM Sans',sans-serif; cursor:pointer; transition:transform 0.15s ease, background 0.2s ease; }
+  .benef-pill:active { transform:scale(0.94); }
+  .benef-pill.on { background:var(--cream); color:#0D1B3E; border-color:var(--cream); box-shadow:0 4px 0 #C9BB8A; }
+  .benef-pill svg { width:14px; height:14px; flex-shrink:0; }
+  .benef-count { font-size:0.68rem; color:var(--muted); margin:-0.2rem 0 0.7rem; }
+
+  .benef-feat { position:relative; border-radius:22px; overflow:hidden; height:11.875rem; margin-bottom:0.8rem; background:var(--surface-2) center/cover; cursor:pointer; animation:faUp 0.4s ease both; }
+  .benef-feat::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,11,26,0) 25%, rgba(7,11,26,0.92) 100%); }
+  .benef-feat .fe-tag { position:absolute; left:0.85rem; top:0.85rem; z-index:2; background:var(--cream); color:#0D1B3E; font:800 0.62rem 'DM Sans',sans-serif; letter-spacing:0.05em; padding:0.25rem 0.6rem; border-radius:100px; }
+  .benef-feat .fe-logo { position:absolute; right:0.85rem; top:0.85rem; z-index:2; width:2.75rem; height:2.75rem; border-radius:10px; background:#fff; padding:0.3rem; object-fit:contain; }
+  .benef-feat .fe-info { position:absolute; left:0.85rem; right:0.85rem; bottom:0.85rem; z-index:2; }
+  .benef-feat .fe-info b { display:block; font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.15rem; line-height:1.1; color:#fff; }
+  .benef-feat .fe-dc { display:inline-block; margin-top:0.4rem; background:var(--blue); color:#fff; font:800 0.72rem 'DM Sans',sans-serif; padding:0.3rem 0.7rem; border-radius:100px; box-shadow:0 3px 0 var(--blue-dk); }
+
+  #beneficios-list { display:block; }
+  .benef-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; }
+  .bgc { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; cursor:pointer; animation:faUp 0.4s ease both; transition:transform 0.15s ease; }
+  .bgc:active { transform:scale(0.97); }
+  .bgc-cv { height:5.75rem; background:linear-gradient(135deg, var(--blue-lt), var(--surface-2)) center/cover; }
+  .bgc-logo { position:absolute; left:0.65rem; top:4.125rem; width:2.625rem; height:2.625rem; border-radius:10px; background:#fff; padding:0.25rem; object-fit:contain; box-shadow:0 4px 10px rgba(0,0,0,0.3); }
+  .bgc-bd { padding:1.625rem 0.65rem 0.7rem; }
+  .bgc-marca { display:block; font-size:0.78rem; font-weight:700; line-height:1.25; }
+  .bgc-cat { display:block; font-size:0.62rem; color:var(--muted); margin:0.1rem 0 0.45rem; }
+  .bgc-dc { display:inline-block; background:rgba(245,236,203,0.12); color:var(--cream); font:800 0.68rem 'DM Sans',sans-serif; padding:0.25rem 0.55rem; border-radius:100px; }
+  /* opacity va en una animación propia: la de faUp termina en opacity:1
+     y "both" la deja puesta por encima de cualquier regla normal. */
+  .bgc.is-vencida { animation:faUpDim 0.4s ease both; }
+  @keyframes faUpDim { from { opacity:0; transform:translateY(16px); } to { opacity:0.55; transform:none; } }
+  .bgc.is-canjeado .bgc-dc { background:rgba(142,240,191,0.12); color:#8EF0BF; }
+  .bgc.is-canjeado::after { content:'✓'; position:absolute; right:0.5rem; top:0.5rem; width:1.4rem; height:1.4rem; border-radius:50%; background:#34C77B; color:#06261a; display:flex; align-items:center; justify-content:center; font:800 0.7rem 'DM Sans',sans-serif; }
 
   /* ── PERFIL (tab) ── */
   .pf-hero { border-radius:22px; background:#fff; border:1px solid var(--border); margin-bottom:0.75rem; padding:1.75rem 1.25rem 1.5rem; text-align:center; box-shadow:0 4px 18px rgba(10,22,40,0.05); }
@@ -613,8 +622,7 @@
   .chat-bubble-media.mine { margin-left:auto; }
   .chat-bubble-media img, .chat-bubble-media video { display:block; width:100%; max-height:280px; object-fit:cover; cursor:pointer; background:#000; }
 
-  /* ── MARCAS POR CATEGORÍA / PERFIL DE MARCA ── */
-  #benef-category-modal { display:none; position:fixed; inset:0; background:#fff; z-index:9997; overflow-y:auto; }
+  /* ── PERFIL DE MARCA ── */
   #benef-profile-modal { display:none; position:fixed; inset:0; background:#fff; z-index:9998; overflow-y:auto; }
   .bp-header { position:sticky; top:0; background:#fff; padding:1rem 1.1rem; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:0.75rem; z-index:2; }
   .bp-back-btn { background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--text); line-height:1; padding:0.2rem; }
@@ -893,8 +901,6 @@
   body.portal-dark .rt-acl-card,
   body.portal-dark .rt-day,
   body.portal-dark .pf-hero,
-  body.portal-dark .benef-cat-tile,
-  body.portal-dark .benef-card,
   body.portal-dark .benef-faq-body,
   body.portal-dark .rt-blq-item,
   body.portal-dark .track-day { background:var(--surface); box-shadow:none; }
@@ -918,8 +924,6 @@
   body.portal-dark .transf-uploading { background:rgba(7,11,26,0.85); }
   body.portal-dark .track-day.done { background:rgba(28,85,229,0.22); color:#fff; border-color:var(--blue); }
   body.portal-dark .track-day.empty { background:transparent; }
-  body.portal-dark .benef-descuento-pill { background:rgba(42,122,42,0.2); color:#9BE3A9; border-color:rgba(155,227,169,0.3); }
-  body.portal-dark .benef-descuento-pill.muted { background:var(--surface-2); color:var(--muted); border-color:var(--border); }
   body.portal-dark .benef-faq { background:linear-gradient(135deg,#F5ECCB,#E9D79B); box-shadow:none; }
   body.portal-dark .benef-faq-label,
   body.portal-dark .benef-faq-chevron { color:#0D1B3E; }
@@ -939,20 +943,14 @@
   body.portal-dark .btn-secondary:active { background:#22305C; }
   /* Pastilla "Historial" (estilo escrito en línea desde JS) */
   body.portal-dark button[style*="background:#F0F1F4"] { background:#1B2550 !important; color:#C9D3EC !important; }
-  /* Categorías de beneficios: los colores vienen desde JS; las no destacadas pasan a oscuro */
-  body.portal-dark .benef-cat-tile:not(.hero) { background:var(--surface) !important; }
-  body.portal-dark .benef-cat-tile:not(.hero) .benef-cat-tile-name { color:var(--text) !important; }
-  body.portal-dark .benef-cat-tile:not(.hero) .benef-cat-tile-icon { background:var(--blue-lt) !important; color:var(--cream) !important; }
-  body.portal-dark .benef-cat-tile:not(.hero) .benef-cat-tile-count { background:var(--surface-2) !important; color:var(--muted) !important; }
 
   /* Textos y botones en azul escritos en línea: azul más claro para que se lean sobre fondo oscuro */
   body.portal-dark #screen-dashboard [style*="color:var(--blue)"],
   body.portal-dark [id$="-modal"] [style*="color:var(--blue)"] { color:#8FB0FF !important; }
   body.portal-dark .ex-stepper-btn { color:#8FB0FF; }
 
-  /* Pantallas internas (beneficio, categoría, chat) */
+  /* Pantallas internas (beneficio, chat) */
   body.portal-dark .bp-header { background:var(--night); }
-  body.portal-dark #benef-category-modal,
   body.portal-dark #benef-profile-modal { background:var(--night); color:var(--text); }
   body.portal-dark .bp-ig-btn,
   body.portal-dark .bp-coupon-label { color:#8FB0FF; }
@@ -1055,7 +1053,7 @@
   /* Botones: se hunden un poquito al tocarlos + onda */
   body.portal-dark .in-hero, body.portal-dark .in-link, body.portal-dark .in-stat, body.portal-dark .bnav-btn,
   body.portal-dark .rt-day-summary, body.portal-dark .btn-secondary, body.portal-dark .pf-edit-btn,
-  body.portal-dark .benef-cat-tile, body.portal-dark .benef-card, body.portal-dark .pf-logout { position:relative; overflow:hidden; transition:transform 0.18s ease, background 0.25s ease, color 0.25s ease, padding 0.25s ease; }
+  body.portal-dark .bgc, body.portal-dark .benef-pill, body.portal-dark .benef-feat, body.portal-dark .pf-logout { position:relative; overflow:hidden; transition:transform 0.18s ease, background 0.25s ease, color 0.25s ease, padding 0.25s ease; }
   body.portal-dark .in-hero:active, body.portal-dark .in-link:active, body.portal-dark .in-stat:active,
   body.portal-dark .btn-secondary:active, body.portal-dark .pf-edit-btn:active, body.portal-dark .pf-logout:active { transform:scale(0.97); }
   body.portal-dark .bnav-btn:active { transform:scale(0.92); }
@@ -1068,7 +1066,7 @@
   body.portal-dark #ex-session-modal, body.portal-dark #rt-train-modal { animation:faFade 0.25s ease; }
   body.portal-dark #ficha-modal > div, body.portal-dark #ex-progress-modal > div,
   body.portal-dark #transf-caption-modal > div { animation:faSheetUp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  body.portal-dark #chat-modal, body.portal-dark #benef-category-modal, body.portal-dark #benef-profile-modal { animation:faSlideIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  body.portal-dark #chat-modal, body.portal-dark #benef-profile-modal { animation:faSlideIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
   @media (prefers-reduced-motion: reduce) {
     body.portal-dark *, body.portal-dark *::before { animation:none !important; transition:none !important; }
   }
@@ -1113,18 +1111,12 @@
   body.portal-dark .transf-month.current { border-color:var(--blue); box-shadow:none; }
 
   /* ── Beneficios ── */
-  body.portal-dark .benef-cat-tile { border-radius:22px; }
-  body.portal-dark .benef-cat-tile.hero { box-shadow:0 5px 0 #0F3FA8; }
-  body.portal-dark .benef-cat-tile-name { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:0.78rem; letter-spacing:0.01em; text-transform:uppercase; }
-  body.portal-dark .benef-card { background:var(--surface); border-color:var(--border); border-radius:22px; padding:1.2rem 0.8rem 1rem; }
-  body.portal-dark .benef-logo-fallback, body.portal-dark .bp-hero-logo-fallback { background:var(--cream); color:#0D1B3E; }
+  body.portal-dark .bp-hero-logo-fallback { background:var(--cream); color:#0D1B3E; }
   body.portal-dark .bp-marca { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; }
   body.portal-dark .bp-coupon { border-color:var(--cream); background:var(--surface); }
   .bp-ig-btn svg { width:18px; height:18px; flex-shrink:0; }
   body.portal-dark .bp-ig-btn { display:flex; justify-content:center; width:100%; box-sizing:border-box; background:var(--surface); border:1.5px solid var(--cream); color:var(--cream); border-radius:999px; padding:0.75rem 1rem; font-size:0.85rem; box-shadow:0 4px 0 rgba(245,236,203,0.25); }
   body.portal-dark .bp-ig-btn:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(245,236,203,0.25); }
-  .benef-cover { width:calc(100% + 1.6rem); margin:-1.2rem -0.8rem 0.2rem; height:96px; background-size:cover; background-position:center; border-radius:22px 22px 0 0; }
-  .benef-logo.on-cover { margin-top:-1.9rem; border:3px solid var(--cream); background:#fff; position:relative; }
 
   /* ── Botones principales con relieve en todo el portal ── */
   body.portal-dark .btn-primary, body.portal-dark .pf-bio-save,
@@ -1181,7 +1173,6 @@
   body.portal-dark .bp-gallery img:only-child { width:100%; }
   /* El descuento en todo el portal: crema tipo marcador, no verde */
   body.portal-dark .bp-descuento { color:var(--cream); }
-  body.portal-dark .benef-descuento-pill { background:var(--cream); color:#0D1B3E; border-color:transparent; box-shadow:0 3px 0 #C9B57A; transform:rotate(-2deg); }
 
   /* Botón de canjear: grande, azul, con relieve */
   body.portal-dark .bp-coupon .save-btn { width:100%; background:var(--blue); color:#fff; border:none; border-radius:999px; padding:0.95rem; font-family:'Archivo Black','DM Sans',sans-serif; font-size:0.95rem; letter-spacing:0.02em; box-shadow:0 5px 0 #0F3FA8; cursor:pointer; }
@@ -2593,15 +2584,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </div>
 </div>
 
-<!-- ══════════ MARCAS DE UNA CATEGORÍA (BENEFICIOS) ══════════ -->
-<div id="benef-category-modal">
-  <div class="bp-header">
-    <button class="bp-back-btn" onclick="closeBenefCategoryScreen()">←</button>
-    <div class="bp-header-title" id="bc-header-title">Categoría</div>
-  </div>
-  <div class="bp-content" id="bc-content"></div>
-</div>
-
 <!-- ══════════ PERFIL DE MARCA (BENEFICIOS) ══════════ -->
 <div id="benef-profile-modal">
   <div class="bp-header">
@@ -3653,7 +3635,7 @@ function animateInicioNumbers() {
 }
 
 // Efecto de toque (onda) en los botones principales del portal
-var RIPPLE_SELECTOR = '.in-hero, .in-link, .in-stat, .bnav-btn, .rt-day-summary, .btn-secondary, .pf-edit-btn, .benef-cat-tile, .benef-card, .chat-fab, .pf-logout';
+var RIPPLE_SELECTOR = '.in-hero, .in-link, .in-stat, .bnav-btn, .rt-day-summary, .btn-secondary, .pf-edit-btn, .benef-pill, .benef-feat, .bgc, .chat-fab, .pf-logout';
 document.addEventListener('pointerdown', function(e) {
   if (!document.body.classList.contains('portal-dark')) return;
   var el = e.target.closest && e.target.closest(RIPPLE_SELECTOR);
@@ -6435,53 +6417,63 @@ var BENEF_CAT_ICONS = {
 };
 function benefCatIcon(cat) { return BENEF_CAT_ICONS[cat] || BENEF_CAT_ICONS['Otros']; }
 
-// Cada categoría tiene su propio color, para que la pestaña se sienta viva
-// en vez de un mosaico plano de tarjetas iguales. "Todas" es la tarjeta
-// destacada, con un degradado sólido en vez de un tinte suave.
-var BENEF_CAT_COLORS = {
-  'Todas':                       { icon: '#fff', iconBg: 'rgba(255,255,255,0.22)', cardBg: 'linear-gradient(135deg,#1C55E5,#3E72F2)', text: '#fff', countBg: 'rgba(255,255,255,0.22)', countText: '#fff' },
-  'Fitness y deporte':           { icon: '#1C55E5', iconBg: '#EAF0FF', cardBg: '#fff', text: 'var(--text)', countBg: '#EAF0FF', countText: '#1C55E5' },
-  'Salud y bienestar':           { icon: '#E5486B', iconBg: '#FFEAF0', cardBg: '#fff', text: 'var(--text)', countBg: '#FFEAF0', countText: '#E5486B' },
-  'Nutrición y suplementos':     { icon: '#B08A00', iconBg: '#F5ECCB', cardBg: '#fff', text: 'var(--text)', countBg: '#F5ECCB', countText: '#7A5C00' },
-  'Belleza y cuidado personal':  { icon: '#9B5DE0', iconBg: '#F3EAFC', cardBg: '#fff', text: 'var(--text)', countBg: '#F3EAFC', countText: '#9B5DE0' },
-  'Moda y ropa deportiva':       { icon: '#E38B29', iconBg: '#FFF2E2', cardBg: '#fff', text: 'var(--text)', countBg: '#FFF2E2', countText: '#E38B29' },
-  'Otros':                       { icon: '#7a8499', iconBg: '#F0F0F0', cardBg: '#fff', text: 'var(--text)', countBg: '#F0F0F0', countText: '#7a8499' }
-};
-function benefCatColors(cat) { return BENEF_CAT_COLORS[cat] || BENEF_CAT_COLORS['Otros']; }
+// Todas las marcas a la vista, con una banda de categorías arriba que
+// filtra sin salir de la pantalla (antes había que entrar a una categoría
+// para ver sus marcas).
+var BENEF_ACTIVE_CAT = 'Todas';
 
-function renderCatTileHtml(cat, count) {
-  var c = benefCatColors(cat);
-  var isHero = cat === 'Todas';
-  return '<div class="benef-cat-tile' + (isHero ? ' hero' : '') + '" style="background:' + c.cardBg + ';" onclick="openBenefCategoryScreen(\'' + jsAttrEscape(cat) + '\')">'
-    + '<div class="benef-cat-tile-icon" style="background:' + c.iconBg + ';color:' + c.icon + ';">' + benefCatIcon(cat) + '</div>'
-    + '<div class="benef-cat-tile-name" style="color:' + c.text + ';">' + escapeHtml(cat) + '</div>'
-    + '<div class="benef-cat-tile-count" style="background:' + c.countBg + ';color:' + c.countText + ';">' + count + ' marca' + (count !== 1 ? 's' : '') + '</div>'
-    + '</div>';
+function benefSelectCat(cat) {
+  BENEF_ACTIVE_CAT = cat;
+  renderBeneficiosList();
 }
 
 function renderBeneficiosList() {
   var el = document.getElementById('beneficios-list');
   var allItems = Object.keys(LOADED_BENEFICIOS).map(function(k) { return LOADED_BENEFICIOS[k]; });
-  if (allItems.length === 0) { el.innerHTML = '<div class="empty-note" style="grid-column:1/-1;">Todavía no hay beneficios cargados.</div>'; return; }
+  if (allItems.length === 0) { el.innerHTML = '<div class="empty-note">Todavía no hay beneficios cargados.</div>'; return; }
 
   var counts = {};
-  allItems.forEach(function(b) {
-    var cat = b.categoria || 'Otros';
-    counts[cat] = (counts[cat] || 0) + 1;
-  });
+  allItems.forEach(function(b) { var cat = b.categoria || 'Otros'; counts[cat] = (counts[cat] || 0) + 1; });
   var categorias = Object.keys(counts).sort();
+  if (BENEF_ACTIVE_CAT !== 'Todas' && categorias.indexOf(BENEF_ACTIVE_CAT) === -1) BENEF_ACTIVE_CAT = 'Todas';
 
-  var html = renderCatTileHtml('Todas', allItems.length);
+  var bandHtml = '<button type="button" class="benef-pill' + (BENEF_ACTIVE_CAT === 'Todas' ? ' on' : '') + '" onclick="benefSelectCat(\'Todas\')">' + benefCatIcon('Todas') + '<span>Todas</span></button>';
   categorias.forEach(function(cat) {
-    html += renderCatTileHtml(cat, counts[cat]);
+    bandHtml += '<button type="button" class="benef-pill' + (BENEF_ACTIVE_CAT === cat ? ' on' : '') + '" onclick="benefSelectCat(\'' + jsAttrEscape(cat) + '\')">' + benefCatIcon(cat) + '<span>' + escapeHtml(cat) + '</span></button>';
   });
+
+  var items = BENEF_ACTIVE_CAT === 'Todas' ? allItems : allItems.filter(function(b) { return (b.categoria || 'Otros') === BENEF_ACTIVE_CAT; });
+  var countTxt = items.length + ' marca' + (items.length !== 1 ? 's' : '') + (BENEF_ACTIVE_CAT === 'Todas' ? ' aliadas' : ' en ' + BENEF_ACTIVE_CAT.toLowerCase());
+
+  var html = '<div class="benef-band">' + bandHtml + '</div>';
+  html += '<div class="benef-count">' + countTxt + '</div>';
+
+  // Destacada: la que la admin marcó, o si no hay ninguna, la primera
+  // disponible con foto (sin foto se ve muy vacía para ir en grande).
+  var feat = items.find(function(b) { return b.destacada; }) || items.find(function(b) { return b.fotos && b.fotos.length; });
+  if (feat) html += renderBenefFeatHtml(feat);
+
+  var gridItems = items.filter(function(b) { return !feat || b.id !== feat.id; });
+  html += '<div class="benef-grid">' + renderBenefGridCardsHtml(gridItems) + '</div>';
+
   el.innerHTML = html;
 }
 
-// Genera las tarjetas de marcas (usadas dentro de la pantalla de una
-// categoría), ordenadas: primero disponibles, luego ya canjeadas, y al
-// final las alianzas finalizadas.
-function renderBenefCardsHtml(items) {
+function renderBenefFeatHtml(b) {
+  var cover = (b.fotos && b.fotos.length) ? escapeHtml(b.fotos[0]).replace(/'/g, '%27') : '';
+  var h = '<div class="benef-feat"' + (cover ? " style=\"background-image:url('" + cover + "')\"" : '') + ' onclick="openBenefProfile(\'' + b.id + '\')">';
+  h += '<span class="fe-tag">⭐ DESTACADA</span>';
+  if (b.logoUrl) h += '<img class="fe-logo" src="' + escapeHtml(b.logoUrl) + '" onerror="this.style.display=\'none\'">';
+  h += '<div class="fe-info"><b>' + escapeHtml(b.marca || '') + '</b>';
+  if (b.descuento) h += '<span class="fe-dc">' + escapeHtml(b.descuento) + '</span>';
+  h += '</div></div>';
+  return h;
+}
+
+// Grilla de 2 columnas con todas las marcas (o las de la categoría activa),
+// ordenadas: primero disponibles, luego ya canjeadas, y al final las
+// alianzas finalizadas.
+function renderBenefGridCardsHtml(items) {
   var todayStr = new Date().toISOString().slice(0, 10);
   items.forEach(function(b) {
     b._vencida = !!(b.vencimiento && b.vencimiento < todayStr);
@@ -6493,46 +6485,19 @@ function renderBenefCardsHtml(items) {
   if (items.length === 0) return '<div class="empty-note" style="grid-column:1/-1;">Sin beneficios en esta categoría.</div>';
 
   var html = '';
-  items.forEach(function(b) {
-    html += '<div class="benef-card' + (b._vencida ? ' is-vencida' : '') + '" onclick="openBenefProfile(\'' + b.id + '\')">';
-    if (b._canjeado && !b._vencida) {
-      html += '<div class="benef-check-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>';
-    }
-    // Portada con la primera foto de la marca (si tiene), para que se vean
-    // las imágenes desde la lista y no solo al entrar al perfil.
-    if (b.fotos && b.fotos.length) {
-      html += '<div class="benef-cover" style="background-image:url(\'' + escapeHtml(b.fotos[0]).replace(/'/g, '%27') + '\')"></div>';
-    }
-    // Sin un logo real no se muestra ningún círculo en su lugar — una
+  items.forEach(function(b, i) {
+    // Sin foto, un degradado azul de la marca en vez de dejarla en blanco.
+    var coverStyle = (b.fotos && b.fotos.length) ? "background-image:url('" + escapeHtml(b.fotos[0]).replace(/'/g, '%27') + "')" : '';
+    html += '<div class="bgc' + (b._vencida ? ' is-vencida' : '') + (b._canjeado && !b._vencida ? ' is-canjeado' : '') + '" style="animation-delay:' + (i * 40) + 'ms;" onclick="openBenefProfile(\'' + b.id + '\')">';
+    html += '<div class="bgc-cv"' + (coverStyle ? ' style="' + coverStyle + '"' : '') + '></div>';
+    // Sin un logo real no se muestra ningún recuadro en su lugar — una
     // inicial inventada se puede confundir con el logo real de la marca.
-    if (b.logoUrl) {
-      html += '<img class="benef-logo' + (b.fotos && b.fotos.length ? ' on-cover' : '') + '" src="' + escapeHtml(b.logoUrl) + '" onerror="this.style.display=\'none\'">';
-    }
-    html += '<div class="benef-marca"><span class="benef-marca-text">' + escapeHtml(b.marca || '') + '</span></div>';
-    if (b.descuento) html += '<div class="benef-descuento-pill' + (b._vencida ? ' muted' : '') + '"><span class="benef-descuento-pill-text">' + escapeHtml(b.descuento) + '</span></div>';
-    if (b._vencida) {
-      html += '<div class="benef-status-txt">Alianza finalizada</div>';
-    } else if (b._canjeado) {
-      html += '<div class="benef-status-txt">Canjeado este ciclo</div>';
-    } else {
-      html += '<div class="benef-status-txt">Tocá para ver</div>';
-    }
-    html += '</div>';
+    if (b.logoUrl) html += '<img class="bgc-logo" src="' + escapeHtml(b.logoUrl) + '" onerror="this.style.display=\'none\'">';
+    html += '<div class="bgc-bd"><span class="bgc-marca">' + escapeHtml(b.marca || '') + '</span><span class="bgc-cat">' + escapeHtml(b.categoria || 'Otros') + '</span>';
+    if (b.descuento) html += '<span class="bgc-dc">' + escapeHtml(b.descuento) + '</span>';
+    html += '</div></div>';
   });
   return html;
-}
-
-function openBenefCategoryScreen(cat) {
-  var allItems = Object.keys(LOADED_BENEFICIOS).map(function(k) { return LOADED_BENEFICIOS[k]; });
-  var items = cat === 'Todas' ? allItems : allItems.filter(function(b) { return (b.categoria || 'Otros') === cat; });
-  document.getElementById('bc-header-title').textContent = cat;
-  document.getElementById('bc-content').innerHTML = '<div id="bc-list">' + renderBenefCardsHtml(items) + '</div>';
-  document.getElementById('benef-category-modal').style.display = 'block';
-  window.scrollTo(0, 0);
-}
-
-function closeBenefCategoryScreen() {
-  document.getElementById('benef-category-modal').style.display = 'none';
 }
 
 var currentBenefProfileId = null;
