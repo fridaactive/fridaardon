@@ -459,6 +459,34 @@
     .pwc-toggle { display:block; }
   }
   .content-wrap { padding:1rem 1.25rem 5rem; max-width:900px; margin:0 auto; }
+  .grab-card { background:#fff; border:1.5px solid var(--border); border-radius:20px; padding:0.9rem 1rem 1rem; margin-bottom:1.1rem; box-shadow:0 5px 0 #0F3FA8; }
+  .grab-hdr { display:flex; align-items:center; gap:0.6rem; width:100%; background:none; border:none; padding:0; cursor:pointer; font-family:'DM Sans',sans-serif; }
+  .grab-tag { background:#F5ECCB; color:#0D1B3E; font-weight:800; font-size:0.8rem; padding:0.35rem 0.8rem; border-radius:999px; transform:rotate(-2deg); box-shadow:0 3px 0 #C9B57A; }
+  .grab-count { margin-left:auto; font-size:0.85rem; color:var(--muted); } .grab-count b { font-family:'Archivo Black','DM Sans',sans-serif; color:var(--blue); font-size:1.1rem; }
+  .grab-chev { color:var(--muted); }
+  .grab-bar { height:6px; border-radius:6px; background:#EEF2FA; overflow:hidden; margin:0.7rem 0 0.3rem; } .grab-bar i { display:block; height:100%; background:linear-gradient(90deg,#1C55E5,#8FB0FF); transition:width .4s; }
+  .grab-grupo { font-family:'Archivo Black','DM Sans',sans-serif; font-size:0.72rem; letter-spacing:0.04em; text-transform:uppercase; color:#0D1B3E; margin:1rem 0 0.35rem; }
+  .grab-row { display:flex; align-items:center; gap:0.6rem; padding:0.5rem 0; border-top:1px solid var(--border); }
+  .grab-check { width:1.7rem; height:1.7rem; flex-shrink:0; border-radius:8px; border:2px solid #C9D3EC; background:#fff; color:#fff; font-weight:900; font-size:0.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .grab-row.ok .grab-check { background:#1C55E5; border-color:#1C55E5; box-shadow:0 2px 0 #0F3FA8; }
+  .grab-n { font-family:'Archivo Black','DM Sans',sans-serif; color:var(--blue); font-size:0.8rem; min-width:1.4rem; }
+  .grab-name { flex:1; font-size:0.86rem; font-weight:700; color:var(--text); cursor:pointer; line-height:1.3; }
+  .grab-row.ok .grab-name { color:var(--muted); text-decoration:line-through; }
+  .grab-ref { flex-shrink:0; font-size:0.72rem; font-weight:800; color:#fff; background:#E5383B; border-radius:999px; padding:0.32rem 0.7rem; text-decoration:none; box-shadow:0 2px 0 #9E1F22; }
+  .grab-sub { font-size:0.7rem; color:var(--muted); margin-bottom:0.4rem; }
+  .grab-grupo span { font-family:'DM Sans',sans-serif; color:var(--muted); font-size:0.7rem; }
+  .grab-edit { flex-shrink:0; background:none; border:none; font-size:0.95rem; cursor:pointer; padding:0.2rem; opacity:0.75; }
+  .grab-add { width:100%; margin:0.6rem 0 0.2rem; background:#fff; border:1.5px dashed var(--blue); color:var(--blue); border-radius:12px; padding:0.6rem; font:800 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
+  .grab-form { display:flex; flex-direction:column; gap:0.45rem; width:100%; background:#F4F7FF; border-radius:14px; padding:0.7rem; margin:0.5rem 0; box-sizing:border-box; }
+  .grab-form input, .grab-form select { width:100%; box-sizing:border-box; border:1.5px solid var(--border); border-radius:10px; padding:0.55rem 0.65rem; font:0.82rem 'DM Sans',sans-serif; background:#fff; }
+  .grab-form-row { display:flex; gap:0.4rem; justify-content:flex-end; }
+  .grab-form-row button { border:none; border-radius:10px; padding:0.5rem 0.8rem; font:800 0.76rem 'DM Sans',sans-serif; cursor:pointer; }
+  .grab-save { background:var(--blue); color:#fff; box-shadow:0 3px 0 #0F3FA8; } .grab-cancel { background:#fff; color:var(--muted); } .grab-del { background:#FDECEC; color:#C62828; margin-right:auto; }
+  .grab-orig { font-size:0.7rem; color:var(--muted); line-height:1.4; }
+  .grab-row.editing { display:block; border-top:none; padding:0; }
+  .grab-hechos-hdr { display:flex; justify-content:space-between; width:100%; margin-top:1rem; background:#F4F7FF; border:none; border-radius:12px; padding:0.6rem 0.8rem; font:800 0.78rem 'DM Sans',sans-serif; color:var(--text); cursor:pointer; }
+  .grab-vacio { text-align:center; padding:1rem; font-weight:700; color:var(--blue); }
+    .grab-tip { font-size:0.7rem; color:var(--muted); margin-top:0.8rem; line-height:1.4; }
   .content-intro { font-size:0.75rem; color:var(--muted); margin-bottom:0.9rem; line-height:1.5; }
   .content-week-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:1.1rem 0 0.5rem; }
   .content-card { display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--border-b,#ccdaf5); border-radius:14px; padding:0.9rem 1rem; margin-bottom:0.6rem; cursor:pointer; font-family:'DM Sans',sans-serif; }
@@ -808,6 +836,32 @@
 .acp-basic-meta{font-size:0.78rem;color:var(--muted);margin-top:0.15rem;}
 .acp-basic-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;margin-top:0.8rem;}
 .acp-basic-facts span{font-size:0.7rem;background:#F4F7FF;border:1px solid var(--border);border-radius:100px;padding:0.3rem 0.7rem;color:var(--text);}
+.track-com{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#E5383B;border:2px solid #fff;box-shadow:0 1px 4px rgba(229,56,59,0.5);cursor:pointer;z-index:2;}
+.acp-com-bg{position:fixed;inset:0;z-index:10001;background:rgba(5,14,40,0.45);display:flex;align-items:flex-end;justify-content:center;padding:1rem;animation:faCelIn .2s ease;}
+.acp-com-card{background:#fff;border-radius:22px;padding:1.1rem 1.2rem 1.2rem;width:100%;max-width:440px;max-height:70vh;overflow-y:auto;box-shadow:0 6px 0 #0F3FA8;}
+.acp-com-top{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.7rem;}
+.acp-com-top button{border:none;background:none;font-size:1.1rem;color:var(--muted);cursor:pointer;}
+.acp-com-item{border-top:1px solid var(--border);padding:0.7rem 0;}
+.acp-com-item:first-of-type{border-top:none;padding-top:0;}
+.acp-com-meta{display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;font-size:0.72rem;color:var(--muted);margin-bottom:0.3rem;}
+.acp-com-meta b{color:var(--text);font-size:0.8rem;}
+.acp-com-tag{background:#F5ECCB;color:#0D1B3E;font-weight:800;padding:0.12rem 0.5rem;border-radius:999px;transform:rotate(-2deg);}
+.acp-com-txt{font-size:0.85rem;line-height:1.45;color:var(--text);white-space:pre-line;}
+@keyframes faCelIn{from{opacity:0}to{opacity:1}}
+.acp-rt-meta{display:inline-block;background:#F5ECCB;color:#0D1B3E;border-radius:999px;padding:0.35rem 0.8rem;font-size:0.78rem;font-weight:700;margin-bottom:0.6rem;}
+.acp-rt-days{margin:0.2rem 0 0.4rem;}
+.acp-rt-empty{text-align:center;color:var(--muted);font-size:0.8rem;padding:1.1rem 0 0.9rem;}
+.acp-rt-main{display:block;width:100%;margin-top:0.6rem;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:0.85rem;font-weight:700;font-size:0.85rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 #0F3FA8;text-align:center;text-decoration:none;transition:transform .15s,box-shadow .15s;}
+.acp-rt-main:active{transform:translateY(3px);box-shadow:0 1px 0 #0F3FA8;}
+.acp-rt-tools{display:flex;gap:0.6rem;}
+.acp-rt-tools button{flex:1;background:#fff;color:var(--blue);border:1.5px solid var(--border);border-radius:12px;padding:0.65rem 0.5rem;font-weight:700;font-size:0.74rem;font-family:'DM Sans',sans-serif;cursor:pointer;transition:border-color .15s,background .15s;}
+.rt-auto-aviso{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:10000;background:#0D1B3E;color:#F5ECCB;font:700 0.82rem 'DM Sans',sans-serif;padding:0.8rem 1.2rem;border-radius:999px;box-shadow:0 5px 0 #0F3FA8;animation:faUp .35s ease;transition:opacity .4s;max-width:90vw;text-align:center;}
+.rt-auto-aviso.out{opacity:0;}
+@keyframes faUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.acp-rt-paste{margin-top:1rem;}
+.acp-rt-paste textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:12px;padding:0.7rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;resize:vertical;}
+.acp-rt-paste-msg{font-size:0.72rem;color:#c44;margin-top:0.35rem;min-height:0.9rem;}
+.acp-rt-tools button:hover{border-color:var(--blue);background:#F4F7FF;}
 .acp-rday{display:flex;align-items:center;gap:0.7rem;padding:0.7rem 0.2rem;border-top:1px solid var(--border);cursor:pointer;}
 .acp-rday:first-of-type{border-top:none;}
 .acp-rday:hover .acp-rday-t{color:var(--blue);}
@@ -880,7 +934,7 @@
 .sentir-resumen img{width:20px;height:20px}
 .cst-chip.feel{display:inline-flex;align-items:center;gap:.25rem;background:#F4F6FF;color:var(--text)}
 .cst-chip.feel .fa-emoji{font-size:12px}
-.cst-chip.feel.dolor,.cst-chip.feel.nauseas{background:#FFEDEF;color:#B4233C}
+.cst-chip.feel.dolor,.cst-chip.feel.nauseas,.cst-chip.feel.mal,.cst-chip.feel.triste{background:#FFEDEF;color:#B4233C}
 .cm-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.7rem;margin-bottom:.4rem}
 .cm-img{background:#F7F9FF;border:1px solid var(--border);border-radius:14px;padding:.5rem;text-align:center}
 .cm-img img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block}
@@ -893,6 +947,16 @@
 .leads-archivo-item span{color:var(--muted);font-size:.7rem}
 .leads-archivo-item details summary{font-size:.7rem;font-weight:700;color:var(--blue);cursor:pointer;margin-top:.2rem}
 .al-btn{display:block;width:100%;margin-top:0.7rem;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.7rem;font-weight:700;font-size:0.8rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0F3FA8}
+.acp-tabs{display:flex;gap:0.35rem;background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:0.35rem;margin-bottom:1.1rem;box-shadow:0 2px 14px rgba(15,63,168,0.06);}
+.acp-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0.3rem;padding:0.6rem 0.3rem 0.55rem;background:none;border:none;border-radius:15px;color:#7A86A8;font-family:'Archivo Black','DM Sans',sans-serif;font-size:0.62rem;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .15s,box-shadow .2s;touch-action:manipulation;}
+.acp-tab svg{width:22px;height:22px;}
+.acp-tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.acp-tab:hover{color:var(--blue);background:#F4F7FF;}
+.acp-tab.active{background:var(--blue);color:#fff;box-shadow:0 4px 0 #0F3FA8;transform:translateY(-1px);}
+.acp-tab.active svg{color:#F5ECCB;}
+.acp-tab-pagos{flex:0.75 1 0;position:relative;margin-left:0.35rem;}
+.acp-tab-pagos::before{content:'';position:absolute;left:-0.38rem;top:22%;bottom:22%;width:1px;background:var(--border);}
+@media (max-width:480px){.acp-tab{flex:1 1 auto;font-size:0.56rem;letter-spacing:0.01em;padding:0.55rem 0.4rem}.acp-tab-pagos{flex:0 1 auto;margin-left:0.25rem}.acp-tab svg{width:20px;height:20px}.acp-rt-tools button{font-size:0.7rem}}
 #acp-content .pc-tabs{flex-wrap:wrap;overflow:visible;row-gap:.45rem}
 #rutina-editor .back-row{flex-wrap:wrap;gap:0.4rem;}
 #rutina-editor .back-row .sub-brand{margin-right:auto;}
@@ -1053,6 +1117,13 @@
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
       <div style="font-size:1rem;font-weight:700;color:var(--text);">Nueva cotización</div>
       <button id="qq-close" style="background:none;border:none;font-size:1.2rem;color:var(--muted);cursor:pointer;">✕</button>
+    </div>
+
+    <!-- Imágenes de planes para compartir por WhatsApp -->
+    <div id="qq-planes" style="margin-bottom:1.25rem;">
+      <div style="font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:0.15rem;">Imágenes de planes</div>
+      <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.6rem;">Elegí la que tenga resaltado el plan que te preguntaron y compartila por WhatsApp.</div>
+      <div id="qq-planes-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;"></div>
     </div>
 
     <div class="fin-form-row"><div class="fin-form-label">Nombre del prospecto</div><input class="fin-form-input" id="qq-name" type="text" placeholder="Ej: María González"></div>
@@ -1411,6 +1482,7 @@
   </div>
 
   <div class="content-wrap" id="content-view" style="display:none">
+    <div id="grab-card"></div>
     <div class="content-intro">Tus videos de Instagram: cuándo grabar, editar y publicar cada uno. Toca un video para ver el guion completo.</div>
     <div id="content-list"><div class="content-intro">Cargando…</div></div>
   </div>
@@ -1707,6 +1779,7 @@
         <option value="Otros">Otros</option>
       </select>
     </div>
+    <div class="fin-form-row"><label style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;cursor:pointer;"><input type="checkbox" id="bn-destacada" style="width:1.1rem;height:1.1rem;"> Destacar esta marca (aparece grande arriba en Beneficios — debería haber solo una)</label></div>
     <div class="fin-form-row"><div class="fin-form-label">Quiénes son (descripción)</div><textarea class="fin-form-input" id="bn-descripcion" rows="2" placeholder="Quiénes son, dónde usarlo..." style="resize:vertical;"></textarea></div>
     <div class="fin-form-row"><div class="fin-form-label">Qué venden / servicios (opcional)</div><textarea class="fin-form-input" id="bn-servicios" rows="2" placeholder="Ej: Consultas quiroprácticas, masajes, terapia física..." style="resize:vertical;"></textarea></div>
     <div class="fin-form-row">
@@ -1998,10 +2071,10 @@ var CQ_LABELS = {
   objetivo: 'Objetivo principal', motivacion: 'Qué la motivó a empezar', experiencia: '¿Entrena actualmente?',
   experienciaPesas: 'Experiencia con pesas', actividadDiaria: 'Su día normal', ocupacion: 'Ocupación',
   lesion: '¿Lesión o condición médica?', lesionDetalle: 'Detalle de la lesión', diasSemana: 'Días por semana',
-  tiempoSesion: 'Tiempo por entreno', lugar: '¿Dónde entrena?', equipoCasa: 'Equipo en casa', equipoComprar: 'Podría comprar',
+  tiempoSesion: 'Tiempo por entreno', lugar: '¿Dónde entrena?', equipoCasa: 'Equipo en casa', equipoGym: 'Equipo en su gimnasio', equipoComprar: 'Podría comprar',
   guiaAlimentacion: 'Guía de alimentación', nutricionista: 'Nutricionista'
 };
-var CQ_ORDER = ['fechaNacimiento', 'genero', 'pesoLb', 'peso', 'estatura', 'objetivo', 'motivacion', 'experiencia', 'experienciaPesas', 'actividadDiaria', 'ocupacion', 'lesion', 'lesionDetalle', 'diasSemana', 'tiempoSesion', 'lugar', 'equipoCasa', 'equipoComprar', 'guiaAlimentacion', 'nutricionista'];
+var CQ_ORDER = ['fechaNacimiento', 'genero', 'pesoLb', 'peso', 'estatura', 'objetivo', 'motivacion', 'experiencia', 'experienciaPesas', 'actividadDiaria', 'ocupacion', 'lesion', 'lesionDetalle', 'diasSemana', 'tiempoSesion', 'lugar', 'equipoCasa', 'equipoGym', 'equipoComprar', 'guiaAlimentacion', 'nutricionista'];
 var CQ_NUTRI_LABELS = {
   si_tengo: 'Sí, ya tiene nutricionista',
   no_quiero: 'No, pero quiere el servicio de nutrición',
@@ -2020,8 +2093,8 @@ function formatCuestionarioValue(key, val) {
   if (key === 'nutricionista') return CQ_NUTRI_LABELS[val] || val;
   if (key === 'guiaAlimentacion') return CQ_GUIA_LABELS[val] || val;
   if (key === 'pesoLb') return val + ' lb';
-  if ((key === 'equipoCasa' || key === 'equipoComprar') && typeof val === 'object') {
-    if (val.ninguno || !(val.items && val.items.length)) return key === 'equipoCasa' ? 'Nada' : 'Nada por ahora';
+  if ((key === 'equipoCasa' || key === 'equipoComprar' || key === 'equipoGym') && typeof val === 'object') {
+    if (val.ninguno || !(val.items && val.items.length)) return key === 'equipoCasa' ? 'Nada' : key === 'equipoGym' ? 'Gym completo, tiene de todo' : 'Nada por ahora';
     return val.items.map(function(it) { var p = val.pesos && val.pesos[it]; return p ? it + ' (' + p + ')' : it; }).join(', ');
   }
   if (key === 'lesion') return val === 'si' ? 'Sí' : 'No';
@@ -2214,7 +2287,7 @@ function openAdminClientProfile(clientId) {
   var acpTitle = document.getElementById('acp-header-title');
   if (acpTitle) {
     var cc = CLIENTS[clientId] || {};
-    acpTitle.innerHTML = escapeHtmlAdmin(cc.name || 'Perfil de cliente') + (cc.type ? ' <span class="acp-type-tag">' + escapeHtmlAdmin(TYPE_LABELS[cc.type] || cc.type) + '</span>' : '');
+    acpTitle.innerHTML = escapeHtmlAdmin(cc.name || 'Perfil de cliente') + ' <button type="button" onclick="acpEditarNombre(\'' + clientId + '\')" title="Cambiar nombre" aria-label="Cambiar nombre" style="border:0;background:none;cursor:pointer;font-size:0.85rem;padding:0 0.2rem;">✏️</button>' + (cc.type ? ' <span class="acp-type-tag">' + escapeHtmlAdmin(TYPE_LABELS[cc.type] || cc.type) + '</span>' : '');
   }
   var uid = CLIENT_LINKS[clientId];
   // Auto-reparo: por si este cliente quedó creada antes de que
@@ -2273,8 +2346,16 @@ function acpSwitchTab(tab) {
   acpRenderShell();
 }
 
+var ACP_TAB_ICONS = {
+  resumen: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
+  rutina: '<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+  alimentacion: '<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 8c0-2.5 1.5-4 4-4 0 2.5-1.5 4-4 4z"/><path d="M8 9c0-1.5-.8-2.5-2-3"/>',
+  pagos: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h3"/>'
+};
 function acpTabBtnHtml(tab, label) {
-  return '<button type="button" class="pc-tab-btn' + (acpState.tab === tab ? ' active' : '') + '" onclick="acpSwitchTab(\'' + tab + '\')">' + label + '</button>';
+  return '<button type="button" class="acp-tab acp-tab-' + tab + (acpState.tab === tab ? ' active' : '') + '" onclick="acpSwitchTab(\'' + tab + '\')">'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ACP_TAB_ICONS[tab] + '</svg>'
+    + '<span>' + label + '</span></button>';
 }
 
 function acpRenderShell() {
@@ -2286,11 +2367,12 @@ function acpRenderShell() {
   // se muestra cómo generar su código de acceso.
   var hasPortal = !!acpState.uid;
 
-  var html = '<div class="pc-tabs" style="margin-bottom:1rem;">';
-  html += acpTabBtnHtml('resumen', 'Resumen');
-  html += acpTabBtnHtml('rutina', '📋 Rutina');
-  html += acpTabBtnHtml('pagos', '💳 Pagos');
-  if (c.type && c.type !== 'presencial') html += acpTabBtnHtml('alimentacion', '🥗 Alimentación');
+  // Orden: lo importante primero (perfil, rutina, alimentación); pagos al final.
+  var html = '<div class="acp-tabs">';
+  html += acpTabBtnHtml('resumen', 'Perfil');
+  html += acpTabBtnHtml('rutina', 'Rutina');
+  if (c.type && c.type !== 'presencial') html += acpTabBtnHtml('alimentacion', 'Alimentación');
+  html += acpTabBtnHtml('pagos', 'Pagos');
   html += '</div>';
 
   if (acpState.tab === 'alimentacion') html += renderAcpAlimentacionHtml(clientId, c);
@@ -2361,6 +2443,22 @@ function rutinaTextoParaClaude(c, portal) {
   add('Meta en el panel', c.meta);
   return lines.join('\n');
 }
+// Para actualizar datos viejos o de prueba: guarda el cuestionario actual
+// como "cuestionarioAnterior" y al entrar a su cuenta le vuelve a salir.
+function acpRepetirCuestionario() {
+  var uid = acpState.uid; if (!uid) return;
+  if (!confirm('Le va a salir de nuevo el cuestionario de bienvenida la próxima vez que entre. Sus respuestas actuales quedan guardadas como anteriores. ¿Continuar?')) return;
+  var portal = acpState.portal || {}, up = {};
+  if (portal.cuestionario) up['clientasPortal/' + uid + '/cuestionarioAnterior'] = portal.cuestionario;
+  up['clientasPortal/' + uid + '/cuestionario'] = null;
+  up['clientasPortal/' + uid + '/perfil/requiereCuestionario'] = true;
+  getDB().ref().update(up).then(function() {
+    delete portal.cuestionario;
+    alert('✓ Listo. Cuando entre a su cuenta le va a salir el cuestionario.');
+    acpRenderShell();
+  }).catch(function(e) { alert('No se pudo: ' + (e && e.message ? e.message : 'error')); });
+}
+
 function rutinaCopiarDatos() {
   var c = CLIENTS[acpState.clientId] || {}, txt = rutinaTextoParaClaude(c, acpState.portal || {});
   var ok = function() { alert('✓ Datos copiados. Pégalos en el chat con Claude.'); };
@@ -2369,31 +2467,219 @@ function rutinaCopiarDatos() {
 }
 
 function renderAcpRutinaHtml(clientId, c) {
-  var html = '';
-  if (acpState.uid) html += '<button type="button" class="al-btn" style="margin:0 0 1rem;" onclick="rutinaCopiarDatos()">📋 Copiar datos para Claude (armar su rutina)</button>';
-  html += '<div class="card">';
-  html += '<div class="card-label">🎯 Objetivo</div>';
-  html += '<div style="font-size:0.85rem;color:var(--text);line-height:1.5;">' + (c.meta ? escapeHtmlAdmin(c.meta) : '<span style="color:var(--muted);">Sin objetivo definido todavía.</span>') + '</div>';
-  html += '</div>';
+  // Una sola tarjeta: objetivo + días + un botón principal. Abajo, dos
+  // herramientas discretas (copiar datos para Claude, repetir cuestionario).
+  var html = '<div class="card acp-rt">';
+  html += '<div class="card-label">🏋️ Su rutina</div>';
+  html += '<div class="acp-rt-meta">🎯 ' + (c.meta ? escapeHtmlAdmin(c.meta) : 'Sin objetivo todavía') + '</div>';
   if (clientId === 'saca' && c.rutina) {
     // Caso especial heredado: Herberth tiene su rutina como HTML aparte.
-    html += '<a href="' + escapeHtmlAdmin(c.rutina) + '" target="_blank" style="display:block;text-align:center;background:var(--blue);color:#fff;border-radius:12px;padding:0.85rem;font-weight:700;font-size:0.85rem;text-decoration:none;">📋 Ver rutina →</a>';
+    html += '<a class="acp-rt-main" href="' + escapeHtmlAdmin(c.rutina) + '" target="_blank">Ver rutina ›</a></div>';
   } else {
     var rd = (JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId]) || null;
     var rdays = (rd && rd.days) || [];
     if (rdays.length) {
-      html += '<div class="card"><div class="card-label">🏋️ Su rutina · ' + rdays.length + (rdays.length === 1 ? ' día' : ' días') + '</div>';
+      html += '<div class="acp-rt-days">';
       rdays.forEach(function(d, i) {
         var nEx = 0; (d.blocks || []).forEach(function(b) { nEx += (b.exercises || []).length; });
         html += '<div class="acp-rday" onclick="window._rvStartDay=' + i + ';openRutinaEditor(\'' + clientId + '\')"><span class="acp-rday-n">' + String(i + 1).padStart(2, '0') + '</span><span class="acp-rday-t">' + escapeHtmlAdmin(d.name || ('Día ' + (i + 1))) + '</span><span class="acp-rday-m">' + nEx + ' ejercicios ›</span></div>';
       });
       html += '</div>';
     } else {
-      html += '<div class="card" style="text-align:center;color:var(--muted);font-size:0.8rem;">Todavía no tiene rutina armada.</div>';
+      html += '<div class="acp-rt-empty">Todavía no tiene rutina armada.</div>';
     }
-    html += '<button type="button" onclick="openRutinaEditor(\'' + clientId + '\')" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:0.85rem;font-weight:700;font-size:0.85rem;font-family:\'DM Sans\',sans-serif;cursor:pointer;">📋 Ver / Editar rutina</button>';
+    html += '<button type="button" class="acp-rt-main" onclick="openRutinaEditor(\'' + clientId + '\')">' + (rdays.length ? 'Ver / editar rutina' : 'Armar su rutina') + '</button>';
+    html += '</div>';
+  }
+  if (acpState.uid) {
+    html += '<div class="acp-rt-tools">';
+    html += '<button type="button" onclick="rutinaCopiarDatos()">📋 Copiar datos para Claude</button>';
+    html += '<button type="button" onclick="acpRepetirCuestionario()">🔁 Repetir cuestionario</button>';
+    html += '</div>';
+    html += '<div class="card acp-rt-paste" id="rt-paste" style="display:none;">'
+      + '<div class="card-label">📥 Pegar la rutina que te dio Claude</div>'
+      + '<textarea id="rt-paste-input" rows="6" placeholder="Pega aquí todo el texto, desde { hasta }"></textarea>'
+      + '<div id="rt-paste-msg" class="acp-rt-paste-msg"></div>'
+      + '<button type="button" class="acp-rt-main" onclick="rutinaPegarPublicar(\'' + clientId + '\')">Publicar en su cuenta</button></div>';
   }
   return html;
+}
+
+// ── Pegar la rutina que arma Claude (JSON) y publicarla en rutinas/{id}.
+// Formato: { mensajeInicial, aclaraciones:[], days:[{ name, blocks:[{ name,
+// mode, workSecs, restSecs, exercises:[{ name, series, reps, carga, tipo,
+// segundos, lado }] }] }] }. Los ids se generan aquí. Los ejercicios que no
+// están en el banco se agregan sin video, para que Frida solo pegue el link.
+function rutinaPegarToggle() {
+  var el = document.getElementById('rt-paste'); if (!el) return;
+  el.style.display = el.style.display === 'none' ? '' : 'none';
+  if (el.style.display === '') document.getElementById('rt-paste-input').focus();
+}
+function rutinaDesdeTexto(raw) {
+  var r = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+  if (!r || !Array.isArray(r.days) || !r.days.length) throw new Error('sin días');
+  var n = 0, str = function(v) { return v == null ? '' : String(v).trim(); };
+  var out = { days: r.days.map(function(d, di) {
+    return { id: 'day-' + Date.now() + '-' + di, name: str(d.name) || ('Día ' + (di + 1)), materiales: Array.isArray(d.materiales) ? d.materiales.map(str).filter(Boolean) : null, blocks: (d.blocks || []).map(function(b, bi) {
+      var mode = b.mode === 'tiempo' ? 'tiempo' : 'reps';
+      return { id: 'blk-' + Date.now() + '-' + di + '-' + bi, name: str(b.name) || 'Bloque', mode: mode, workSecs: parseInt(b.workSecs) || 40, restSecs: parseInt(b.restSecs) || 40, descansoRonda: parseInt(b.descansoRonda) || null,
+        exercises: (b.exercises || []).filter(function(e) { return e && str(e.name); }).map(function(e) {
+          n++;
+          var tipo = (e.tipo === 'tiempo' || e.tipo === 'reps') ? e.tipo : mode;
+          var ex = { id: 'ex-' + Date.now() + '-' + uid5(), name: str(e.name), series: str(e.series), reps: str(e.reps), carga: str(e.carga).replace(/\s*lbs?$/i, ''), rpe: str(e.rpe), tipo: tipo, segundos: str(e.segundos) };
+          if (e.lado) ex.lado = true;
+          return ex;
+        }) };
+    }) };
+  }) };
+  if (!n) throw new Error('sin ejercicios');
+  if (r.mensajeInicial) out.mensajeInicial = str(r.mensajeInicial);
+  if (parseInt(r.metaMin)) out.metaMin = parseInt(r.metaMin);
+  if (Array.isArray(r.aclaraciones)) out.aclaraciones = r.aclaraciones.map(str).filter(Boolean);
+  out.publicadaEn = new Date().toISOString();
+  return { rutina: out, total: n };
+}
+function rutinaPegarPublicar(clientId) {
+  var msg = document.getElementById('rt-paste-msg'), raw = (document.getElementById('rt-paste-input').value || '').trim();
+  var res;
+  try { res = rutinaDesdeTexto(raw); } catch (e) { msg.textContent = 'El texto no está completo. Copia todo desde { hasta } y vuelve a pegarlo.'; return; }
+  var c = CLIENTS[clientId] || {}, previa = getRutinaData(clientId), nuevos = {};
+  res.rutina.days.forEach(function(d) { d.blocks.forEach(function(b) { b.exercises.forEach(function(e) { if (!bancoBuscar(e.name)) nuevos[e.name.toLowerCase()] = e.name; }); }); });
+  var listaNuevos = Object.keys(nuevos).map(function(k) { return nuevos[k]; });
+  var resumen = res.rutina.days.map(function(d, i) { var k = 0; d.blocks.forEach(function(b) { k += b.exercises.length; }); return (i + 1) + '. ' + d.name + ' · ' + k + ' ejercicios'; }).join('\n');
+  if (!confirm('Rutina de ' + (c.name || 'este cliente') + ':\n\n' + resumen + '\n\n' + (listaNuevos.length ? listaNuevos.length + ' ejercicios nuevos se agregan a tu banco (sin video todavía).\n\n' : '') + ((previa.days || []).length ? '⚠️ Reemplaza la rutina que tiene ahora.\n\n' : '') + 'La va a ver en su cuenta. ¿Publicar?')) return;
+  withAdminAuth(function() {
+    saveRutinaData(clientId, res.rutina);
+    bancoAgregar(listaNuevos);
+    acpRenderShell();
+    alert('✓ Rutina publicada. Ya la ve en su cuenta.');
+  });
+}
+function bancoAgregar(nombres) {
+  var db = getDB(); if (!db) return;
+  nombres.forEach(function(nombre) {
+    if (bancoBuscar(nombre)) return;
+    var item = { nombre: nombre }, nuevo = db.ref('exerciseBank').push();
+    EXERCISE_BANK[nuevo.key] = item;
+    nuevo.set(item).then(function() { localStorage.setItem('fa_exercise_bank', JSON.stringify(EXERCISE_BANK)); renderExerciseBankDatalist(); });
+  });
+}
+function rutinaNombres(rutina) {
+  var out = {};
+  (rutina.days || []).forEach(function(d) { (d.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) { if (e.name) out[e.name.toLowerCase()] = e.name; }); }); });
+  return Object.keys(out).map(function(k) { return out[k]; });
+}
+
+// ── Rutinas que publica Claude (automático) ──
+// Claude deja las rutinas aprobadas en contenido/rutinas/publicar.json.
+// Cada vez que Frida abre el panel, se revisa ese archivo y, si hay una
+// versión nueva para algún cliente, se carga sola en su cuenta (rutinas/{id})
+// y los ejercicios nuevos se agregan al banco. El cliente se identifica por
+// una huella (SHA-256) de su nombre, para no publicar nombres completos.
+// Si Frida edita la rutina después, no se pisa: solo se reemplaza cuando
+// Claude sube una versión mayor.
+function rutinaNombreNorm(n) { return String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+function rutinaHuella(n) {
+  var data = new TextEncoder().encode(rutinaNombreNorm(n));
+  return crypto.subtle.digest('SHA-256', data).then(function(h) { return Array.from(new Uint8Array(h)).map(function(b) { return b.toString(16).padStart(2, '0'); }).join(''); });
+}
+function rutinasAutoSync() {
+  if (!window.crypto || !crypto.subtle || !window.fetch) return;
+  fetch('contenido/rutinas/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) {
+    if (!man) return;
+    if (Array.isArray(man.banco) && man.banco.length) bancoAgregar(man.banco);
+    if (!Array.isArray(man.rutinas) || !man.rutinas.length) return;
+    var ids = Object.keys(CLIENTS || {});
+    return Promise.all(ids.map(function(id) { return rutinaHuella(CLIENTS[id] && CLIENTS[id].name).then(function(h) { return [h, id]; }); })).then(function(pares) {
+      var porHuella = {}; pares.forEach(function(p) { porHuella[p[0]] = p[1]; });
+      man.rutinas.forEach(function(item) {
+        var id = porHuella[item.clave];
+        if (!id || !item.archivo || !item.version) return;
+        withAdminAuth(function() {
+          fbGet('rutinas/' + id, function(actual) {
+            if (actual && (parseInt(actual.versionClaude, 10) || 0) >= item.version) return;
+            fetch('contenido/rutinas/' + item.archivo + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.text(); }).then(function(txt) {
+              var res = rutinaDesdeTexto(txt);
+              res.rutina.versionClaude = item.version;
+              saveRutinaData(id, res.rutina);
+              bancoAgregar(rutinaNombres(res.rutina));
+              rutinaAvisoAuto((CLIENTS[id] && CLIENTS[id].name) || 'tu cliente', !!actual);
+            }).catch(function(e) { console.warn('rutina auto', e); });
+          });
+        });
+      });
+    });
+  }).catch(function(e) { console.warn('rutinas auto', e); });
+}
+function rutinaAvisoAuto(nombre, actualizada) {
+  var el = document.createElement('div');
+  el.className = 'rt-auto-aviso';
+  el.textContent = '✓ ' + (actualizada ? 'Se actualizó' : 'Se cargó') + ' la rutina de ' + nombre + ' en su cuenta';
+  document.body.appendChild(el);
+  setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500);
+}
+function bancoBuscar(nombre) {
+  var n = String(nombre || '').trim().toLowerCase();
+  var id = Object.keys(EXERCISE_BANK).find(function(k) { return EXERCISE_BANK[k] && String(EXERCISE_BANK[k].nombre || '').trim().toLowerCase() === n; });
+  return id || null;
+}
+
+// ── Guías de alimentación que publica Claude (automático) ──
+// Igual que las rutinas: Claude deja las guías aprobadas en
+// contenido/guias/publicar.json + contenido/guias/clientes/{archivo}.
+// Cada guía va cifrada (AES-GCM) con una llave que sale del nombre del
+// cliente, y se identifica por la misma huella SHA-256 del nombre, para que
+// en la página pública no se lea nada. Al abrir el panel, si hay una versión
+// nueva para un cliente con cuenta, se publica sola en su portal. Si Frida
+// pega una guía a mano después, no se pisa (conserva la versión).
+function guiaLlave(nombre) {
+  var enc = new TextEncoder();
+  return crypto.subtle.importKey('raw', enc.encode(rutinaNombreNorm(nombre)), 'PBKDF2', false, ['deriveKey']).then(function(base) {
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc.encode('fridaactive-guias'), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  });
+}
+function guiaB64(b64) { var bin = atob(b64), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+function guiaDescifrar(nombre, pack) {
+  return guiaLlave(nombre).then(function(k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: guiaB64(pack.iv) }, k, guiaB64(pack.data)); })
+    .then(function(buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+}
+function guiasAutoSync() {
+  if (!window.crypto || !crypto.subtle || !window.fetch) return;
+  fetch('contenido/guias/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) {
+    if (!man || !Array.isArray(man.guias) || !man.guias.length) return;
+    var ids = Object.keys(CLIENTS || {});
+    return Promise.all(ids.map(function(id) { return rutinaHuella(CLIENTS[id] && CLIENTS[id].name).then(function(h) { return [h, id]; }); })).then(function(pares) {
+      var porHuella = {}; pares.forEach(function(p) { porHuella[p[0]] = p[1]; });
+      man.guias.forEach(function(item) {
+        var id = porHuella[item.clave], uid = id && CLIENT_LINKS[id];
+        if (!uid || !item.archivo || !item.version) return;
+        withAdminAuth(function() {
+          fbGet('clientasPortal/' + uid + '/alimentacion/guia', function(actual) {
+            if (actual && (parseInt(actual.versionClaude, 10) || 0) >= item.version) return;
+            fetch('contenido/guias/' + item.archivo + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(pack) {
+              return guiaDescifrar(CLIENTS[id].name, pack);
+            }).then(function(g) {
+              if (!g || !(g.menus || g.comidas) || !g.porciones) return;
+              g.versionClaude = item.version;
+              if (!g.actualizada) { var d = new Date(); g.actualizada = d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
+              g.publicadaEn = new Date().toISOString();
+              return getDB().ref('clientasPortal/' + uid + '/alimentacion/guia').set(g).then(function() {
+                if (acpState.clientId === id && acpState.portal) { acpState.portal.alimentacion = Object.assign({}, acpState.portal.alimentacion || {}, { guia: g }); }
+                guiaAvisoAuto((CLIENTS[id] && CLIENTS[id].name) || 'tu cliente', !!actual);
+              });
+            }).catch(function(e) { console.warn('guia auto', e); });
+          });
+        });
+      });
+    });
+  }).catch(function(e) { console.warn('guias auto', e); });
+}
+function guiaAvisoAuto(nombre, actualizada) {
+  var el = document.createElement('div');
+  el.className = 'rt-auto-aviso';
+  el.textContent = '🥗 ' + (actualizada ? 'Se actualizó' : 'Se publicó') + ' la guía de alimentación de ' + nombre;
+  document.body.appendChild(el);
+  setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500);
 }
 
 // ── Pestaña Alimentación: encuesta de la clienta, copiar datos para Claude,
@@ -2427,7 +2713,15 @@ function alTextoParaClaude(c, portal) {
   Object.keys(AL_LABELS).forEach(function(k) { add(AL_LABELS[k], alValor(k, enc[k])); });
   var favs = (portal.alimentacion || {}).favoritos;
   if (favs && Object.keys(favs).length) { lines.push('LE GUSTÓ (de su guía anterior):'); Object.keys(favs).forEach(function(k) { lines.push('- ' + favs[k]); }); }
+  var coms = alComentarios(portal.alimentacion || {});
+  if (coms.length) { lines.push('NO LE GUSTÓ / CAMBIARÍA (comentarios en su guía):'); coms.forEach(function(x) { lines.push('- ' + x.menu + ': ' + x.texto); }); }
   return lines.join('\n');
+}
+function alComentarios(al) {
+  var cm = al.comentarios || {}, menus = ((al.guia || {}).menus) || [];
+  return Object.keys(cm).filter(function(k) { return cm[k] && cm[k].texto; }).map(function(k) {
+    return { menu: (menus[k] && menus[k].nombre) || ('Menú ' + 'ABCDEFG'.charAt(+k)), texto: cm[k].texto, fecha: cm[k].fecha };
+  });
 }
 function renderAcpAlimentacionHtml(clientId, c) {
   var portal = acpState.portal || {}, al = portal.alimentacion || {}, enc = al.encuesta, g = al.guia;
@@ -2437,7 +2731,7 @@ function renderAcpAlimentacionHtml(clientId, c) {
   html += '<div class="card"><div class="card-label">🥗 Guía de alimentación</div><div style="font-size:0.85rem;font-weight:700;">' + estado + '</div>';
   if (g && g.actualizada) html += '<div style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem;">Se actualiza una vez al mes.</div>';
   html += '</div>';
-  if (enc && alNecesitaProfesional(enc)) html += '<div class="card" style="background:#FFF6E0;border-color:#F0DFA0;font-size:0.8rem;">⚠️ Marcó una condición (diabetes, riñones, embarazo o trastorno alimentario). La guía debe ser muy general y recomendarle ver a un nutricionista o médico.</div>';
+  if (enc && alNecesitaProfesional(enc)) html += '<div class="card" style="background:#FFF6E0;border-color:#F0DFA0;font-size:0.8rem;">⚠️ Marcó una condición (diabetes, riñones, embarazo o trastorno alimentario). La guía debe ser muy general, sin calorías ni números, y recomendarle hablarlo con su médico.</div>';
   if (enc) {
     html += '<div class="card"><div class="card-label">📋 Sus respuestas</div>';
     Object.keys(AL_LABELS).forEach(function(k) {
@@ -2446,8 +2740,10 @@ function renderAcpAlimentacionHtml(clientId, c) {
     });
     var favs = al.favoritos ? Object.keys(al.favoritos).map(function(k) { return al.favoritos[k]; }) : [];
     if (favs.length) html += '<div style="margin-top:0.7rem;"><div style="font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;">❤️ Le gustó</div>' + favs.map(function(f) { return '<div style="font-size:0.75rem;padding:0.3rem 0;border-bottom:1px solid var(--border);">' + escapeHtmlAdmin(f) + '</div>'; }).join('') + '</div>';
+    var coms = alComentarios(al);
+    if (coms.length) html += '<div style="margin-top:0.7rem;"><div style="font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;">✏️ No le gustó / cambiaría</div>' + coms.map(function(x) { return '<div style="font-size:0.75rem;padding:0.35rem 0;border-bottom:1px solid var(--border);"><b>' + escapeHtmlAdmin(x.menu) + ':</b> ' + escapeHtmlAdmin(x.texto) + (x.fecha ? ' <span style="color:var(--muted);font-size:0.66rem;">· ' + new Date(x.fecha).toLocaleDateString('es-SV') + '</span>' : '') + '</div>'; }).join('') + '</div>';
     html += '<button type="button" class="al-btn" onclick="alCopiarDatos()">📋 Copiar datos para Claude</button>';
-    html += '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.4rem;">Pégalos en el chat de Estrategia de contenido y Claude te devuelve la guía lista.</div></div>';
+    html += '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.4rem;">Pégalos en el chat de Guía de alimentación y Claude te devuelve la guía lista.</div></div>';
   }
   html += '<div class="card"><div class="card-label">' + (g ? '✏️ Actualizar guía' : '📥 Pegar la guía que te dio Claude') + '</div>'
     + '<textarea id="al-guia-input" rows="5" placeholder="Pega aquí el texto que empieza con { y termina con }" style="width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:10px;padding:0.6rem;font-size:0.72rem;font-family:monospace;"></textarea>'
@@ -2467,6 +2763,8 @@ function alGuardarGuia(clientId) {
   if (!g || !(g.menus || g.comidas) || !g.porciones) { msg.style.color = '#c44'; msg.textContent = 'Ese texto no parece una guía. Pídele a Claude que te la vuelva a dar.'; return; }
   if (!g.actualizada) { var d = new Date(); g.actualizada = d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
   g.publicadaEn = new Date().toISOString();
+  var previa = ((acpState.portal || {}).alimentacion || {}).guia;
+  if (previa && previa.versionClaude && !g.versionClaude) g.versionClaude = previa.versionClaude; // que la automática no pise lo pegado a mano
   var uid = acpState.uid;
   getDB().ref('clientasPortal/' + uid + '/alimentacion/guia').set(g).then(function() {
     acpState.portal.alimentacion = Object.assign({}, acpState.portal.alimentacion || {}, { guia: g });
@@ -2556,6 +2854,34 @@ function toggleAdminDiaEntrenado(uid, key, el) {
   acpState.portal.diasEntrenados[key] = newVal;
   fbSet('clientasPortal/' + uid + '/diasEntrenados/' + key, newVal);
   acpRenderShell();
+}
+
+// ── Comentarios de entreno en el calendario ──
+// Cada sesión guardada (entrenoLogs) puede traer un comentario: el del final
+// del entreno, el de "Terminar por hoy" o el del día. Esos días llevan un
+// puntito rojo; al tocarlo se ven los comentarios de ese día.
+function acpDiaLocal(log) {
+  if (log && log.ts) { var d = new Date(log.ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  return log && log.fecha;
+}
+function acpComentariosPorDia(portal) {
+  var logs = (portal && portal.entrenoLogs) || {}, out = {};
+  Object.keys(logs).forEach(function(k) { var l = logs[k]; if (!l || !l.comentario) return; var d = acpDiaLocal(l); (out[d] = out[d] || []).push(l); });
+  return out;
+}
+function acpVerComentarios(key) {
+  var lista = (acpComentariosPorDia(acpState.portal)[key] || []).sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); });
+  if (!lista.length) return;
+  var p = key.split('-'), fecha = parseInt(p[2], 10) + ' de ' + MESES_LARGOS_ADMIN[parseInt(p[1], 10) - 1];
+  var html = '<div class="acp-com-card" onclick="event.stopPropagation()"><div class="acp-com-top"><div class="card-label" style="margin:0;flex:1;">💬 Comentarios · ' + fecha + '</div><button type="button" onclick="this.closest(\'.acp-com-bg\').remove()">✕</button></div>';
+  lista.forEach(function(l) {
+    var min = l.duracionSeg ? Math.round(l.duracionSeg / 60) : 0;
+    html += '<div class="acp-com-item"><div class="acp-com-meta"><b>' + escapeHtmlAdmin(l.dayName || 'Entreno') + '</b>' + (l.terminadoAntes ? '<span class="acp-com-tag">Terminó antes</span>' : '') + (min ? '<span>' + min + ' min</span>' : '') + '</div><div class="acp-com-txt">' + escapeHtmlAdmin(l.comentario) + '</div></div>';
+  });
+  html += '</div>';
+  var bg = document.createElement('div'); bg.className = 'acp-com-bg'; bg.innerHTML = html;
+  bg.onclick = function() { bg.remove(); };
+  document.body.appendChild(bg);
 }
 
 // Navegar el calendario de "Historial de entrenos" un mes hacia atrás (-1)
@@ -2658,6 +2984,7 @@ function renderAdminClientProfile(clientId, uid, portal) {
   // lo que marca cualquiera de las dos lo ve la otra.
   // Caritas de cómo se sintió (clientasPortal/{uid}/sentir) y resumen del mes
   var sentirMap = (portal && portal.sentir) || {};
+  var comMap = acpComentariosPorDia(portal);
   calHtml += '<div class="track-days">';
   DAY_NAMES_ADMIN.forEach(function(d) { calHtml += '<div class="track-day-header">' + d + '</div>'; });
   for (var i = 0; i < firstDay; i++) calHtml += '<div class="track-day empty"></div>';
@@ -2665,7 +2992,7 @@ function renderAdminClientProfile(clientId, uid, portal) {
     var key = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
     var done = !!diasEntrenados[key];
     var cara = SENTIR_LABELS[sentirMap[key]] ? sentirMap[key] : null;
-    calHtml += '<div class="track-day' + (done ? ' done' : '') + '" style="cursor:pointer;position:relative;overflow:visible;" onclick="toggleAdminDiaEntrenado(\'' + uid + '\',\'' + key + '\',this)" title="Marcar/desmarcar como entrenado' + (cara ? ' · ' + SENTIR_LABELS[cara] : '') + '">' + day + (cara ? '<span class="track-face"><span class="fa-emoji">' + SENTIR_EMOJI[cara] + '</span></span>' : '') + '</div>';
+    calHtml += '<div class="track-day' + (done ? ' done' : '') + '" style="cursor:pointer;position:relative;overflow:visible;" onclick="toggleAdminDiaEntrenado(\'' + uid + '\',\'' + key + '\',this)" title="Marcar/desmarcar como entrenado' + (cara ? ' · ' + SENTIR_LABELS[cara] : '') + '">' + day + (cara ? '<span class="track-face"><span class="fa-emoji">' + SENTIR_EMOJI[cara] + '</span></span>' : '') + (comMap[key] ? '<span class="track-com" title="Dejó un comentario" onclick="event.stopPropagation();acpVerComentarios(\'' + key + '\')"></span>' : '') + '</div>';
   }
   calHtml += '</div>';
 
@@ -3144,6 +3471,7 @@ function renderPortalContentScreen() {
         html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:var(--blue-lt);color:var(--blue);">' + (it.data.categoria || 'Otros') + '</span>';
         html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:' + (vencido ? '#fff0f0;color:#c44' : '#F0FFF0;color:#2a7a2a') + ';">' + (vencido ? 'Vencido' : (it.data.vencimiento ? 'Vence ' + it.data.vencimiento : 'Sin vencimiento')) + '</span>';
         html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:var(--blue-lt);color:var(--blue);">' + canjesCount + ' canje' + (canjesCount !== 1 ? 's' : '') + '</span>';
+        if (it.data.destacada) html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:#FFF6E0;color:#9a7700;">⭐ Destacada</span>';
         html += '</div>';
         html += '</div>'; // close text-column
         html += '</div>'; // close avatar+text flex
@@ -3240,6 +3568,7 @@ function showBeneficioModal(id) {
   document.getElementById('bn-aplica').value = data.detalleDescuento || '';
   document.getElementById('bn-limite-num').value = data.limiteUsos || '';
   document.getElementById('bn-categoria').value = data.categoria || 'Fitness y deporte';
+  document.getElementById('bn-destacada').checked = !!data.destacada;
   document.getElementById('bn-descripcion').value = data.descripcion || '';
   document.getElementById('bn-servicios').value = data.servicios || '';
   document.getElementById('bn-logo').value = data.logoUrl || '';
@@ -3358,6 +3687,7 @@ function saveBeneficio() {
     detalleDescuento: document.getElementById('bn-aplica').value.trim() || null,
     limiteUsos: limiteUsos,
     categoria: document.getElementById('bn-categoria').value,
+    destacada: document.getElementById('bn-destacada').checked || null,
     descripcion: document.getElementById('bn-descripcion').value.trim(),
     servicios: document.getElementById('bn-servicios').value.trim() || null,
     vencimiento: vencimiento || null,
@@ -3828,6 +4158,27 @@ function saveClientDaysPerWeek(id, days) {
   fbSet('clients_custom/' + id, updatedData);
 }
 
+// Cambiar el nombre de un cliente: en su ficha del panel y, si tiene
+// cuenta vinculada, también el nombre que ve en su perfil del portal.
+function acpEditarNombre(id) {
+  var c = CLIENTS[id]; if (!c) return;
+  var nuevo = prompt('Nombre del cliente', c.name || '');
+  if (nuevo === null) return;
+  nuevo = nuevo.trim().replace(/\s+/g, ' ');
+  if (!nuevo || nuevo === c.name) return;
+  var custom = JSON.parse(localStorage.getItem('fa_custom_clients') || '{}');
+  var updatedData = Object.assign({}, c, custom[id] || {}, { name: nuevo });
+  custom[id] = updatedData;
+  CLIENTS[id] = Object.assign(c, updatedData);
+  localStorage.setItem('fa_custom_clients', JSON.stringify(custom));
+  fbSet('clients_custom/' + id, updatedData);
+  fbSet('clients/' + id + '/name', nuevo);
+  var uid = CLIENT_LINKS[id];
+  if (uid) fbSet('clientasPortal/' + uid + '/perfil/nombre', nuevo);
+  openAdminClientProfile(id);
+  if (typeof renderClientsList === 'function') renderClientsList();
+}
+
 function slugify(name) {
   var base = name.toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -4273,6 +4624,44 @@ function openQuickQuote() {
   document.getElementById('qq-preview').style.display = 'none';
   document.getElementById('quick-quote-modal').style.display = 'flex';
   renderQQCalendar();
+  renderQQPlanes();
+}
+
+// Imágenes de planes (carpeta /planes). Para actualizar precios: reemplazar los PNG y subir PLANES_VERSION.
+var PLANES_VERSION = '2027-01';
+var PLANES_IMGS = [
+  { file: 'planes-presencial.png', label: 'Presencial resaltado' },
+  { file: 'planes-videollamada.png', label: 'Videollamada resaltado' },
+  { file: 'planes-rutina-online.png', label: 'Rutina online resaltado' },
+  { file: 'planes-presencial-precio-anterior.png', label: 'Precio anterior (solo Ángela)' }
+];
+
+function renderQQPlanes() {
+  var grid = document.getElementById('qq-planes-grid');
+  if (!grid) return;
+  grid.innerHTML = PLANES_IMGS.map(function(p, i) {
+    var src = 'planes/' + p.file + '?v=' + PLANES_VERSION;
+    return '<div style="background:var(--blue-lt);border-radius:12px;padding:0.4rem;">' +
+      '<img src="' + src + '" alt="' + p.label + '" loading="lazy" style="width:100%;border-radius:8px;display:block;">' +
+      '<div style="font-size:0.65rem;font-weight:700;color:var(--text);margin:0.35rem 0.1rem;">' + p.label + '</div>' +
+      '<button type="button" onclick="shareQQPlan(' + i + ')" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:8px;padding:0.5rem;font-size:0.7rem;font-weight:700;font-family:\'DM Sans\',sans-serif;cursor:pointer;">Compartir</button>' +
+      '</div>';
+  }).join('');
+}
+
+function shareQQPlan(i) {
+  var p = PLANES_IMGS[i];
+  var src = 'planes/' + p.file + '?v=' + PLANES_VERSION;
+  fetch(src).then(function(r) { return r.blob(); }).then(function(blob) {
+    var file = new File([blob], p.file, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file] });
+    }
+    window.open(src, '_blank');
+  }).catch(function(err) {
+    if (err && err.name === 'AbortError') return;
+    window.open(src, '_blank');
+  });
 }
 
 function closeQuickQuote() {
@@ -5179,8 +5568,9 @@ function renderClientsList() {
 // Estado de un vistazo en cada tarjeta de "Mis clientes": pago pendiente
 // (al instante) y, si tiene la app, si te escribió y cuándo entrenó por
 // última vez (se completa solo cuando llegan los datos de Firebase).
-var SENTIR_EMOJI = { dolor: '😖', nauseas: '🤢', cansada: '🥱', bien: '😊', contodo: '🤩' };
-var SENTIR_LABELS = { dolor: 'Con dolor', nauseas: 'Con náuseas', cansada: 'Cansada', bien: 'Bien', contodo: '¡Con todo!' };
+var SENTIR_EMOJI = { mal: '🤒', triste: '😢', cansada: '😮‍💨', sueno: '🥱', bien: '😊', contodo: '🤩', dolor: '😖', nauseas: '🤢' };
+var SENTIR_LABELS = { mal: 'Mal', triste: 'Triste', cansada: 'Cansada', sueno: 'Con sueño', bien: 'Bien', contodo: '¡Con todo!', dolor: 'Con dolor', nauseas: 'Con náuseas' };
+var SUENO_LABELS = { menos5: 'menos de 5 h', '5a6': '5 a 6 h', '7a8': '7 a 8 h', mas8: 'más de 8 h' };
 var SENTIR_ORDEN = ['contodo', 'bien', 'cansada', 'nauseas', 'dolor'];
 
 function clientStatusChipsHtml(id, c) {
@@ -5202,6 +5592,8 @@ function fillClientActivity(ids) {
       var hoyK = new Date().getFullYear() + '-' + String(new Date().getMonth() + 1).padStart(2, '0') + '-' + String(new Date().getDate()).padStart(2, '0');
       var caraHoy = portal.sentir && portal.sentir[hoyK];
       if (SENTIR_LABELS[caraHoy]) out += '<span class="cst-chip feel ' + caraHoy + '"><span class="fa-emoji">' + SENTIR_EMOJI[caraHoy] + '</span>Hoy: ' + SENTIR_LABELS[caraHoy] + '</span>';
+      var suenoHoy = portal.sueno && portal.sueno[hoyK];
+      if (SUENO_LABELS[suenoHoy]) out += '<span class="cst-chip' + (suenoHoy === 'menos5' ? ' warn' : '') + '">😴 Durmió ' + SUENO_LABELS[suenoHoy] + '</span>';
       if (chatNeedsReply(portal.chat, portal.chatMeta)) out += '<span class="cst-chip msg">💬 Te escribió</span>';
       var alm = portal.alimentacion || {};
       if (alm.encuesta && !alm.guia) out += '<span class="cst-chip warn">🥗 Armar su guía</span>';
@@ -5840,6 +6232,8 @@ function syncAllFirebaseData() {
       completedRequests++;
       if (completedRequests >= totalRequests) {
         showScreen('dashboard');
+        setTimeout(rutinasAutoSync, 1500);
+        setTimeout(guiasAutoSync, 2500);
       }
     }
 
@@ -6267,7 +6661,115 @@ function switchPlanTab(tab) {
   else renderCalendar();
 }
 
+// ── EJERCICIOS POR GRABAR (videos de técnica para las rutinas) ──
+// La lista base vive en contenido/rutinas/grabar.json (la arma Claude).
+// Frida puede marcar (contentStatus/ej-<id> = true), agregar, renombrar y
+// eliminar. Sus cambios se guardan en contentEdits/_ejercicios/<id>
+// = { nombre, ref, grupo, nuevo, borrado } y se aplican encima de la lista.
+var GRAB_LIST = [], GRAB_OPEN = true, GRAB_HECHOS_OPEN = false, GRAB_EDIT = null, GRAB_ADD = false;
+var GRAB_GRUPOS = ['Movilidad', 'Fuerza y peso corporal', 'Banco', 'Estiramientos'];
+function grabCargar() {
+  fetch('contenido/rutinas/grabar.json?v=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) { GRAB_LIST = (d && d.items) || []; grabRender(); }).catch(function() { grabRender(); });
+}
+function grabCambios() { return (CONTENT_EDITS && CONTENT_EDITS._ejercicios) || {}; }
+function grabItems() {
+  var cam = grabCambios(), out = [];
+  GRAB_LIST.forEach(function(it) {
+    var c = cam[it.id] || {};
+    if (c.borrado) return;
+    out.push({ id: it.id, nombre: c.nombre || it.nombre, original: c.nombre && c.nombre !== it.nombre ? it.nombre : '', ref: c.ref || it.ref, grupo: c.grupo || it.grupo });
+  });
+  Object.keys(cam).forEach(function(id) { var c = cam[id]; if (c && c.nuevo && !c.borrado) out.push({ id: id, nombre: c.nombre, original: '', ref: c.ref || ('https://www.youtube.com/results?search_query=' + encodeURIComponent(c.nombre + ' técnica')), grupo: c.grupo || 'Fuerza y peso corporal' }); });
+  return out;
+}
+function grabGuardarCambio(id, datos) {
+  CONTENT_EDITS._ejercicios = CONTENT_EDITS._ejercicios || {};
+  if (datos === null) delete CONTENT_EDITS._ejercicios[id]; else CONTENT_EDITS._ejercicios[id] = datos;
+  localStorage.setItem('fa_content_edits', JSON.stringify(CONTENT_EDITS));
+  withAdminAuth(function() { fbSet('contentEdits/_ejercicios/' + id, datos); });
+}
+function grabHecho(id) { return !!(CONTENT_STATUS && CONTENT_STATUS['ej-' + id]); }
+function grabToggle(id) {
+  var v = !grabHecho(id);
+  if (v) CONTENT_STATUS['ej-' + id] = true; else delete CONTENT_STATUS['ej-' + id];
+  localStorage.setItem('fa_content_status', JSON.stringify(CONTENT_STATUS));
+  withAdminAuth(function() { fbSet('contentStatus/ej-' + id, v ? true : null); });
+  grabRender();
+}
+function grabEditar(id) { GRAB_EDIT = id; GRAB_ADD = false; grabRender(); var i = document.getElementById('grab-in-nombre'); if (i) i.focus(); }
+function grabGuardarEdicion(id) {
+  var nombre = (document.getElementById('grab-in-nombre').value || '').trim(); if (!nombre) return;
+  var ref = (document.getElementById('grab-in-ref').value || '').trim(), grupo = document.getElementById('grab-in-grupo').value;
+  var cam = grabCambios()[id] || {}, base = GRAB_LIST.find(function(x) { return x.id === id; });
+  var datos = Object.assign({}, cam, { nombre: nombre, grupo: grupo });
+  if (ref) datos.ref = ref; else delete datos.ref;
+  if (base && nombre === base.nombre && grupo === base.grupo && !ref && !cam.nuevo) datos = null;
+  grabGuardarCambio(id, datos); GRAB_EDIT = null; grabRender();
+}
+function grabEliminar(id) {
+  var it = grabItems().find(function(x) { return x.id === id; }); if (!it) return;
+  if (!confirm('¿Eliminar "' + it.nombre + '" de tu lista?')) return;
+  var cam = grabCambios()[id] || {};
+  grabGuardarCambio(id, cam.nuevo ? null : Object.assign({}, cam, { borrado: true }));
+  GRAB_EDIT = null; grabRender();
+}
+function grabAgregar() {
+  var nombre = (document.getElementById('grab-in-nombre').value || '').trim(); if (!nombre) return;
+  var ref = (document.getElementById('grab-in-ref').value || '').trim(), grupo = document.getElementById('grab-in-grupo').value;
+  var id = 'f' + Date.now().toString(36);
+  var datos = { nombre: nombre, grupo: grupo, nuevo: true }; if (ref) datos.ref = ref;
+  grabGuardarCambio(id, datos); GRAB_ADD = false; grabRender();
+}
+function grabFormHtml(it) {
+  var g = (it && it.grupo) || 'Fuerza y peso corporal';
+  return '<div class="grab-form"><input id="grab-in-nombre" type="text" placeholder="Nombre del ejercicio" value="' + escHtml(it ? it.nombre : '') + '">'
+    + '<select id="grab-in-grupo">' + GRAB_GRUPOS.map(function(x) { return '<option' + (x === g ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>'
+    + '<input id="grab-in-ref" type="text" placeholder="Link de referencia (opcional)" value="' + escHtml(it && it.ref && it.ref.indexOf('results?search_query') === -1 ? it.ref : '') + '">'
+    + '<div class="grab-form-row">' + (it ? '<button type="button" class="grab-del" onclick="grabEliminar(\'' + it.id + '\')">🗑 Eliminar</button>' : '')
+    + '<button type="button" class="grab-cancel" onclick="GRAB_EDIT=null;GRAB_ADD=false;grabRender()">Cancelar</button>'
+    + '<button type="button" class="grab-save" onclick="' + (it ? 'grabGuardarEdicion(\'' + it.id + '\')' : 'grabAgregar()') + '">Guardar</button></div>'
+    + (it && it.original ? '<div class="grab-orig">En la rutina se llama: <b>' + escHtml(it.original) + '</b>. Si quieres que también cambie ahí, pídeselo a Claude.</div>' : '') + '</div>';
+}
+function grabFilaHtml(it, n) {
+  if (GRAB_EDIT === it.id) return '<div class="grab-row editing">' + grabFormHtml(it) + '</div>';
+  var ok = grabHecho(it.id);
+  return '<div class="grab-row' + (ok ? ' ok' : '') + '"><button type="button" class="grab-check" onclick="grabToggle(\'' + it.id + '\')" aria-label="Marcar ' + escHtml(it.nombre) + '">' + (ok ? '✓' : '') + '</button>'
+    + (n ? '<span class="grab-n">' + n + '</span>' : '') + '<span class="grab-name" onclick="grabToggle(\'' + it.id + '\')">' + escHtml(it.nombre) + '</span>'
+    + '<a class="grab-ref" href="' + escHtml(it.ref) + '" target="_blank" rel="noopener">▶ Ver</a>'
+    + '<button type="button" class="grab-edit" onclick="grabEditar(\'' + it.id + '\')" aria-label="Editar">✏️</button></div>';
+}
+function grabRender() {
+  var el = document.getElementById('grab-card'); if (!el) return;
+  var items = grabItems(), pend = items.filter(function(it) { return !grabHecho(it.id); }), hechos = items.filter(function(it) { return grabHecho(it.id); });
+  var total = items.length || 1;
+  var h = '<div class="grab-card"><button type="button" class="grab-hdr" onclick="GRAB_OPEN=!GRAB_OPEN;grabRender()">'
+    + '<span class="grab-tag">🎥 Ejercicios por grabar</span><span class="grab-count"><b>' + pend.length + '</b> pendientes</span><span class="grab-chev">' + (GRAB_OPEN ? '▴' : '▾') + '</span></button>'
+    + '<div class="grab-bar"><i style="width:' + Math.round(hechos.length / total * 100) + '%"></i></div>'
+    + '<div class="grab-sub">' + hechos.length + ' de ' + items.length + ' grabados</div>';
+  if (GRAB_OPEN) {
+    h += GRAB_ADD ? grabFormHtml(null) : '<button type="button" class="grab-add" onclick="GRAB_ADD=true;GRAB_EDIT=null;grabRender()">+ Agregar ejercicio</button>';
+    var n = 0;
+    GRAB_GRUPOS.forEach(function(g) {
+      var del = pend.filter(function(it) { return it.grupo === g; });
+      if (!del.length) return;
+      h += '<div class="grab-grupo">' + escHtml(g) + ' <span>' + del.length + '</span></div>';
+      del.forEach(function(it) { n++; h += grabFilaHtml(it, n); });
+    });
+    var otros = pend.filter(function(it) { return GRAB_GRUPOS.indexOf(it.grupo) === -1; });
+    if (otros.length) { h += '<div class="grab-grupo">Otros</div>'; otros.forEach(function(it) { n++; h += grabFilaHtml(it, n); }); }
+    if (!pend.length) h += '<div class="grab-vacio">🎉 ¡No te falta ninguno!</div>';
+    if (hechos.length) {
+      h += '<button type="button" class="grab-hechos-hdr" onclick="GRAB_HECHOS_OPEN=!GRAB_HECHOS_OPEN;grabRender()">✓ Ya grabados (' + hechos.length + ') <span>' + (GRAB_HECHOS_OPEN ? '▴' : '▾') + '</span></button>';
+      if (GRAB_HECHOS_OPEN) hechos.forEach(function(it) { h += grabFilaHtml(it, 0); });
+    }
+    h += '<div class="grab-tip">Toca el cuadrito cuando lo grabes y se pasa a "Ya grabados". ✏️ para cambiar el nombre o eliminarlo. Al subir tu video al banco, usa el mismo nombre que tiene en la rutina.</div>';
+  }
+  el.innerHTML = h + '</div>';
+}
+
 function renderContentList() {
+  if (!GRAB_LIST.length) grabCargar(); else grabRender();
   var el = document.getElementById('content-list');
   if (!el) return;
   if (!CONTENT_PLAN.length) {
@@ -8394,6 +8896,18 @@ function showExerciseBankModal() {
   renderExerciseBankList();
   document.getElementById('exercise-bank-modal').style.display = 'flex';
 }
+// Lista del banco en texto, para pegársela a Claude y saber qué
+// ejercicios ya tienen video y cuáles faltan por grabar.
+function bancoCopiarParaClaude() {
+  var items = Object.keys(EXERCISE_BANK).map(function(k) { return EXERCISE_BANK[k]; }).filter(function(x) { return x && x.nombre; });
+  items.sort(function(a, b) { return (a.nombre || '').localeCompare(b.nombre || ''); });
+  var con = items.filter(function(x) { return x.video; }), sin = items.filter(function(x) { return !x.video; });
+  var fila = function(x) { return '- ' + x.nombre + (x.grupo ? ' (' + x.grupo + ')' : '') + (x.video ? ' · ' + x.video + (x.vertical ? ' · vertical' : '') : ''); };
+  var txt = ['BANCO DE EJERCICIOS · ' + items.length + ' ejercicios', 'CON VIDEO (' + con.length + '):'].concat(con.map(fila), ['SIN VIDEO (' + sin.length + '):'], sin.map(fila)).join('\n');
+  var ok = function() { alert('✓ Banco copiado. Pégalo en el chat con Claude.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function() { prompt('Copia este texto:', txt); });
+  else prompt('Copia este texto:', txt);
+}
 function hideExerciseBankModal() {
   document.getElementById('exercise-bank-modal').style.display = 'none';
 }
@@ -8510,8 +9024,12 @@ function saveExerciseBankItem() {
   withAdminAuth(function() {
     var db = getDB();
     if (!db) { alert('No se pudo conectar con Firebase.'); return; }
-    db.ref('exerciseBank').push(item).then(function(ref) {
-      EXERCISE_BANK[ref.key] = item;
+    var existente = bancoBuscar(nombre);
+    var guardar = existente
+      ? db.ref('exerciseBank/' + existente).update({ video: item.video || EXERCISE_BANK[existente].video || null, grupo: item.grupo || EXERCISE_BANK[existente].grupo || null, vertical: item.vertical || null }).then(function() { return { key: existente }; })
+      : (function() { var r = db.ref('exerciseBank').push(); return r.set(item).then(function() { return { key: r.key }; }); })();
+    guardar.then(function(ref) {
+      EXERCISE_BANK[ref.key] = Object.assign({}, EXERCISE_BANK[ref.key] || {}, item, existente ? { video: item.video || EXERCISE_BANK[existente].video } : {});
       localStorage.setItem('fa_exercise_bank', JSON.stringify(EXERCISE_BANK));
       renderExerciseBankDatalist();
       renderExerciseBankList();
@@ -9554,7 +10072,8 @@ function renderAhorrosMes() {
     <div class="fin-form-row"><div class="fin-form-label">Grupo muscular (opcional)</div><select class="fin-form-input" id="eb-grupo"><option value="">— Elegí un grupo —</option><option>Pierna</option><option>Glúteos</option><option>Espalda</option><option>Pecho</option><option>Hombros</option><option>Brazos</option><option>Bíceps</option><option>Tríceps</option><option>Isquiotibiales</option><option>Core/Abdomen</option><option>Cardio</option><option>Full body</option><option>Otro</option></select></div>
     <div class="fin-form-row"><div class="fin-form-label">Video de YouTube (opcional)</div><input class="fin-form-input" id="eb-video" type="text" placeholder="Pegá el link — subilo como 'No listado' en YouTube"></div>
     <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--text);margin:-0.4rem 0 1rem;cursor:pointer;"><input type="checkbox" id="eb-vertical" style="width:1.1rem;height:1.1rem;"> Video vertical (grabado con el celular)</label>
-    <button onclick="saveExerciseBankItem()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.75rem;font-weight:700;font-size:0.82rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:1.25rem;">+ Agregar al banco</button>
+    <button onclick="saveExerciseBankItem()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.75rem;font-weight:700;font-size:0.82rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:0.6rem;">+ Agregar al banco</button>
+    <button onclick="bancoCopiarParaClaude()" style="width:100%;background:none;color:var(--blue);border:1.5px solid var(--blue);border-radius:10px;padding:0.65rem;font-weight:700;font-size:0.78rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:1.25rem;">📋 Copiar banco para Claude (qué videos tengo)</button>
     <div id="exercise-bank-list"></div>
   </div>
 </div>

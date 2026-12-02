@@ -23,8 +23,12 @@
       b3: { nombre: 'Peso muerto rumano', video: '', descripcion: 'Espalda neutra, cadera atrás.' }
     },
     beneficios: {
-      be1: { marca: 'Productos Tu Madre', descuento: '15% de descuento', descripcion: 'En bowls y shakes.', categoria: 'Comida saludable', logoUrl: 'FA_logozul-07.png', fotos: ['hero-frida.jpg'], instagram: 'productostumadre', ubicacion: 'San Salvador', servicios: 'Bowls, shakes y bakery saludable.' },
-      be2: { marca: 'Gym Wear SV', descuento: '10% en ropa deportiva', descripcion: 'Leggings y tops.', categoria: 'Ropa', logo: '' }
+      be1: { marca: 'Productos Tu Madre', descuento: '15% de descuento', descripcion: 'En bowls y shakes.', categoria: 'Nutrición y suplementos', logoUrl: 'FA_logozul-07.png', fotos: ['hero-frida.jpg'], instagram: 'productostumadre', ubicacion: 'San Salvador', servicios: 'Bowls, shakes y bakery saludable.', destacada: true },
+      be2: { marca: 'Gym Wear SV', descuento: '10% en ropa deportiva', descripcion: 'Leggings y tops.', categoria: 'Moda y ropa deportiva' },
+      be3: { marca: 'Fuerza Nutrición', descuento: '12% en proteína', categoria: 'Nutrición y suplementos', logoUrl: 'FA_logozul-07.png' },
+      be4: { marca: 'Box Combate', descuento: '1 clase gratis al mes', categoria: 'Fitness y deporte' },
+      be5: { marca: 'Spa Luna', descuento: '20% en masajes', categoria: 'Belleza y cuidado personal' },
+      be6: { marca: 'Clínica Vital', descuento: '15% en consulta', categoria: 'Salud y bienestar', vencimiento: '2020-01-01' }
     },
     anuncios: { an1: { texto: '¡Nuevo programa Core en 15 días muy pronto!', activo: true } },
     linkCodes: {}, client_links: {}, landingLeads: {},
