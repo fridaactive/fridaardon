@@ -946,6 +946,8 @@
 .leads-archivo-item{border-top:1px solid var(--border);padding:.6rem 0;font-size:.75rem;display:flex;flex-direction:column;gap:.15rem}
 .leads-archivo-item span{color:var(--muted);font-size:.7rem}
 .leads-archivo-item details summary{font-size:.7rem;font-weight:700;color:var(--blue);cursor:pointer;margin-top:.2rem}
+.al-vista-tel{width:100%;max-width:375px;height:680px;margin:0 auto;border:8px solid #0B1B3F;border-radius:36px;overflow:hidden;background:#07122E;box-shadow:0 10px 30px rgba(11,27,63,.25)}
+.al-vista-tel iframe{width:100%;height:100%;border:0;display:block}
 .al-btn{display:block;width:100%;margin-top:0.7rem;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.7rem;font-weight:700;font-size:0.8rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0F3FA8}
 .acp-tabs{display:flex;gap:0.35rem;background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:0.35rem;margin-bottom:1.1rem;box-shadow:0 2px 14px rgba(15,63,168,0.06);}
 .acp-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0.3rem;padding:0.6rem 0.3rem 0.55rem;background:none;border:none;border-radius:15px;color:#7A86A8;font-family:'Archivo Black','DM Sans',sans-serif;font-size:0.62rem;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .15s,box-shadow .2s;touch-action:manipulation;}
@@ -2724,50 +2726,24 @@ function alComentarios(al) {
 }
 // 👀 Vista de la guía publicada, para que Frida la revise desde su panel
 // (menús con recetas, súper, tips y postres). Solo lectura.
-function alTxtAdmin(t) { return escapeHtmlAdmin(String(t || '')).replace(/\*([^*]+)\*/g, '<b style="color:var(--blue);">$1</b>'); }
 function alGuiaAdminHtml(g) {
-  var sumar = function(m, k) { return (m.comidas || []).reduce(function(a, c) { return a + (+c[k] || 0); }, 0); };
-  var h = '<div class="card"><div class="card-label">👀 Así quedó su guía</div>';
-  var cal = g.calorias || {}, mac = g.macros || {};
-  var datos = [];
+  ACP_VISTA_GUIA = g;
+  var cal = g.calorias || {}, mac = g.macros || {}, datos = [];
   if (cal.meta) datos.push('<b>' + cal.meta + '</b> cal meta');
   if (cal.mantenimiento) datos.push(cal.mantenimiento + ' mantenimiento');
   if (mac.proteina || g.proteinaG) datos.push((mac.proteina || g.proteinaG) + ' g proteína');
-  if (mac.carbohidratos) datos.push(mac.carbohidratos + ' g carbohidratos');
-  if (mac.grasa) datos.push(mac.grasa + ' g grasa');
-  if (datos.length) h += '<div style="font-size:0.78rem;margin-bottom:0.4rem;">' + datos.join(' · ') + '</div>';
-  if (g.objetivo) h += '<div style="font-size:0.75rem;color:var(--muted);line-height:1.45;">' + escapeHtmlAdmin(g.objetivo) + '</div>';
-  if (g.alerta) h += '<div style="font-size:0.75rem;background:#FFF6E0;border-radius:8px;padding:0.45rem 0.6rem;margin-top:0.5rem;">💙 ' + escapeHtmlAdmin(g.alerta) + '</div>';
-  var det = 'border:1px solid var(--border);border-radius:10px;margin-top:0.55rem;padding:0 0.7rem;';
-  var sum = 'cursor:pointer;font-weight:700;font-size:0.8rem;padding:0.6rem 0;';
-  (g.menus || []).forEach(function(m) {
-    h += '<details style="' + det + '"><summary style="' + sum + '">' + escapeHtmlAdmin(m.nombre || 'Menú') + (sumar(m, 'cal') ? ' <span style="font-weight:400;color:var(--muted);">· ≈ ' + sumar(m, 'cal') + ' cal · ' + sumar(m, 'prot') + ' g prot</span>' : '') + '</summary>';
-    (m.comidas || []).forEach(function(c) {
-      h += '<details style="border-top:1px solid var(--border);padding:0.1rem 0;"><summary style="cursor:pointer;font-size:0.78rem;padding:0.45rem 0;"><span style="color:var(--muted);">' + escapeHtmlAdmin(c.hora || '') + ' · ' + escapeHtmlAdmin(c.momento || '') + '</span><br><b>' + escapeHtmlAdmin(String(c.nombre || c.plato || '').replace(/\*/g, '')) + '</b>' + (c.cal ? ' <span style="color:var(--muted);">≈ ' + c.cal + ' cal · ' + (c.prot || 0) + ' g</span>' : '') + '</summary><div style="font-size:0.75rem;line-height:1.5;padding:0 0 0.6rem 0.2rem;">';
-      if ((c.ingredientes || []).length) h += '<div style="font-weight:700;margin-top:0.2rem;">Ingredientes</div><ol style="margin:0.2rem 0 0.4rem;padding-left:1.2rem;">' + c.ingredientes.map(function(x) { return '<li>' + alTxtAdmin(x) + '</li>'; }).join('') + '</ol>';
-      else if (c.plato) h += '<div>' + alTxtAdmin(c.plato) + '</div>';
-      var prep = c.preparacion;
-      if (prep && prep.length) h += '<div style="font-weight:700;">Cómo se hace</div>' + (Array.isArray(prep) ? '<ol style="margin:0.2rem 0 0.4rem;padding-left:1.2rem;">' + prep.map(function(x) { return '<li>' + alTxtAdmin(x) + '</li>'; }).join('') + '</ol>' : '<div>' + alTxtAdmin(prep) + '</div>');
-      if (c.alternativa) h += '<div style="background:var(--blue-lt,#EEF3FF);border-radius:8px;padding:0.4rem 0.55rem;margin-top:0.2rem;">🔄 <b>Otra opción:</b> ' + alTxtAdmin(c.alternativa) + '</div>';
-      h += '</div></details>';
-    });
-    h += '</details>';
-  });
-  var df = g.diaFlexible;
-  if (df) h += '<details style="' + det + '"><summary style="' + sum + '">🎉 Domingo flexible</summary><div style="font-size:0.75rem;line-height:1.5;padding-bottom:0.6rem;">' + (df.sugerencias || []).map(function(x) { return '<div><b>' + escapeHtmlAdmin(x.momento || '') + ':</b> ' + alTxtAdmin(x.plato) + '</div>'; }).join('') + (df.tips || []).map(function(t) { return '<div style="color:var(--muted);">💡 ' + alTxtAdmin(t) + '</div>'; }).join('') + '</div></details>';
-  var sp = g.super;
-  if (sp && sp.secciones) {
-    h += '<details style="' + det + '"><summary style="' + sum + '">🛒 Lista del súper' + (sp.tienda ? ' · ' + escapeHtmlAdmin(sp.tienda) : '') + '</summary><div style="font-size:0.75rem;padding-bottom:0.6rem;">' + (sp.presupuesto ? '<div style="color:var(--muted);margin-bottom:0.3rem;">' + escapeHtmlAdmin(sp.presupuesto) + '</div>' : '');
-    sp.secciones.forEach(function(sec) {
-      h += '<div style="font-weight:700;margin-top:0.4rem;">' + escapeHtmlAdmin(sec.nombre || '') + '</div>' + (sec.items || []).map(function(it) { return '<div style="display:flex;justify-content:space-between;gap:0.5rem;padding:0.2rem 0;border-bottom:1px solid var(--border);"><span>' + alTxtAdmin(it.producto) + (it.marca ? ' <span style="color:var(--muted);">· ' + alTxtAdmin(it.marca) + '</span>' : '') + '</span><span style="white-space:nowrap;">' + escapeHtmlAdmin(it.cantidad || '') + '</span></div>'; }).join('');
-    });
-    h += '</div></details>';
-  }
-  if ((g.tips || []).length) h += '<details style="' + det + '"><summary style="' + sum + '">💡 Tips</summary><div style="font-size:0.75rem;line-height:1.5;padding-bottom:0.6rem;">' + g.tips.map(function(t) { return '<div>• ' + alTxtAdmin(t) + '</div>'; }).join('') + '</div></details>';
-  if (Array.isArray(g.postres)) h += '<details style="' + det + '"><summary style="' + sum + '">🍫 Postres' + (g.postres.length ? '' : ' <span style="font-weight:400;color:var(--muted);">· escondidos</span>') + '</summary><div style="font-size:0.75rem;line-height:1.5;padding-bottom:0.6rem;">' + (g.postres.length ? g.postres.map(function(ps) { return '<div style="margin-top:0.35rem;"><b>' + (ps.icono || '') + ' ' + escapeHtmlAdmin(ps.nombre || '') + '</b>' + (ps.proteina ? ' <span style="color:var(--muted);">· ' + escapeHtmlAdmin(ps.proteina) + '</span>' : '') + '<div>' + (ps.ingredientes || []).map(alTxtAdmin).join(' · ') + '</div></div>'; }).join('') : 'Esta guía no muestra postres.') + '</div></details>';
-  else h += '<div style="font-size:0.72rem;color:var(--muted);margin-top:0.55rem;">🍫 Postres: los de siempre (5 con proteína).</div>';
+  var h = '<div class="card"><div class="card-label">👀 Así la ve tu cliente</div>';
+  if (datos.length) h += '<div style="font-size:0.78rem;text-align:center;margin-bottom:0.6rem;">' + datos.join(' · ') + '</div>';
+  h += '<div class="al-vista-tel"><iframe id="al-vista-frame" src="index.html?vistaGuia=1" title="Vista previa de la guía" onload="alVistaEnviar()"></iframe></div>';
+  h += '<div style="font-size:0.7rem;color:var(--muted);text-align:center;margin-top:0.5rem;">Es su guía real: toca los días, las comidas, Mi súper y Postres. Aquí no se guarda nada.</div>';
   return h + '</div>';
 }
+var ACP_VISTA_GUIA = null;
+function alVistaEnviar() {
+  var f = document.getElementById('al-vista-frame');
+  if (f && f.contentWindow && ACP_VISTA_GUIA) try { f.contentWindow.postMessage({ tipo: 'fa-vista-guia', guia: ACP_VISTA_GUIA }, location.origin); } catch (e) {}
+}
+window.addEventListener('message', function(e) { if (e.origin === location.origin && e.data && e.data.tipo === 'fa-vista-lista') alVistaEnviar(); });
 function renderAcpAlimentacionHtml(clientId, c) {
   var portal = acpState.portal || {}, al = portal.alimentacion || {}, enc = al.encuesta, g = al.guia;
   var html = '';

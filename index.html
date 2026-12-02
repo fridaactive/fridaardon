@@ -4294,7 +4294,21 @@ var AL_QUESTIONS = [
 ];
 
 function alElegible() { return !!currentClientId && !PLAN_LOCKED && CURRENT_CLIENT_TYPE && CURRENT_CLIENT_TYPE !== 'presencial'; }
-function alData() { return (CURRENT_PORTAL_DATA && CURRENT_PORTAL_DATA.alimentacion) || {}; }
+// 👀 Vista previa para el panel de Frida: admin.html abre index.html?vistaGuia=1
+// en un marco de celular y le manda la guía; se muestra igual que en la cuenta
+// del cliente, pero sin guardar nada (ni ❤️, ni ✓, ni comentarios).
+var AL_PREVIEW = /[?&]vistaGuia=1/.test(location.search), AL_PREVIEW_DATA = null;
+if (AL_PREVIEW) {
+  window.addEventListener('message', function(e) {
+    if (e.origin !== location.origin || !e.data || e.data.tipo !== 'fa-vista-guia' || !e.data.guia) return;
+    AL_PREVIEW_DATA = { guia: e.data.guia, favoritos: {}, comentarios: {} };
+    AL_VISTA = null; AL_DIA_SEL = null; AL_SCROLL_G = 0;
+    try { localStorage.removeItem('fa_super_vista-previa'); } catch (err) {}
+    openGuiaAlimentacion();
+  });
+  window.addEventListener('load', function() { try { parent.postMessage({ tipo: 'fa-vista-lista' }, location.origin); } catch (err) {} });
+}
+function alData() { if (AL_PREVIEW_DATA) return AL_PREVIEW_DATA; return (CURRENT_PORTAL_DATA && CURRENT_PORTAL_DATA.alimentacion) || {}; }
 
 function startEncuestaAlimentacion() {
   CQ_SET = AL_QUESTIONS;
@@ -4348,7 +4362,7 @@ function alIcoComida(c) {
 function alNum(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
 function alRot(g) { return (g.rotacion && g.rotacion.length === 7) ? g.rotacion : [0, 1, 2, 0, 1, 2, 'libre']; }
 function alMenuDe(g, i) { var r = alRot(g)[i]; return r === 'libre' ? { nombre: 'Flexible', libre: true } : ((g.menus || [])[r] || (g.menus || [])[0] || { comidas: [] }); }
-function alComiKey() { return 'fa_comi_' + currentUid + '_' + localKey(new Date()); }
+function alComiKey() { return 'fa_comi_' + (AL_PREVIEW ? 'vista-previa' : currentUid) + '_' + localKey(new Date()); }
 function alComiChecks() { try { return JSON.parse(localStorage.getItem(alComiKey()) || '{}'); } catch (e) { return {}; } }
 // Lo que lleva hoy según las comidas marcadas.
 function alHoy(g) {
@@ -4466,11 +4480,12 @@ function alTxt(t) { return escapeHtml(String(t || '')).replace(/\*([^*]+)\*/g, '
 function alPlano(t) { return String(t || '').replace(/\*/g, ''); }
 function alUrl(u) { u = String(u || ''); return /^(https:\/\/|[\w\-\/.]+$)/.test(u) ? escapeHtml(u) : ''; }
 function alThumbHtml(c) { var u = alUrl(c.foto); return u ? '<div class="al-em al-em-foto" style="background-image:url(\'' + u + '\')"></div>' : '<div class="al-em">' + alIcoComida(c) + '</div>'; }
-function alCerrarGuia() { AL_DIA_SEL = null; AL_VISTA = null; AL_SCROLL_G = 0; var m = document.getElementById('guia-modal'); if (m) m.style.display = 'none'; renderBienestarTab(); }
+function alCerrarGuia() { if (AL_PREVIEW) { AL_VISTA = null; AL_DIA_SEL = null; AL_SCROLL_G = 0; AL_NUEVA = true; openGuiaAlimentacion(); return; }
+  AL_DIA_SEL = null; AL_VISTA = null; AL_SCROLL_G = 0; var m = document.getElementById('guia-modal'); if (m) m.style.display = 'none'; renderBienestarTab(); }
 function alPostresDe(g) { return (g.postres && g.postres.length) ? g.postres : AL_POSTRES; }
 function alSuperCuenta(g) {
   var checks = {}, total = 0, listos = 0;
-  try { checks = JSON.parse(localStorage.getItem('fa_super_' + currentUid) || '{}'); } catch (e) {}
+  try { checks = JSON.parse(localStorage.getItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)) || '{}'); } catch (e) {}
   ((g.super || {}).secciones || []).forEach(function(sec, si) { (sec.items || []).forEach(function(it, ii) { total++; if (checks[si + '-' + ii]) listos++; }); });
   return { checks: checks, total: total, listos: listos };
 }
@@ -4535,6 +4550,7 @@ function alGuardarComent(mi) {
   var ta = document.getElementById('al-com-' + mi), msg = document.getElementById('al-com-msg-' + mi);
   var txt = (ta.value || '').trim().slice(0, 1000);
   var val = txt ? { texto: txt, fecha: new Date().toISOString() } : null;
+  if (AL_PREVIEW) { msg.textContent = 'Vista previa: aquí tu cliente te deja sus comentarios.'; return; }
   msg.textContent = 'Guardando…';
   db().ref('clientasPortal/' + currentUid + '/alimentacion/comentarios/' + mi).set(val).then(function() {
     CURRENT_PORTAL_DATA.alimentacion = CURRENT_PORTAL_DATA.alimentacion || {};
@@ -4592,6 +4608,7 @@ function alToggleLike(btn) {
   if (on) favs[k] = txt; else delete favs[k];
   document.querySelectorAll('.guia-like').forEach(function(b) { if (alKey(b.getAttribute('data-txt')) === k) { b.classList.toggle('on', on); b.textContent = on ? '❤️' : '🤍'; } });
   if (on && navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+  if (AL_PREVIEW) return;
   db().ref('clientasPortal/' + currentUid + '/alimentacion/favoritos/' + k).set(on ? txt : null).catch(function(e) { console.warn('like', e.message); });
 }
 function alVerDia(i) {
@@ -4601,13 +4618,13 @@ function alVerDia(i) {
 }
 function alToggleSuper(k, el) {
   var checks = {};
-  try { checks = JSON.parse(localStorage.getItem('fa_super_' + currentUid) || '{}'); } catch (e) {}
+  try { checks = JSON.parse(localStorage.getItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)) || '{}'); } catch (e) {}
   if (el.checked) checks[k] = 1; else delete checks[k];
   el.closest('.al-li').classList.toggle('on', el.checked);
-  try { localStorage.setItem('fa_super_' + currentUid, JSON.stringify(checks)); } catch (e) {}
+  try { localStorage.setItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid), JSON.stringify(checks)); } catch (e) {}
   var m = document.getElementById('guia-modal'), y = m ? m.scrollTop : 0; openGuiaAlimentacion(); if (m) m.scrollTop = y;
 }
-function alResetSuper() { try { localStorage.removeItem('fa_super_' + currentUid); } catch (e) {} openGuiaAlimentacion(); }
+function alResetSuper() { try { localStorage.removeItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)); } catch (e) {} openGuiaAlimentacion(); }
 
 // ── FOTO DE PERFIL ── (dos círculos la muestran: el del header y el de Perfil)
 var LAST_AVATAR_NOMBRE = '';
