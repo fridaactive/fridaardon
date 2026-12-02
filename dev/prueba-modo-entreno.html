@@ -624,6 +624,25 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rtt-done-scr h2 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.6rem; line-height:1; margin:0; color:var(--text); }
 
   /* ── RUTINA: mensaje + días desplegables ── */
+  .con-portada { background:var(--blue) !important; }
+  .con-portada > *:not(.portada-capa) { position:relative; z-index:1; }
+  .con-portada > .fa-sticker { position:absolute; }
+  .portada-capa { position:absolute; inset:0; z-index:0; overflow:hidden; border-radius:inherit; pointer-events:none; }
+  .portada-capa i { position:absolute; display:block; }
+  .pc-fondo { inset:-30px; background:center/240% auto no-repeat; filter:blur(22px) brightness(0.55) saturate(1.2); }
+  .pc-figura { top:0; bottom:0; left:50%; aspect-ratio:9/16; transform:translateX(-50%); background:center/auto 100% no-repeat; box-shadow:0 0 40px rgba(0,0,0,0.45); }
+  .pc-grad { inset:0; }
+  .rtt-start-hero .pc-figura { left:auto; right:6%; transform:none; }
+  .in-ig-pill { position:relative; overflow:hidden; display:flex; align-items:center; gap:0.6rem; width:100%; border:1.5px solid rgba(221,42,123,0.55); background:rgba(221,42,123,0.08); animation:igPill 3.2s ease-in-out infinite; color:var(--text); border-radius:999px; padding:0.55rem 0.9rem 0.55rem 0.55rem; margin:-0.3rem 0 0.9rem; font:700 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
+  .in-ig-pill .ig-dot { width:1.9rem; height:1.9rem; border-radius:50%; background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
+  .in-ig-pill .ig-dot svg { width:16px; height:16px; }
+  .in-ig-pill::after { content:''; position:absolute; top:0; bottom:0; left:-40%; width:30%; background:linear-gradient(100deg, transparent, rgba(255,255,255,0.22), transparent); transform:skewX(-20deg); animation:igBrillo 3.2s ease-in-out infinite; pointer-events:none; }
+  .in-ig-pill .ig-dot { animation:igLatido 1.6s ease-in-out infinite; }
+  @keyframes igPill { 0%,70%,100% { transform:none; border-color:rgba(221,42,123,0.55); } 76% { transform:rotate(-1.2deg) scale(1.015); border-color:#DD2A7B; } 82% { transform:rotate(1.2deg) scale(1.015); } 88% { transform:none; } }
+  @keyframes igBrillo { 0%,45% { left:-40%; } 75%,100% { left:120%; } }
+  @keyframes igLatido { 0%,100% { box-shadow:0 0 0 0 rgba(221,42,123,0.55); } 50% { box-shadow:0 0 0 7px rgba(221,42,123,0); } }
+  @media (prefers-reduced-motion: reduce) { .in-ig-pill, .in-ig-pill::after, .in-ig-pill .ig-dot { animation:none; } }
+  .in-ig-pill small { margin-left:auto; color:var(--muted); font-weight:600; font-size:0.72rem; }
   .rt-msg-card { background:var(--grad); border:1.5px solid var(--border); border-radius:16px; padding:1.15rem 1.25rem; margin-bottom:1.1rem; position:relative; overflow:hidden; }
   .rt-msg-label { font-size:0.6rem; text-transform:uppercase; letter-spacing:0.18em; color:var(--blue); font-weight:700; margin-bottom:0.5rem; }
   .rt-msg-text { font-size:0.85rem; color:var(--text); line-height:1.6; font-weight:400; white-space:pre-wrap; }
@@ -1828,6 +1847,84 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-fruta b{display:block;font-size:.74rem;margin-top:.3rem;line-height:1.2}
 .al-fruta small{display:block;font-size:.62rem;opacity:.6;margin-top:.1rem}
 .al-pos-nota{display:flex;gap:.75rem;align-items:flex-start;background:#F5ECCB;color:#0B1B3F;border-radius:20px;padding:.85rem 1rem;margin:1rem 0 .3rem;box-shadow:0 5px 0 #D9C98E;font-size:.8rem;line-height:1.4}.al-pos-nota span{font-size:1.6rem;line-height:1}.al-pos-nota b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:.9rem;margin-bottom:.2rem}
+.bw-pa{margin-top:1rem;background:#F5ECCB;color:#0B1B3F;border-radius:28px;padding:1.1rem;box-shadow:0 6px 0 #D9C98E}
+.bw-pa-row{display:flex;gap:1rem;align-items:center}
+.bw-pa .al-ring svg circle:first-child{stroke:rgba(11,27,63,.1)}.bw-pa .al-ring-fg{stroke:#1C55E5}.bw-pa .al-ring-c{color:#0B1B3F}.bw-pa .al-ring-c small{opacity:.6}
+.bw-pa-k{font-size:.64rem;font-weight:800;letter-spacing:.08em;opacity:.6;text-transform:uppercase}
+.bw-pa-t{font-family:'Archivo Black','DM Sans',sans-serif;text-transform:uppercase;font-size:1.3rem;line-height:1.05;margin:.2rem 0 .3rem}
+.bw-pa-s{font-size:.74rem;opacity:.7}
+.bw-pa-m{display:flex;justify-content:space-around;margin-top:1rem}
+.bw-pa-m button{background:none;border:0;padding:0;font-family:inherit;color:#0B1B3F;cursor:pointer;flex:1;min-width:0}
+.bw-pa-m i{font-style:normal;display:flex;width:50px;height:50px;margin:0 auto .3rem;border-radius:50%;align-items:center;justify-content:center;font-size:1.45rem;background:rgba(11,27,63,.05);border:2px dashed rgba(11,27,63,.3);position:relative}
+.bw-pa-m i.ok{background:#fff;border:2px solid #fff;box-shadow:0 3px 0 #D9C98E}
+.bw-pa-m i.ok::after{content:'✓';position:absolute;right:-4px;bottom:-4px;width:19px;height:19px;border-radius:50%;background:#1C55E5;color:#fff;font-size:.65rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.bw-pa-m i.now{border:2px solid #1C55E5;background:#fff;box-shadow:0 0 0 4px rgba(28,85,229,.18)}
+.bw-pa-m span{display:block;font-size:.6rem;font-weight:800;line-height:1.15}
+.bw-pa-next{width:100%;margin-top:.9rem;background:#0B1B3F;color:#fff;border:0;border-radius:20px;padding:.75rem .85rem;display:flex;align-items:center;gap:.75rem;text-align:left;font-family:inherit;cursor:pointer}
+.bw-pa-ne{width:44px;height:44px;border-radius:14px;background:#F5ECCB;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.bw-pa-nx{flex:1;min-width:0}.bw-pa-nx small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.06em;color:#F5ECCB;text-transform:uppercase}.bw-pa-nx b{font-size:.88rem}
+.bw-pa-ar{opacity:.6;font-size:1.2rem;font-weight:800}
+.bw-pa-go{display:block;width:100%;margin-top:.8rem;background:#1C55E5;color:#fff;border:0;border-radius:100px;padding:.8rem;font-family:inherit;font-weight:800;font-size:.9rem;box-shadow:0 4px 0 #0F3FA8;cursor:pointer}
+.bw-pa-go:active,.bw-tile:active,.bw-beb:active{transform:translateY(3px)}
+.bw-tiles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
+.bw-tile{position:relative;overflow:hidden;border-radius:24px;padding:1rem .9rem;min-height:130px;text-align:left;font-family:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start}
+.bw-tile.full{grid-column:span 2}
+.bw-tile b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1rem;position:relative}
+.bw-tile small{font-size:.68rem;font-weight:700;opacity:.8;position:relative;margin-top:.15rem}
+.bw-tile.sup{background:#1C55E5;border:0;box-shadow:0 5px 0 #0F3FA8}
+.bw-tile.pos{background:#2A1B12;border:1px solid rgba(245,236,203,.25)}
+.bw-tile-ill{position:absolute;right:-8px;bottom:-10px;font-size:4.4rem;transform:rotate(-10deg)}
+.bw-tile-bar{display:block;position:relative;width:65%;height:6px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:.5rem;overflow:hidden}.bw-tile-bar i{display:block;height:100%;background:#F5ECCB;border-radius:6px}
+.bw-beb{width:100%;margin-top:.7rem;display:flex;align-items:center;gap:.8rem;background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:.8rem .95rem;color:#fff;font-family:inherit;text-align:left;cursor:pointer}
+.bw-beb-e{width:46px;height:46px;border-radius:14px;background:#F5ECCB;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.bw-beb-x{flex:1}.bw-beb-x b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:.9rem}.bw-beb-x small{font-size:.7rem;opacity:.65}
+.al-box{background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:.9rem 1rem;margin-top:.9rem}
+.al-box-t{font-size:.74rem;font-weight:800;color:#F5ECCB;text-transform:uppercase;letter-spacing:.05em}
+.al-box-s{font-size:.78rem;opacity:.75;margin:.2rem 0 .55rem;line-height:1.4}
+.al-pills{display:flex;flex-wrap:wrap;gap:.35rem}.al-pills span{font-size:.72rem;font-weight:700;background:rgba(245,236,203,.1);border:1px solid rgba(245,236,203,.25);border-radius:100px;padding:.28rem .6rem}
+.al-box .al-frutas{margin:0 -1rem;padding:0 1rem .2rem}.al-box .al-fruta{width:5.2rem;background:rgba(255,255,255,.04)}
+.al-box-link{background:none;border:0;padding:0;margin-top:.7rem;color:#6E9BFF;font-family:inherit;font-weight:800;font-size:.76rem;cursor:pointer}
+.al-agua{display:flex;align-items:center;gap:.8rem;margin-top:1rem;background:#F5ECCB;color:#0B1B3F;border-radius:20px;padding:.85rem 1rem;box-shadow:0 5px 0 #D9C98E}
+.al-agua span{font-size:2rem}.al-agua b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1.05rem}.al-agua small{font-size:.7rem;font-weight:700;opacity:.7}
+.bw-carr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.1rem;padding:.2rem 1.1rem .5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bw-carr::-webkit-scrollbar{display:none}
+.bw-cc{flex:0 0 78%;scroll-snap-align:start;scroll-margin-left:1.1rem;border:0;text-align:left;font-family:inherit;cursor:pointer;border-radius:22px;padding:1rem 1.05rem;background:#F5ECCB;color:#0B1B3F;box-shadow:0 5px 0 #D9C98E;display:flex;flex-direction:column;align-items:flex-start}
+.bw-cc.agua{background:#fff;color:#0B1B3F;border:3px solid #1C55E5;box-shadow:0 5px 0 #0F3FA8;cursor:default}
+.bw-agua-b{display:flex;gap:.4rem;margin-top:.7rem;width:100%}
+.bw-agua-b button{flex:1;border:2px solid rgba(28,85,229,.35);background:#EEF3FF;border-radius:16px;padding:.45rem .2rem;font-family:inherit;color:#0B1B3F;cursor:pointer;text-align:center}
+.bw-agua-b button.ok{background:#1C55E5;border-color:#1C55E5;color:#fff}
+.bw-agua-b i{display:block;font-style:normal;font-size:1rem;font-weight:900}.bw-agua-b span{display:block;font-size:.58rem;font-weight:800;margin-top:.15rem}.bw-agua-b em{display:block;font-style:normal;font-size:.56rem;opacity:.7}
+.bw-cc small{font-size:.64rem;font-weight:800;letter-spacing:.08em;opacity:.75;text-transform:uppercase}
+.bw-cc b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.05rem;line-height:1.1;margin:.3rem 0 .35rem}
+.bw-cc p{margin:0;font-size:.76rem;line-height:1.4;opacity:.9}
+.bw-cc-bt{margin-top:.65rem;font-size:.7rem;font-weight:800;border-radius:100px;padding:.3rem .75rem;background:#0B1B3F;color:#F5ECCB}
+.bw-dots{display:flex;gap:.3rem;justify-content:center;margin-top:.5rem}.bw-dots i{width:7px;height:7px;border-radius:7px;background:rgba(255,255,255,.25);transition:all .2s}.bw-dots i.on{background:#F5ECCB;width:18px}
+.al-beb-btn{width:100%;margin-top:1rem;display:flex;align-items:center;gap:.8rem;background:#F5ECCB;color:#0B1B3F;border:0;border-radius:20px;padding:.75rem .9rem;box-shadow:0 5px 0 #D9C98E;font-family:inherit;text-align:left;cursor:pointer}
+.al-beb-btn:active{transform:translateY(3px)}
+.al-beb-btn-e{width:42px;height:42px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.al-beb-btn-x{flex:1}.al-beb-btn-x b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:.9rem}.al-beb-btn-x small{font-size:.72rem;opacity:.7}
+.al-beb-btn-a{font-size:1.4rem;font-weight:800;opacity:.6}
+.al-beb-list{background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:.2rem .9rem}
+.al-beb-it{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-top:1px solid rgba(255,255,255,.1)}.al-beb-it:first-child{border-top:0}
+.al-beb-ft{width:58px;height:58px;border-radius:16px;background:#fff center/contain no-repeat;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.al-beb-ft.dos{display:flex;padding:3px}.al-beb-ft.dos i{flex:1;align-self:stretch;background:center/contain no-repeat}
+.al-beb-it .al-li-n>b{display:block;font-size:.88rem}.al-beb-it .al-li-n b.al-marca{display:inline}.al-beb-it .al-li-n small{display:block;font-size:.72rem;opacity:.65;line-height:1.35;margin-top:.1rem}
+.bw-beb2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.bw-b2{border-radius:24px;padding:.95rem .9rem;text-align:left;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;min-height:150px}
+.bw-b2:active{transform:translateY(3px)}
+.bw-b2.agua{background:#fff;color:#0B1B3F;border:3px solid #1C55E5;box-shadow:0 5px 0 #0F3FA8}
+.bw-b2.beb{background:#F5ECCB;color:#0B1B3F;border:0;box-shadow:0 5px 0 #D9C98E}
+.bw-b2-e{font-size:1.8rem;line-height:1}
+.bw-b2 b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1rem;margin-top:.45rem}
+.bw-b2 small{font-size:.7rem;font-weight:700;opacity:.7;margin-top:.15rem;line-height:1.3}
+.bw-b2-go{margin-top:auto;padding-top:.6rem;font-size:.72rem;font-weight:800;color:#1C55E5}
+.al-agua-n{margin:1rem 0 .6rem;font-size:.8rem;font-weight:800;color:#F5ECCB}
+.al-agua-it{width:100%;display:flex;align-items:center;gap:.85rem;background:#fff;color:#0B1B3F;border:3px solid rgba(28,85,229,.35);border-radius:20px;padding:.8rem 1rem;margin-bottom:.6rem;font-family:inherit;text-align:left;cursor:pointer}
+.al-agua-it i{font-style:normal;width:42px;height:42px;border-radius:50%;background:#EEF3FF;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;flex-shrink:0}
+.al-agua-it b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1rem}.al-agua-it small{font-size:.72rem;opacity:.65}
+.al-agua-it.ok{border-color:#1C55E5;box-shadow:0 4px 0 #0F3FA8}.al-agua-it.ok i{background:#1C55E5;color:#fff}
+.al-beb-n{width:2.1rem;flex-shrink:0;text-align:center;font-family:'Archivo Black','DM Sans',sans-serif;font-size:2.3rem;line-height:1;color:#F5ECCB;text-shadow:3px 3px 0 #1C55E5;transform:rotate(-4deg);margin-right:-.15rem}
+.al-beb-tag{display:inline-block;font-style:normal;font-size:.6rem;font-weight:800;background:rgba(245,236,203,.15);color:#F5ECCB;border-radius:100px;padding:.1rem .5rem;margin:.2rem 0 .1rem}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -2974,10 +3071,11 @@ function renderInicioTab() {
   var sug = rutinaVisible ? inicioSuggestedDay() : null;
   var h = '';
 
+  var logHoy = rutinaVisible ? rtUltimoLogHoy() : null;
   if (sug) {
     var blocks = (sug.day.blocks || []).filter(function(b) { return b.exercises && b.exercises.length; });
     var nEx = blocks.reduce(function(n, b) { return n + b.exercises.length; }, 0);
-    h += '<button type="button" class="in-hero" onclick="goToRutinaDay(' + sug.index + ')">'
+    h += '<button type="button" class="in-hero" data-portada="' + jsAttrEscape(rtPortadaDia(sug.day) || '') + '" onclick="goToRutinaDay(' + sug.index + ')">'
       + '<svg class="fa-sticker fa-sticker-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 5.6 2.4 8 8 9-5.6 1-7.4 3.4-8 9-.6-5.6-2.4-8-8-9 5.6-1 7.4-3.4 8-9z"/></svg><span class="in-hero-tag">HOY · DÍA ' + (sug.index + 1) + '</span>'
       + '<span class="in-hero-bottom"><span><span class="in-hero-title">' + escapeHtml(sug.day.name || ('Día ' + (sug.index + 1))) + '</span>'
       + '<span class="in-hero-meta">' + nEx + ' ejercicio' + (nEx !== 1 ? 's' : '') + ' · ' + blocks.length + ' bloque' + (blocks.length !== 1 ? 's' : '') + '</span></span>'
@@ -2987,12 +3085,13 @@ function renderInicioTab() {
     h += '<div class="in-hero in-hero-static"><span class="in-hero-tag">TU PLAN</span><span class="in-hero-bottom"><span>'
       + '<span class="in-hero-title">Tu hora para ti</span><span class="in-hero-meta">Tus sesiones conmigo y tu progreso, en un solo lugar.</span></span></span></div>';
   }
+  if (logHoy) h += '<button type="button" class="in-ig-pill" onclick="rtsDesdeHoy()"><span class="ig-dot">' + RT_IG_SVG + '</span>Comparte tu entreno de hoy<small>' + Math.max(1, Math.round((logHoy.duracionSeg || 0) / 60)) + ' min ›</small></button>';
 
   // Orden: entreno de hoy → resumen (semana, mes, programa) → check-in → cómo te sientes → Mi ciclo → meta del mes
   h += '<div class="in-stats">'
     + '<div class="in-stat in-stat-hl">' + (c.semana >= metaSemanal() ? '<svg class="fa-sticker fa-sticker-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1L4 14h6.5L9 23l10-13.5h-6.6z"/></svg>' : '') + '<span class="in-stat-num">' + c.semana + '/' + metaSemanal() + '</span><span class="in-stat-lbl">esta semana</span></div>'
     + '<div class="in-stat"><span class="in-stat-num">' + c.mes + '</span><span class="in-stat-lbl">días este mes</span></div>'
-    + (prog ? '<div class="in-stat"><span class="in-stat-num in-cream">' + escapeHtml(prog) + '</span><span class="in-stat-lbl">del programa</span></div>'
+    + (prog ? '<div class="in-stat"><span class="in-stat-num in-cream">' + escapeHtml(prog) + '</span><span class="in-stat-lbl">de tu plan</span></div>'
             : '<div class="in-stat"><span class="in-stat-num in-cream">' + escapeHtml(meta || '-') + '</span><span class="in-stat-lbl">meta del mes</span></div>')
     + '</div>';
   h += rewardsInicioHtml(c);
@@ -3000,6 +3099,7 @@ function renderInicioTab() {
 
 
   el.innerHTML = h;
+  el.querySelectorAll('[data-portada]').forEach(function(x) { if (x.dataset.portada) rtPintarPortada(x, x.dataset.portada, 'rgba(15,63,168,0.15) 30%, rgba(7,11,26,0.95) 100%'); });
   if (currentTabId === 'tab-inicio') animateInicioNumbers();
   renderPerfilExtras();
   renderBienestarTab();
@@ -3145,7 +3245,68 @@ function renderBienestarTab() {
   h += '<div class="bw-card faUp"' + (accion ? ' onclick="' + accion + '" role="button" tabindex="0"' : '') + '>' + top
     + '<b>' + titulo + '</b><p>' + texto + '</p>' + (boton ? '<span class="bw-card-btn">' + boton + ' →</span>' : '') + '</div>';
   if (eleg && d.guia) h += '<div class="bw-atajos">' + alAtajosHtml(d.guia) + '</div>';
+  if (eleg && d.guia && d.guia.menus && d.guia.menus.length && !alHoy(d.guia).menu.libre) h = alPortadaHtml(d.guia);
   el.innerHTML = h;
+}
+
+// Portada de Bienestar: tarjeta crema (anillo + burbujas de comidas + "ahora toca") y accesos.
+function alHoraMin(t) { var m = String(t || '').match(/(\d{1,2})(?::(\d{2}))?\s*([ap])/i); if (!m) return null; var h = +m[1] % 12; if (/p/i.test(m[3])) h += 12; return h * 60 + (+m[2] || 0); }
+function alAhoraIdx(cs, ch) {
+  var now = new Date(), min = now.getHours() * 60 + now.getMinutes(), best = -1, bd = 1e9;
+  cs.forEach(function(c, i) { if (ch[i]) return; var t = alHoraMin(c.hora); var d = t === null ? 500 : (t >= min - 90 ? Math.abs(t - min) : 900 + (min - t)); if (d < bd) { bd = d; best = i; } });
+  return best;
+}
+function alPortadaHtml(g) {
+  var hoy = alHoy(g), cal = g.calorias || null, cs = hoy.menu.comidas || [], ch = hoy.checks, mac = g.macros || {}, protMeta = mac.proteina || g.proteinaG;
+  var dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  var pct = (cal && cal.meta) ? hoy.cal / cal.meta : (hoy.total ? hoy.hechas / hoy.total : 0);
+  var centro = (cal && cal.meta) ? '<small>Hoy llevas</small><b>' + alNum(hoy.cal) + '</b><small>de ' + alNum(cal.meta) + ' cal</small>' : '<small>Hoy llevas</small><b>' + hoy.hechas + '/' + hoy.total + '</b><small>comidas</small>';
+  var ai = alAhoraIdx(cs, ch);
+  var h = '<div class="bw-hero"><span class="fa-tag">BIENESTAR</span><h2>La comida es <span>tu aliada</span></h2></div>';
+  h += '<div class="bw-pa faUp"><div class="bw-pa-row"><div class="al-ring">' + alRingSvg(pct, 108, 11) + '<div class="al-ring-c">' + centro + '</div></div>'
+    + '<div><div class="bw-pa-k">' + dias[hoy.idx] + ' · hoy toca</div><div class="bw-pa-t">' + escapeHtml(hoy.menu.nombre || 'Tu menú') + '</div>'
+    + (protMeta ? '<div class="bw-pa-s">Proteína: ' + alNum(hoy.prot) + ' de ' + alNum(protMeta) + ' g</div>' : '') + '</div></div>';
+  h += '<div class="bw-pa-m">' + cs.map(function(c, i) { return '<button type="button" onclick="alIr(\'comida:' + i + '\')"><i class="' + (ch[i] ? 'ok' : i === ai ? 'now' : '') + '">' + alIcoComida(c) + '</i><span>' + escapeHtml(c.momento || '') + '</span></button>'; }).join('') + '</div>';
+  if (ai >= 0) { var c = cs[ai]; h += '<button type="button" class="bw-pa-next" onclick="alIr(\'comida:' + ai + '\')"><span class="bw-pa-ne">' + alIcoComida(c) + '</span><span class="bw-pa-nx"><small>Ahora toca' + (c.hora ? ' · ' + escapeHtml(c.hora) : '') + '</small><b>' + escapeHtml(alPlano(alNombre(c))) + '</b></span><span class="bw-pa-ar">›</span></button>'; }
+  else h += '<div class="bw-pa-next"><span class="bw-pa-ne">🎉</span><span class="bw-pa-nx"><small>Tu día</small><b>¡Completaste todas tus comidas!</b></span></div>';
+  h += '<button type="button" class="bw-pa-go" onclick="alIr()">Guía de alimentación →</button></div>';
+  var sinPostres = Array.isArray(g.postres) && !g.postres.length;
+  h += '<div class="bw-tiles">';
+  if (g.super && g.super.secciones) { var sc = alSuperCuenta(g); h += '<button type="button" class="bw-tile sup faUp' + (sinPostres ? ' full' : '') + '" onclick="alIr(\'super\')"><b>Mi súper</b><small>' + (sc.listos ? sc.listos + ' de ' + sc.total + ' listos' : sc.total + ' productos') + '</small><span class="bw-tile-bar"><i style="width:' + (sc.total ? Math.round(sc.listos / sc.total * 100) : 0) + '%"></i></span><span class="bw-tile-ill">🛒</span></button>'; }
+  if (!sinPostres) h += '<button type="button" class="bw-tile pos faUp" onclick="alIr(\'postres\')"><b>Postres</b><small>con proteína</small><span class="bw-tile-ill">🍫</span></button>';
+  h += '</div>' + alParaHoyHtml(g);
+  return h;
+}
+// 💧 Agua por horarios (opcional, solo se guarda en el teléfono): 1 litro en cada bloque.
+var AL_AGUA_BLOQUES = ['7 – 11 am', '11 am – 3 pm', '3 – 7 pm'];
+function alAguaKey() { return alComiKey().replace('fa_comi_', 'fa_agua_'); }
+function alAguaChecks() { try { return JSON.parse(localStorage.getItem(alAguaKey()) || '{}'); } catch (e) { return {}; } }
+function alAguaToggle(i) {
+  var a = alAguaChecks(); if (a[i]) delete a[i]; else { a[i] = 1; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} }
+  try { localStorage.setItem(alAguaKey(), JSON.stringify(a)); } catch (e) {}
+  var el = document.getElementById('al-agua-bl'); if (el) el.outerHTML = alAguaBloquesHtml();
+}
+function alAguaBloquesHtml() {
+  var a = alAguaChecks(), n = AL_AGUA_BLOQUES.filter(function(x, i) { return a[i]; }).length;
+  return '<div id="al-agua-bl"><div class="al-agua-n">' + (n ? '💧 Llevas ' + n + ' de 3 litros' : 'Toca cada horario cuando termines tu litro') + '</div>'
+    + AL_AGUA_BLOQUES.map(function(t, i) { return '<button type="button" class="al-agua-it' + (a[i] ? ' ok' : '') + '" onclick="alAguaToggle(' + i + ')"><i>' + (a[i] ? '✓' : '💧') + '</i><span><b>' + t + '</b><small>1 litro de agua</small></span></button>'; }).join('') + '</div>';
+}
+function alAguaHtml() {
+  return '<div class="guia-hero"><span class="fa-tag">TU AGUA</span><h2>Por lo menos <span>3 litros al día</span></h2><p>Ve tomando durante el día, poquito a poco. Así te queda fácil: 1 litro en cada horario.</p></div>'
+    + alAguaBloquesHtml() + '<div class="al-hint" style="margin-top:.9rem">Marcarlo es opcional: si no lo usas, no pasa nada. Se reinicia cada día.</div>';
+}
+// Portada: 2 tarjetas, 💧 Tu agua (abre los horarios) y 🥤 Bebidas sugeridas (abre la lista).
+function alParaHoyHtml(g) {
+  var a = alAguaChecks(), n = AL_AGUA_BLOQUES.filter(function(x, i) { return a[i]; }).length;
+  return '<div class="bw-sec">Bebidas sugeridas</div><div class="bw-beb2">'
+    + '<button type="button" class="bw-b2 agua faUp" onclick="alIr(\'agua\')"><span class="bw-b2-e">💧</span><b>Tu agua</b><small>' + (n ? n + ' de 3 litros hoy' : 'Por lo menos 3 litros al día') + '</small><span class="bw-b2-go">Ver horarios ›</span></button>'
+    + '<button type="button" class="bw-b2 beb faUp" onclick="alIr(\'bebidas\')"><span class="bw-b2-e">🥤</span><b>Bebidas</b><small>Con sabor y sin azúcar</small><span class="bw-b2-go">Ver todas ›</span></button></div>';
+}
+function alCarrDots(el) {
+  var d = el.nextElementSibling; if (!d) return;
+  var w = el.firstElementChild ? el.firstElementChild.offsetWidth + 10 : 1, n = Math.round(el.scrollLeft / w);
+  if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) n = d.children.length - 1;
+  Array.prototype.forEach.call(d.children, function(x, i) { x.className = i === n ? 'on' : ''; });
 }
 
 // Premio del mes: entrenos del mes + perfil completo + foto de progreso del mes.
@@ -3169,9 +3330,7 @@ function rewardsInicioHtml(c) {
   var hoy = !!(CURRENT_DIAS_ENTRENADOS || {})[today];
   // 1. Check-in de un toque
   if (entrenoAutoMarcado()) {
-    h += hoy
-      ? '<div class="in-checkin done"><span class="in-checkin-ico">✅</span><span class="in-checkin-txt"><b>¡Hoy cuenta!</b><span>Terminaste tu entreno de hoy 💪</span></span></div>'
-      : '';
+    // Ya entrenó: no hace falta la franja "¡Hoy cuenta!" (arriba ya le sale compartir su entreno).
   } else if (hoy) {
     h += '<div class="in-checkin done"><span class="in-checkin-ico">✅</span><span class="in-checkin-txt"><b>¡Hoy cuenta!</b><span>Tu entreno de hoy ya está marcado 💪</span></span><button type="button" class="in-checkin-undo" onclick="checkInHoy(false)">Deshacer</button></div>';
   } else {
@@ -4667,7 +4826,7 @@ function openGuiaAlimentacion() {
   h += '<div class="guia-hero"><span class="fa-tag">TU GUÍA</span><h2>La comida es <span>tu aliada</span></h2>' + (g.objetivo ? '<p>' + escapeHtml(g.objetivo) + '</p>' : '') + (g.actualizada ? '<small>Actualizada: ' + escapeHtml(g.actualizada) + '</small>' : '') + '</div>';
   if (g.alerta) h += '<div class="guia-alerta">💙 ' + escapeHtml(g.alerta) + '</div>';
   if (g.menus && g.menus.length) {
-    h += alResumenHtml(g) + alAtajosHtml(g) + alFrutasHtml(g);
+    h += alResumenHtml(g);
     var hoyIdx = (new Date().getDay() + 6) % 7;
     var sel = (typeof AL_DIA_SEL === 'number') ? AL_DIA_SEL : hoyIdx;
     var dias = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'], nombres = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -4756,6 +4915,43 @@ function alFrutasHtml(g) {
   return '<div class="guia-sec">1 porción de fruta =</div><div class="al-hint">Cuando tu guía dice "1 fruta", escoge la que más te guste (≈ 60 cal).</div><div class="al-frutas">'
     + fr.map(function(f) { return '<div class="al-fruta"><span>' + (f.icono || '🍎') + '</span><b>' + escapeHtml(f.porcion || '') + '</b><small>' + escapeHtml(f.nombre || '') + '</small></div>'; }).join('') + '</div>';
 }
+// 🍎 Si la comida trae "fruta", se muestran las opciones ahí mismo.
+function alFrutasDe(g) { return (g.frutas && g.frutas.length) ? g.frutas : AL_FRUTAS; }
+function alFrutaEnComidaHtml(g, c) {
+  var t = (c.ingredientes || []).join(' ') + ' ' + (c.plato || '');
+  if (!/\bfrutas?\b/i.test(t)) return '';
+  return '<div class="al-box faUp"><div class="al-box-t">🍎 ¿Qué fruta?</div><div class="al-box-s">1 porción de la que más te guste (desliza para ver más)</div><div class="al-frutas">'
+    + alFrutasDe(g).map(function(f) { return '<div class="al-fruta"><span>' + (f.icono || '🍎') + '</span><b>' + escapeHtml(f.porcion || '') + '</b><small>' + escapeHtml(f.nombre || '') + '</small></div>'; }).join('') + '</div></div>';
+}
+// 🥤 Bebidas: la guía puede traer `bebidas` [{icono, nombre, nota, grupo, foto}] para esa clienta; si no, salen estas.
+// grupo: 'mejor' (sin sabor, la principal) · 'top' (mi top 5 con sabor y sin azúcar) · 'gustito' (trae azúcar, de último).
+var AL_BEBIDAS = [
+  { icono: '🫧', nombre: 'Agua mineral *Salutaris* natural', nota: 'Sin sabor: no trae nada. Es la más saludable después del agua.', grupo: 'mejor', foto: 'fotos/productos/bebida-salutaris-natural.jpg' },
+  { icono: '✨', nombre: '*Sparkling Ice*', nota: 'Agua con gas de sabor.', grupo: 'top', foto: 'fotos/productos/bebida-sparkling-ice.jpg' },
+  { icono: '🫧', nombre: '*Alma Sparkling* de *Dos Pinos*', nota: 'Bebida con gas sabor fresa-kiwi y más: 0 azúcar y 0 calorías.', grupo: 'top', foto: 'fotos/productos/bebida-dos-pinos-alma.jpg' },
+  { icono: '🧃', nombre: '*Be Light*', nota: 'Bebida de sabor.', grupo: 'top', foto: 'fotos/productos/bebida-be-light.jpg' },
+  { icono: '🥤', nombre: '*Coca-Cola Sin Azúcar*', nota: 'Para cuando se te antoje una gaseosa.', grupo: 'top', foto: 'fotos/productos/bebida-coca-sin-azucar.jpg' },
+  { icono: '🥤', nombre: '*Pepsi Light*', nota: 'Para cuando se te antoje una gaseosa.', grupo: 'top', foto: 'fotos/productos/bebida-pepsi-light.jpg' },
+  { icono: '🍋', nombre: '*Salutaris* de sabor', nota: 'Limón, mandarina, toronja o frutos rojos. Tiene mucho menos azúcar que una gaseosa normal.', tag: 'Un poquito de azúcar', grupo: 'gustito', foto: 'fotos/productos/bebida-salutaris-sabor.jpg' }
+];
+function alBebidasDe(g) { return (g.bebidas && g.bebidas.length) ? g.bebidas : AL_BEBIDAS; }
+// Dentro de cada comida salada: botón que lleva a las bebidas sugeridas.
+function alTomarEnComidaHtml(g, c) {
+  // Solo en comidas saladas: no en las dulces (avena, yogurt, galletas, waffles…) ni en las que ya son bebida.
+  if (!c.bebida && /licuado|batido|shake|smoothie|caf[eé]\b|\byes\b|yogurt|avena|galleta|waffle|panquec|pancake|granola|cereal|d[aá]tiles|fruta|cheesecake|mug cake|postre|helado|parfait|tostada francesa|pan franc[eé]s/i.test(alPlano(alNombre(c)))) return '';
+  return '<button type="button" class="al-beb-btn faUp" onclick="alIr(\'bebidas\')"><span class="al-beb-btn-e">🥤</span><span class="al-beb-btn-x"><b>Bebidas sugeridas</b><small>' + (c.bebida ? alTxt(c.bebida) : 'Qué tomar con tu comida') + '</small></span><span class="al-beb-btn-a">›</span></button>';
+}
+function alBebFoto(b) { var u = alUrl(b.foto), u2 = alUrl(b.foto2); if (u && u2) return '<span class="al-beb-ft dos"><i style="background-image:url(\'' + u + '\')"></i><i style="background-image:url(\'' + u2 + '\')"></i></span>'; return u ? '<span class="al-beb-ft" style="background-image:url(\'' + u + '\')"></span>' : '<span class="al-beb-ft">' + (b.icono || '🥤') + '</span>'; }
+function alBebidasHtml(g) {
+  var todas = alBebidasDe(g), de = function(gr) { return todas.filter(function(b) { return (b.grupo || 'top') === gr; }); };
+  var item = function(b, n, tag) { return '<div class="al-beb-it">' + (n ? '<span class="al-beb-n">' + n + '</span>' : '') + alBebFoto(b) + '<span class="al-li-n"><b>' + alTxt(b.nombre || '') + '</b>' + (tag ? '<em class="al-beb-tag">' + tag + '</em>' : '') + (b.nota ? '<small>' + alTxt(b.nota) + '</small>' : '') + '</span></div>'; };
+  var h = '<div class="guia-hero"><span class="fa-tag">BEBIDAS SUGERIDAS</span><h2>Qué tomar <span>en tu día</span></h2><p>Tu bebida principal es el agua: por lo menos 3 litros al día. Para cuando quieras algo diferente, aquí van mis favoritas.</p></div>';
+  var m = de('mejor'), t = de('top'), gu = de('gustito');
+  if (m.length) h += '<div class="guia-sec">🫧 Mi favorita, sin sabor</div><div class="al-beb-list faUp">' + m.map(function(b) { return item(b); }).join('') + '</div>';
+  if (t.length) h += '<div class="guia-sec">⭐ Mi top ' + t.length + ' con sabor y sin azúcar</div><div class="al-beb-list faUp">' + t.map(function(b, i) { return item(b, i + 1); }).join('') + '</div>';
+  if (gu.length) h += '<div class="guia-sec">También te puedes dar el gustito</div><div class="al-beb-list faUp">' + gu.map(function(b) { return item(b, 0, b.tag || 'Un poquito de azúcar'); }).join('') + '</div>';
+  return h;
+}
 function alAtajosHtml(g) {
   var h = '<div class="al-atajos">';
   if (g.super && g.super.secciones) {
@@ -4769,7 +4965,7 @@ function alAtajosHtml(g) {
 function alVistaHtml(g) {
   var v = AL_VISTA, back = 'alIr(' + (v.indexOf('postre:') === 0 ? '\'postres\'' : '') + ')';
   if (v.indexOf('comida:') === 0) return alComidaHtml(g, +v.split(':')[1]);
-  var titulo = v === 'super' ? 'Mi súper' : 'Postres con proteína';
+  var titulo = v === 'super' ? 'Mi súper' : v === 'bebidas' ? 'Bebidas' : v === 'agua' ? 'Tu agua' : 'Postres con proteína';
   var h = '<div class="guia-top"><button type="button" class="guia-back" onclick="' + back + '">←</button><span>' + titulo + '</span></div><div class="guia-body">';
   if (v === 'super') {
     var sp = g.super || {}, sc = alSuperCuenta(g);
@@ -4784,6 +4980,10 @@ function alVistaHtml(g) {
       h += '</div>';
     });
     h += '<button type="button" class="guia-reset" onclick="alResetSuper()">Desmarcar todo para la próxima compra</button>';
+  } else if (v === 'agua') {
+    h += alAguaHtml();
+  } else if (v === 'bebidas') {
+    h += alBebidasHtml(g);
   } else if (v === 'postres') {
     h += '<div class="guia-hero"><span class="fa-tag">PARA TUS ANTOJOS</span><h2>Postres <span>con proteína</span></h2><p>Ricos, fáciles y te ayudan con tu meta. Disfrútalos sin culpa.</p></div>'
       + '<div class="al-pos-nota faUp"><span>🕐</span><div><b>No hay día ni hora para tu postre</b>Cómelo cuando se te antoje algo dulce. Para eso es este menú: para cuando te ataquen las ganas de algo rico.</div></div><div class="al-pos-grid">';
@@ -4834,8 +5034,10 @@ function alComidaHtml(g, ci) {
   var ing = c.ingredientes || [];
   if (ing.length) h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(ing);
   else if (c.plato && c.plato !== nom) h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(String(c.plato).split(/\s\+\s/));
+  h += alFrutaEnComidaHtml(g, c);
   var prep = c.preparacion;
   if (prep && prep.length) h += '<div class="guia-sec">Cómo se hace</div>' + (Array.isArray(prep) ? '<ol class="al-steps faUp">' + prep.map(function(x) { return '<li>' + alTxt(x) + '</li>'; }).join('') + '</ol>' : '<div class="al-rec-p faUp">' + alTxt(prep) + '</div>');
+  h += alTomarEnComidaHtml(g, c);
   if (c.alternativa) h += '<div class="guia-sec">¿Hoy no se te antoja?</div><div class="al-alt-box faUp"><div><b>🔄 Otra opción</b><p>' + alTxt(c.alternativa) + '</p></div>' + alLikeBtn(alPlano(c.alternativa)) + '</div>';
   return h + '</div>';
 }
@@ -5312,9 +5514,9 @@ function startGuidedWorkout(dayId) {
   document.getElementById('rtt-start-meta').textContent = nEx + ' ejercicios · ' + blocks.length + ' bloques' + (RTT.meta ? ' · meta ' + RTT.meta + ' min' : '');
   document.getElementById('rtt-go-sub').textContent = nEx + ' ejercicios' + (RTT.meta ? ' · ' + RTT.meta + ' min' : '');
   // Foto de arriba: la imagen del primer video de ese día (si no hay, la de Frida).
-  var thumb = null;
-  blocks.some(function(b) { return b.exercises.some(function(e) { var bi = findExerciseBankItem(e.name); if (bi && bi.video) { thumb = getYouTubeThumbnailUrl(bi.video); } return !!thumb; }); });
-  document.getElementById('rtt-start-hero').style.backgroundImage = thumb ? "linear-gradient(180deg, rgba(15,63,168,0.1) 20%, rgba(7,11,26,0.92) 100%), url('" + thumb + "')" : '';
+  var heroEl = document.getElementById('rtt-start-hero'), thumb = rtPortadaDia(day);
+  var capaVieja = heroEl.querySelector('.portada-capa'); if (capaVieja) capaVieja.remove(); heroEl.classList.remove('con-portada');
+  if (thumb) setTimeout(function() { rtPintarPortada(heroEl, thumb, 'rgba(15,63,168,0.1) 20%, rgba(7,11,26,0.92) 100%'); }, 0);
   document.getElementById('rtt-start-mat').innerHTML = (day.notaAdmin ? '<div class="rt-msg-card"><div class="rt-msg-label">Nota del día</div><div class="rt-msg-text">' + escapeHtml(day.notaAdmin) + '</div></div>' : '') + rtMaterialHtml(day);
   document.getElementById('rtt-start-blocks').innerHTML = blocks.map(function(b, i) {
     var rondas = b.exercises.reduce(function(m, e) { return Math.max(m, exsSeriesCount(e)); }, 1);
@@ -5468,6 +5670,20 @@ function rtsDatos() {
   var meta = 0; try { meta = typeof metaDelMes === 'function' ? metaDelMes() : 0; } catch (e) {}
   var st = d.stats || {};
   return { dia: (d.day && d.day.name) || 'Mi entreno', seg: d.duracion || 0, ejercicios: nEx, mes: mes, meta: meta, series: st.series || 0, libras: st.libras || 0, antes: !!d.terminadoAntes, fecha: hoy };
+}
+// Si ya entrenó hoy y cerró la pantalla final, puede volver a armar y
+// compartir su historia desde la pestaña Rutina (con el último entreno de hoy).
+function rtUltimoLogHoy() {
+  var hoy = localKey(new Date()), ult = null;
+  Object.keys(CURRENT_ENTRENO_LOGS || {}).forEach(function(k) { var l = CURRENT_ENTRENO_LOGS[k]; if (l && l.fecha === hoy && (!ult || (l.ts || 0) >= (ult.ts || 0))) ult = l; });
+  return ult;
+}
+var RT_IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+function rtsDesdeHoy() {
+  var l = rtUltimoLogHoy(); if (!l) return;
+  var day = ((currentRutinaData && currentRutinaData.days) || []).filter(function(d) { return d.id === l.dayId; })[0] || { name: l.dayName, blocks: [] };
+  RTS.ultimo = { day: day, duracion: l.duracionSeg || 0, terminadoAntes: !!l.terminadoAntes, stats: {} };
+  rtsAbrir();
 }
 function rtsAbrir() {
   if (RTT) RTS.ultimo = { day: RTT.day, duracion: RTT.duracion, terminadoAntes: RTT.terminadoAntes, stats: RTT.stats };
@@ -6016,6 +6232,35 @@ function getYouTubeEmbedUrl(url) {
   // botón de descanso, sin necesitar cargar la librería completa del
   // IFrame Player API.
   return id ? ('https://www.youtube.com/embed/' + id + '?enablejsapi=1') : url;
+}
+
+// ── Portada del día ──
+// La foto de arriba (en Inicio y en la pantalla del día) es la portada de
+// uno de los videos de ese día; si el día no tiene videos, queda la de Frida.
+function rtPortadaDia(day) {
+  var v = null;
+  ((day && day.blocks) || []).some(function(b) { return (b.exercises || []).some(function(e) { var bi = findExerciseBankItem(e.name); if (bi && bi.video) v = bi.video; return !!v; }); });
+  return v;
+}
+// Los videos son verticales y YouTube entrega la portada con barras negras a
+// los lados. Se muestra el video completo al centro (de pies a cabeza, sin
+// cortar a la persona) y a los lados la misma imagen difuminada.
+function rtPintarPortada(el, video, grad) {
+  var m = (video || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
+  if (!m || !el) return;
+  var capa = el.querySelector(':scope > .portada-capa');
+  if (!capa) { capa = document.createElement('span'); capa.className = 'portada-capa'; capa.innerHTML = '<i class="pc-fondo"></i><i class="pc-figura"></i><i class="pc-grad"></i>'; el.insertBefore(capa, el.firstChild); }
+  el.classList.add('con-portada');
+  capa.querySelector('.pc-grad').style.background = 'linear-gradient(180deg, ' + grad + ')';
+  var poner = function(src) {
+    capa.querySelector('.pc-fondo').style.backgroundImage = "url('" + src + "')";
+    capa.querySelector('.pc-figura').style.backgroundImage = "url('" + src + "')";
+  };
+  var hq = 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg', sd = 'https://img.youtube.com/vi/' + m[1] + '/sddefault.jpg';
+  poner(hq);
+  var img = new Image();
+  img.onload = function() { if (img.naturalWidth > 200) poner(sd); };
+  img.src = sd;
 }
 
 function getYouTubeThumbnailUrl(url) {
