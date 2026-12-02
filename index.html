@@ -2951,7 +2951,7 @@ function renderInicioTab() {
   h += '<div class="in-stats">'
     + '<div class="in-stat in-stat-hl">' + (c.semana >= metaSemanal() ? '<svg class="fa-sticker fa-sticker-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1L4 14h6.5L9 23l10-13.5h-6.6z"/></svg>' : '') + '<span class="in-stat-num">' + c.semana + '/' + metaSemanal() + '</span><span class="in-stat-lbl">esta semana</span></div>'
     + '<div class="in-stat"><span class="in-stat-num">' + c.mes + '</span><span class="in-stat-lbl">días este mes</span></div>'
-    + (prog ? '<div class="in-stat"><span class="in-stat-num in-cream">' + escapeHtml(prog) + '</span><span class="in-stat-lbl">del programa</span></div>'
+    + (prog ? '<div class="in-stat"><span class="in-stat-num in-cream">' + escapeHtml(prog) + '</span><span class="in-stat-lbl">de tu plan</span></div>'
             : '<div class="in-stat"><span class="in-stat-num in-cream">' + escapeHtml(meta || '-') + '</span><span class="in-stat-lbl">meta del mes</span></div>')
     + '</div>';
   h += rewardsInicioHtml(c);
