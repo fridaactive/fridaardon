@@ -1739,13 +1739,25 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .bw-carr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.1rem;padding:.2rem 1.1rem .5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .bw-carr::-webkit-scrollbar{display:none}
 .bw-cc{flex:0 0 78%;scroll-snap-align:start;scroll-margin-left:1.1rem;border:0;text-align:left;font-family:inherit;cursor:pointer;border-radius:22px;padding:1rem 1.05rem;background:#F5ECCB;color:#0B1B3F;box-shadow:0 5px 0 #D9C98E;display:flex;flex-direction:column;align-items:flex-start}
-.bw-cc.bl{background:#1C55E5;color:#fff;box-shadow:0 5px 0 #0F3FA8}
+.bw-cc.agua{background:#fff;color:#0B1B3F;border:3px solid #1C55E5;box-shadow:0 5px 0 #0F3FA8;cursor:default}
+.bw-agua-b{display:flex;gap:.4rem;margin-top:.7rem;width:100%}
+.bw-agua-b button{flex:1;border:2px solid rgba(28,85,229,.35);background:#EEF3FF;border-radius:16px;padding:.45rem .2rem;font-family:inherit;color:#0B1B3F;cursor:pointer;text-align:center}
+.bw-agua-b button.ok{background:#1C55E5;border-color:#1C55E5;color:#fff}
+.bw-agua-b i{display:block;font-style:normal;font-size:1rem;font-weight:900}.bw-agua-b span{display:block;font-size:.58rem;font-weight:800;margin-top:.15rem}.bw-agua-b em{display:block;font-style:normal;font-size:.56rem;opacity:.7}
 .bw-cc small{font-size:.64rem;font-weight:800;letter-spacing:.08em;opacity:.75;text-transform:uppercase}
 .bw-cc b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.05rem;line-height:1.1;margin:.3rem 0 .35rem}
 .bw-cc p{margin:0;font-size:.76rem;line-height:1.4;opacity:.9}
 .bw-cc-bt{margin-top:.65rem;font-size:.7rem;font-weight:800;border-radius:100px;padding:.3rem .75rem;background:#0B1B3F;color:#F5ECCB}
-.bw-cc.bl .bw-cc-bt{background:#F5ECCB;color:#0B1B3F}
 .bw-dots{display:flex;gap:.3rem;justify-content:center;margin-top:.5rem}.bw-dots i{width:7px;height:7px;border-radius:7px;background:rgba(255,255,255,.25);transition:all .2s}.bw-dots i.on{background:#F5ECCB;width:18px}
+.al-beb-btn{width:100%;margin-top:1rem;display:flex;align-items:center;gap:.8rem;background:#F5ECCB;color:#0B1B3F;border:0;border-radius:20px;padding:.75rem .9rem;box-shadow:0 5px 0 #D9C98E;font-family:inherit;text-align:left;cursor:pointer}
+.al-beb-btn:active{transform:translateY(3px)}
+.al-beb-btn-e{width:42px;height:42px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.al-beb-btn-x{flex:1}.al-beb-btn-x b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:.9rem}.al-beb-btn-x small{font-size:.72rem;opacity:.7}
+.al-beb-btn-a{font-size:1.4rem;font-weight:800;opacity:.6}
+.al-beb-list{background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:.2rem .9rem}
+.al-beb-it{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-top:1px solid rgba(255,255,255,.1)}.al-beb-it:first-child{border-top:0}
+.al-beb-ft{width:58px;height:58px;border-radius:16px;background:#F5ECCB center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.al-beb-it .al-li-n>b{display:block;font-size:.88rem}.al-beb-it .al-li-n b.al-marca{display:inline}.al-beb-it .al-li-n small{display:block;font-size:.72rem;opacity:.65;line-height:1.35;margin-top:.1rem}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -3095,14 +3107,28 @@ function alPortadaHtml(g) {
   h += '</div>' + alParaHoyHtml(g);
   return h;
 }
-// "Para hoy": tarjetas que se deslizan con el agua (solo sugerencia) y las bebidas recomendadas.
+// 💧 Agua por horarios (opcional, solo se guarda en el teléfono): 1 litro en cada bloque.
+var AL_AGUA_BLOQUES = ['7 – 11 am', '11 am – 3 pm', '3 – 7 pm'];
+function alAguaKey() { return alComiKey().replace('fa_comi_', 'fa_agua_'); }
+function alAguaChecks() { try { return JSON.parse(localStorage.getItem(alAguaKey()) || '{}'); } catch (e) { return {}; } }
+function alAguaToggle(i, ev) {
+  if (ev) ev.stopPropagation();
+  var a = alAguaChecks(); if (a[i]) delete a[i]; else { a[i] = 1; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} }
+  try { localStorage.setItem(alAguaKey(), JSON.stringify(a)); } catch (e) {}
+  var el = document.getElementById('bw-agua'); if (el) el.outerHTML = alAguaCardHtml();
+}
+function alAguaCardHtml() {
+  var a = alAguaChecks(), n = AL_AGUA_BLOQUES.filter(function(x, i) { return a[i]; }).length;
+  return '<div class="bw-cc agua" id="bw-agua"><small>💧 Tu agua · meta 3 litros</small><b>' + (n ? n + ' de 3 litros' : '1 litro cada bloque') + '</b><p>Toca cuando termines tu litro (si quieres).</p><div class="bw-agua-b">'
+    + AL_AGUA_BLOQUES.map(function(t, i) { return '<button type="button" class="' + (a[i] ? 'ok' : '') + '" onclick="alAguaToggle(' + i + ',event)"><i>' + (a[i] ? '✓' : '💧') + '</i><span>' + t + '</span><em>1 L</em></button>'; }).join('') + '</div></div>';
+}
+// "Bebidas sugeridas": tarjetas que se deslizan (agua + bebidas con sabor); "Ver todas" abre la lista completa.
 function alParaHoyHtml(g) {
-  var cards = [{ k: '💧 Tu agua', t: g.agua || 'Por lo menos 3 litros al día', n: 'Lleva tu termo a todos lados y ve tomando durante el día.' }]
-    .concat(alBebidasDe(g).map(function(b) { return { k: (b.icono || '🥤') + ' Para tomar', t: alPlano(b.nombre), n: alPlano(b.nota || '') }; }));
-  var h = '<div class="bw-sec">Para hoy</div><div class="bw-carr" onscroll="alCarrDots(this)">' + cards.map(function(c, i) {
-    return '<button type="button" class="bw-cc' + (i % 2 ? '' : ' bl') + '" onclick="alIr(\'bebidas\')"><small>' + escapeHtml(c.k) + '</small><b>' + escapeHtml(c.t) + '</b><p>' + escapeHtml(c.n) + '</p>' + (i ? '<span class="bw-cc-bt">Ver todas ›</span>' : '') + '</button>';
-  }).join('') + '</div><div class="bw-dots">' + cards.map(function(c, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>';
-  return h;
+  var bs = alBebidasDe(g).filter(function(b) { return b.carrusel; });
+  var cards = [alAguaCardHtml()].concat(bs.map(function(b) {
+    return '<button type="button" class="bw-cc" onclick="alIr(\'bebidas\')"><small>' + (b.icono || '🥤') + ' ' + (b.grupo === 'mejor' ? 'Tu mejor opción' : 'Sin azúcar') + '</small><b>' + escapeHtml(alPlano(b.nombre)) + '</b><p>' + escapeHtml(alPlano(b.nota || '')) + '</p><span class="bw-cc-bt">Ver todas ›</span></button>';
+  }));
+  return '<div class="bw-sec">Bebidas sugeridas</div><div class="bw-carr" onscroll="alCarrDots(this)">' + cards.join('') + '</div><div class="bw-dots">' + cards.map(function(c, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>';
 }
 function alCarrDots(el) {
   var d = el.nextElementSibling; if (!d) return;
@@ -4727,27 +4753,32 @@ function alFrutaEnComidaHtml(g, c) {
   return '<div class="al-box faUp"><div class="al-box-t">🍎 ¿Qué fruta?</div><div class="al-box-s">1 porción de la que más te guste (desliza para ver más)</div><div class="al-frutas">'
     + alFrutasDe(g).map(function(f) { return '<div class="al-fruta"><span>' + (f.icono || '🍎') + '</span><b>' + escapeHtml(f.porcion || '') + '</b><small>' + escapeHtml(f.nombre || '') + '</small></div>'; }).join('') + '</div></div>';
 }
-// 🥤 Bebidas: la guía puede traer `bebidas` [{icono, nombre, corto, nota}] para esa clienta; si no, salen estas.
+// 🥤 Bebidas: la guía puede traer `bebidas` [{icono, nombre, nota, grupo, foto, carrusel}] para esa clienta; si no, salen estas.
+// grupo: 'mejor' (sin sabor, la principal) · 'cero' (con sabor, sin azúcar) · 'azucar' (con sabor, trae azúcar: de último).
 var AL_BEBIDAS = [
-  { icono: '🫧', nombre: 'Agua mineral *Salutaris*', corto: 'Salutaris', nota: 'Natural o de sabor: limón, mandarina, toronja o frutos rojos.' },
-  { icono: '✨', nombre: '*Sparkling Ice*', corto: 'Sparkling Ice', nota: 'Agua con gas de sabor, sin azúcar.' },
-  { icono: '🫧', nombre: 'Agua gasificada de sabor *Dos Pinos*', corto: 'Dos Pinos con gas', nota: 'Con sabor y 0 calorías.' },
-  { icono: '🧃', nombre: '*Be Light*', corto: 'Be Light', nota: 'Bebida de sabor light.' },
-  { icono: '🥤', nombre: '*Coca-Cola Sin Azúcar* o *Pepsi Light*', corto: 'Coca Sin Azúcar', nota: 'Si se te antoja una gaseosa, que sea de estas.' }
+  { icono: '🫧', nombre: 'Agua mineral *Salutaris* natural', nota: 'Sin sabor: no trae nada. Es tu mejor opción después del agua.', grupo: 'mejor', foto: 'fotos/productos/agua-salutaris.jpg', carrusel: 1 },
+  { icono: '✨', nombre: '*Sparkling Ice*', nota: 'Agua con gas de sabor, sin azúcar.', grupo: 'cero', carrusel: 1 },
+  { icono: '🫧', nombre: 'Agua gasificada de sabor *Dos Pinos*', nota: 'Con sabor y 0 calorías.', grupo: 'cero', carrusel: 1 },
+  { icono: '🧃', nombre: '*Be Light*', nota: 'Bebida de sabor, sin azúcar.', grupo: 'cero', carrusel: 1 },
+  { icono: '🥤', nombre: '*Coca-Cola Sin Azúcar* o *Pepsi Light*', nota: 'Si se te antoja una gaseosa, que sea de estas.', grupo: 'cero', carrusel: 1 },
+  { icono: '🍋', nombre: '*Salutaris* de sabor', nota: 'Limón, mandarina, toronja o frutos rojos. Esta sí trae azúcar: tómala de vez en cuando.', grupo: 'azucar', foto: 'fotos/productos/agua-salutaris.jpg' }
 ];
 function alBebidasDe(g) { return (g.bebidas && g.bebidas.length) ? g.bebidas : AL_BEBIDAS; }
+// Dentro del almuerzo y la cena: botón que lleva a las bebidas sugeridas.
 function alTomarEnComidaHtml(g, c) {
   if (!c.bebida && !/almuerzo|cena/i.test(c.momento || '')) return '';
-  var h = '<div class="al-box faUp"><div class="al-box-t">🥤 Para tomar</div>';
-  if (c.bebida) h += '<div class="al-box-s">' + alTxt(c.bebida) + '</div>';
-  else h += '<div class="al-box-s">Agua natural o una de estas, sin azúcar:</div><div class="al-pills">' + alBebidasDe(g).slice(0, 4).map(function(b) { return '<span>' + (b.icono || '🥤') + ' ' + escapeHtml(b.corto || alPlano(b.nombre)) + '</span>'; }).join('') + '</div>';
-  return h + '<button type="button" class="al-box-link" onclick="alIr(\'bebidas\')">Ver todas las bebidas ›</button></div>';
+  return '<button type="button" class="al-beb-btn faUp" onclick="alIr(\'bebidas\')"><span class="al-beb-btn-e">🥤</span><span class="al-beb-btn-x"><b>Bebidas sugeridas</b><small>' + (c.bebida ? alTxt(c.bebida) : 'Qué tomar con tu comida') + '</small></span><span class="al-beb-btn-a">›</span></button>';
 }
+function alBebFoto(b) { var u = alUrl(b.foto); return u ? '<span class="al-beb-ft" style="background-image:url(\'' + u + '\')"></span>' : '<span class="al-beb-ft">' + (b.icono || '🥤') + '</span>'; }
 function alBebidasHtml(g) {
-  var h = '<div class="guia-hero"><span class="fa-tag">TUS BEBIDAS</span><h2>Con sabor, <span>sin azúcar</span></h2><p>Para cuando se te antoje una gaseosa o algo diferente al agua.</p></div>';
-  h += '<div class="al-agua faUp"><span>💧</span><div><b>' + escapeHtml(g.agua || 'Por lo menos 3 litros al día') + '</b><small>De agua: lleva tu termo a todos lados</small></div></div>';
-  h += '<div class="guia-sec">Te recomiendo</div><div class="al-list faUp">' + alBebidasDe(g).map(function(b) { return '<div class="al-li"><span class="al-li-e">' + (b.icono || '🥤') + '</span><span class="al-li-n"><b>' + alTxt(b.nombre || '') + '</b>' + (b.nota ? '<small>' + alTxt(b.nota) + '</small>' : '') + '</span></div>'; }).join('') + '</div>';
-  return h + '<div class="al-hint" style="margin-top:.8rem">Y siempre: agua natural, café o té sin azúcar ☕</div>';
+  var todas = alBebidasDe(g);
+  var h = '<div class="guia-hero"><span class="fa-tag">BEBIDAS SUGERIDAS</span><h2>Qué tomar <span>en tu día</span></h2><p>Tu bebida principal es el agua: por lo menos 3 litros al día. Para cuando quieras algo diferente, aquí van mis sugerencias.</p></div>';
+  [['mejor', '⭐ Tu mejor opción'], ['cero', '✅ Con sabor, sin azúcar'], ['azucar', '⚠️ De vez en cuando (traen azúcar)']].forEach(function(gr) {
+    var l = todas.filter(function(b) { return (b.grupo || 'cero') === gr[0]; });
+    if (!l.length) return;
+    h += '<div class="guia-sec">' + gr[1] + '</div><div class="al-beb-list faUp">' + l.map(function(b) { return '<div class="al-beb-it">' + alBebFoto(b) + '<span class="al-li-n"><b>' + alTxt(b.nombre || '') + '</b>' + (b.nota ? '<small>' + alTxt(b.nota) + '</small>' : '') + '</span></div>'; }).join('') + '</div>';
+  });
+  return h;
 }
 function alAtajosHtml(g) {
   var h = '<div class="al-atajos">';
@@ -4829,9 +4860,10 @@ function alComidaHtml(g, ci) {
   var ing = c.ingredientes || [];
   if (ing.length) h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(ing);
   else if (c.plato && c.plato !== nom) h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(String(c.plato).split(/\s\+\s/));
-  h += alFrutaEnComidaHtml(g, c) + alTomarEnComidaHtml(g, c);
+  h += alFrutaEnComidaHtml(g, c);
   var prep = c.preparacion;
   if (prep && prep.length) h += '<div class="guia-sec">Cómo se hace</div>' + (Array.isArray(prep) ? '<ol class="al-steps faUp">' + prep.map(function(x) { return '<li>' + alTxt(x) + '</li>'; }).join('') + '</ol>' : '<div class="al-rec-p faUp">' + alTxt(prep) + '</div>');
+  h += alTomarEnComidaHtml(g, c);
   if (c.alternativa) h += '<div class="guia-sec">¿Hoy no se te antoja?</div><div class="al-alt-box faUp"><div><b>🔄 Otra opción</b><p>' + alTxt(c.alternativa) + '</p></div>' + alLikeBtn(alPlano(c.alternativa)) + '</div>';
   return h + '</div>';
 }
