@@ -493,20 +493,16 @@
   .rtt-done-scr h2 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.6rem; line-height:1; margin:0; color:var(--text); }
 
   /* ── RUTINA: mensaje + días desplegables ── */
-  .in-hero-ig { flex-shrink:0; display:flex; align-items:center; gap:0.45rem; background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); color:#fff; border-radius:999px; padding:0.65rem 1rem 0.65rem 0.75rem; font:800 0.78rem 'DM Sans',sans-serif; box-shadow:0 4px 0 #6B2490; }
-  .in-hero-ig svg { width:20px; height:20px; }
-  .in-hero-done { background:#34C77B !important; color:#fff !important; }
-  .rt-day-ig { display:inline-flex; align-items:center; gap:0.3rem; margin-top:0.45rem; background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); color:#fff; border-radius:999px; padding:0.3rem 0.7rem 0.3rem 0.5rem; font:800 0.68rem 'DM Sans',sans-serif; box-shadow:0 3px 0 #6B2490; }
-  .rt-day-ig svg { width:14px; height:14px; }
-  .rt-day-hoy { display:inline-block; margin-left:0.4rem; background:#34C77B; color:#fff; font:800 0.6rem 'DM Sans',sans-serif; padding:0.12rem 0.45rem; border-radius:999px; vertical-align:2px; letter-spacing:0.04em; }
-  .in-ig-pill { display:flex; align-items:center; gap:0.6rem; width:100%; border:1.5px solid rgba(221,42,123,0.55); background:rgba(221,42,123,0.08); color:var(--text); border-radius:999px; padding:0.55rem 0.9rem 0.55rem 0.55rem; margin:-0.3rem 0 0.9rem; font:700 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
+  .in-ig-pill { position:relative; overflow:hidden; display:flex; align-items:center; gap:0.6rem; width:100%; border:1.5px solid rgba(221,42,123,0.55); background:rgba(221,42,123,0.08); animation:igPill 3.2s ease-in-out infinite; color:var(--text); border-radius:999px; padding:0.55rem 0.9rem 0.55rem 0.55rem; margin:-0.3rem 0 0.9rem; font:700 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
   .in-ig-pill .ig-dot { width:1.9rem; height:1.9rem; border-radius:50%; background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
   .in-ig-pill .ig-dot svg { width:16px; height:16px; }
+  .in-ig-pill::after { content:''; position:absolute; top:0; bottom:0; left:-40%; width:30%; background:linear-gradient(100deg, transparent, rgba(255,255,255,0.22), transparent); transform:skewX(-20deg); animation:igBrillo 3.2s ease-in-out infinite; pointer-events:none; }
+  .in-ig-pill .ig-dot { animation:igLatido 1.6s ease-in-out infinite; }
+  @keyframes igPill { 0%,70%,100% { transform:none; border-color:rgba(221,42,123,0.55); } 76% { transform:rotate(-1.2deg) scale(1.015); border-color:#DD2A7B; } 82% { transform:rotate(1.2deg) scale(1.015); } 88% { transform:none; } }
+  @keyframes igBrillo { 0%,45% { left:-40%; } 75%,100% { left:120%; } }
+  @keyframes igLatido { 0%,100% { box-shadow:0 0 0 0 rgba(221,42,123,0.55); } 50% { box-shadow:0 0 0 7px rgba(221,42,123,0); } }
+  @media (prefers-reduced-motion: reduce) { .in-ig-pill, .in-ig-pill::after, .in-ig-pill .ig-dot { animation:none; } }
   .in-ig-pill small { margin-left:auto; color:var(--muted); font-weight:600; font-size:0.72rem; }
-  .rt-hoy-story { margin-bottom:1.1rem; animation:rtHoyIn .5s cubic-bezier(.2,.8,.2,1) both; }
-  .rt-hoy-story .rtt-story-btn { background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); color:#fff; box-shadow:0 5px 0 #6B2490; }
-  .rt-hoy-story .rsb-ico { background:rgba(255,255,255,0.2); }
-  @keyframes rtHoyIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
   .rt-msg-card { background:var(--grad); border:1.5px solid var(--border); border-radius:16px; padding:1.15rem 1.25rem; margin-bottom:1.1rem; position:relative; overflow:hidden; }
   .rt-msg-label { font-size:0.6rem; text-transform:uppercase; letter-spacing:0.18em; color:var(--blue); font-weight:700; margin-bottom:0.5rem; }
   .rt-msg-text { font-size:0.85rem; color:var(--text); line-height:1.6; font-weight:400; white-space:pre-wrap; }
@@ -2936,16 +2932,7 @@ function renderInicioTab() {
   var h = '';
 
   var logHoy = rutinaVisible ? rtUltimoLogHoy() : null;
-  var dayHoy = logHoy && ((currentRutinaData && currentRutinaData.days) || []).filter(function(d) { return d.id === logHoy.dayId; })[0];
-  if (logHoy && RT_HOY_VAR === 'a') {
-    // Ya entrenó hoy: la portada le muestra su entreno de hoy y el botón para compartirlo.
-    h += '<button type="button" class="in-hero" data-portada="' + jsAttrEscape(rtPortadaDia(dayHoy) || '') + '" onclick="rtsDesdeHoy()">'
-      + '<span class="in-hero-tag in-hero-done">✓ HOY ENTRENASTE</span>'
-      + '<span class="in-hero-bottom"><span><span class="in-hero-title">' + escapeHtml(logHoy.dayName || 'Tu entreno') + '</span>'
-      + '<span class="in-hero-meta">' + Math.max(1, Math.round((logHoy.duracionSeg || 0) / 60)) + ' min · ¡Bien hecho! 💙</span></span>'
-      + '<span class="in-hero-ig">' + RT_IG_SVG + 'Compartir</span></span>'
-      + '</button>';
-  } else if (sug) {
+  if (sug) {
     var blocks = (sug.day.blocks || []).filter(function(b) { return b.exercises && b.exercises.length; });
     var nEx = blocks.reduce(function(n, b) { return n + b.exercises.length; }, 0);
     h += '<button type="button" class="in-hero" data-portada="' + jsAttrEscape(rtPortadaDia(sug.day) || '') + '" onclick="goToRutinaDay(' + sug.index + ')">'
@@ -2958,7 +2945,7 @@ function renderInicioTab() {
     h += '<div class="in-hero in-hero-static"><span class="in-hero-tag">TU PLAN</span><span class="in-hero-bottom"><span>'
       + '<span class="in-hero-title">Tu hora para ti</span><span class="in-hero-meta">Tus sesiones conmigo y tu progreso, en un solo lugar.</span></span></span></div>';
   }
-  if (logHoy && RT_HOY_VAR === 'c') h += '<button type="button" class="in-ig-pill" onclick="rtsDesdeHoy()"><span class="ig-dot">' + RT_IG_SVG + '</span>Comparte tu entreno de hoy<small>' + Math.max(1, Math.round((logHoy.duracionSeg || 0) / 60)) + ' min ›</small></button>';
+  if (logHoy) h += '<button type="button" class="in-ig-pill" onclick="rtsDesdeHoy()"><span class="ig-dot">' + RT_IG_SVG + '</span>Comparte tu entreno de hoy<small>' + Math.max(1, Math.round((logHoy.duracionSeg || 0) / 60)) + ' min ›</small></button>';
 
   // Orden: entreno de hoy → resumen (semana, mes, programa) → check-in → cómo te sientes → Mi ciclo → meta del mes
   h += '<div class="in-stats">'
@@ -3203,9 +3190,7 @@ function rewardsInicioHtml(c) {
   var hoy = !!(CURRENT_DIAS_ENTRENADOS || {})[today];
   // 1. Check-in de un toque
   if (entrenoAutoMarcado()) {
-    h += hoy
-      ? '<div class="in-checkin done"><span class="in-checkin-ico">✅</span><span class="in-checkin-txt"><b>¡Hoy cuenta!</b><span>Terminaste tu entreno de hoy 💪</span></span></div>'
-      : '';
+    // Ya entrenó: no hace falta la franja "¡Hoy cuenta!" (arriba ya le sale compartir su entreno).
   } else if (hoy) {
     h += '<div class="in-checkin done"><span class="in-checkin-ico">✅</span><span class="in-checkin-txt"><b>¡Hoy cuenta!</b><span>Tu entreno de hoy ya está marcado 💪</span></span><button type="button" class="in-checkin-undo" onclick="checkInHoy(false)">Deshacer</button></div>';
   } else {
@@ -5553,13 +5538,7 @@ function rtUltimoLogHoy() {
   Object.keys(CURRENT_ENTRENO_LOGS || {}).forEach(function(k) { var l = CURRENT_ENTRENO_LOGS[k]; if (l && l.fecha === hoy && (!ult || (l.ts || 0) >= (ult.ts || 0))) ult = l; });
   return ult;
 }
-var RT_HOY_VAR = 'a';
 var RT_IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
-function rtHoyStoryHtml() {
-  var l = rtUltimoLogHoy(); if (!l) return '';
-  var min = Math.max(1, Math.round((l.duracionSeg || 0) / 60));
-  return '<div class="rt-hoy-story"><button type="button" class="rtt-story-btn" onclick="rtsDesdeHoy()"><span class="rsb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="rsb-t"><b>Comparte tu entreno de hoy</b><small>' + escapeHtml(l.dayName || 'Tu entreno') + ' · ' + min + ' min</small></span></button></div>';
-}
 function rtsDesdeHoy() {
   var l = rtUltimoLogHoy(); if (!l) return;
   var day = ((currentRutinaData && currentRutinaData.days) || []).filter(function(d) { return d.id === l.dayId; })[0] || { name: l.dayName, blocks: [] };
@@ -6082,9 +6061,7 @@ function renderRutinaTab() {
     var nEx = bl.reduce(function(a, b) { return a + b.exercises.length; }, 0);
     html += '<button type="button" class="rt-day rt-day-btn" onclick="startGuidedWorkout(\'' + jsAttrEscape(day.id) + '\')"' + (PLAN_LOCKED ? ' disabled' : '') + ' style="animation-delay:' + (0.05 + i * 0.06).toFixed(2) + 's">';
     html += '<span class="rt-day-summary"><span class="rt-day-num">' + String(i + 1).padStart(2, '0') + '</span>';
-    var hoyAqui = RT_HOY_VAR === 'b' && (function() { var l = rtUltimoLogHoy(); return l && l.dayId === day.id; })();
-    html += '<span class="rt-day-info"><span class="rt-day-title">' + escapeHtml(day.name) + '</span><span class="rt-day-meta">' + nEx + ' ejercicios · ' + bl.length + ' bloque' + (bl.length !== 1 ? 's' : '') + (hoyAqui ? '<span class="rt-day-hoy">✓ HOY</span>' : '') + '</span>'
-      + (hoyAqui ? '<span class="rt-day-ig" onclick="event.stopPropagation();rtsDesdeHoy()">' + RT_IG_SVG + 'Comparte tu entreno de hoy</span>' : '') + '</span>';
+    html += '<span class="rt-day-info"><span class="rt-day-title">' + escapeHtml(day.name) + '</span><span class="rt-day-meta">' + nEx + ' ejercicios · ' + bl.length + ' bloque' + (bl.length !== 1 ? 's' : '') + '</span></span>';
     html += '<span class="rt-day-go"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></span></button>';
   });
 
