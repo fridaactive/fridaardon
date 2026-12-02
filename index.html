@@ -4785,9 +4785,10 @@ var AL_BEBIDAS = [
   { icono: '🍋', nombre: '*Salutaris* de sabor', nota: 'Limón, mandarina, toronja o frutos rojos.', grupo: 'gustito', foto: 'fotos/productos/bebida-salutaris-sabor.jpg' }
 ];
 function alBebidasDe(g) { return (g.bebidas && g.bebidas.length) ? g.bebidas : AL_BEBIDAS; }
-// Dentro del almuerzo y la cena: botón que lleva a las bebidas sugeridas.
+// Dentro de cada comida: botón que lleva a las bebidas sugeridas.
 function alTomarEnComidaHtml(g, c) {
-  if (!c.bebida && !/almuerzo|cena/i.test(c.momento || '')) return '';
+  // Va en todas las comidas, menos cuando la comida ya es una bebida (licuado, batido, café, yogurt líquido).
+  if (!c.bebida && /licuado|batido|shake|smoothie|caf[eé]\b|yogurt l[ií]quido|\byes 25/i.test(alPlano(alNombre(c)))) return '';
   return '<button type="button" class="al-beb-btn faUp" onclick="alIr(\'bebidas\')"><span class="al-beb-btn-e">🥤</span><span class="al-beb-btn-x"><b>Bebidas sugeridas</b><small>' + (c.bebida ? alTxt(c.bebida) : 'Qué tomar con tu comida') + '</small></span><span class="al-beb-btn-a">›</span></button>';
 }
 function alBebFoto(b) { var u = alUrl(b.foto), u2 = alUrl(b.foto2); if (u && u2) return '<span class="al-beb-ft dos"><i style="background-image:url(\'' + u + '\')"></i><i style="background-image:url(\'' + u2 + '\')"></i></span>'; return u ? '<span class="al-beb-ft" style="background-image:url(\'' + u + '\')"></span>' : '<span class="al-beb-ft">' + (b.icono || '🥤') + '</span>'; }
