@@ -271,6 +271,11 @@
   .rtt-vframe iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
   .rtt-vnone { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; color:var(--muted); font-size:0.75rem; font-weight:700; background:var(--surface); }
   .rtt-vnone svg { width:26px; height:26px; }
+  /* Pantallas anchas (iPad / computadora): una columna centrada y el video más alto */
+  @media (min-width: 700px) {
+    #rtt-train-view, #rtt-start-view, #rtt-end-view { width:100%; max-width:560px; margin:0 auto; box-sizing:border-box; }
+    .rtt-tv-1 .rtt-vframe { height:min(52vh, 620px); }
+  }
   .rtt-poster { display:block; padding:0; border:none; cursor:pointer; }
   .rtt-poster img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .rtt-poster-play { position:absolute; left:50%; top:50%; width:4.2rem; height:4.2rem; margin:-2.1rem 0 0 -2.1rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 8px rgba(28,85,229,0.35), 0 6px 0 #0F3FA8; animation:fa-chat-pulse 2s ease-in-out infinite; }
