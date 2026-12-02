@@ -319,6 +319,9 @@
   .rts-body { display:flex; flex-direction:column; gap:0.8rem; padding-top:0.8rem; }
   .rts-prev { display:flex; justify-content:center; }
   .rts-prev canvas { height:min(56vh, 620px); aspect-ratio:9/16; width:auto; border-radius:20px; box-shadow:0 0 0 3px var(--blue), 0 12px 30px rgba(0,0,0,0.5); }
+  .rts-estilos { display:flex; gap:0.4rem; justify-content:center; }
+  .rts-estilos button { border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:999px; padding:0.4rem 0.9rem; font:800 0.74rem 'DM Sans',sans-serif; cursor:pointer; }
+  .rts-estilos button.on { background:#fff; color:#0D1B3E; border-color:#fff; }
   .rts-fotos { display:flex; gap:0.5rem; }
   .rts-op { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:14px; padding:0.7rem 0.3rem; font:800 0.78rem 'DM Sans',sans-serif; cursor:pointer; }
   .rts-tip { text-align:center; font-size:0.75rem; color:var(--muted); }
@@ -2518,8 +2521,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <h2 id="rtt-end-h">Entreno<br><span class="fa-marker">completado</span></h2>
       <div class="rtt-end-time"><b id="rtt-end-time"></b><small id="rtt-end-meta"></small></div>
       <textarea id="rtt-end-comment" class="rtt-end-comment" rows="3"></textarea>
+      <button type="button" class="rtt-story-btn" onclick="rtsAbrir()">📸 Presume tu entreno</button>
       <button type="button" class="rtt-main-btn" onclick="rttSaveAndExit()">Guardar mi entreno</button>
-      <button type="button" class="rtt-story-btn" onclick="rtsAbrir()">📸 Comparte tu entreno en historias</button>
     </div>
   </div>
 </div>
@@ -2632,6 +2635,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   <div class="exs-body rts-body">
     <div class="rtt-bar-top"><button class="exs-close" onclick="rtsCerrar()">‹ Volver</button><span class="mov-paso">Para tus historias</span></div>
     <div class="rts-prev"><canvas id="rts-canvas" width="1080" height="1920"></canvas></div>
+    <div class="rts-estilos" id="rts-estilos"><button type="button" class="on" onclick="rtsEstilo('a',this)">Estilo 1</button><button type="button" onclick="rtsEstilo('b',this)">Estilo 2</button><button type="button" onclick="rtsEstilo('c',this)">Estilo 3</button></div>
     <div class="rts-fotos">
       <label class="rts-op"><input type="file" accept="image/*" capture="user" onchange="rtsFoto(this)" hidden>📷 Tomar foto</label>
       <label class="rts-op"><input type="file" accept="image/*" onchange="rtsFoto(this)" hidden>🖼 Elegir foto</label>
@@ -5305,10 +5309,12 @@ function rtsDatos() {
   var mes = Object.keys(CURRENT_DIAS_ENTRENADOS || {}).filter(function(k) { return CURRENT_DIAS_ENTRENADOS[k] && k.indexOf(ym) === 0; }).length;
   var nEx = 0; ((d.day && d.day.blocks) || []).forEach(function(b) { nEx += (b.exercises || []).length; });
   if (!(CURRENT_DIAS_ENTRENADOS || {})[localKey(hoy)]) mes++; // el de hoy cuenta aunque todavía no se haya guardado
-  return { dia: (d.day && d.day.name) || 'Mi entreno', seg: d.duracion || 0, ejercicios: nEx, mes: mes, antes: !!d.terminadoAntes, fecha: hoy };
+  var meta = 0; try { meta = typeof metaDelMes === 'function' ? metaDelMes() : 0; } catch (e) {}
+  var st = d.stats || {};
+  return { dia: (d.day && d.day.name) || 'Mi entreno', seg: d.duracion || 0, ejercicios: nEx, mes: mes, meta: meta, series: st.series || 0, libras: st.libras || 0, antes: !!d.terminadoAntes, fecha: hoy };
 }
 function rtsAbrir() {
-  if (RTT) RTS.ultimo = { day: RTT.day, duracion: RTT.duracion, terminadoAntes: RTT.terminadoAntes };
+  if (RTT) RTS.ultimo = { day: RTT.day, duracion: RTT.duracion, terminadoAntes: RTT.terminadoAntes, stats: RTT.stats };
   document.getElementById('rts-modal').style.display = 'flex';
   (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 80px "Archivo Black"'), document.fonts.load('800 40px "DM Sans"')]) : Promise.resolve()).then(rtsDibujar, rtsDibujar);
 }
@@ -5319,50 +5325,56 @@ function rtsFoto(inp) {
   inp.value = '';
 }
 function rtsSinFoto() { RTS.img = null; rtsDibujar(); }
+function rtsEstilo(e, btn) { RTS.estilo = e; document.querySelectorAll('#rts-estilos button').forEach(function(x) { x.classList.toggle('on', x === btn); }); rtsDibujar(); }
+// Diseño minimalista (tipo apps de running): su foto limpia, letras blancas
+// y pocos datos. 3 estilos para elegir.
 function rtsDibujar() {
-  var cv = document.getElementById('rts-canvas'), x = cv.getContext('2d'), W = 1080, H = 1920, r = rtsDatos();
-  x.clearRect(0, 0, W, H);
+  var cv = document.getElementById('rts-canvas'), x = cv.getContext('2d'), W = 1080, H = 1920, r = rtsDatos(), est = RTS.estilo || 'a';
+  x.clearRect(0, 0, W, H); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   if (RTS.img) {
     var iw = RTS.img.naturalWidth, ih = RTS.img.naturalHeight, k = Math.max(W / iw, H / ih);
     x.drawImage(RTS.img, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
   } else {
-    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1C55E5'); g.addColorStop(0.55, '#0F3FA8'); g.addColorStop(1, '#07112A');
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.fillStyle = 'rgba(255,255,255,0.06)'; x.beginPath(); x.arc(W - 80, 260, 420, 0, Math.PI * 2); x.fill();
+    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2B2B2E'); g.addColorStop(1, '#0E0E10'); x.fillStyle = g; x.fillRect(0, 0, W, H);
   }
-  var sh = x.createLinearGradient(0, H * 0.42, 0, H); sh.addColorStop(0, 'rgba(7,11,26,0)'); sh.addColorStop(0.55, 'rgba(7,11,26,0.78)'); sh.addColorStop(1, 'rgba(7,11,26,0.95)');
-  x.fillStyle = sh; x.fillRect(0, 0, W, H);
-  var top = x.createLinearGradient(0, 0, 0, 260); top.addColorStop(0, 'rgba(7,11,26,0.55)'); top.addColorStop(1, 'rgba(7,11,26,0)'); x.fillStyle = top; x.fillRect(0, 0, W, 260);
-  var estrella = function(cx, cy, R) { x.save(); x.translate(cx, cy); x.beginPath(); for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, rr = i % 2 ? R * 0.22 : R; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fillStyle = '#F5ECCB'; x.fill(); x.restore(); };
-  x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
-  x.font = '800 40px "DM Sans", sans-serif'; x.fillText('fridaactive', 80, 120);
-  var MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-  var fe = r.fecha.getDate() + ' ' + MES[r.fecha.getMonth()]; x.textAlign = 'right'; x.fillText(fe, W - 80, 120); x.textAlign = 'left';
-  // Etiqueta crema inclinada
-  var tag = r.antes ? '¡HOY TAMBIÉN CUENTA!' : '¡ENTRENO COMPLETADO!';
-  x.save(); x.translate(80, 1130); x.rotate(-0.05); x.font = '800 40px "DM Sans", sans-serif';
-  var tw = x.measureText(tag).width; x.fillStyle = '#C9B57A'; x.beginPath(); x.roundRect(0, 8, tw + 64, 76, 38); x.fill();
-  x.fillStyle = '#F5ECCB'; x.beginPath(); x.roundRect(0, 0, tw + 64, 76, 38); x.fill(); x.fillStyle = '#0D1B3E'; x.fillText(tag, 32, 52); x.restore();
-  estrella(W - 150, 1150, 46); estrella(W - 240, 1240, 22);
-  // Nombre del día (2 líneas) con el resaltado azul en la segunda
-  var partes = String(r.dia).split('·'), l1 = partes[0].trim().toUpperCase(), l2 = (partes.slice(1).join('·').trim() || '').toUpperCase();
-  x.font = '400 92px "Archivo Black", sans-serif'; x.fillStyle = '#fff'; x.fillText(l1, 80, 1330);
-  if (l2) {
-    var fs = 92; x.font = '400 ' + fs + 'px "Archivo Black", sans-serif'; while (x.measureText(l2).width > W - 170 && fs > 50) { fs -= 4; x.font = '400 ' + fs + 'px "Archivo Black", sans-serif'; }
-    var w2 = x.measureText(l2).width; x.save(); x.fillStyle = '#1C55E5'; x.transform(1, 0, -0.14, 1, 0, 0); x.fillRect(70 + 1450 * 0.14, 1450 - fs * 0.42, w2 + 24, fs * 0.5); x.restore();
-    x.fillStyle = '#fff'; x.fillText(l2, 80, 1450);
+  var sombra = function(y0) { var sh = x.createLinearGradient(0, y0, 0, H); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.55)'); x.fillStyle = sh; x.fillRect(0, y0, W, H - y0); };
+  var min = Math.max(1, Math.round(r.seg / 60)), mm = Math.floor(r.seg / 60), ss = r.seg % 60;
+  var libras = r.libras ? r.libras.toLocaleString('en-US') : '—';
+  var metaTxt = r.meta ? r.mes + '/' + r.meta : String(r.mes);
+  var dia = String(r.dia).replace(/\s*·\s*/g, ' · ');
+  var txt = function(t, X, Y, peso, tam, alpha, align, esp) {
+    x.globalAlpha = alpha == null ? 1 : alpha; x.fillStyle = '#fff'; x.textAlign = align || 'left';
+    x.font = peso + ' ' + tam + 'px "DM Sans", sans-serif'; if (x.letterSpacing !== undefined) x.letterSpacing = (esp || 0) + 'px';
+    x.fillText(t, X, Y); x.globalAlpha = 1; if (x.letterSpacing !== undefined) x.letterSpacing = '0px';
+  };
+  x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 18;
+  if (est === 'a') {
+    // 1 · Datos en dos columnas abajo a la izquierda
+    sombra(H * 0.55);
+    txt(dia.toUpperCase(), 80, 1390, 500, 32, 0.85, 'left', 4);
+    var cel = [['Tiempo', min + ' min'], ['Libras movidas', libras], ['Series', String(r.series || '—')], ['Meta del mes', metaTxt]];
+    cel.forEach(function(c, i) { var X = 80 + (i % 2) * 470, Y = 1500 + Math.floor(i / 2) * 190; txt(c[0], X, Y, 400, 32, 0.75); txt(c[1], X, Y + 92, 700, 84, 1); });
+    txt('fridaactive', 80, 1850, 500, 30, 0.8, 'left', 2);
+  } else if (est === 'b') {
+    // 2 · Un número grande al centro y una línea de datos
+    sombra(H * 0.5);
+    txt(String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0'), W / 2, 1560, 300, 210, 1, 'center');
+    txt(dia, W / 2, 1640, 500, 38, 0.9, 'center');
+    txt(libras + ' lbs   ·   ' + (r.series || '—') + ' series   ·   ' + metaTxt + ' este mes', W / 2, 1730, 400, 34, 0.8, 'center');
+    txt('fridaactive', W / 2, 1850, 500, 28, 0.7, 'center', 3);
+  } else {
+    // 3 · Barra traslúcida con los 4 datos
+    x.shadowBlur = 0;
+    txt('fridaactive', 80, 130, 700, 34, 0.95, 'left', 2);
+    var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    txt(r.fecha.getDate() + ' ' + MES[r.fecha.getMonth()], W - 80, 130, 400, 32, 0.85, 'right');
+    var y0 = 1560, h0 = 250;
+    x.fillStyle = 'rgba(0,0,0,0.42)'; x.beginPath(); x.roundRect(60, y0, W - 120, h0, 40); x.fill();
+    txt(dia.toUpperCase(), W / 2, y0 - 34, 500, 30, 0.9, 'center', 4);
+    var cols = [[min + '', 'min'], [libras, 'lbs'], [String(r.series || '—'), 'series'], [metaTxt, 'este mes']], cw = (W - 120) / 4;
+    cols.forEach(function(c, i) { var X = 60 + cw * i + cw / 2; txt(c[0], X, y0 + 135, 700, 64, 1, 'center'); txt(c[1], X, y0 + 192, 400, 30, 0.75, 'center'); });
   }
-  // Datos: tiempo · ejercicios · este mes
-  var min = Math.max(1, Math.round(r.seg / 60));
-  var datos = [['TIEMPO', String(min), 'min'], ['EJERCICIOS', String(r.ejercicios || '—'), ''], ['ESTE MES', String(r.mes), r.mes === 1 ? 'entreno' : 'entrenos']];
-  var cx = 80, colW = (W - 160) / 3;
-  datos.forEach(function(d, i) {
-    var X = cx + i * colW;
-    x.fillStyle = 'rgba(255,255,255,0.65)'; x.font = '800 30px "DM Sans", sans-serif'; x.fillText(d[0], X, 1620);
-    x.fillStyle = i === 2 ? '#F5ECCB' : '#fff'; x.font = '400 110px "Archivo Black", sans-serif'; x.fillText(d[1], X, 1745);
-    if (d[2]) { var vw = x.measureText(d[1]).width; x.font = '800 36px "DM Sans", sans-serif'; x.fillText(d[2], X + vw + 12, 1745); }
-  });
-  x.fillStyle = 'rgba(255,255,255,0.2)'; x.fillRect(80, 1560, W - 160, 3);
+  x.shadowBlur = 0;
 }
 function rtsCompartir() {
   var cv = document.getElementById('rts-canvas');
@@ -5577,6 +5589,16 @@ function rttFinish() {
   clearInterval(RTT.clockInterval); clearInterval(RTT.timerInterval);
   rttEndRest();
   RTT.finished = true; RTT.duracion = rttElapsed();
+  // Datos para la historia: series registradas y libras movidas (reps × peso).
+  var series = 0, libras = 0;
+  (RTT.day.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) {
+    var p = RT_PENDING[rtPendingKey(RTT.day.id, e.id)]; if (!p) return;
+    var partes = String(p.reps || p.segundos || '').split('·').filter(function(x) { return x !== ''; });
+    series += partes.length;
+    var c = parseFloat(p.carga) || 0;
+    if (c && p.reps) partes.forEach(function(r) { libras += (parseInt(r, 10) || 0) * c; });
+  }); });
+  RTT.stats = { series: series, libras: Math.round(libras) };
   var antes = !!RTT.terminadoAntes;
   document.getElementById('rtt-end-tag').textContent = antes ? '¡HOY TAMBIÉN CUENTA!' : '¡HOY CUENTA!';
   document.getElementById('rtt-end-h').innerHTML = antes ? 'Entreno<br><span class="fa-marker">terminado</span>' : 'Entreno<br><span class="fa-marker">completado</span>';
