@@ -1736,6 +1736,8 @@
       <div class="pc-hub-lbl">Atender</div>
       <button type="button" class="pc-hub-card" onclick="pcOpen('chats')"><span class="pc-hub-ico">💬</span><span class="pc-hub-txt"><b>Mensajes</b><small id="pc-hub-chats-sub">Chats con tus clientes</small></span><span class="pc-tab-badge" id="pc-chats-badge" style="display:none;"></span><span class="pc-hub-arrow">›</span></button>
       <button type="button" class="pc-hub-card" onclick="pcOpen('solicitudes')"><span class="pc-hub-ico">🙋</span><span class="pc-hub-txt"><b>Solicitudes nuevas</b><small id="pc-hub-leads-sub">Personas que se registraron desde tu link</small></span><span class="pc-tab-badge" id="pc-leads-badge" style="display:none;"></span><span class="pc-hub-arrow">›</span></button>
+      <div class="pc-hub-lbl">Entrenamiento</div>
+      <button type="button" class="pc-hub-card pc-hub-banco" onclick="showExerciseBankModal()"><span class="pc-hub-ico">📚</span><span class="pc-hub-txt"><b>Banco de ejercicios</b><small id="pc-hub-banco-sub">Tus ejercicios y sus videos · movilidad articular</small></span><span class="pc-hub-arrow">›</span></button>
       <div class="pc-hub-lbl">Lo que ven en su cuenta</div>
       <button type="button" class="pc-hub-card" onclick="pcOpen('beneficios')"><span class="pc-hub-ico">🎁</span><span class="pc-hub-txt"><b>Beneficios de marcas</b><small id="pc-hub-benef-sub">Descuentos en la pestaña Beneficios</small></span><span class="pc-hub-arrow">›</span></button>
       <button type="button" class="pc-hub-card" onclick="pcOpen('anuncios')"><span class="pc-hub-ico">📣</span><span class="pc-hub-txt"><b>Anuncios</b><small id="pc-hub-anun-sub">Avisos arriba de su perfil</small></span><span class="pc-hub-arrow">›</span></button>
@@ -3535,6 +3537,7 @@ function renderChatsInboxResults(results) {
 function renderPortalContentScreen() {
   pcOpen(null);
   if (typeof movAdminResumen === 'function') movAdminResumen();
+  (function() { var el = document.getElementById('pc-hub-banco-sub'); if (!el) return; var t = Object.keys(EXERCISE_BANK).map(function(k) { return EXERCISE_BANK[k]; }).filter(function(x) { return x && x.nombre; }); var cv = t.filter(function(x) { return x.video; }).length; el.textContent = t.length ? cv + ' de ' + t.length + ' ejercicios con video' : 'Tus ejercicios y sus videos'; })();
   renderClientsProgressOverview();
   renderChatsInbox();
   renderLeadsSection();
