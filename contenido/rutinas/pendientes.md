@@ -9,3 +9,9 @@
   3. Buscador y filtros por grupo y equipo; ver el video ahí mismo.
   4. Que sirva para armar rutinas: elegir ejercicios tocándolos, con miniatura.
 - La tarjeta de "Movilidad articular" quedó dentro del banco (opción B): moverla junto con el banco.
+
+## Promoción por compartir entrenos en historias
+- **15% de descuento** en el próximo plan si la clienta comparte **todos** sus entrenos del mes en historias etiquetando a @fridaactive.
+- Mostrarla discreta en la pantalla final, debajo del botón "Comparte tu entreno en historias", con barrita de progreso ("X de Y compartidos este mes").
+- Necesita ruta nueva en Firebase (p. ej. `clientasPortal/{uid}/historias/{fecha}`): avisar a Frida para que el chat del dashboard actualice las reglas.
+- Instagram no se puede verificar automático: Frida confirma desde el admin.
