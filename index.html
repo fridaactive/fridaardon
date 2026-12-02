@@ -337,6 +337,14 @@
   .rtt-promo-bar { display:block; height:5px; border-radius:5px; background:rgba(255,255,255,0.1); margin:0.45rem auto 0.25rem; max-width:220px; overflow:hidden; }
   .rtt-promo-bar i { display:block; height:100%; background:var(--cream); border-radius:5px; }
   .rtt-promo small { font-size:0.68rem; }
+  .rtt-promo { display:flex; align-items:center; gap:0.7rem; text-align:left; background:rgba(245,236,203,0.07); border:1px solid rgba(245,236,203,0.18); border-radius:16px; padding:0.65rem 0.8rem; margin-top:-0.1rem; }
+  .rtt-promo-pct { flex-shrink:0; width:2.7rem; height:2.7rem; border-radius:50%; background:var(--cream); color:#0D1B3E; font:400 0.82rem 'Archivo Black',sans-serif; display:flex; align-items:center; justify-content:center; transform:rotate(-8deg); box-shadow:0 3px 0 #C9B57A; }
+  .rtt-promo-tx { flex:1; min-width:0; }
+  .rtt-promo .rtt-promo-bar { margin:0.4rem 0 0.2rem; max-width:none; }
+  .rtt-promo .rtt-promo-bar i { transition:width .8s cubic-bezier(.2,.8,.2,1); }
+  .rtt-promo.listo { background:rgba(52,199,123,0.12); border-color:rgba(52,199,123,0.45); }
+  .rtt-promo.listo .rtt-promo-pct { background:#34C77B; color:#fff; box-shadow:0 3px 0 #1F8A52; }
+  .rtt-story-btn.hecha .rsb-t small::before { content:'✓ '; }
   .rts-body { display:flex; flex-direction:column; gap:0.8rem; padding-top:0.8rem; }
   .rts-prev { display:flex; justify-content:center; }
   .rts-prev canvas { height:min(56vh, 620px); aspect-ratio:9/16; width:auto; border-radius:20px; box-shadow:0 0 0 3px var(--blue), 0 12px 30px rgba(0,0,0,0.5); }
@@ -2593,6 +2601,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="rtt-end-time"><b id="rtt-end-time"></b><small id="rtt-end-meta"></small></div>
       <textarea id="rtt-end-comment" class="rtt-end-comment" rows="3"></textarea>
       <button type="button" class="rtt-story-btn" id="rtt-story-btn" onclick="rtsAbrir()"><span class="rsb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="rsb-t"><b>Comparte tu entreno en historias</b><small>Con tu foto y tus números de hoy</small></span><span class="rsb-mini" id="rsb-mini"></span></button>
+      <div class="rtt-promo" id="rtt-promo" style="display:none;"></div>
 
       <button type="button" class="rtt-main-btn" onclick="rttSaveAndExit()">Guardar mi entreno</button>
     </div>
@@ -4227,6 +4236,7 @@ function renderPortalScreen(portal, perfil) {
   loadRutinaTab(currentClientId);
   renderTransformacion(portal.fotosProgreso || {});
   renderTrainingTracker(portal.diasEntrenados || {});
+  RT_HISTORIAS = (portal.historias && portal.historias.dias) || {};
   loadPlanInfo();
   loadPremioMes();
   loadAnuncios();
@@ -5530,9 +5540,42 @@ function rtsCompartir() {
   cv.toBlob(function(b) {
     if (!b) return;
     var file = new File([b], 'mi-entreno-fridaactive.png', { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function() {}); return; }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).then(rtsMarcarCompartida).catch(function() {}); return; }
     var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    rtsMarcarCompartida();
   }, 'image/png');
+}
+// ── Promoción: 15% si comparte todos sus entrenos del mes ──
+// Cada historia compartida (o imagen guardada) se anota en
+// clientasPortal/{uid}/historias/dias/{YYYY-MM-DD}. Frida ve el conteo en su
+// panel, revisa en Instagram y marca "Verificado" (historias/verificado/{YYYY-MM}).
+var RT_HISTORIAS = {};
+function rtsHistoriasMes() {
+  var hoy = new Date(), ym = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0');
+  return Object.keys(RT_HISTORIAS || {}).filter(function(k) { return RT_HISTORIAS[k] && k.indexOf(ym) === 0; }).length;
+}
+function rtsMarcarCompartida() {
+  var hoy = localKey(new Date());
+  if (!RT_HISTORIAS[hoy]) {
+    RT_HISTORIAS[hoy] = Date.now();
+    if (currentUid) db().ref('clientasPortal/' + currentUid + '/historias/dias/' + hoy).set(RT_HISTORIAS[hoy]).catch(function(e) { console.warn('historia', e.message); });
+  }
+  rtsPromoPintar(true);
+  rtsCerrar();
+}
+function rtsPromoPintar(recien) {
+  var el = document.getElementById('rtt-promo'), btn = document.getElementById('rtt-story-btn');
+  if (!el) return;
+  var n = rtsHistoriasMes(), meta = metaDelMes(), hoy = !!RT_HISTORIAS[localKey(new Date())], listo = n >= meta;
+  if (btn) { btn.classList.toggle('hecha', hoy); btn.querySelector('.rsb-t small').textContent = hoy ? 'Ya compartiste el de hoy' : 'Con tu foto y tus números de hoy'; }
+  el.className = 'rtt-promo' + (listo ? ' listo' : '');
+  el.innerHTML = '<span class="rtt-promo-pct">' + (listo ? '✓' : '15%') + '</span><span class="rtt-promo-tx">'
+    + (listo ? '<b>¡Lo lograste!</b> Compartiste todos tus entrenos del mes. Reviso tus historias y te aplico el <b>15%</b> en tu próximo plan 💙'
+             : 'Comparte <b>todos</b> tus entrenos del mes etiquetándome y gana <b>15% de descuento</b> en tu próximo plan')
+    + '<span class="rtt-promo-bar"><i style="width:' + (recien ? Math.round(Math.max(0, n - 1) / meta * 100) : Math.min(100, Math.round(n / meta * 100))) + '%"></i></span>'
+    + '<small>' + Math.min(n, meta) + ' de ' + meta + ' compartidos este mes</small></span>';
+  el.style.display = '';
+  if (recien) setTimeout(function() { var i = el.querySelector('.rtt-promo-bar i'); if (i) i.style.width = Math.min(100, Math.round(n / meta * 100)) + '%'; }, 60);
 }
 
 // ── Video que se acerca y crece al tocar play ──
@@ -5754,6 +5797,7 @@ function rttFinish() {
   document.getElementById('rtt-end-time').textContent = rttClock();
   document.getElementById('rtt-end-meta').textContent = antes ? 'Cada minuto suma 💙' : RTT.meta ? (RTT.duracion <= RTT.meta * 60 ? 'Dentro de tu meta de ' + RTT.meta + ' min 🙌' : 'Tu meta es ' + RTT.meta + ' min') : 'de entreno';
   document.getElementById('rtt-end-conf').innerHTML = rttConfeti(34);
+  rtsPromoPintar();
   var c = document.getElementById('rtt-end-comment'); c.value = ''; c.placeholder = antes ? '¿Qué pasó hoy? Cuéntame por qué terminaste antes: cansancio, tiempo, alguna molestia…' : DAY_COMMENT_PLACEHOLDER;
   rttShow('end');
 }

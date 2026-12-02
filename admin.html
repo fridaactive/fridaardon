@@ -939,6 +939,30 @@
 .pc-hub-txt small{font-size:0.72rem;color:var(--muted);}
 .pc-hub-arrow{color:var(--blue);font-size:1.2rem;font-weight:700;}
 .pc-hub-card .pc-tab-badge{background:#E5484D;color:#fff;font-size:0.68rem;font-weight:700;min-width:1.3rem;height:1.3rem;border-radius:100px;display:inline-flex;align-items:center;justify-content:center;padding:0 0.35rem;}
+.ph-mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;}
+.ph-mes button{background:var(--blue-lt);color:var(--blue);border:none;border-radius:10px;width:2.2rem;height:2.2rem;font-size:1.1rem;font-weight:700;cursor:pointer;}
+.ph-mes b{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:0.95rem;color:var(--text);}
+.ph-row{background:#fff;border:1px solid var(--border);border-radius:18px;padding:0.9rem 1rem;margin-bottom:0.6rem;box-shadow:0 4px 0 #E4EAF7;}
+.ph-row.listo{border-color:#F2B8D2;box-shadow:0 4px 0 #F7D3E3;}
+.ph-row.ok{border-color:#A8E2C3;box-shadow:0 4px 0 #CFF0DD;}
+.ph-top{display:flex;align-items:center;gap:0.7rem;}
+.ph-av{width:2.5rem;height:2.5rem;border-radius:50%;background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;font-weight:700;font-size:0.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ph-name{flex:1;min-width:0;font-weight:800;font-size:0.9rem;color:var(--text);}
+.ph-name small{display:block;font-weight:500;font-size:0.72rem;color:var(--muted);margin-top:0.1rem;}
+.ph-tag{font-size:0.64rem;font-weight:800;letter-spacing:0.04em;padding:0.3rem 0.55rem;border-radius:100px;white-space:nowrap;}
+.ph-tag.listo{background:#FDE7F1;color:#B0236A;}
+.ph-tag.ok{background:#E3F7EC;color:#1F8A52;}
+.ph-tag.va{background:var(--blue-lt);color:var(--blue);}
+.ph-bar{height:6px;border-radius:6px;background:#EEF1F7;margin:0.7rem 0 0.5rem;overflow:hidden;}
+.ph-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#F58529,#DD2A7B,#8134AF);}
+.ph-row.ok .ph-bar i{background:#34C77B;}
+.ph-dias{display:flex;flex-wrap:wrap;gap:0.3rem;}
+.ph-dias span{font-size:0.66rem;font-weight:700;background:#F5ECCB;color:#5A4A1A;padding:0.2rem 0.45rem;border-radius:8px;}
+.ph-act{display:flex;gap:0.5rem;margin-top:0.75rem;}
+.ph-btn{flex:1;border:none;border-radius:12px;padding:0.65rem;font-weight:700;font-size:0.78rem;font-family:'DM Sans',sans-serif;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 4px 0 #0F3FA8;}
+.ph-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0F3FA8;}
+.ph-btn.sec{flex:0 0 auto;background:#fff;color:var(--muted);border:1px solid var(--border);box-shadow:none;}
+.ph-help{font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem;line-height:1.45;}
 .pc-hub-link{display:block;width:100%;margin-top:0.8rem;background:none;border:1px dashed var(--border);border-radius:14px;padding:0.75rem;font-size:0.75rem;color:var(--muted);font-family:'DM Sans',sans-serif;cursor:pointer;}
 .pc-hub-link b{color:var(--blue);}
 .pc-back{background:#F5ECCB;color:#3d330c;border:none;border-radius:100px;padding:0.45rem 0.95rem;font-weight:700;font-size:0.78rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 0 #D9C98E;margin-bottom:0.7rem;}
@@ -1748,6 +1772,7 @@
       <div class="pc-hub-lbl">Atender</div>
       <button type="button" class="pc-hub-card" onclick="pcOpen('chats')"><span class="pc-hub-ico">💬</span><span class="pc-hub-txt"><b>Mensajes</b><small id="pc-hub-chats-sub">Chats con tus clientes</small></span><span class="pc-tab-badge" id="pc-chats-badge" style="display:none;"></span><span class="pc-hub-arrow">›</span></button>
       <button type="button" class="pc-hub-card" onclick="pcOpen('solicitudes')"><span class="pc-hub-ico">🙋</span><span class="pc-hub-txt"><b>Solicitudes nuevas</b><small id="pc-hub-leads-sub">Personas que se registraron desde tu link</small></span><span class="pc-tab-badge" id="pc-leads-badge" style="display:none;"></span><span class="pc-hub-arrow">›</span></button>
+      <button type="button" class="pc-hub-card" onclick="pcOpen('historias');renderHistoriasPromo();"><span class="pc-hub-ico">📸</span><span class="pc-hub-txt"><b>Historias del mes · 15%</b><small id="pc-hub-hist-sub">Quién compartió sus entrenos en historias</small></span><span class="pc-tab-badge" id="pc-hist-badge" style="display:none;"></span><span class="pc-hub-arrow">›</span></button>
       <div class="pc-hub-lbl">Entrenamiento</div>
       <button type="button" class="pc-hub-card pc-hub-banco" onclick="showExerciseBankModal()"><span class="pc-hub-ico">📚</span><span class="pc-hub-txt"><b>Banco de ejercicios</b><small id="pc-hub-banco-sub">Tus ejercicios y sus videos · movilidad articular</small></span><span class="pc-hub-arrow">›</span></button>
       <div class="pc-hub-lbl">Lo que ven en su cuenta</div>
@@ -1776,6 +1801,13 @@
     <div class="pc-content" id="pc-tab-online" style="display:none!important;">
       <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem;">Todos tus clientes vinculados al portal. Tocá un nombre para ver su perfil completo.</div>
       <div id="pc-progress-list"></div>
+    </div>
+
+    <!-- HISTORIAS DEL MES (promoción 15%) -->
+    <div class="pc-content" id="pc-tab-historias">
+      <div class="ph-help">Cada vez que un cliente comparte (o guarda) la imagen de su entreno, se anota aquí. Cuando completa <b>todos</b> sus entrenos del mes, revisa en Instagram que estén sus historias y márcalo como verificado para darle el <b>15%</b> en su próximo plan.</div>
+      <div class="ph-mes"><button type="button" onclick="PH_MES--;renderHistoriasPromo();">‹</button><b id="ph-mes-lbl"></b><button type="button" onclick="PH_MES=Math.min(0,PH_MES+1);renderHistoriasPromo();">›</button></div>
+      <div id="ph-list"></div>
     </div>
 
     <!-- BENEFICIOS / DESCUENTOS -->
@@ -3441,7 +3473,7 @@ function deleteLandingLead(id, name) {
 
 // ── PORTAL DE CLIENTES: contenido global (beneficios / servicios) ──
 // Abre una sección del portal (o vuelve al menú con null).
-var PC_TITLES = { chats: '💬 Mensajes', solicitudes: '🙋 Solicitudes nuevas', beneficios: '🎁 Beneficios de marcas', anuncios: '📣 Anuncios' };
+var PC_TITLES = { historias: '📸 Historias del mes', chats: '💬 Mensajes', solicitudes: '🙋 Solicitudes nuevas', beneficios: '🎁 Beneficios de marcas', anuncios: '📣 Anuncios' };
 function pcOpen(id) {
   document.querySelectorAll('.pc-content').forEach(function(c) { c.classList.remove('active'); });
   var hub = document.getElementById('pc-hub'), back = document.getElementById('pc-back'), title = document.getElementById('pc-sec-title');
@@ -3452,16 +3484,63 @@ function pcOpen(id) {
 }
 
 // Aviso en la tarjeta del Portal en el inicio: mensajes sin responder y solicitudes nuevas.
-var DASH_PC = { chats: 0, leads: 0 };
+var DASH_PC = { chats: 0, leads: 0, historias: 0 };
 function updateDashPcAlert(kind, n) {
   DASH_PC[kind] = n;
   var el = document.getElementById('dash-pc-alert');
   if (!el) return;
   var parts = [];
   if (DASH_PC.chats) parts.push('💬 ' + DASH_PC.chats + (DASH_PC.chats === 1 ? ' mensaje sin responder' : ' mensajes sin responder'));
+  if (DASH_PC.historias) parts.push('📸 ' + DASH_PC.historias + (DASH_PC.historias === 1 ? ' cliente lista para el 15%' : ' clientes listas para el 15%'));
   if (DASH_PC.leads) parts.push('🙋 ' + DASH_PC.leads + (DASH_PC.leads === 1 ? ' solicitud nueva' : ' solicitudes nuevas'));
   el.innerHTML = parts.join('<br>');
   el.style.display = parts.length ? '' : 'none';
+}
+
+// ── Historias del mes · promoción 15% ──
+// Lee clientasPortal/{uid}/historias: dias/{YYYY-MM-DD} los anota la página
+// del cliente al compartir; verificado/{YYYY-MM} lo marca Frida aquí.
+var PH_MES = 0;
+function phYm(off) { var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + (off || 0)); return { ym: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), d: d }; }
+function renderHistoriasPromo() {
+  var M = phYm(PH_MES), MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'], mc = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var lbl = document.getElementById('ph-mes-lbl'); if (lbl) lbl.textContent = MESES[M.d.getMonth()] + ' ' + M.d.getFullYear();
+  var ids = Object.keys(CLIENTS).filter(function(id) { return CLIENT_LINKS[id]; });
+  var filas = [], pend = ids.length;
+  var fin = function() {
+    filas.sort(function(a, b) { return (b.listo && !b.ok) - (a.listo && !a.ok) || b.n / b.meta - a.n / a.meta; });
+    var listas = filas.filter(function(f) { return f.listo && !f.ok; }).length;
+    if (PH_MES === 0) {
+      updateDashPcAlert('historias', listas);
+      var bd = document.getElementById('pc-hist-badge'), sb = document.getElementById('pc-hub-hist-sub');
+      if (bd) { bd.textContent = String(listas); bd.style.display = listas ? '' : 'none'; }
+      if (sb) sb.textContent = listas ? listas + (listas === 1 ? ' lista para revisar en Instagram' : ' listas para revisar en Instagram') : filas.length ? filas.length + (filas.length === 1 ? ' cliente compartiendo este mes' : ' clientes compartiendo este mes') : 'Quién compartió sus entrenos en historias';
+    }
+    var el = document.getElementById('ph-list'); if (!el) return;
+    if (!filas.length) { el.innerHTML = '<div class="ph-help" style="text-align:center;padding:1.2rem 0;">Nadie ha compartido historias este mes todavía.</div>'; return; }
+    el.innerHTML = filas.map(function(f) {
+      var est = f.ok ? 'ok' : f.listo ? 'listo' : '';
+      var tag = f.ok ? '<span class="ph-tag ok">✓ 15% verificado</span>' : f.listo ? '<span class="ph-tag listo">Lista para el 15%</span>' : '<span class="ph-tag va">Le faltan ' + (f.meta - f.n) + '</span>';
+      var act = f.ok ? '<div class="ph-act"><button type="button" class="ph-btn sec" onclick="phVerificar(\'' + f.uid + '\',\'' + M.ym + '\',false)">Deshacer</button></div>'
+        : f.listo ? '<div class="ph-act"><button type="button" class="ph-btn" onclick="phVerificar(\'' + f.uid + '\',\'' + M.ym + '\',true)">Ya revisé en Instagram ✓</button></div>' : '';
+      return '<div class="ph-row ' + est + '"><div class="ph-top"><span class="ph-av">' + escapeHtmlAdmin(initials(f.name)) + '</span><span class="ph-name">' + escapeHtmlAdmin(f.name) + '<small>' + Math.min(f.n, f.meta) + ' de ' + f.meta + ' entrenos compartidos</small></span>' + tag + '</div>'
+        + '<div class="ph-bar"><i style="width:' + Math.min(100, Math.round(f.n / f.meta * 100)) + '%"></i></div>'
+        + '<div class="ph-dias">' + f.dias.map(function(k) { return '<span>' + parseInt(k.slice(8), 10) + ' ' + mc[parseInt(k.slice(5, 7), 10) - 1] + '</span>'; }).join('') + '</div>' + act + '</div>';
+    }).join('');
+  };
+  if (!pend) return fin();
+  ids.forEach(function(id) {
+    fbGet('clientasPortal/' + CLIENT_LINKS[id] + '/historias', function(h) {
+      h = h || {};
+      var dias = Object.keys(h.dias || {}).filter(function(k) { return h.dias[k] && k.indexOf(M.ym) === 0; }).sort();
+      if (dias.length) { var meta = clientMetaMes(CLIENTS[id]); filas.push({ uid: CLIENT_LINKS[id], name: CLIENTS[id].name || id, n: dias.length, meta: meta, dias: dias, listo: dias.length >= meta, ok: !!(h.verificado && h.verificado[M.ym]) }); }
+      if (--pend === 0) fin();
+    });
+  });
+}
+function phVerificar(uid, ym, si) {
+  fbSet('clientasPortal/' + uid + '/historias/verificado/' + ym, si ? Date.now() : null, function() { alert('No se pudo guardar. Revisa que las reglas de Firebase permitan historias.'); });
+  setTimeout(renderHistoriasPromo, 300);
 }
 
 function renderPcHubPremio() {
@@ -3554,6 +3633,7 @@ function renderPortalContentScreen() {
   renderClientsProgressOverview();
   renderChatsInbox();
   renderLeadsSection();
+  renderHistoriasPromo();
   fbGet('beneficios', function(data) {
     var items = Object.keys(data || {}).map(function(k) { return { id: k, data: data[k] }; });
     var bs = document.getElementById('pc-hub-benef-sub');
@@ -6284,7 +6364,7 @@ function showScreen(name) {
   currentScreen = name;
   if (name === 'clientes') updateClientBadges();
   if (name === 'portal-content') renderPortalContentScreen();
-  if (name === 'dashboard') { try { renderChatsInbox(); renderLeadsSection(); } catch (e) {} }
+  if (name === 'dashboard') { try { renderChatsInbox(); renderLeadsSection(); renderHistoriasPromo(); } catch (e) {} }
   if (name === 'planificacion') {
     // Plan de contenido (videos de Instagram): se dibuja en el calendario y en la pestaña Contenido
     loadContentPlan(function() {
