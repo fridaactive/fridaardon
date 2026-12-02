@@ -858,6 +858,18 @@
 .rt-auto-aviso{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:10000;background:#0D1B3E;color:#F5ECCB;font:700 0.82rem 'DM Sans',sans-serif;padding:0.8rem 1.2rem;border-radius:999px;box-shadow:0 5px 0 #0F3FA8;animation:faUp .35s ease;transition:opacity .4s;max-width:90vw;text-align:center;}
 .rt-auto-aviso.out{opacity:0;}
 @keyframes faUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.bank-chips{display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.2rem 0 0.6rem;}
+.bank-chip{border:1.5px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:0.35rem 0.7rem;font:700 0.72rem 'DM Sans',sans-serif;cursor:pointer;}
+.bank-chip span{color:var(--muted);font-weight:600;}
+.bank-chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 #0F3FA8;} .bank-chip.on span{color:#C9D3EC;}
+.bank-resumen{font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;}
+.bank-row{display:flex;align-items:center;border-bottom:1px solid var(--border);}
+.bank-row.edit{background:#F4F7FF;border-radius:10px;}
+.bank-row-main{flex:1;display:flex;align-items:center;gap:0.5rem;background:none;border:none;padding:0.6rem 0.2rem;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;}
+.bank-row-t{flex:1;display:flex;flex-direction:column;gap:0.1rem;} .bank-row-t b{font-size:0.82rem;color:var(--text);} .bank-row-t small{font-size:0.68rem;color:var(--muted);}
+.bank-ok{color:#1E7A43;font-weight:700;} .bank-no{color:#C62828;font-weight:700;}
+.bank-row-ed{opacity:0.6;font-size:0.85rem;}
+.bank-row-del{background:none;border:none;color:#c44;font-size:0.85rem;cursor:pointer;padding:0.4rem;}
 .mov-bank-card{display:flex;align-items:center;gap:0.7rem;width:100%;text-align:left;background:linear-gradient(135deg,#1C55E5,#0F3FA8);color:#fff;border:none;border-radius:14px;padding:0.8rem 0.9rem;margin-bottom:1rem;cursor:pointer;box-shadow:0 4px 0 #0A2C7A;font-family:'DM Sans',sans-serif;font-size:1.1rem;}
 .mov-bank-t{flex:1;display:flex;flex-direction:column;} .mov-bank-t b{font-size:0.85rem;} .mov-bank-t small{font-size:0.7rem;color:#C9D3EC;}
 .mov-adm-row{border-top:1px solid var(--border);padding:0.7rem 0;}
@@ -4304,7 +4316,13 @@ var EXERCISE_BANK = JSON.parse(localStorage.getItem('fa_exercise_bank') || '{}')
 // hacía imposible filtrar de forma confiable (cada quien lo escribía
 // distinto). Con una lista fija, filtrar "Espalda" siempre encuentra todo
 // lo de espalda, sin importar cómo se haya escrito antes.
-var EXERCISE_GROUPS = ['Pierna', 'Glúteos', 'Espalda', 'Pecho', 'Hombros', 'Brazos', 'Bíceps', 'Tríceps', 'Isquiotibiales', 'Core/Abdomen', 'Cardio', 'Full body', 'Otro'];
+var EXERCISE_GROUPS = ['Movilidad', 'Pierna', 'Cuádriceps', 'Isquiotibiales', 'Glúteos', 'Espalda', 'Pecho', 'Hombros', 'Brazos', 'Bíceps', 'Tríceps', 'Core/Abdomen', 'Cardio', 'Full body', 'Estiramiento', 'Otro'];
+// Llena los selectores de grupo (banco y video) con la lista de arriba.
+function llenarGruposSelect(id) {
+  var sel = document.getElementById(id); if (!sel || sel.dataset.ok) return;
+  sel.innerHTML = '<option value="">— Elige un grupo —</option>' + EXERCISE_GROUPS.map(function(g) { return '<option>' + g + '</option>'; }).join('');
+  sel.dataset.ok = '1';
+}
 var currentClient = null;
 
 function countSessionsInCycle(id, c) {
@@ -8989,6 +9007,8 @@ function renderExerciseBankDatalist() {
 
 function showExerciseBankModal() {
   movAdminResumen();
+  llenarGruposSelect('eb-grupo');
+  BANK_EDIT = null; var sb = document.getElementById('eb-save-btn'); if (sb) sb.textContent = '+ Agregar al banco';
   document.getElementById('eb-nombre').value = '';
   document.getElementById('eb-grupo').value = '';
   document.getElementById('eb-video').value = '';
@@ -9010,25 +9030,47 @@ function bancoCopiarParaClaude() {
 function hideExerciseBankModal() {
   document.getElementById('exercise-bank-modal').style.display = 'none';
 }
+var BANK_FILTRO = 'Todos', BANK_EDIT = null;
+function bancoGrupoDe(d) {
+  if (d.grupo) return d.grupo;
+  var n = String(d.nombre || '').toLowerCase();
+  if (MOV_ARTICULAR_ADMIN.some(function(m) { return m.nombre.toLowerCase() === n; }) || /^movilidad|^c[ií]rculos de/.test(n)) return 'Movilidad';
+  if (/^estiramiento|postura del ni/.test(n)) return 'Estiramiento';
+  return '';
+}
 function renderExerciseBankList() {
   var el = document.getElementById('exercise-bank-list');
-  var items = Object.keys(EXERCISE_BANK).map(function(k) { return { id: k, data: EXERCISE_BANK[k] }; });
-  if (items.length === 0) {
-    el.innerHTML = '<div style="font-size:0.75rem;color:var(--muted);padding:0.5rem 0;">Sin ejercicios guardados todavía.</div>';
-    return;
-  }
-  items.sort(function(a,b) { return (a.data.nombre||'').localeCompare(b.data.nombre||''); });
-  var html = '';
-  items.forEach(function(it) {
-    html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0;border-bottom:1px solid var(--border);font-size:0.8rem;">';
-    html += '<div><div style="font-weight:600;">' + it.data.nombre + '</div>';
-    if (it.data.grupo) html += '<div style="font-size:0.68rem;color:var(--muted);">' + it.data.grupo + (it.data.video ? ' · 🎥 con video' : '') + '</div>';
-    else if (it.data.video) html += '<div style="font-size:0.68rem;color:var(--muted);">🎥 con video</div>';
-    html += '</div>';
-    html += '<button onclick="deleteExerciseBankItem(\'' + it.id + '\')" style="background:none;border:none;color:#c44;font-size:0.85rem;cursor:pointer;">✕</button>';
-    html += '</div>';
+  var items = Object.keys(EXERCISE_BANK).map(function(k) { return { id: k, data: EXERCISE_BANK[k] }; }).filter(function(it) { return it.data && it.data.nombre; });
+  if (items.length === 0) { el.innerHTML = '<div style="font-size:0.75rem;color:var(--muted);padding:0.5rem 0;">Sin ejercicios guardados todavía.</div>'; return; }
+  items.sort(function(a, b) { return (a.data.nombre || '').localeCompare(b.data.nombre || ''); });
+  var cuenta = { 'Todos': items.length };
+  items.forEach(function(it) { var g = bancoGrupoDe(it.data) || 'Sin categoría'; cuenta[g] = (cuenta[g] || 0) + 1; });
+  var chips = ['Todos'].concat(EXERCISE_GROUPS, ['Sin categoría']).filter(function(g) { return cuenta[g]; });
+  if (chips.indexOf(BANK_FILTRO) === -1) BANK_FILTRO = 'Todos';
+  var html = '<div class="bank-chips">' + chips.map(function(g) { return '<button type="button" class="bank-chip' + (g === BANK_FILTRO ? ' on' : '') + '" onclick="BANK_FILTRO=\'' + g + '\';renderExerciseBankList()">' + g + ' <span>' + cuenta[g] + '</span></button>'; }).join('') + '</div>';
+  var vis = items.filter(function(it) { return BANK_FILTRO === 'Todos' || (bancoGrupoDe(it.data) || 'Sin categoría') === BANK_FILTRO; });
+  var conVideo = vis.filter(function(it) { return it.data.video; }).length;
+  html += '<div class="bank-resumen">' + vis.length + ' ejercicios · ' + conVideo + ' con video</div>';
+  vis.forEach(function(it) {
+    var g = bancoGrupoDe(it.data);
+    html += '<div class="bank-row' + (BANK_EDIT === it.id ? ' edit' : '') + '"><button type="button" class="bank-row-main" onclick="bancoEditar(\'' + it.id + '\')">'
+      + '<span class="bank-row-t"><b>' + escapeHtmlAdmin(it.data.nombre) + '</b><small>' + (g ? escapeHtmlAdmin(g) + ' · ' : '') + (it.data.video ? '<span class="bank-ok">🎥 con video</span>' : '<span class="bank-no">sin video</span>') + '</small></span><span class="bank-row-ed">✏️</span></button>'
+      + '<button onclick="deleteExerciseBankItem(\'' + it.id + '\')" class="bank-row-del" aria-label="Eliminar">✕</button></div>';
   });
   el.innerHTML = html;
+}
+// Tocar un ejercicio lo carga arriba para cambiarle el grupo o pegarle el video.
+function bancoEditar(id) {
+  var d = EXERCISE_BANK[id]; if (!d) return;
+  BANK_EDIT = id;
+  llenarGruposSelect('eb-grupo');
+  document.getElementById('eb-nombre').value = d.nombre || '';
+  document.getElementById('eb-grupo').value = bancoGrupoDe(d) || '';
+  document.getElementById('eb-video').value = d.video || '';
+  document.getElementById('eb-vertical').checked = !!d.vertical;
+  var sb = document.getElementById('eb-save-btn'); if (sb) sb.textContent = 'Guardar cambios';
+  renderExerciseBankList();
+  document.getElementById('eb-nombre').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 // ── SELECTOR DE EJERCICIOS DEL BANCO (desde un bloque de la rutina) ──
@@ -9123,12 +9165,19 @@ function saveExerciseBankItem() {
   withAdminAuth(function() {
     var db = getDB();
     if (!db) { alert('No se pudo conectar con Firebase.'); return; }
-    var existente = bancoBuscar(nombre);
+    // Editando (se tocó un ejercicio de la lista): se guarda tal cual el
+    // formulario, también el nombre y quitar el video si se borró el link.
+    var editando = BANK_EDIT && EXERCISE_BANK[BANK_EDIT] ? BANK_EDIT : null;
+    var existente = editando || bancoBuscar(nombre);
+    var cambios = editando
+      ? { nombre: nombre, video: item.video || null, grupo: item.grupo || null, vertical: item.vertical || null }
+      : { video: item.video || (existente ? EXERCISE_BANK[existente].video : null) || null, grupo: item.grupo || (existente ? EXERCISE_BANK[existente].grupo : null) || null, vertical: item.vertical || null };
     var guardar = existente
-      ? db.ref('exerciseBank/' + existente).update({ video: item.video || EXERCISE_BANK[existente].video || null, grupo: item.grupo || EXERCISE_BANK[existente].grupo || null, vertical: item.vertical || null }).then(function() { return { key: existente }; })
+      ? db.ref('exerciseBank/' + existente).update(cambios).then(function() { return { key: existente }; })
       : (function() { var r = db.ref('exerciseBank').push(); return r.set(item).then(function() { return { key: r.key }; }); })();
     guardar.then(function(ref) {
-      EXERCISE_BANK[ref.key] = Object.assign({}, EXERCISE_BANK[ref.key] || {}, item, existente ? { video: item.video || EXERCISE_BANK[existente].video } : {});
+      if (existente) { var d = Object.assign({}, EXERCISE_BANK[ref.key] || {}); Object.keys(cambios).forEach(function(k) { if (cambios[k] == null) delete d[k]; else d[k] = cambios[k]; }); EXERCISE_BANK[ref.key] = d; }
+      else EXERCISE_BANK[ref.key] = item;
       localStorage.setItem('fa_exercise_bank', JSON.stringify(EXERCISE_BANK));
       renderExerciseBankDatalist();
       renderExerciseBankList();
@@ -9136,6 +9185,8 @@ function saveExerciseBankItem() {
       document.getElementById('eb-grupo').value = '';
       document.getElementById('eb-video').value = '';
       document.getElementById('eb-vertical').checked = false;
+      BANK_EDIT = null; var sb = document.getElementById('eb-save-btn'); if (sb) sb.textContent = '+ Agregar al banco';
+      renderExerciseBankList();
     }).catch(function(e) { alert('No se pudo guardar: ' + e.message); });
   });
 }
@@ -9182,6 +9233,7 @@ function getYouTubeEmbedUrl(url) {
 var evModalExerciseName = null;
 
 function openExerciseVideoModal(name) {
+  llenarGruposSelect('ev-grupo');
   if (!name) return;
   evModalExerciseName = name;
   document.getElementById('ev-modal-title').textContent = '🎥 ' + name;
@@ -10186,7 +10238,7 @@ function renderAhorrosMes() {
     <div class="fin-form-row"><div class="fin-form-label">Grupo muscular (opcional)</div><select class="fin-form-input" id="eb-grupo"><option value="">— Elegí un grupo —</option><option>Pierna</option><option>Glúteos</option><option>Espalda</option><option>Pecho</option><option>Hombros</option><option>Brazos</option><option>Bíceps</option><option>Tríceps</option><option>Isquiotibiales</option><option>Core/Abdomen</option><option>Cardio</option><option>Full body</option><option>Otro</option></select></div>
     <div class="fin-form-row"><div class="fin-form-label">Video de YouTube (opcional)</div><input class="fin-form-input" id="eb-video" type="text" placeholder="Pegá el link — subilo como 'No listado' en YouTube"></div>
     <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--text);margin:-0.4rem 0 1rem;cursor:pointer;"><input type="checkbox" id="eb-vertical" style="width:1.1rem;height:1.1rem;"> Video vertical (grabado con el celular)</label>
-    <button onclick="saveExerciseBankItem()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.75rem;font-weight:700;font-size:0.82rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:0.6rem;">+ Agregar al banco</button>
+    <button id="eb-save-btn" onclick="saveExerciseBankItem()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.75rem;font-weight:700;font-size:0.82rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:0.6rem;">+ Agregar al banco</button>
     <button onclick="bancoCopiarParaClaude()" style="width:100%;background:none;color:var(--blue);border:1.5px solid var(--blue);border-radius:10px;padding:0.65rem;font-weight:700;font-size:0.78rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:1.25rem;">📋 Copiar banco para Claude (qué videos tengo)</button>
     <div id="exercise-bank-list"></div>
   </div>
