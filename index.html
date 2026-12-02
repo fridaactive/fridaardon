@@ -186,6 +186,12 @@
   .rt-day-btn .rt-day-info { display:flex; flex-direction:column; flex:1; min-width:0; }
   .rt-day-go { width:2.4rem; height:2.4rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 3px 0 #0F3FA8; }
   .rt-day-go svg { width:15px; height:15px; margin-left:2px; }
+  .rt-acl-det > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:0.45rem; margin-bottom:0 !important; -webkit-tap-highlight-color:transparent; }
+  .rt-acl-det > summary::-webkit-details-marker { display:none; }
+  .rt-acl-n { background:var(--cream); color:#0D1B3E; font-size:0.62rem; font-weight:800; padding:0.1rem 0.5rem; border-radius:999px; letter-spacing:0; }
+  .rt-acl-chev { margin-left:auto; color:var(--muted); transition:transform .2s; }
+  .rt-acl-det[open] .rt-acl-chev { transform:rotate(180deg); }
+  .rt-acl-det[open] .rt-acl-body { margin-top:0.8rem; animation:faExpand .3s ease; }
   .rt-ex-t { flex:1; min-width:0; }
   .rt-ex-t .ex-name, .rt-ex-t .ex-prescribed { display:block; }
   .rt-ex-t .ex-prescribed { margin-bottom:0; }
@@ -5499,6 +5505,7 @@ function renderExerciseBlocksHtml(day) {
 // sola pregunta que va rotando.
 var DAY_COMMENT_PLACEHOLDER = '¿Cómo estuvo tu ánimo hoy? ¿Alguna duda de algún ejercicio? ¿Sentiste algún dolor o molestia?';
 
+var RT_ACL_OPEN = false;
 function renderRutinaTab() {
   var el = document.getElementById('rutina-content');
   var days = currentRutinaData.days;
@@ -5511,11 +5518,13 @@ function renderRutinaTab() {
   }
 
   if (currentRutinaData.aclaraciones && currentRutinaData.aclaraciones.length) {
-    html += '<div class="rt-acl-card"><div class="rt-acl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg> Antes de empezar</div>';
+    // Desplegable (cerrado al entrar) para que la lista no ocupe toda la pantalla.
+    var nAcl = currentRutinaData.aclaraciones.length;
+    html += '<details class="rt-acl-card rt-acl-det"' + (RT_ACL_OPEN ? ' open' : '') + ' ontoggle="RT_ACL_OPEN=this.open"><summary class="rt-acl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg> Antes de empezar <span class="rt-acl-n">' + nAcl + '</span><span class="rt-acl-chev">▾</span></summary><div class="rt-acl-body">';
     currentRutinaData.aclaraciones.forEach(function(item, i) {
       html += '<div class="rt-acl-item"><div class="rt-acl-num">' + (i + 1) + '</div><div class="rt-acl-text">' + escapeHtml(item) + '</div></div>';
     });
-    html += '</div>';
+    html += '</div></details>';
   }
 
   html += movBotonHtml();
