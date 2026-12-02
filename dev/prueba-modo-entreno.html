@@ -280,6 +280,30 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rt-ex-thumb { width:2.9rem; height:2.9rem; border-radius:12px; flex-shrink:0; background:linear-gradient(180deg, rgba(15,63,168,0.2), rgba(7,11,26,0.7)), var(--blue); display:flex; align-items:center; justify-content:center; overflow:hidden; }
   .rt-ex-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .rt-ex-thumb svg { width:13px; height:13px; }
+  .mov-paso { margin-left:auto; font:800 0.75rem 'DM Sans',sans-serif; color:var(--cream); background:rgba(245,236,203,0.12); padding:0.3rem 0.7rem; border-radius:999px; }
+  .mov-head { text-align:center; }
+  .mov-head .mov-tag { display:inline-block; }
+  .mov-head .mov-title { font-size:1.6rem; margin:0.6rem 0 0.3rem; }
+  .mov-head .mov-sub { margin-bottom:0.9rem; }
+  .mov-player { display:flex; align-items:center; justify-content:center; gap:0.6rem; }
+  .mov-frame { position:relative; aspect-ratio:9/16; height:min(50vh, 560px); max-width:calc(100% - 5.5rem); border-radius:24px; overflow:hidden; background:#000; box-shadow:0 0 0 3px var(--blue), 0 12px 30px rgba(0,0,0,0.45); }
+  .mov-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+  .mov-frame .mov-nov { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; border:none; border-radius:0; }
+  .mov-nav { width:2.4rem; height:2.4rem; flex-shrink:0; border-radius:50%; border:none; background:var(--blue); color:#fff; font-size:1.4rem; line-height:1; cursor:pointer; box-shadow:0 4px 0 #0F3FA8; }
+  .mov-nav:disabled { opacity:0.25; cursor:default; }
+  .mov-actual { text-align:center; margin:0.8rem 0 0.9rem; display:flex; flex-direction:column; gap:0.15rem; }
+  .mov-actual b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.15rem; color:#fff; }
+  .mov-actual small { font-size:0.75rem; color:var(--muted); }
+  .mov-cards { display:flex; gap:0.5rem; padding:0.3rem 0 0.6rem; justify-content:center; }
+  .mov-cards::-webkit-scrollbar { display:none; }
+  .mov-card { flex:1 1 0; min-width:0; max-width:5.2rem; background:none; border:none; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:0.35rem; color:var(--text); font-family:'DM Sans',sans-serif; animation:faUp 0.4s cubic-bezier(0.2,0.8,0.2,1) both; }
+  .mov-card-img { position:relative; width:100%; aspect-ratio:9/16; border-radius:14px; overflow:hidden; background:var(--blue); display:flex; align-items:center; justify-content:center; border:2px solid transparent; transition:border-color .2s, transform .2s; }
+  .mov-card-img img { width:100%; height:100%; object-fit:cover; }
+  .mov-card-img svg { width:18px; height:18px; }
+  .mov-card-n { position:absolute; top:0.3rem; left:0.3rem; width:1.3rem; height:1.3rem; border-radius:50%; background:var(--cream); color:#0D1B3E; font:800 0.65rem 'DM Sans',sans-serif; display:flex; align-items:center; justify-content:center; }
+  .mov-card-t { font-size:0.7rem; font-weight:700; text-align:center; line-height:1.2; }
+  .mov-card.on .mov-card-img { border-color:var(--cream); transform:translateY(-3px); box-shadow:0 5px 0 #C9B57A; }
+  .mov-card.on .mov-card-t { color:var(--cream); }
   .mov-btn { position:relative; display:flex; align-items:center; gap:0.8rem; width:100%; text-align:left; border:none; cursor:pointer; color:#fff; font-family:'DM Sans',sans-serif; padding:0.95rem 1rem; margin:0 0 0.9rem; border-radius:22px; background:linear-gradient(135deg,#1C55E5,#0F3FA8); box-shadow:0 5px 0 #0A2C7A; transition:transform .12s, box-shadow .12s; animation:faUp 0.4s cubic-bezier(0.2,0.8,0.2,1) both; }
   .mov-btn:active { transform:translateY(4px); box-shadow:0 1px 0 #0A2C7A; }
   .mov-btn .fa-sticker-spark { width:22px; height:22px; top:8px; right:44px; }
@@ -317,6 +341,12 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rt-day-btn .rt-day-info { display:flex; flex-direction:column; flex:1; min-width:0; }
   .rt-day-go { width:2.4rem; height:2.4rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 3px 0 #0F3FA8; }
   .rt-day-go svg { width:15px; height:15px; margin-left:2px; }
+  .rt-acl-det > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:0.45rem; margin-bottom:0 !important; -webkit-tap-highlight-color:transparent; }
+  .rt-acl-det > summary::-webkit-details-marker { display:none; }
+  .rt-acl-n { background:var(--cream); color:#0D1B3E; font-size:0.62rem; font-weight:800; padding:0.1rem 0.5rem; border-radius:999px; letter-spacing:0; }
+  .rt-acl-chev { margin-left:auto; color:var(--muted); transition:transform .2s; }
+  .rt-acl-det[open] .rt-acl-chev { transform:rotate(180deg); }
+  .rt-acl-det[open] .rt-acl-body { margin-top:0.8rem; animation:faExpand .3s ease; }
   .rt-ex-t { flex:1; min-width:0; }
   .rt-ex-t .ex-name, .rt-ex-t .ex-prescribed { display:block; }
   .rt-ex-t .ex-prescribed { margin-bottom:0; }
@@ -367,6 +397,45 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rtt-clock b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.35rem; color:var(--text); letter-spacing:0.02em; }
   .rtt-clock small { font-size:0.62rem; color:var(--muted); font-weight:700; margin-top:0.2rem; }
   .rtt-clock.over b { color:var(--cream); }
+  /* ── Modo entreno vertical ── */
+  .rtt-vframe { position:relative; aspect-ratio:9/16; border-radius:22px; overflow:hidden; background:#000; box-shadow:0 0 0 3px var(--blue), 0 10px 26px rgba(0,0,0,0.45); }
+  .rtt-vframe iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+  .rtt-vnone { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; color:var(--muted); font-size:0.75rem; font-weight:700; background:var(--surface); }
+  .rtt-vnone svg { width:26px; height:26px; }
+  .rtt-poster { display:block; padding:0; border:none; cursor:pointer; }
+  .rtt-poster img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .rtt-poster-play { position:absolute; left:50%; top:50%; width:4.2rem; height:4.2rem; margin:-2.1rem 0 0 -2.1rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 8px rgba(28,85,229,0.35), 0 6px 0 #0F3FA8; animation:fa-chat-pulse 2s ease-in-out infinite; }
+  .rtt-poster-play svg { width:26px; height:26px; margin-left:3px; }
+  .rttz { position:fixed; inset:0; z-index:10002; pointer-events:none; }
+  .rttz.on { pointer-events:auto; }
+  .rttz-bg { position:absolute; inset:0; background:rgba(5,9,22,0.94); opacity:0; transition:opacity .4s ease; }
+  .rttz.on .rttz-bg { opacity:1; }
+  .rttz-frame { position:fixed; border-radius:24px; overflow:hidden; background:#000; box-shadow:0 0 0 3px var(--blue), 0 20px 50px rgba(0,0,0,0.6); transition:left .42s cubic-bezier(.2,.8,.2,1), top .42s cubic-bezier(.2,.8,.2,1), width .42s cubic-bezier(.2,.8,.2,1), height .42s cubic-bezier(.2,.8,.2,1); }
+  .rttz-frame img, .rttz-frame iframe { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:none; }
+  .rttz-top { position:absolute; top:1rem; left:1rem; right:1rem; display:flex; flex-direction:column; align-items:center; gap:0.4rem; text-align:center; opacity:0; transform:translateY(-10px); transition:opacity .35s .2s, transform .35s .2s; }
+  .rttz-top b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; color:#fff; font-size:1.05rem; }
+  .rttz-top .rtt-target-tag { font-size:0.85rem !important; padding:0.3rem 0.8rem !important; }
+  .rttz-timer { position:absolute; right:1.2rem; top:50%; background:var(--cream); color:#0D1B3E; font:800 1.3rem 'Archivo Black','DM Sans',sans-serif; padding:0.5rem 0.8rem; border-radius:16px; box-shadow:0 4px 0 #C9B57A; opacity:0; transition:opacity .3s .3s; }
+  .rttz-bottom { position:absolute; left:1rem; right:1rem; bottom:1rem; display:flex; gap:0.6rem; align-items:center; opacity:0; transform:translateY(10px); transition:opacity .35s .2s, transform .35s .2s; }
+  .rttz-bottom .rttz-go { flex:1; }
+  .rttz-min { background:rgba(255,255,255,0.1); color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:999px; padding:0.85rem 1rem; font:800 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
+  .rttz.on .rttz-top, .rttz.on .rttz-bottom, .rttz.on .rttz-timer { opacity:1; transform:none; }
+  .rtt-sc { display:flex; align-items:center; gap:0.5rem; opacity:0.55; transition:opacity .2s, transform .2s; }
+  .rtt-sc.actual { opacity:1; } .rtt-sc.hecho { opacity:0.4; }
+  .rtt-sc-img { position:relative; flex-shrink:0; width:2.6rem; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:var(--blue); border:2px solid transparent; }
+  .rtt-sc.actual .rtt-sc-img { border-color:var(--cream); box-shadow:0 4px 0 #C9B57A; }
+  .rtt-sc-img img { width:100%; height:100%; object-fit:cover; }
+  .rtt-sc-n { position:absolute; top:0.2rem; left:0.2rem; width:1.05rem; height:1.05rem; border-radius:50%; background:var(--cream); color:#0D1B3E; font:800 0.58rem 'DM Sans',sans-serif; display:flex; align-items:center; justify-content:center; }
+  .rtt-sc.hecho .rtt-sc-n { background:#34C77B; color:#fff; }
+  .rtt-sc-t { font-size:0.7rem; font-weight:700; color:var(--text); line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .rtt-sc.actual .rtt-sc-t { color:var(--cream); }
+  /* Video al centro y la tira del bloque abajo */
+  .rtt-tv-1 .rtt-stage { display:flex; flex-direction:column; align-items:center; gap:0.7rem; margin-bottom:0.6rem; }
+  .rtt-tv-1 .rtt-vframe { height:min(44vh, 520px); }
+  .rtt-tv-1 .rtt-strip { display:flex; gap:0.5rem; justify-content:center; width:100%; }
+  .rtt-tv-1 .rtt-sc { flex-direction:column; gap:0.25rem; width:4.4rem; text-align:center; }
+  .rtt-tv-1 .rtt-sc-img { width:3rem; }
+  .rtt-tv-1 .rtt-sc-t { font-size:0.62rem; }
   .rtt-chips { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.5rem; }
   .rtt-chip { font-size:0.62rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.65rem; border-radius:999px; background:var(--blue); color:#fff; }
   .rtt-chip-cream { background:var(--cream); color:#0D1B3E; }
@@ -575,32 +644,41 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rt-day-comment:focus { border-color:var(--blue); }
 
   /* ── BENEFICIOS ── */
-  #beneficios-list, #bc-list { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; }
-  .benef-cat-tile { aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.55rem; border:1px solid var(--border); border-radius:18px; background:#fff; cursor:pointer; padding:0.75rem; text-align:center; box-shadow:0 2px 10px rgba(10,22,40,0.05); transition:transform 0.18s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease; }
-  .benef-cat-tile.hero { border-color:transparent; box-shadow:0 6px 16px rgba(28,85,229,0.28); }
-  .benef-cat-tile:active { transform:scale(0.93); box-shadow:0 1px 4px rgba(10,22,40,0.08); }
-  .benef-cat-tile:active .benef-cat-tile-icon { transform:scale(1.12) rotate(-4deg); }
-  @media (hover:hover) {
-    .benef-cat-tile:hover { transform:translateY(-3px); box-shadow:0 10px 20px rgba(10,22,40,0.09); }
-    .benef-cat-tile.hero:hover { box-shadow:0 10px 24px rgba(28,85,229,0.32); }
-  }
-  .benef-cat-tile-icon { width:2.7rem; height:2.7rem; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:transform 0.18s ease; }
-  .benef-cat-tile-icon svg { width:21px; height:21px; }
-  .benef-cat-tile-name { font-size:0.76rem; font-weight:800; line-height:1.25; }
-  .benef-cat-tile-count { font-size:0.6rem; font-weight:700; padding:0.15rem 0.55rem; border-radius:100px; }
-  .benef-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.4rem; border:1px solid var(--border); border-radius:16px; padding:1.1rem 0.7rem 0.85rem; cursor:pointer; background:#fff; transition:transform 0.15s ease, box-shadow 0.15s ease; height:100%; box-sizing:border-box; }
-  .benef-card:active { transform:scale(0.96); }
-  .benef-card.is-vencida { opacity:0.55; }
-  .benef-logo { width:3.1rem; height:3.1rem; border-radius:50%; object-fit:cover; border:1px solid var(--border); flex-shrink:0; }
-  .benef-logo-fallback { width:3.1rem; height:3.1rem; border-radius:50%; background:var(--blue-lt); color:var(--blue); font-weight:700; font-size:1.05rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .benef-check-badge { position:absolute; top:0.55rem; right:0.55rem; width:1.3rem; height:1.3rem; border-radius:50%; background:#2a7a2a; color:#fff; display:flex; align-items:center; justify-content:center; }
-  .benef-check-badge svg { width:10px; height:10px; }
-  .benef-marca { font-size:0.76rem; font-weight:700; line-height:1.25; min-height:1.9rem; }
-  .benef-marca-text { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .benef-descuento-pill { font-size:0.64rem; font-weight:700; color:#2a7a2a; background:#F0FFF0; border:1px solid #cdeed9; border-radius:10px; padding:0.2rem 0.6rem; min-height:1.7rem; }
-  .benef-descuento-pill-text { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .benef-descuento-pill.muted { color:var(--muted); background:#f2f2f2; border-color:var(--border); }
-  .benef-status-txt { font-size:0.6rem; color:var(--muted); margin-top:auto; padding-top:0.2rem; }
+  /* Todas las marcas a la vista: banda de categorías fija + destacada + grilla.
+     La pestaña solo se ve dentro del dashboard (siempre oscuro), así que va
+     directo al estilo real en vez de un base claro que nunca se muestra. */
+  .benef-band { position:sticky; top:0; z-index:5; background:var(--night); margin:0 -1.25rem; padding:0.6rem 1.25rem 0.5rem; display:flex; gap:0.5rem; overflow-x:auto; scrollbar-width:none; }
+  .benef-band::-webkit-scrollbar { display:none; }
+  .benef-pill { flex-shrink:0; display:flex; align-items:center; gap:0.35rem; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:100px; padding:0.5rem 0.8rem; font:800 0.72rem 'DM Sans',sans-serif; cursor:pointer; transition:transform 0.15s ease, background 0.2s ease; }
+  .benef-pill:active { transform:scale(0.94); }
+  .benef-pill.on { background:var(--cream); color:#0D1B3E; border-color:var(--cream); box-shadow:0 4px 0 #C9BB8A; }
+  .benef-pill svg { width:14px; height:14px; flex-shrink:0; }
+  .benef-count { font-size:0.68rem; color:var(--muted); margin:-0.2rem 0 0.7rem; }
+
+  .benef-feat { position:relative; border-radius:22px; overflow:hidden; height:11.875rem; margin-bottom:0.8rem; background:var(--surface-2) center/cover; cursor:pointer; animation:faUp 0.4s ease both; }
+  .benef-feat::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,11,26,0) 25%, rgba(7,11,26,0.92) 100%); }
+  .benef-feat .fe-tag { position:absolute; left:0.85rem; top:0.85rem; z-index:2; background:var(--cream); color:#0D1B3E; font:800 0.62rem 'DM Sans',sans-serif; letter-spacing:0.05em; padding:0.25rem 0.6rem; border-radius:100px; }
+  .benef-feat .fe-logo { position:absolute; right:0.85rem; top:0.85rem; z-index:2; width:2.75rem; height:2.75rem; border-radius:10px; background:#fff; padding:0.3rem; object-fit:contain; }
+  .benef-feat .fe-info { position:absolute; left:0.85rem; right:0.85rem; bottom:0.85rem; z-index:2; }
+  .benef-feat .fe-info b { display:block; font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.15rem; line-height:1.1; color:#fff; }
+  .benef-feat .fe-dc { display:inline-block; margin-top:0.4rem; background:var(--blue); color:#fff; font:800 0.72rem 'DM Sans',sans-serif; padding:0.3rem 0.7rem; border-radius:100px; box-shadow:0 3px 0 var(--blue-dk); }
+
+  #beneficios-list { display:block; }
+  .benef-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; }
+  .bgc { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; cursor:pointer; animation:faUp 0.4s ease both; transition:transform 0.15s ease; }
+  .bgc:active { transform:scale(0.97); }
+  .bgc-cv { height:5.75rem; background:linear-gradient(135deg, var(--blue-lt), var(--surface-2)) center/cover; }
+  .bgc-logo { position:absolute; left:0.65rem; top:4.125rem; width:2.625rem; height:2.625rem; border-radius:10px; background:#fff; padding:0.25rem; object-fit:contain; box-shadow:0 4px 10px rgba(0,0,0,0.3); }
+  .bgc-bd { padding:1.625rem 0.65rem 0.7rem; }
+  .bgc-marca { display:block; font-size:0.78rem; font-weight:700; line-height:1.25; }
+  .bgc-cat { display:block; font-size:0.62rem; color:var(--muted); margin:0.1rem 0 0.45rem; }
+  .bgc-dc { display:inline-block; background:rgba(245,236,203,0.12); color:var(--cream); font:800 0.68rem 'DM Sans',sans-serif; padding:0.25rem 0.55rem; border-radius:100px; }
+  /* opacity va en una animación propia: la de faUp termina en opacity:1
+     y "both" la deja puesta por encima de cualquier regla normal. */
+  .bgc.is-vencida { animation:faUpDim 0.4s ease both; }
+  @keyframes faUpDim { from { opacity:0; transform:translateY(16px); } to { opacity:0.55; transform:none; } }
+  .bgc.is-canjeado .bgc-dc { background:rgba(142,240,191,0.12); color:#8EF0BF; }
+  .bgc.is-canjeado::after { content:'✓'; position:absolute; right:0.5rem; top:0.5rem; width:1.4rem; height:1.4rem; border-radius:50%; background:#34C77B; color:#06261a; display:flex; align-items:center; justify-content:center; font:800 0.7rem 'DM Sans',sans-serif; }
 
   /* ── PERFIL (tab) ── */
   .pf-hero { border-radius:22px; background:#fff; border:1px solid var(--border); margin-bottom:0.75rem; padding:1.75rem 1.25rem 1.5rem; text-align:center; box-shadow:0 4px 18px rgba(10,22,40,0.05); }
@@ -714,8 +792,7 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .chat-bubble-media.mine { margin-left:auto; }
   .chat-bubble-media img, .chat-bubble-media video { display:block; width:100%; max-height:280px; object-fit:cover; cursor:pointer; background:#000; }
 
-  /* ── MARCAS POR CATEGORÍA / PERFIL DE MARCA ── */
-  #benef-category-modal { display:none; position:fixed; inset:0; background:#fff; z-index:9997; overflow-y:auto; }
+  /* ── PERFIL DE MARCA ── */
   #benef-profile-modal { display:none; position:fixed; inset:0; background:#fff; z-index:9998; overflow-y:auto; }
   .bp-header { position:sticky; top:0; background:#fff; padding:1rem 1.1rem; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:0.75rem; z-index:2; }
   .bp-back-btn { background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--text); line-height:1; padding:0.2rem; }
@@ -994,8 +1071,6 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark .rt-acl-card,
   body.portal-dark .rt-day,
   body.portal-dark .pf-hero,
-  body.portal-dark .benef-cat-tile,
-  body.portal-dark .benef-card,
   body.portal-dark .benef-faq-body,
   body.portal-dark .rt-blq-item,
   body.portal-dark .track-day { background:var(--surface); box-shadow:none; }
@@ -1019,8 +1094,6 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark .transf-uploading { background:rgba(7,11,26,0.85); }
   body.portal-dark .track-day.done { background:rgba(28,85,229,0.22); color:#fff; border-color:var(--blue); }
   body.portal-dark .track-day.empty { background:transparent; }
-  body.portal-dark .benef-descuento-pill { background:rgba(42,122,42,0.2); color:#9BE3A9; border-color:rgba(155,227,169,0.3); }
-  body.portal-dark .benef-descuento-pill.muted { background:var(--surface-2); color:var(--muted); border-color:var(--border); }
   body.portal-dark .benef-faq { background:linear-gradient(135deg,#F5ECCB,#E9D79B); box-shadow:none; }
   body.portal-dark .benef-faq-label,
   body.portal-dark .benef-faq-chevron { color:#0D1B3E; }
@@ -1040,20 +1113,14 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark .btn-secondary:active { background:#22305C; }
   /* Pastilla "Historial" (estilo escrito en línea desde JS) */
   body.portal-dark button[style*="background:#F0F1F4"] { background:#1B2550 !important; color:#C9D3EC !important; }
-  /* Categorías de beneficios: los colores vienen desde JS; las no destacadas pasan a oscuro */
-  body.portal-dark .benef-cat-tile:not(.hero) { background:var(--surface) !important; }
-  body.portal-dark .benef-cat-tile:not(.hero) .benef-cat-tile-name { color:var(--text) !important; }
-  body.portal-dark .benef-cat-tile:not(.hero) .benef-cat-tile-icon { background:var(--blue-lt) !important; color:var(--cream) !important; }
-  body.portal-dark .benef-cat-tile:not(.hero) .benef-cat-tile-count { background:var(--surface-2) !important; color:var(--muted) !important; }
 
   /* Textos y botones en azul escritos en línea: azul más claro para que se lean sobre fondo oscuro */
   body.portal-dark #screen-dashboard [style*="color:var(--blue)"],
   body.portal-dark [id$="-modal"] [style*="color:var(--blue)"] { color:#8FB0FF !important; }
   body.portal-dark .ex-stepper-btn { color:#8FB0FF; }
 
-  /* Pantallas internas (beneficio, categoría, chat) */
+  /* Pantallas internas (beneficio, chat) */
   body.portal-dark .bp-header { background:var(--night); }
-  body.portal-dark #benef-category-modal,
   body.portal-dark #benef-profile-modal { background:var(--night); color:var(--text); }
   body.portal-dark .bp-ig-btn,
   body.portal-dark .bp-coupon-label { color:#8FB0FF; }
@@ -1156,7 +1223,7 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   /* Botones: se hunden un poquito al tocarlos + onda */
   body.portal-dark .in-hero, body.portal-dark .in-link, body.portal-dark .in-stat, body.portal-dark .bnav-btn,
   body.portal-dark .rt-day-summary, body.portal-dark .btn-secondary, body.portal-dark .pf-edit-btn,
-  body.portal-dark .benef-cat-tile, body.portal-dark .benef-card, body.portal-dark .pf-logout { position:relative; overflow:hidden; transition:transform 0.18s ease, background 0.25s ease, color 0.25s ease, padding 0.25s ease; }
+  body.portal-dark .bgc, body.portal-dark .benef-pill, body.portal-dark .benef-feat, body.portal-dark .pf-logout { position:relative; overflow:hidden; transition:transform 0.18s ease, background 0.25s ease, color 0.25s ease, padding 0.25s ease; }
   body.portal-dark .in-hero:active, body.portal-dark .in-link:active, body.portal-dark .in-stat:active,
   body.portal-dark .btn-secondary:active, body.portal-dark .pf-edit-btn:active, body.portal-dark .pf-logout:active { transform:scale(0.97); }
   body.portal-dark .bnav-btn:active { transform:scale(0.92); }
@@ -1169,7 +1236,7 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark #ex-session-modal, body.portal-dark #rt-train-modal { animation:faFade 0.25s ease; }
   body.portal-dark #ficha-modal > div, body.portal-dark #ex-progress-modal > div,
   body.portal-dark #transf-caption-modal > div { animation:faSheetUp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  body.portal-dark #chat-modal, body.portal-dark #benef-category-modal, body.portal-dark #benef-profile-modal { animation:faSlideIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  body.portal-dark #chat-modal, body.portal-dark #benef-profile-modal { animation:faSlideIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
   @media (prefers-reduced-motion: reduce) {
     body.portal-dark *, body.portal-dark *::before { animation:none !important; transition:none !important; }
   }
@@ -1214,18 +1281,12 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark .transf-month.current { border-color:var(--blue); box-shadow:none; }
 
   /* ── Beneficios ── */
-  body.portal-dark .benef-cat-tile { border-radius:22px; }
-  body.portal-dark .benef-cat-tile.hero { box-shadow:0 5px 0 #0F3FA8; }
-  body.portal-dark .benef-cat-tile-name { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:0.78rem; letter-spacing:0.01em; text-transform:uppercase; }
-  body.portal-dark .benef-card { background:var(--surface); border-color:var(--border); border-radius:22px; padding:1.2rem 0.8rem 1rem; }
-  body.portal-dark .benef-logo-fallback, body.portal-dark .bp-hero-logo-fallback { background:var(--cream); color:#0D1B3E; }
+  body.portal-dark .bp-hero-logo-fallback { background:var(--cream); color:#0D1B3E; }
   body.portal-dark .bp-marca { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; }
   body.portal-dark .bp-coupon { border-color:var(--cream); background:var(--surface); }
   .bp-ig-btn svg { width:18px; height:18px; flex-shrink:0; }
   body.portal-dark .bp-ig-btn { display:flex; justify-content:center; width:100%; box-sizing:border-box; background:var(--surface); border:1.5px solid var(--cream); color:var(--cream); border-radius:999px; padding:0.75rem 1rem; font-size:0.85rem; box-shadow:0 4px 0 rgba(245,236,203,0.25); }
   body.portal-dark .bp-ig-btn:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(245,236,203,0.25); }
-  .benef-cover { width:calc(100% + 1.6rem); margin:-1.2rem -0.8rem 0.2rem; height:96px; background-size:cover; background-position:center; border-radius:22px 22px 0 0; }
-  .benef-logo.on-cover { margin-top:-1.9rem; border:3px solid var(--cream); background:#fff; position:relative; }
 
   /* ── Botones principales con relieve en todo el portal ── */
   body.portal-dark .btn-primary, body.portal-dark .pf-bio-save,
@@ -1282,7 +1343,6 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark .bp-gallery img:only-child { width:100%; }
   /* El descuento en todo el portal: crema tipo marcador, no verde */
   body.portal-dark .bp-descuento { color:var(--cream); }
-  body.portal-dark .benef-descuento-pill { background:var(--cream); color:#0D1B3E; border-color:transparent; box-shadow:0 3px 0 #C9B57A; transform:rotate(-2deg); }
 
   /* Botón de canjear: grande, azul, con relieve */
   body.portal-dark .bp-coupon .save-btn { width:100%; background:var(--blue); color:#fff; border:none; border-radius:999px; padding:0.95rem; font-family:'Archivo Black','DM Sans',sans-serif; font-size:0.95rem; letter-spacing:0.02em; box-shadow:0 5px 0 #0F3FA8; cursor:pointer; }
@@ -1376,6 +1436,31 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
 .in-feel-tip{margin-top:.6rem;font-size:.75rem;line-height:1.45;background:rgba(255,255,255,.06);border-radius:12px;padding:.55rem .7rem}
 .in-feel-note{margin-top:.5rem;font-size:.66rem;opacity:.65}
 
+/* ══ Mi progreso mensual (Perfil) ══ */
+/* ══ Mi progreso mensual: acceso desde Perfil ══ */
+.rs-hist-btn{display:flex;align-items:center;gap:.5rem;width:calc(100% - 2.5rem);margin:.1rem 1.25rem .8rem;border:1px solid rgba(245,236,203,.35);background:rgba(245,236,203,.08);color:#F5ECCB;border-radius:14px;padding:.6rem .8rem;font:800 .8rem 'DM Sans',sans-serif;cursor:pointer;text-align:left}
+.rs-hist-btn b{margin-left:auto;font-size:1rem}
+/* A · tira con mini gráfica */
+.pfp-a{display:flex;align-items:center;gap:.8rem;width:100%;margin-top:1rem;border:0;cursor:pointer;text-align:left;border-radius:18px;padding:.7rem .8rem;color:#fff;font-family:'DM Sans',sans-serif;
+ background:linear-gradient(135deg,rgba(28,85,229,.35),rgba(15,63,168,.15));box-shadow:inset 0 0 0 1px rgba(143,176,255,.35);transition:transform .15s}
+.pfp-a:active{transform:scale(.98)}
+.pfp-a .bars{display:flex;align-items:flex-end;gap:4px;height:38px;padding:4px 6px;border-radius:10px;background:rgba(7,11,26,.45)}
+.pfp-a .bars i{width:7px;border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,#F5ECCB,#8FB0FF);transform-origin:bottom;animation:pfpGrow .8s cubic-bezier(.2,.9,.3,1.2) both}
+.pfp-a .bars i:nth-child(2){animation-delay:.08s}.pfp-a .bars i:nth-child(3){animation-delay:.16s}.pfp-a .bars i:nth-child(4){animation-delay:.24s}.pfp-a .bars i:nth-child(5){animation-delay:.32s}
+@keyframes pfpGrow{from{transform:scaleY(.1)}to{transform:none}}
+.pfp-a .t{flex:1;min-width:0}
+.pfp-a small{display:block;font-size:.6rem;font-weight:800;letter-spacing:.12em;color:#8FB0FF}
+.pfp-a b{display:block;font-size:.88rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfp-a .ar{width:30px;height:30px;border-radius:50%;background:#F5ECCB;color:#0D1B3E;display:grid;place-items:center;font-weight:800;box-shadow:0 3px 0 #C9BB8A}
+/* B · hoja de calendario */
+.pfp-b{display:flex;align-items:center;gap:.85rem;width:100%;margin-top:1rem;border:1px dashed rgba(245,236,203,.45);background:rgba(245,236,203,.06);cursor:pointer;text-align:left;border-radius:18px;padding:.65rem .8rem;color:#fff;font-family:'DM Sans',sans-serif}
+.pfp-b .leaf{width:50px;flex:none;border-radius:10px;overflow:hidden;background:#F5ECCB;color:#0D1B3E;text-align:center;box-shadow:0 4px 0 #C9BB8A;transform:rotate(-5deg)}
+.pfp-b .leaf span{display:block;background:#E8546A;color:#fff;font:800 .55rem 'DM Sans',sans-serif;letter-spacing:.08em;padding:3px 0}
+.pfp-b .leaf b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1.3rem;line-height:1.25}
+.pfp-b .t{flex:1;min-width:0}
+.pfp-b .t b{display:block;font-size:.92rem}
+.pfp-b .t small{font-size:.72rem;color:var(--muted)}
+.pfp-b .ar{color:#F5ECCB;font-size:1.3rem;font-weight:800}
 /* ══ Mi resumen del mes (Perfil) ══ */
 .rs-cta{position:relative;display:block;width:100%;border:0;text-align:left;cursor:pointer;border-radius:24px;padding:16px;color:#fff;overflow:hidden;margin:0 0 1rem;font-family:'DM Sans',sans-serif;
  background:radial-gradient(90% 120% at 100% 0%,#4C7DFF 0%,rgba(76,125,255,0) 55%),linear-gradient(135deg,#1C55E5 0%,#0F3FA8 100%);box-shadow:0 6px 0 #0A2C78;transition:transform .15s}
@@ -1630,9 +1715,9 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-li input{width:1.15rem;height:1.15rem;accent-color:#F5ECCB;flex-shrink:0;margin:0}
 .al-li-e{font-size:1.1rem;width:1.5rem;text-align:center;flex-shrink:0}
 .al-li-n{flex:1;min-width:0}.al-li-n b{display:block;font-weight:600}.al-li-n small{display:block;opacity:.55;font-size:.66rem}
-.al-li em{font-style:normal;color:#F5ECCB;font-weight:800;font-size:.72rem;white-space:nowrap}
+.al-li em{font-style:normal;color:#F5ECCB;font-weight:800;font-size:.72rem;max-width:38%;text-align:right;line-height:1.25}
 .al-li.on .al-li-n,.al-li.on .al-li-e{opacity:.45}.al-li.on .al-li-n b{text-decoration:line-through}
-.al-atajos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
+.al-atajos{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-top:1rem}
 .al-atajo{border:none;border-radius:22px;padding:.9rem .9rem .85rem;text-align:left;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:.1rem;position:relative;overflow:hidden;transition:transform .15s}
 .al-atajo:active{transform:translateY(3px)}
 .al-atajo.sup{background:#F5ECCB;color:#0B1B3F;box-shadow:0 5px 0 #D9C98E}
@@ -1677,11 +1762,21 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-steps li::marker{color:#F5ECCB;font-weight:800}
 .al-alt-box{display:flex;gap:.6rem;align-items:flex-start;background:rgba(245,236,203,.08);border:1px dashed rgba(245,236,203,.45);border-radius:20px;padding:.85rem 1rem}
 .al-alt-box>div{flex:1;min-width:0}.al-alt-box b{font-size:.82rem;color:#F5ECCB}.al-alt-box p{margin:.3rem 0 0;font-size:.84rem;line-height:1.45;color:rgba(255,255,255,.9)}
-.al-ing{display:flex;flex-wrap:wrap;gap:.4rem}
-.al-ing span{background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:.4rem .75rem;font-size:.78rem;line-height:1.25;color:rgba(255,255,255,.92)}
+.al-ing{list-style:none;counter-reset:ing;margin:0;padding:.2rem .9rem;background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:20px}
+.al-ing li{counter-increment:ing;display:flex;align-items:baseline;gap:.65rem;padding:.55rem 0;border-top:1px solid rgba(255,255,255,.08);font-size:.84rem;line-height:1.4;color:rgba(255,255,255,.92)}
+.al-ing li:first-child{border-top:0}
+.al-ing li::before{content:counter(ing);flex-shrink:0;width:1.35rem;height:1.35rem;border-radius:50%;background:#F5ECCB;color:#0B1B3F;font-size:.7rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-1px)}
 .al-steps{font-size:.82rem!important;line-height:1.5!important;padding:.75rem .9rem .75rem 2rem!important}
 .al-steps li+li{margin-top:.35rem!important}
 .al-marca{font-weight:800;color:#6E9BFF}
+.al-li-n b.al-marca,.al-li-n small b.al-marca{display:inline}
+.al-li-foto{width:2.6rem;height:2.6rem;border-radius:10px;object-fit:cover;flex-shrink:0;background:#fff}
+.al-frutas{display:flex;gap:.5rem;overflow-x:auto;margin:0 -1.1rem;padding:0 1.1rem .4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.al-frutas::-webkit-scrollbar{display:none}
+.al-fruta{flex-shrink:0;width:5.6rem;background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:.6rem .4rem .55rem;text-align:center}
+.al-fruta span{display:block;font-size:1.6rem;line-height:1.1}
+.al-fruta b{display:block;font-size:.74rem;margin-top:.3rem;line-height:1.2}
+.al-fruta small{display:block;font-size:.62rem;opacity:.6;margin-top:.1rem}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -2128,6 +2223,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <div class="pf-ring-label">Programa</div>
           </div>
         </div>
+        <div id="pf-prog-entry"></div>
 
         <div class="pf-complete-wrap" id="pf-complete-wrap" style="display:none;">
           <div class="pf-complete-label"><span>Tu perfil</span><span class="pf-complete-pct" id="pf-complete-pct">0%</span></div>
@@ -2180,6 +2276,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
               <span class="track-summary-chevron">▾</span>
             </span>
           </summary>
+          <button type="button" class="rs-hist-btn" onclick="rsAbrir()"><span>📊</span>Ver mi progreso mensual<b>›</b></button>
           <div class="track-body">
             <div class="track-stat" style="display:none;">
               <div class="track-stat-box"><div class="track-stat-num" id="track-mes">0</div><div class="track-stat-label">Este mes</div></div>
@@ -2477,7 +2574,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="rtt-go-sticky"><button type="button" class="rtt-go" onclick="rttStart()"><span class="rtt-go-ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>Comenzar entreno</button></div>
   </div>
   <!-- 2. Entreno por rondas -->
-  <div id="rtt-train-view" class="exs-body" style="display:none;padding-top:0.8rem;position:relative;">
+  <div id="rtt-train-view" class="exs-body rtt-tv-1" style="display:none;padding-top:0.8rem;position:relative;">
     <div class="rtt-bar-top">
       <button class="exs-close" onclick="rttExit()">✕ Salir</button>
       <div class="rtt-clock" id="rtt-clock-box"><b id="rtt-clock">00:00</b><small id="rtt-clock-meta"></small></div>
@@ -2485,7 +2582,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="rtt-progress"><i id="rtt-bar" style="width:0%"></i></div>
     <div class="rtt-chips"><span class="rtt-chip" id="rtt-blk"></span><span class="rtt-chip rtt-chip-cream" id="rtt-ronda"></span><span class="rtt-exn" id="rtt-exn"></span></div>
     <div class="exs-ex-title" id="rtt-ex-title"></div>
-    <div id="rtt-video"></div>
+    <div class="rtt-stage"><div id="rtt-video"></div><div class="rtt-strip" id="rtt-strip"></div></div>
     <div class="rtt-target" id="rtt-target"></div>
     <div class="rtt-timer" id="rtt-timer" hidden>
       <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="rtt-timer-ring" cx="32" cy="32" r="27"/></svg><div class="rtt-timer-t" id="rtt-timer-t">0:40</div></div>
@@ -2626,18 +2723,24 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 <div id="rs-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
   <div class="exs-body" style="padding-top:0.8rem;">
     <div class="rtt-bar-top"><button class="exs-close" onclick="rsCerrar()">‹ Perfil</button></div>
-    <div class="rs-title">Mi <span>resumen</span></div>
+    <div class="rs-title">Mi progreso <span>mensual</span></div>
     <div class="rs-month"><button type="button" id="rs-prev" onclick="rsMover(-1)" aria-label="Mes anterior">‹</button><b id="rs-mname"></b><button type="button" id="rs-next" onclick="rsMover(1)" aria-label="Mes siguiente">›</button></div>
     <div id="rs-content"></div>
   </div>
 </div>
 <div id="mov-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
   <div class="exs-body" style="padding-top:0.8rem;">
-    <div class="rtt-bar-top"><button class="exs-close" onclick="movCerrar()">✕ Cerrar</button></div>
-    <span class="in-hero-tag mov-tag">🔄 ANTES DE ENTRENAR</span>
-    <h2 class="mov-title">Movilidad<br><span class="fa-marker">articular</span></h2>
-    <p class="mov-sub">Mueve cada articulación unos 30 segundos, suave y sin dolor.</p>
-    <div id="mov-list"></div>
+    <div class="rtt-bar-top"><button class="exs-close" onclick="movCerrar()">✕ Cerrar</button><span class="mov-paso" id="mov-paso"></span></div>
+    <div class="mov-head"><span class="in-hero-tag mov-tag">🔄 ANTES DE ENTRENAR</span>
+    <h2 class="mov-title">Movilidad <span class="fa-marker">articular</span></h2>
+    <p class="mov-sub">Mueve cada articulación unos 30 segundos, suave y sin dolor.</p></div>
+    <div class="mov-player">
+      <button type="button" class="mov-nav" id="mov-prev" onclick="movVer(MOV_I - 1)" aria-label="Anterior">‹</button>
+      <div class="mov-frame" id="mov-frame"></div>
+      <button type="button" class="mov-nav" id="mov-next" onclick="movVer(MOV_I + 1)" aria-label="Siguiente">›</button>
+    </div>
+    <div class="mov-actual" id="mov-actual"></div>
+    <div class="mov-cards" id="mov-list"></div>
   </div>
 </div>
 
@@ -2649,15 +2752,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     </div>
     <div id="ex-progress-list"></div>
   </div>
-</div>
-
-<!-- ══════════ MARCAS DE UNA CATEGORÍA (BENEFICIOS) ══════════ -->
-<div id="benef-category-modal">
-  <div class="bp-header">
-    <button class="bp-back-btn" onclick="closeBenefCategoryScreen()">←</button>
-    <div class="bp-header-title" id="bc-header-title">Categoría</div>
-  </div>
-  <div class="bp-content" id="bc-content"></div>
 </div>
 
 <!-- ══════════ PERFIL DE MARCA (BENEFICIOS) ══════════ -->
@@ -2919,7 +3013,7 @@ function medallasEstado() {
 
 // Perfil: medallas y avisos (foto del mes, perfil incompleto), antes estaban en Inicio.
 function perfilExtrasHtml() {
-  var h = rsCtaHtml();
+  var h = '';
   // 3. Medallas
   var meds = medallasEstado(), nOk = meds.filter(function(m) { return m.ok; }).length;
   h += '<div class="in-section"><span class="fa-marker">TUS</span> MEDALLAS <span class="in-med-count">' + nOk + '/' + meds.length + '</span></div>';
@@ -2936,7 +3030,20 @@ function perfilExtrasHtml() {
   }
   return h;
 }
+function pfProgEntryHtml(estilo) {
+  if (!currentUid || PLAN_LOCKED) return '';
+  var t = new Date(), r = rsDatos(t.getFullYear(), t.getMonth()), mes = RS_MESES[t.getMonth()];
+  if (estilo === 'b') return '<button type="button" class="pfp-b" onclick="rsAbrir()"><span class="leaf"><span>' + mes.slice(0, 3).toUpperCase() + '</span><b>' + r.dias.length + '</b></span>'
+    + '<span class="t"><b>Mi progreso mensual</b><small>Entrenos, ánimo, sueño' + (rsEsMujer() ? ' y ciclo' : '') + '</small></span><span class="ar">›</span></button>';
+  // Mini gráfica: entrenos por semana del mes
+  var sem = [0, 0, 0, 0, 0]; r.dias.forEach(function(k) { sem[Math.min(4, Math.floor((parseInt(k.slice(8), 10) - 1) / 7))]++; });
+  var mx = Math.max(1, Math.max.apply(null, sem));
+  var bars = sem.map(function(v) { return '<i style="height:' + Math.max(12, v / mx * 100) + '%"></i>'; }).join('');
+  return '<button type="button" class="pfp-a" onclick="rsAbrir()"><span class="bars">' + bars + '</span><span class="t"><small>MI PROGRESO</small><b>' + mes + ' · ' + r.dias.length + ' entreno' + (r.dias.length === 1 ? '' : 's') + '</b></span><span class="ar">›</span></button>';
+}
 function renderPerfilExtras() {
+  var pe = document.getElementById('pf-prog-entry');
+  if (pe) pe.innerHTML = pfProgEntryHtml('b');
   var el = document.getElementById('perfil-extras');
   if (el) el.innerHTML = perfilExtrasHtml();
 }
@@ -3698,7 +3805,7 @@ function animateInicioNumbers() {
 }
 
 // Efecto de toque (onda) en los botones principales del portal
-var RIPPLE_SELECTOR = '.in-hero, .in-link, .in-stat, .bnav-btn, .rt-day-summary, .btn-secondary, .pf-edit-btn, .benef-cat-tile, .benef-card, .chat-fab, .pf-logout';
+var RIPPLE_SELECTOR = '.in-hero, .in-link, .in-stat, .bnav-btn, .rt-day-summary, .btn-secondary, .pf-edit-btn, .benef-pill, .benef-feat, .bgc, .chat-fab, .pf-logout';
 document.addEventListener('pointerdown', function(e) {
   if (!document.body.classList.contains('portal-dark')) return;
   var el = e.target.closest && e.target.closest(RIPPLE_SELECTOR);
@@ -4375,7 +4482,21 @@ var AL_QUESTIONS = [
 ];
 
 function alElegible() { return !!currentClientId && !PLAN_LOCKED && CURRENT_CLIENT_TYPE && CURRENT_CLIENT_TYPE !== 'presencial'; }
-function alData() { return (CURRENT_PORTAL_DATA && CURRENT_PORTAL_DATA.alimentacion) || {}; }
+// 👀 Vista previa para el panel de Frida: admin.html abre index.html?vistaGuia=1
+// en un marco de celular y le manda la guía; se muestra igual que en la cuenta
+// del cliente, pero sin guardar nada (ni ❤️, ni ✓, ni comentarios).
+var AL_PREVIEW = /[?&]vistaGuia=1/.test(location.search), AL_PREVIEW_DATA = null;
+if (AL_PREVIEW) {
+  window.addEventListener('message', function(e) {
+    if (e.origin !== location.origin || !e.data || e.data.tipo !== 'fa-vista-guia' || !e.data.guia) return;
+    AL_PREVIEW_DATA = { guia: e.data.guia, favoritos: {}, comentarios: {} };
+    AL_VISTA = null; AL_DIA_SEL = null; AL_SCROLL_G = 0;
+    try { localStorage.removeItem('fa_super_vista-previa'); } catch (err) {}
+    openGuiaAlimentacion();
+  });
+  window.addEventListener('load', function() { try { parent.postMessage({ tipo: 'fa-vista-lista' }, location.origin); } catch (err) {} });
+}
+function alData() { if (AL_PREVIEW_DATA) return AL_PREVIEW_DATA; return (CURRENT_PORTAL_DATA && CURRENT_PORTAL_DATA.alimentacion) || {}; }
 
 function startEncuestaAlimentacion() {
   CQ_SET = AL_QUESTIONS;
@@ -4414,7 +4535,10 @@ function alimentacionInicioHtml() {
 // (p. ej. clientes con alguna condición de salud), el anillo cuenta comidas.
 // Las ✓ de comidas y del súper se guardan solo en el celular (localStorage).
 var AL_ICO_MOMENTO = { desayuno: '🍳', merienda: '🍎', almuerzo: '🍗', 'antes de entrenar': '🍌', 'después de entrenar': '🥤', cena: '🥗' };
-var AL_ICO_SUPER = [[/galleta|cookie/i, '🍪'], [/syrup|miel/i, '🍯'], [/huevo/i, '🥚'], [/pollo|pechuga|pavo/i, '🍗'], [/carne|res|molida|posta|bistec/i, '🥩'], [/atún|atun|sardina|tilapia|pescado|salmón|salmon/i, '🐟'], [/queso|mozzarella|feta|cottage|requesón/i, '🧀'], [/yogurt|leche/i, '🥛'], [/arroz/i, '🍚'], [/pasta|espagueti|fideo/i, '🍝'], [/avena|granola|cereal/i, '🥣'], [/wrap|rapiditas/i, '🌯'], [/pan/i, '🍞'], [/tortilla/i, '🫓'], [/frijol/i, '🫘'], [/papa|camote|yuca/i, '🥔'], [/plátano|platano|banano/i, '🍌'], [/aguacate/i, '🥑'], [/maní|mani|almendra|nuez|semilla/i, '🥜'], [/aceite/i, '🫒'], [/espinaca|lechuga|brócoli|brocoli|verdura|ensalada|pepino|tomate|güisquil|ejote/i, '🥬'], [/fresa|manzana|fruta|piña|papaya|mango|naranja/i, '🍓'], [/proteína|proteina|whey/i, '💪'], [/chocolate/i, '🍫']];
+var AL_ICO_SUPER = [[/galleta|cookie/i, '🍪'], [/syrup|miel/i, '🍯'], [/huevo/i, '🥚'], [/pollo|pechuga|pavo/i, '🍗'], [/carne|\bres\b|molida|posta|bistec/i, '🥩'], [/atún|atun|sardina|tilapia|pescado|salmón|salmon/i, '🐟'], [/queso|mozzarella|feta|cottage|requesón/i, '🧀'], [/yogurt|leche/i, '🥛'], [/arroz/i, '🍚'], [/pasta|espagueti|fideo/i, '🍝'], [/avena|granola|cereal/i, '🥣'], [/wrap|rapiditas/i, '🌯'], [/pan/i, '🍞'], [/tortilla/i, '🫓'], [/frijol/i, '🫘'], [/papa|camote|yuca/i, '🥔'], [/plátano|platano|banano/i, '🍌'], [/aguacate/i, '🥑'], [/maní|mani|almendra|nuez|semilla/i, '🥜'], [/aceite/i, '🫒'], [/espinaca|lechuga|brócoli|brocoli|verdura|ensalada|pepino|tomate|güisquil|ejote/i, '🥬'], [/fresa|manzana|fruta|piña|papaya|mango|naranja/i, '🍓'], [/proteína|proteina|whey/i, '💪'], [/chocolate/i, '🍫']];
+// Fotos de productos (tomadas por Frida) que salen solas en la lista del súper.
+var AL_FOTO_PRODUCTO = [[/eggcelent|claras? de huevo pasteurizada/i, 'claras-eggcelent'], [/yes griego|yogurt griego/i, 'yes-griego'], [/oikos/i, 'oikos-griego-selecto'], [/salutaris/i, 'agua-salutaris'], [/yes 25|25 ?g prote/i, 'yes-25g-proteina'], [/queso crema/i, 'queso-crema-light-dos-pinos'], [/panela/i, 'queso-panela-san-julian'], [/joseph|pan árabe|pan arabe/i, 'pan-arabe-joseph'], [/pan (de )?hamburguesa/i, 'pan-hamburguesa-bimbo'], [/tostada.*milpa|milpa.*tostada/i, 'tostadas-milpa-real'], [/tortilla.*milpa|milpa.*tortilla/i, 'tortillas-milpa-real']];
+function alFotoProducto(it) { var t = (it.producto || '') + ' ' + (it.marca || ''); for (var i = 0; i < AL_FOTO_PRODUCTO.length; i++) if (AL_FOTO_PRODUCTO[i][0].test(t)) return 'fotos/productos/' + AL_FOTO_PRODUCTO[i][1] + '.jpg'; return ''; }
 function alIcoSuper(it) { if (it.icono) return it.icono; var t = (it.producto || '') + ' ' + (it.marca || ''); for (var i = 0; i < AL_ICO_SUPER.length; i++) if (AL_ICO_SUPER[i][0].test(t)) return AL_ICO_SUPER[i][1]; return '🛒'; }
 // El dibujito sale del plato (para que nunca contradiga la comida); si no se reconoce, se usa el `icono` de la guía.
 var AL_ICO_PLATO = [[/tilapia|pescado|atún|atun|salmón|salmon/i, '🐟'], [/waffle/i, '🧇'], [/pancake|panqueque/i, '🥞'], [/pasta|espagueti|fideo/i, '🍝'], [/taco/i, '🌮'], [/burrito|wrap/i, '🌯'], [/pupusa/i, '🫓'], [/sándwich|sandwich/i, '🥪'], [/batido|licuado|shake/i, '🥤'], [/galleta/i, '🍪'], [/avena|granola|yogurt/i, '🥣'], [/huevo|omelette|tortilla de huevo/i, '🍳'], [/carne|bistec|posta|res\b/i, '🥩'], [/pollo|pechuga/i, '🍗'], [/ensalada/i, '🥗'], [/tostada|pan\b/i, '🍞'], [/fruta|manzana|banano/i, '🍎']];
@@ -4426,7 +4550,7 @@ function alIcoComida(c) {
 function alNum(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
 function alRot(g) { return (g.rotacion && g.rotacion.length === 7) ? g.rotacion : [0, 1, 2, 0, 1, 2, 'libre']; }
 function alMenuDe(g, i) { var r = alRot(g)[i]; return r === 'libre' ? { nombre: 'Flexible', libre: true } : ((g.menus || [])[r] || (g.menus || [])[0] || { comidas: [] }); }
-function alComiKey() { return 'fa_comi_' + currentUid + '_' + localKey(new Date()); }
+function alComiKey() { return 'fa_comi_' + (AL_PREVIEW ? 'vista-previa' : currentUid) + '_' + localKey(new Date()); }
 function alComiChecks() { try { return JSON.parse(localStorage.getItem(alComiKey()) || '{}'); } catch (e) { return {}; } }
 // Lo que lleva hoy según las comidas marcadas.
 function alHoy(g) {
@@ -4471,7 +4595,7 @@ function openGuiaAlimentacion() {
   h += '<div class="guia-hero"><span class="fa-tag">TU GUÍA</span><h2>La comida es <span>tu aliada</span></h2>' + (g.objetivo ? '<p>' + escapeHtml(g.objetivo) + '</p>' : '') + (g.actualizada ? '<small>Actualizada: ' + escapeHtml(g.actualizada) + '</small>' : '') + '</div>';
   if (g.alerta) h += '<div class="guia-alerta">💙 ' + escapeHtml(g.alerta) + '</div>';
   if (g.menus && g.menus.length) {
-    h += alResumenHtml(g) + alAtajosHtml(g);
+    h += alResumenHtml(g) + alAtajosHtml(g) + alFrutasHtml(g);
     var hoyIdx = (new Date().getDay() + 6) % 7;
     var sel = (typeof AL_DIA_SEL === 'number') ? AL_DIA_SEL : hoyIdx;
     var dias = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'], nombres = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -4538,17 +4662,27 @@ function alNombre(c) {
   return t.length > 48 ? t.slice(0, 46) + '…' : t;
 }
 // Marcas: en la guía van entre *asteriscos* ("1 taza de leche *Dos Pinos Doble Proteína*") y se resaltan.
+// Ingredientes numerados, en el orden de la guía (del principal al secundario).
+function alIngHtml(lista) { return '<ol class="al-ing faUp">' + lista.map(function(x) { return '<li><span>' + alTxt(String(x).trim()) + '</span></li>'; }).join('') + '</ol>'; }
 function alTxt(t) { return escapeHtml(String(t || '')).replace(/\*([^*]+)\*/g, '<b class="al-marca">$1</b>'); }
 function alPlano(t) { return String(t || '').replace(/\*/g, ''); }
 function alUrl(u) { u = String(u || ''); return /^(https:\/\/|[\w\-\/.]+$)/.test(u) ? escapeHtml(u) : ''; }
 function alThumbHtml(c) { var u = alUrl(c.foto); return u ? '<div class="al-em al-em-foto" style="background-image:url(\'' + u + '\')"></div>' : '<div class="al-em">' + alIcoComida(c) + '</div>'; }
-function alCerrarGuia() { AL_DIA_SEL = null; AL_VISTA = null; AL_SCROLL_G = 0; var m = document.getElementById('guia-modal'); if (m) m.style.display = 'none'; renderBienestarTab(); }
+function alCerrarGuia() { if (AL_PREVIEW) { AL_VISTA = null; AL_DIA_SEL = null; AL_SCROLL_G = 0; AL_NUEVA = true; openGuiaAlimentacion(); return; }
+  AL_DIA_SEL = null; AL_VISTA = null; AL_SCROLL_G = 0; var m = document.getElementById('guia-modal'); if (m) m.style.display = 'none'; renderBienestarTab(); }
 function alPostresDe(g) { return (g.postres && g.postres.length) ? g.postres : AL_POSTRES; }
 function alSuperCuenta(g) {
   var checks = {}, total = 0, listos = 0;
-  try { checks = JSON.parse(localStorage.getItem('fa_super_' + currentUid) || '{}'); } catch (e) {}
+  try { checks = JSON.parse(localStorage.getItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)) || '{}'); } catch (e) {}
   ((g.super || {}).secciones || []).forEach(function(sec, si) { (sec.items || []).forEach(function(it, ii) { total++; if (checks[si + '-' + ii]) listos++; }); });
   return { checks: checks, total: total, listos: listos };
+}
+// 🍎 Porciones de fruta (≈ 60 cal cada una). La guía puede traer `frutas`; si no, salen estas.
+var AL_FRUTAS = [{ icono: '🍎', nombre: 'Manzana', porcion: '1 mediana' }, { icono: '🥝', nombre: 'Kiwi', porcion: '2 unidades' }, { icono: '🫐', nombre: 'Arándanos', porcion: '½ taza' }, { icono: '🍓', nombre: 'Fresas', porcion: '1 taza' }, { icono: '🍌', nombre: 'Banano', porcion: '1 pequeño' }, { icono: '🍊', nombre: 'Mandarina', porcion: '2 unidades' }, { icono: '🍍', nombre: 'Piña', porcion: '1 taza' }, { icono: '🥭', nombre: 'Mango', porcion: '½ mediano' }, { icono: '🍉', nombre: 'Sandía o melón', porcion: '1½ taza' }, { icono: '🍐', nombre: 'Pera', porcion: '1 pequeña' }, { icono: '🍇', nombre: 'Uvas', porcion: '15 uvas' }, { icono: '🥭', nombre: 'Papaya', porcion: '1 taza' }];
+function alFrutasHtml(g) {
+  var fr = (g.frutas && g.frutas.length) ? g.frutas : AL_FRUTAS;
+  return '<div class="guia-sec">1 porción de fruta =</div><div class="al-hint">Cuando tu guía dice "1 fruta", escoge la que más te guste (≈ 60 cal).</div><div class="al-frutas">'
+    + fr.map(function(f) { return '<div class="al-fruta"><span>' + (f.icono || '🍎') + '</span><b>' + escapeHtml(f.porcion || '') + '</b><small>' + escapeHtml(f.nombre || '') + '</small></div>'; }).join('') + '</div>';
 }
 function alAtajosHtml(g) {
   var h = '<div class="al-atajos">';
@@ -4556,7 +4690,8 @@ function alAtajosHtml(g) {
     var sc = alSuperCuenta(g);
     h += '<button type="button" class="al-atajo sup faUp" onclick="alIr(\'super\')"><span class="al-atajo-e">🛒</span><b>Mi súper</b><small>' + (sc.listos ? sc.listos + ' de ' + sc.total + ' listos' : sc.total + ' productos') + '</small></button>';
   }
-  h += '<button type="button" class="al-atajo pos faUp" onclick="alIr(\'postres\')"><span class="al-atajo-e">🍫</span><b>Postres</b><small>con proteína</small></button>';
+  // Si la guía trae "postres": [] (vacío a propósito), no se muestra el botón de Postres.
+  if (!(Array.isArray(g.postres) && !g.postres.length)) h += '<button type="button" class="al-atajo pos faUp" onclick="alIr(\'postres\')"><span class="al-atajo-e">🍫</span><b>Postres</b><small>con proteína</small></button>';
   return h + '</div>';
 }
 function alVistaHtml(g) {
@@ -4572,7 +4707,7 @@ function alVistaHtml(g) {
       h += '<div class="al-list faUp"><div class="al-list-sec">' + escapeHtml(sec.nombre || '') + '</div>';
       (sec.items || []).forEach(function(it, ii) {
         var k = si + '-' + ii, on = !!sc.checks[k];
-        h += '<label class="al-li' + (on ? ' on' : '') + '"><input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="alToggleSuper(\'' + k + '\', this)"><span class="al-li-e">' + alIcoSuper(it) + '</span><span class="al-li-n"><b>' + alTxt(it.producto || '') + '</b>' + (it.marca ? '<small>' + alTxt(it.marca) + '</small>' : '') + '</span><em>' + escapeHtml(it.cantidad || '') + '</em></label>';
+        h += '<label class="al-li' + (on ? ' on' : '') + '"><input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="alToggleSuper(\'' + k + '\', this)">' + (alFotoProducto(it) ? '<img class="al-li-foto" src="' + alFotoProducto(it) + '" alt="" loading="lazy">' : '<span class="al-li-e">' + alIcoSuper(it) + '</span>') + '<span class="al-li-n"><b>' + alTxt(it.producto || '') + '</b>' + (it.marca ? '<small>' + alTxt(it.marca) + '</small>' : '') + '</span><em>' + escapeHtml(it.cantidad || '') + '</em></label>';
       });
       h += '</div>';
     });
@@ -4586,8 +4721,8 @@ function alVistaHtml(g) {
   } else {
     var i = +v.split(':')[1], ps = alPostresDe(g)[i] || {};
     h += '<div class="al-rec-img c' + (i % 4) + ' faUp">' + (ps.icono || '🍫') + '</div><div class="al-rec-h"><h2>' + escapeHtml(ps.nombre || '') + '</h2>' + alLikeBtn(ps.nombre) + '</div>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' de proteína aprox.</span>' : '');
-    h += '<div class="guia-sec">Ingredientes</div><div class="al-list faUp">' + (ps.ingredientes || []).map(function(x) { return '<div class="al-li"><span class="al-li-e">•</span><span class="al-li-n">' + escapeHtml(x) + '</span></div>'; }).join('') + '</div>';
-    h += '<div class="guia-sec">Cómo se hace</div><div class="al-rec-p faUp">' + escapeHtml(ps.pasos || '') + '</div>';
+    h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(ps.ingredientes || []);
+    h += '<div class="guia-sec">Cómo se hace</div><div class="al-rec-p faUp">' + alTxt(ps.pasos || '') + '</div>';
   }
   return h + '</div>';
 }
@@ -4603,6 +4738,7 @@ function alGuardarComent(mi) {
   var ta = document.getElementById('al-com-' + mi), msg = document.getElementById('al-com-msg-' + mi);
   var txt = (ta.value || '').trim().slice(0, 1000);
   var val = txt ? { texto: txt, fecha: new Date().toISOString() } : null;
+  if (AL_PREVIEW) { msg.textContent = 'Vista previa: aquí tu cliente te deja sus comentarios.'; return; }
   msg.textContent = 'Guardando…';
   db().ref('clientasPortal/' + currentUid + '/alimentacion/comentarios/' + mi).set(val).then(function() {
     CURRENT_PORTAL_DATA.alimentacion = CURRENT_PORTAL_DATA.alimentacion || {};
@@ -4623,8 +4759,8 @@ function alComidaHtml(g, ci) {
   var ch = [c.cal ? '≈ ' + alNum(c.cal) + ' cal' : '', c.prot ? alNum(c.prot) + ' g proteína' : '', c.carb ? alNum(c.carb) + ' g carbohidratos' : '', c.grasa ? alNum(c.grasa) + ' g grasa' : ''].filter(Boolean);
   if (ch.length) h += '<div class="al-chips">' + ch.map(function(x, i) { return '<span class="al-chip' + (i === 1 ? ' b' : '') + '">' + x + '</span>'; }).join('') + '</div>';
   var ing = c.ingredientes || [];
-  if (ing.length) h += '<div class="guia-sec">Ingredientes</div><div class="al-ing faUp">' + ing.map(function(x) { return '<span>' + alTxt(x) + '</span>'; }).join('') + '</div>';
-  else if (c.plato && c.plato !== nom) h += '<div class="guia-sec">Ingredientes</div><div class="al-ing faUp">' + String(c.plato).split(/\s\+\s/).map(function(x) { return '<span>' + alTxt(x.trim()) + '</span>'; }).join('') + '</div>';
+  if (ing.length) h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(ing);
+  else if (c.plato && c.plato !== nom) h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(String(c.plato).split(/\s\+\s/));
   var prep = c.preparacion;
   if (prep && prep.length) h += '<div class="guia-sec">Cómo se hace</div>' + (Array.isArray(prep) ? '<ol class="al-steps faUp">' + prep.map(function(x) { return '<li>' + alTxt(x) + '</li>'; }).join('') + '</ol>' : '<div class="al-rec-p faUp">' + alTxt(prep) + '</div>');
   if (c.alternativa) h += '<div class="guia-sec">¿Hoy no se te antoja?</div><div class="al-alt-box faUp"><div><b>🔄 Otra opción</b><p>' + alTxt(c.alternativa) + '</p></div>' + alLikeBtn(alPlano(c.alternativa)) + '</div>';
@@ -4660,6 +4796,7 @@ function alToggleLike(btn) {
   if (on) favs[k] = txt; else delete favs[k];
   document.querySelectorAll('.guia-like').forEach(function(b) { if (alKey(b.getAttribute('data-txt')) === k) { b.classList.toggle('on', on); b.textContent = on ? '❤️' : '🤍'; } });
   if (on && navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+  if (AL_PREVIEW) return;
   db().ref('clientasPortal/' + currentUid + '/alimentacion/favoritos/' + k).set(on ? txt : null).catch(function(e) { console.warn('like', e.message); });
 }
 function alVerDia(i) {
@@ -4669,13 +4806,13 @@ function alVerDia(i) {
 }
 function alToggleSuper(k, el) {
   var checks = {};
-  try { checks = JSON.parse(localStorage.getItem('fa_super_' + currentUid) || '{}'); } catch (e) {}
+  try { checks = JSON.parse(localStorage.getItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)) || '{}'); } catch (e) {}
   if (el.checked) checks[k] = 1; else delete checks[k];
   el.closest('.al-li').classList.toggle('on', el.checked);
-  try { localStorage.setItem('fa_super_' + currentUid, JSON.stringify(checks)); } catch (e) {}
+  try { localStorage.setItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid), JSON.stringify(checks)); } catch (e) {}
   var m = document.getElementById('guia-modal'), y = m ? m.scrollTop : 0; openGuiaAlimentacion(); if (m) m.scrollTop = y;
 }
-function alResetSuper() { try { localStorage.removeItem('fa_super_' + currentUid); } catch (e) {} openGuiaAlimentacion(); }
+function alResetSuper() { try { localStorage.removeItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)); } catch (e) {} openGuiaAlimentacion(); }
 
 // ── FOTO DE PERFIL ── (dos círculos la muestran: el del header y el de Perfil)
 var LAST_AVATAR_NOMBRE = '';
@@ -5162,9 +5299,21 @@ function rttPaint() {
   var tEl = document.getElementById('rtt-ex-title'); tEl.textContent = ex.name;
   ['rtt-ex-title', 'rtt-target', 'rtt-video'].forEach(function(id) { var el = document.getElementById(id); el.classList.remove('rtt-in'); void el.offsetWidth; el.classList.add('rtt-in'); });
   var videoUrl = bankItem && bankItem.video;
+  // El video se ve primero como tarjeta (miniatura + play). Al tocarlo se
+  // acerca y crece (rttZoom) y ahí empieza a reproducirse.
+  rttZoomCerrar(true);
+  var thumbV = videoUrl ? getYouTubeThumbnailUrl(videoUrl) : null;
   document.getElementById('rtt-video').innerHTML = videoUrl
-    ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(videoUrl) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>'
-    : '<div class="rtt-novideo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto</div>';
+    ? '<button type="button" class="rtt-vframe rtt-poster" onclick="rttZoom(this)" aria-label="Ver video">' + (thumbV ? '<img src="' + jsAttrEscape(thumbV) + '" alt="">' : '') + '<span class="rtt-poster-play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></button>'
+    : '<div class="rtt-vframe"><div class="rtt-vnone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto</div></div>';
+  RTT.videoUrl = videoUrl || null;
+  // Tira con los ejercicios de este bloque en esta ronda: hechos, actual y siguientes.
+  var enRonda = RTT.steps.filter(function(x) { return x.block === block && x.r === st.r; });
+  document.getElementById('rtt-strip').innerHTML = enRonda.map(function(x) {
+    var bi = findExerciseBankItem(x.ex.name), th = bi && bi.video ? getYouTubeThumbnailUrl(bi.video) : null;
+    var est = x.i < st.i ? 'hecho' : (x.i === st.i ? 'actual' : '');
+    return '<div class="rtt-sc ' + est + '"><span class="rtt-sc-img">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '') + '<span class="rtt-sc-n">' + (est === 'hecho' ? '✓' : (x.i + 1)) + '</span></span><span class="rtt-sc-t">' + escapeHtml(x.ex.name) + '</span></div>';
+  }).join('');
   document.getElementById('rtt-target').innerHTML = '<span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(block, ex)) + '</span>';
   var esTiempo = tipo === 'tiempo';
   document.getElementById('rtt-timer').hidden = !esTiempo;
@@ -5197,6 +5346,49 @@ function rttPaintTimer() {
   ring.style.strokeDasharray = EX_TIMER_RING_CIRC;
   ring.style.strokeDashoffset = EX_TIMER_RING_CIRC * (1 - Math.max(0, RTT.timerLeft) / (RTT.timerTotal || 1));
   document.getElementById('rtt-timer-lado').textContent = RTT.lado ? (RTT.lado === 1 ? 'Lado 1' : 'Lado 2') : '';
+  var zt = document.getElementById('rttz-t'); if (zt) zt.textContent = fmtMinSec(Math.max(0, RTT.timerLeft)) + (RTT.lado ? ' · lado ' + RTT.lado : '');
+}
+// ── Video que se acerca y crece al tocar play ──
+function rttZoom(poster) {
+  if (!RTT || !RTT.videoUrl || document.getElementById('rtt-zoom')) return;
+  var st = RTT.steps[RTT.s], tiempo = exTipo(st.block, st.ex) === 'tiempo';
+  var r = poster.getBoundingClientRect();
+  var z = document.createElement('div'); z.id = 'rtt-zoom'; z.className = 'rttz';
+  z.innerHTML = '<div class="rttz-bg"></div>'
+    + '<div class="rttz-top"><b>' + escapeHtml(st.ex.name) + '</b><span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(st.block, st.ex)) + '</span></div>'
+    + '<div class="rttz-frame" id="rttz-frame"><img src="' + jsAttrEscape(poster.querySelector('img') ? poster.querySelector('img').src : '') + '" alt=""></div>'
+    + (tiempo ? '<div class="rttz-timer" id="rttz-t"></div>' : '')
+    + '<div class="rttz-bottom"><button type="button" class="rttz-min" onclick="rttZoomCerrar()">↙ Achicar</button>'
+    + '<button type="button" class="rtt-main-btn rttz-go" onclick="rttZoomListo()">' + (tiempo ? '⏸ Pausar' : '✓ Siguiente ejercicio') + '</button></div>';
+  document.getElementById('rt-train-modal').appendChild(z);
+  var f = document.getElementById('rttz-frame');
+  // Arranca exactamente donde está la tarjeta y se anima hasta el centro.
+  var H = Math.min(window.innerHeight * 0.72, 760), W = H * 9 / 16;
+  if (W > window.innerWidth - 24) { W = window.innerWidth - 24; H = W * 16 / 9; }
+  var tx = (window.innerWidth - W) / 2, ty = Math.max(70, (window.innerHeight - H) / 2 - 10);
+  f.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;';
+  void f.offsetWidth;
+  z.classList.add('on');
+  f.style.cssText = 'left:' + tx + 'px;top:' + ty + 'px;width:' + W + 'px;height:' + H + 'px;';
+  setTimeout(function() {
+    if (!document.getElementById('rtt-zoom')) return;
+    f.innerHTML = '<iframe src="' + getYouTubeEmbedUrl(RTT.videoUrl) + '&autoplay=1&mute=1&playsinline=1&loop=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    if (tiempo && !RTT.timerRunning) rttMainBtn();
+    rttPaintTimer && tiempo && rttPaintTimer();
+  }, 420);
+}
+function rttZoomListo() {
+  var st = RTT && RTT.steps[RTT.s]; if (!st) return;
+  if (exTipo(st.block, st.ex) === 'tiempo') { rttMainBtn(); var b = document.querySelector('.rttz-go'); if (b) b.innerHTML = RTT.timerRunning ? '⏸ Pausar' : '▶ Seguir'; return; }
+  rttZoomCerrar(true); rttDoneSet();
+}
+function rttZoomCerrar(rapido) {
+  var z = document.getElementById('rtt-zoom'); if (!z) return;
+  if (rapido) { z.remove(); return; }
+  var poster = document.querySelector('#rtt-video .rtt-poster'), f = document.getElementById('rttz-frame');
+  if (poster && f) { var r = poster.getBoundingClientRect(); f.innerHTML = ''; f.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;'; }
+  z.classList.remove('on');
+  setTimeout(function() { z.remove(); }, 380);
 }
 function rttMainBtn() {
   var st = RTT.steps[RTT.s];
@@ -5353,6 +5545,7 @@ function rttTerminarHoy() {
   rttFinish();
 }
 function rttFinish() {
+  rttZoomCerrar(true);
   clearInterval(RTT.clockInterval); clearInterval(RTT.timerInterval);
   rttEndRest();
   RTT.finished = true; RTT.duracion = rttElapsed();
@@ -5398,6 +5591,7 @@ function rttSaveAndExit() {
   celebrate('💪', '¡Entreno guardado!', 'Excelente trabajo hoy.');
 }
 function rttExit() {
+  rttZoomCerrar(true);
   if (RTT) {
     if (RTT.startTs && !RTT.finished && !confirm('¿Salir del entreno? Lo que llevas queda guardado.')) return;
     clearInterval(RTT.clockInterval); clearInterval(RTT.timerInterval); rttEndRest();
@@ -5475,26 +5669,33 @@ function movBotonHtml() {
     '<span class="mov-btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>' +
     '<span class="mov-btn-t"><b>Movilidad articular</b><small>Haz estos ejercicios antes de tu entrenamiento</small></span><span class="mov-btn-go">›</span></button>';
 }
+// Videos verticales (grabados con el celular): un reproductor vertical grande
+// y debajo las 5 articulaciones como tarjetitas para pasar de una a otra.
+var MOV_I = 0;
 function movAbrir() {
   document.getElementById('mov-list').innerHTML = MOV_ARTICULAR.map(function(m, i) {
     var b = findExerciseBankItem(m.nombre), v = b && b.video, th = v ? getYouTubeThumbnailUrl(v) : null;
-    return '<div class="mov-item" style="animation-delay:' + (0.08 + i * 0.07).toFixed(2) + 's" data-i="' + i + '"><button type="button" class="mov-row" onclick="movVer(' + i + ')">' +
-      '<span class="mov-n">' + String(i + 1).padStart(2, '0') + '</span>' +
-      '<span class="rt-ex-thumb">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>' +
-      '<span class="mov-row-t"><b>' + escapeHtml(m.parte) + '</b><small>' + escapeHtml(m.nombre) + ' · 30 s</small></span></button><div class="mov-video"></div></div>';
+    return '<button type="button" class="mov-card" data-i="' + i + '" onclick="movVer(' + i + ')" style="animation-delay:' + (0.06 + i * 0.06).toFixed(2) + 's">'
+      + '<span class="mov-card-img">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '<span class="mov-card-n">' + (i + 1) + '</span></span>'
+      + '<span class="mov-card-t">' + escapeHtml(m.parte) + '</span></button>';
   }).join('');
   document.getElementById('mov-modal').style.display = 'flex';
+  movVer(0);
 }
 function movVer(i) {
-  document.querySelectorAll('#mov-list .mov-item').forEach(function(it) {
-    var box = it.querySelector('.mov-video'), abrir = +it.dataset.i === i && !it.classList.contains('open');
-    it.classList.toggle('open', abrir);
-    if (!abrir) { box.innerHTML = ''; return; }
-    var b = findExerciseBankItem(MOV_ARTICULAR[i].nombre), v = b && b.video;
-    box.innerHTML = v ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(v) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' : '<div class="mov-nov">🎥 Video muy pronto</div>';
-  });
+  if (i < 0 || i >= MOV_ARTICULAR.length) return;
+  MOV_I = i;
+  var m = MOV_ARTICULAR[i], b = findExerciseBankItem(m.nombre), v = b && b.video;
+  var fr = document.getElementById('mov-frame');
+  fr.innerHTML = v ? '<iframe src="' + getYouTubeEmbedUrl(v) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>' : '<div class="mov-nov">🎥 Video muy pronto</div>';
+  fr.classList.remove('rtt-in'); void fr.offsetWidth; fr.classList.add('rtt-in');
+  document.getElementById('mov-actual').innerHTML = '<b>' + escapeHtml(m.parte) + '</b><small>' + escapeHtml(m.nombre) + ' · 30 s</small>';
+  document.getElementById('mov-paso').textContent = (i + 1) + ' de ' + MOV_ARTICULAR.length;
+  document.getElementById('mov-prev').disabled = i === 0;
+  document.getElementById('mov-next').disabled = i === MOV_ARTICULAR.length - 1;
+  document.querySelectorAll('#mov-list .mov-card').forEach(function(c) { c.classList.toggle('on', +c.dataset.i === i); });
 }
-function movCerrar() { document.getElementById('mov-modal').style.display = 'none'; document.getElementById('mov-list').innerHTML = ''; }
+function movCerrar() { document.getElementById('mov-modal').style.display = 'none'; document.getElementById('mov-list').innerHTML = ''; document.getElementById('mov-frame').innerHTML = ''; }
 
 function renderExerciseBlocksHtml(day) {
   var html = rtDayHeroHtml(day) + rtMaterialHtml(day);
@@ -5550,6 +5751,7 @@ function renderExerciseBlocksHtml(day) {
 // sola pregunta que va rotando.
 var DAY_COMMENT_PLACEHOLDER = '¿Cómo estuvo tu ánimo hoy? ¿Alguna duda de algún ejercicio? ¿Sentiste algún dolor o molestia?';
 
+var RT_ACL_OPEN = false;
 function renderRutinaTab() {
   var el = document.getElementById('rutina-content');
   var days = currentRutinaData.days;
@@ -5562,11 +5764,13 @@ function renderRutinaTab() {
   }
 
   if (currentRutinaData.aclaraciones && currentRutinaData.aclaraciones.length) {
-    html += '<div class="rt-acl-card"><div class="rt-acl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg> Antes de empezar</div>';
+    // Desplegable (cerrado al entrar) para que la lista no ocupe toda la pantalla.
+    var nAcl = currentRutinaData.aclaraciones.length;
+    html += '<details class="rt-acl-card rt-acl-det"' + (RT_ACL_OPEN ? ' open' : '') + ' ontoggle="RT_ACL_OPEN=this.open"><summary class="rt-acl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg> Antes de empezar <span class="rt-acl-n">' + nAcl + '</span><span class="rt-acl-chev">▾</span></summary><div class="rt-acl-body">';
     currentRutinaData.aclaraciones.forEach(function(item, i) {
       html += '<div class="rt-acl-item"><div class="rt-acl-num">' + (i + 1) + '</div><div class="rt-acl-text">' + escapeHtml(item) + '</div></div>';
     });
-    html += '</div>';
+    html += '</div></details>';
   }
 
   html += movBotonHtml();
@@ -6440,53 +6644,63 @@ var BENEF_CAT_ICONS = {
 };
 function benefCatIcon(cat) { return BENEF_CAT_ICONS[cat] || BENEF_CAT_ICONS['Otros']; }
 
-// Cada categoría tiene su propio color, para que la pestaña se sienta viva
-// en vez de un mosaico plano de tarjetas iguales. "Todas" es la tarjeta
-// destacada, con un degradado sólido en vez de un tinte suave.
-var BENEF_CAT_COLORS = {
-  'Todas':                       { icon: '#fff', iconBg: 'rgba(255,255,255,0.22)', cardBg: 'linear-gradient(135deg,#1C55E5,#3E72F2)', text: '#fff', countBg: 'rgba(255,255,255,0.22)', countText: '#fff' },
-  'Fitness y deporte':           { icon: '#1C55E5', iconBg: '#EAF0FF', cardBg: '#fff', text: 'var(--text)', countBg: '#EAF0FF', countText: '#1C55E5' },
-  'Salud y bienestar':           { icon: '#E5486B', iconBg: '#FFEAF0', cardBg: '#fff', text: 'var(--text)', countBg: '#FFEAF0', countText: '#E5486B' },
-  'Nutrición y suplementos':     { icon: '#B08A00', iconBg: '#F5ECCB', cardBg: '#fff', text: 'var(--text)', countBg: '#F5ECCB', countText: '#7A5C00' },
-  'Belleza y cuidado personal':  { icon: '#9B5DE0', iconBg: '#F3EAFC', cardBg: '#fff', text: 'var(--text)', countBg: '#F3EAFC', countText: '#9B5DE0' },
-  'Moda y ropa deportiva':       { icon: '#E38B29', iconBg: '#FFF2E2', cardBg: '#fff', text: 'var(--text)', countBg: '#FFF2E2', countText: '#E38B29' },
-  'Otros':                       { icon: '#7a8499', iconBg: '#F0F0F0', cardBg: '#fff', text: 'var(--text)', countBg: '#F0F0F0', countText: '#7a8499' }
-};
-function benefCatColors(cat) { return BENEF_CAT_COLORS[cat] || BENEF_CAT_COLORS['Otros']; }
+// Todas las marcas a la vista, con una banda de categorías arriba que
+// filtra sin salir de la pantalla (antes había que entrar a una categoría
+// para ver sus marcas).
+var BENEF_ACTIVE_CAT = 'Todas';
 
-function renderCatTileHtml(cat, count) {
-  var c = benefCatColors(cat);
-  var isHero = cat === 'Todas';
-  return '<div class="benef-cat-tile' + (isHero ? ' hero' : '') + '" style="background:' + c.cardBg + ';" onclick="openBenefCategoryScreen(\'' + jsAttrEscape(cat) + '\')">'
-    + '<div class="benef-cat-tile-icon" style="background:' + c.iconBg + ';color:' + c.icon + ';">' + benefCatIcon(cat) + '</div>'
-    + '<div class="benef-cat-tile-name" style="color:' + c.text + ';">' + escapeHtml(cat) + '</div>'
-    + '<div class="benef-cat-tile-count" style="background:' + c.countBg + ';color:' + c.countText + ';">' + count + ' marca' + (count !== 1 ? 's' : '') + '</div>'
-    + '</div>';
+function benefSelectCat(cat) {
+  BENEF_ACTIVE_CAT = cat;
+  renderBeneficiosList();
 }
 
 function renderBeneficiosList() {
   var el = document.getElementById('beneficios-list');
   var allItems = Object.keys(LOADED_BENEFICIOS).map(function(k) { return LOADED_BENEFICIOS[k]; });
-  if (allItems.length === 0) { el.innerHTML = '<div class="empty-note" style="grid-column:1/-1;">Todavía no hay beneficios cargados.</div>'; return; }
+  if (allItems.length === 0) { el.innerHTML = '<div class="empty-note">Todavía no hay beneficios cargados.</div>'; return; }
 
   var counts = {};
-  allItems.forEach(function(b) {
-    var cat = b.categoria || 'Otros';
-    counts[cat] = (counts[cat] || 0) + 1;
-  });
+  allItems.forEach(function(b) { var cat = b.categoria || 'Otros'; counts[cat] = (counts[cat] || 0) + 1; });
   var categorias = Object.keys(counts).sort();
+  if (BENEF_ACTIVE_CAT !== 'Todas' && categorias.indexOf(BENEF_ACTIVE_CAT) === -1) BENEF_ACTIVE_CAT = 'Todas';
 
-  var html = renderCatTileHtml('Todas', allItems.length);
+  var bandHtml = '<button type="button" class="benef-pill' + (BENEF_ACTIVE_CAT === 'Todas' ? ' on' : '') + '" onclick="benefSelectCat(\'Todas\')">' + benefCatIcon('Todas') + '<span>Todas</span></button>';
   categorias.forEach(function(cat) {
-    html += renderCatTileHtml(cat, counts[cat]);
+    bandHtml += '<button type="button" class="benef-pill' + (BENEF_ACTIVE_CAT === cat ? ' on' : '') + '" onclick="benefSelectCat(\'' + jsAttrEscape(cat) + '\')">' + benefCatIcon(cat) + '<span>' + escapeHtml(cat) + '</span></button>';
   });
+
+  var items = BENEF_ACTIVE_CAT === 'Todas' ? allItems : allItems.filter(function(b) { return (b.categoria || 'Otros') === BENEF_ACTIVE_CAT; });
+  var countTxt = items.length + ' marca' + (items.length !== 1 ? 's' : '') + (BENEF_ACTIVE_CAT === 'Todas' ? ' aliadas' : ' en ' + BENEF_ACTIVE_CAT.toLowerCase());
+
+  var html = '<div class="benef-band">' + bandHtml + '</div>';
+  html += '<div class="benef-count">' + countTxt + '</div>';
+
+  // Destacada: la que la admin marcó, o si no hay ninguna, la primera
+  // disponible con foto (sin foto se ve muy vacía para ir en grande).
+  var feat = items.find(function(b) { return b.destacada; }) || items.find(function(b) { return b.fotos && b.fotos.length; });
+  if (feat) html += renderBenefFeatHtml(feat);
+
+  var gridItems = items.filter(function(b) { return !feat || b.id !== feat.id; });
+  html += '<div class="benef-grid">' + renderBenefGridCardsHtml(gridItems) + '</div>';
+
   el.innerHTML = html;
 }
 
-// Genera las tarjetas de marcas (usadas dentro de la pantalla de una
-// categoría), ordenadas: primero disponibles, luego ya canjeadas, y al
-// final las alianzas finalizadas.
-function renderBenefCardsHtml(items) {
+function renderBenefFeatHtml(b) {
+  var cover = (b.fotos && b.fotos.length) ? escapeHtml(b.fotos[0]).replace(/'/g, '%27') : '';
+  var h = '<div class="benef-feat"' + (cover ? " style=\"background-image:url('" + cover + "')\"" : '') + ' onclick="openBenefProfile(\'' + b.id + '\')">';
+  h += '<span class="fe-tag">⭐ DESTACADA</span>';
+  if (b.logoUrl) h += '<img class="fe-logo" src="' + escapeHtml(b.logoUrl) + '" onerror="this.style.display=\'none\'">';
+  h += '<div class="fe-info"><b>' + escapeHtml(b.marca || '') + '</b>';
+  if (b.descuento) h += '<span class="fe-dc">' + escapeHtml(b.descuento) + '</span>';
+  h += '</div></div>';
+  return h;
+}
+
+// Grilla de 2 columnas con todas las marcas (o las de la categoría activa),
+// ordenadas: primero disponibles, luego ya canjeadas, y al final las
+// alianzas finalizadas.
+function renderBenefGridCardsHtml(items) {
   var todayStr = new Date().toISOString().slice(0, 10);
   items.forEach(function(b) {
     b._vencida = !!(b.vencimiento && b.vencimiento < todayStr);
@@ -6498,46 +6712,19 @@ function renderBenefCardsHtml(items) {
   if (items.length === 0) return '<div class="empty-note" style="grid-column:1/-1;">Sin beneficios en esta categoría.</div>';
 
   var html = '';
-  items.forEach(function(b) {
-    html += '<div class="benef-card' + (b._vencida ? ' is-vencida' : '') + '" onclick="openBenefProfile(\'' + b.id + '\')">';
-    if (b._canjeado && !b._vencida) {
-      html += '<div class="benef-check-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>';
-    }
-    // Portada con la primera foto de la marca (si tiene), para que se vean
-    // las imágenes desde la lista y no solo al entrar al perfil.
-    if (b.fotos && b.fotos.length) {
-      html += '<div class="benef-cover" style="background-image:url(\'' + escapeHtml(b.fotos[0]).replace(/'/g, '%27') + '\')"></div>';
-    }
-    // Sin un logo real no se muestra ningún círculo en su lugar — una
+  items.forEach(function(b, i) {
+    // Sin foto, un degradado azul de la marca en vez de dejarla en blanco.
+    var coverStyle = (b.fotos && b.fotos.length) ? "background-image:url('" + escapeHtml(b.fotos[0]).replace(/'/g, '%27') + "')" : '';
+    html += '<div class="bgc' + (b._vencida ? ' is-vencida' : '') + (b._canjeado && !b._vencida ? ' is-canjeado' : '') + '" style="animation-delay:' + (i * 40) + 'ms;" onclick="openBenefProfile(\'' + b.id + '\')">';
+    html += '<div class="bgc-cv"' + (coverStyle ? ' style="' + coverStyle + '"' : '') + '></div>';
+    // Sin un logo real no se muestra ningún recuadro en su lugar — una
     // inicial inventada se puede confundir con el logo real de la marca.
-    if (b.logoUrl) {
-      html += '<img class="benef-logo' + (b.fotos && b.fotos.length ? ' on-cover' : '') + '" src="' + escapeHtml(b.logoUrl) + '" onerror="this.style.display=\'none\'">';
-    }
-    html += '<div class="benef-marca"><span class="benef-marca-text">' + escapeHtml(b.marca || '') + '</span></div>';
-    if (b.descuento) html += '<div class="benef-descuento-pill' + (b._vencida ? ' muted' : '') + '"><span class="benef-descuento-pill-text">' + escapeHtml(b.descuento) + '</span></div>';
-    if (b._vencida) {
-      html += '<div class="benef-status-txt">Alianza finalizada</div>';
-    } else if (b._canjeado) {
-      html += '<div class="benef-status-txt">Canjeado este ciclo</div>';
-    } else {
-      html += '<div class="benef-status-txt">Tocá para ver</div>';
-    }
-    html += '</div>';
+    if (b.logoUrl) html += '<img class="bgc-logo" src="' + escapeHtml(b.logoUrl) + '" onerror="this.style.display=\'none\'">';
+    html += '<div class="bgc-bd"><span class="bgc-marca">' + escapeHtml(b.marca || '') + '</span><span class="bgc-cat">' + escapeHtml(b.categoria || 'Otros') + '</span>';
+    if (b.descuento) html += '<span class="bgc-dc">' + escapeHtml(b.descuento) + '</span>';
+    html += '</div></div>';
   });
   return html;
-}
-
-function openBenefCategoryScreen(cat) {
-  var allItems = Object.keys(LOADED_BENEFICIOS).map(function(k) { return LOADED_BENEFICIOS[k]; });
-  var items = cat === 'Todas' ? allItems : allItems.filter(function(b) { return (b.categoria || 'Otros') === cat; });
-  document.getElementById('bc-header-title').textContent = cat;
-  document.getElementById('bc-content').innerHTML = '<div id="bc-list">' + renderBenefCardsHtml(items) + '</div>';
-  document.getElementById('benef-category-modal').style.display = 'block';
-  window.scrollTo(0, 0);
-}
-
-function closeBenefCategoryScreen() {
-  document.getElementById('benef-category-modal').style.display = 'none';
 }
 
 var currentBenefProfileId = null;
