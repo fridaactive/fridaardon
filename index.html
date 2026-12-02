@@ -314,6 +314,47 @@
   .rtt-tv-1 .rtt-sc { flex-direction:column; gap:0.25rem; width:4.4rem; text-align:center; }
   .rtt-tv-1 .rtt-sc-img { width:3rem; }
   .rtt-tv-1 .rtt-sc-t { font-size:0.62rem; }
+  .rtt-story-btn { display:flex; align-items:center; gap:0.75rem; width:100%; margin-top:0.2rem; border:none; border-radius:20px; padding:0.8rem 0.9rem; text-align:left; cursor:pointer; font-family:'DM Sans',sans-serif; position:relative; overflow:hidden; }
+  .rtt-story-btn:active { transform:translateY(3px); }
+  .rsb-ico { width:2.6rem; height:2.6rem; border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .rsb-ico svg { width:22px; height:22px; }
+  .rsb-t { flex:1; display:flex; flex-direction:column; gap:0.1rem; min-width:0; }
+  .rsb-t b { font-size:0.92rem; } .rsb-t small { font-size:0.72rem; opacity:0.75; }
+  .rsb-mini { display:none; }
+  /* Opción A: degradado tipo Instagram */
+  .rsb-a .rtt-story-btn { background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); color:#fff; box-shadow:0 5px 0 #6B2490; }
+  .rsb-a .rsb-ico { background:rgba(255,255,255,0.2); }
+  /* Opción B: tarjeta crema con mini vista previa de la historia */
+  .rsb-b .rtt-story-btn { background:var(--cream); color:#0D1B3E; box-shadow:0 5px 0 #C9B57A; }
+  .rsb-b .rsb-ico { display:none; }
+  .rsb-b .rsb-mini { display:block; width:2.6rem; aspect-ratio:9/16; border-radius:8px; background:#1a1a1d center/cover; flex-shrink:0; transform:rotate(-6deg); box-shadow:0 4px 10px rgba(0,0,0,0.3); order:-1; }
+  /* Opción C: borde brillante animado */
+  .rsb-c .rtt-story-btn { background:var(--night); color:#fff; border:2px solid transparent; background-image:linear-gradient(var(--night),var(--night)), linear-gradient(90deg,#1C55E5,#F5ECCB,#1C55E5); background-origin:border-box; background-clip:padding-box, border-box; background-size:100% 100%, 200% 100%; animation:rsbBrillo 3s linear infinite; }
+  .rsb-c .rsb-ico { background:var(--blue); color:#fff; }
+  @keyframes rsbBrillo { to { background-position:0 0, 200% 0; } }
+  .rtt-promo { font-size:0.74rem; color:var(--muted); text-align:center; line-height:1.4; padding:0 0.4rem; }
+  .rtt-promo b { color:var(--cream); }
+  .rtt-promo-bar { display:block; height:5px; border-radius:5px; background:rgba(255,255,255,0.1); margin:0.45rem auto 0.25rem; max-width:220px; overflow:hidden; }
+  .rtt-promo-bar i { display:block; height:100%; background:var(--cream); border-radius:5px; }
+  .rtt-promo small { font-size:0.68rem; }
+  .rts-body { display:flex; flex-direction:column; gap:0.8rem; padding-top:0.8rem; }
+  .rts-prev { display:flex; justify-content:center; }
+  .rts-prev canvas { height:min(56vh, 620px); aspect-ratio:9/16; width:auto; border-radius:20px; box-shadow:0 0 0 3px var(--blue), 0 12px 30px rgba(0,0,0,0.5); }
+  .rts-estilos { display:flex; gap:0.4rem; justify-content:center; }
+  .rts-estilos button { border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:999px; padding:0.4rem 0.9rem; font:800 0.74rem 'DM Sans',sans-serif; cursor:pointer; }
+  .rts-estilos button.on { background:#fff; color:#0D1B3E; border-color:#fff; }
+  .rts-fotos { display:flex; gap:0.5rem; }
+  .rts-op { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:14px; padding:0.7rem 0.3rem; font:800 0.78rem 'DM Sans',sans-serif; cursor:pointer; }
+  .rts-tip { text-align:center; font-size:0.75rem; color:var(--muted); }
+  .rtt-top-der { display:flex; align-items:center; gap:0.7rem; }
+  .rtt-exclock { position:relative; width:2.7rem; height:2.7rem; flex-shrink:0; }
+  .rtt-exclock svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .rtt-exclock circle { fill:none; stroke-width:3.5; }
+  .rtt-exclock .bg { stroke:rgba(143,176,255,0.18); }
+  .rtt-exclock .fg { stroke:#8FB0FF; stroke-linecap:round; transition:stroke-dashoffset 1s linear; }
+  .rtt-exclock b { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:800 0.62rem 'DM Sans',sans-serif; color:#C9D6FF; font-variant-numeric:tabular-nums; }
+  .rttz-ex { position:absolute; top:1rem; right:1rem; background:rgba(143,176,255,0.16); color:#C9D6FF; border:1px solid rgba(143,176,255,0.35); border-radius:999px; padding:0.3rem 0.7rem; font:800 0.8rem 'DM Sans',sans-serif; font-variant-numeric:tabular-nums; opacity:0; transition:opacity .3s .3s; }
+  .rttz.on .rttz-ex { opacity:1; }
   .rtt-chips { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.5rem; }
   .rtt-chip { font-size:0.62rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.65rem; border-radius:999px; background:var(--blue); color:#fff; }
   .rtt-chip-cream { background:var(--cream); color:#0D1B3E; }
@@ -2495,7 +2536,10 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   <div id="rtt-train-view" class="exs-body rtt-tv-1" style="display:none;padding-top:0.8rem;position:relative;">
     <div class="rtt-bar-top">
       <button class="exs-close" onclick="rttExit()">✕ Salir</button>
-      <div class="rtt-clock" id="rtt-clock-box"><b id="rtt-clock">00:00</b><small id="rtt-clock-meta"></small></div>
+      <div class="rtt-top-der">
+        <div class="rtt-exclock" title="Tiempo en este ejercicio"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" id="rtt-ex-ring" cx="18" cy="18" r="15"/></svg><b id="rtt-ex-t">0:00</b></div>
+        <div class="rtt-clock" id="rtt-clock-box"><b id="rtt-clock">00:00</b><small id="rtt-clock-meta"></small></div>
+      </div>
     </div>
     <div class="rtt-progress"><i id="rtt-bar" style="width:0%"></i></div>
     <div class="rtt-chips"><span class="rtt-chip" id="rtt-blk"></span><span class="rtt-chip rtt-chip-cream" id="rtt-ronda"></span><span class="rtt-exn" id="rtt-exn"></span></div>
@@ -2528,7 +2572,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     </div>
   </div>
   <!-- 3. Final: tiempo total, comentario y guardar -->
-  <div id="rtt-end-view" class="exs-body" style="display:none;">
+  <div id="rtt-end-view" class="exs-body rsb-a" style="display:none;">
     <div class="rtt-confeti" id="rtt-end-conf"></div>
     <div class="rtt-done-scr">
       <svg class="fa-sticker rtt-end-spark1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
@@ -2538,6 +2582,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <h2 id="rtt-end-h">Entreno<br><span class="fa-marker">completado</span></h2>
       <div class="rtt-end-time"><b id="rtt-end-time"></b><small id="rtt-end-meta"></small></div>
       <textarea id="rtt-end-comment" class="rtt-end-comment" rows="3"></textarea>
+      <button type="button" class="rtt-story-btn" id="rtt-story-btn" onclick="rtsAbrir()"><span class="rsb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="rsb-t"><b>Comparte tu entreno en historias</b><small>Con tu foto y tus números de hoy</small></span><span class="rsb-mini" id="rsb-mini"></span></button>
+
       <button type="button" class="rtt-main-btn" onclick="rttSaveAndExit()">Guardar mi entreno</button>
     </div>
   </div>
@@ -2646,6 +2692,22 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div id="rs-content"></div>
   </div>
 </div>
+<!-- ══════════ HISTORIA DEL ENTRENO (foto + datos del entreno y del mes) ══════════ -->
+<div id="rts-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:10003;flex-direction:column;">
+  <div class="exs-body rts-body">
+    <div class="rtt-bar-top"><button class="exs-close" onclick="rtsCerrar()">‹ Volver</button><span class="mov-paso">Para tus historias</span></div>
+    <div class="rts-prev"><canvas id="rts-canvas" width="1080" height="1920"></canvas></div>
+    <div class="rts-estilos" id="rts-estilos"><button type="button" class="on" onclick="rtsEstilo('a',this)">Estilo 1</button><button type="button" onclick="rtsEstilo('c',this)">Estilo 2</button></div>
+    <div class="rts-fotos">
+      <label class="rts-op"><input type="file" accept="image/*" capture="user" onchange="rtsFoto(this)" hidden>📷 Tomar foto</label>
+      <label class="rts-op"><input type="file" accept="image/*" onchange="rtsFoto(this)" hidden>🖼 Elegir foto</label>
+      <button type="button" class="rts-op" onclick="rtsSinFoto()">✨ Sin foto</button>
+    </div>
+    <button type="button" class="rtt-main-btn" onclick="rtsCompartir()">Compartir / Guardar imagen</button>
+    <div class="rts-tip">Se guarda en tu celular para subirla a tus historias de Instagram. ¡Etiquétame! 💙</div>
+  </div>
+</div>
+
 <div id="mov-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
   <div class="exs-body" style="padding-top:0.8rem;">
     <div class="rtt-bar-top"><button class="exs-close" onclick="movCerrar()">✕ Cerrar</button><span class="mov-paso" id="mov-paso"></span></div>
@@ -5264,13 +5326,22 @@ function rttConfeti(n) {
 }
 function rttElapsed() { return RTT && RTT.startTs ? Math.floor((Date.now() - RTT.startTs) / 1000) : 0; }
 function rttClock() { var s = rttElapsed(); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+var RTT_EXRING = 2 * Math.PI * 15;
+function rttPaintExClock() {
+  var sec = RTT.exSec || 0, t = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  var el = document.getElementById('rtt-ex-t'); if (el) el.textContent = t;
+  var ring = document.getElementById('rtt-ex-ring'); if (ring) { ring.style.strokeDasharray = RTT_EXRING; ring.style.strokeDashoffset = RTT_EXRING * (1 - (sec % 60) / 60); }
+  var z = document.getElementById('rttz-ex'); if (z) z.textContent = t;
+}
 function rttPaintClock() {
   if (!RTT) return;
+  if (RTT.startTs && !RTT.finished && document.getElementById('rtt-rest').hidden) { RTT.exSec = (RTT.exSec || 0) + 1; rttPaintExClock(); }
   document.getElementById('rtt-clock').textContent = rttClock();
   document.getElementById('rtt-clock-meta').textContent = RTT.meta ? 'de ' + RTT.meta + ' min' : '';
   document.getElementById('rtt-clock-box').classList.toggle('over', !!RTT.meta && rttElapsed() > RTT.meta * 60);
 }
 function rttPaint() {
+  RTT.exSec = 0; if (typeof rttPaintExClock === 'function') rttPaintExClock();
   var st = RTT.steps[RTT.s], block = st.block, ex = st.ex, tipo = exTipo(block, ex);
   var bankItem = findExerciseBankItem(ex.name);
   clearInterval(RTT.timerInterval); RTT.timerRunning = false;
@@ -5355,6 +5426,90 @@ window.addEventListener('resize', function() {
   var bi = findExerciseBankItem(st.ex.name);
   rttPintarVideo(st, bi && bi.video);
 });
+// ── Historia del entreno ──
+// Imagen 1080×1920 con su foto (o fondo de marca) y encima los datos del
+// entreno (día, tiempo, ejercicios) y del mes (entrenos que lleva).
+var RTS = { img: null };
+function rtsDatos() {
+  var d = RTT || RTS.ultimo || {};
+  var hoy = new Date(), ym = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0');
+  var mes = Object.keys(CURRENT_DIAS_ENTRENADOS || {}).filter(function(k) { return CURRENT_DIAS_ENTRENADOS[k] && k.indexOf(ym) === 0; }).length;
+  var nEx = 0; ((d.day && d.day.blocks) || []).forEach(function(b) { nEx += (b.exercises || []).length; });
+  if (!(CURRENT_DIAS_ENTRENADOS || {})[localKey(hoy)]) mes++; // el de hoy cuenta aunque todavía no se haya guardado
+  var meta = 0; try { meta = typeof metaDelMes === 'function' ? metaDelMes() : 0; } catch (e) {}
+  var st = d.stats || {};
+  return { dia: (d.day && d.day.name) || 'Mi entreno', seg: d.duracion || 0, ejercicios: nEx, mes: mes, meta: meta, series: st.series || 0, libras: st.libras || 0, antes: !!d.terminadoAntes, fecha: hoy };
+}
+function rtsAbrir() {
+  if (RTT) RTS.ultimo = { day: RTT.day, duracion: RTT.duracion, terminadoAntes: RTT.terminadoAntes, stats: RTT.stats };
+  document.getElementById('rts-modal').style.display = 'flex';
+  (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 80px "Archivo Black"'), document.fonts.load('800 40px "DM Sans"')]) : Promise.resolve()).then(rtsDibujar, rtsDibujar);
+}
+function rtsCerrar() { document.getElementById('rts-modal').style.display = 'none'; }
+function rtsFoto(inp) {
+  var f = inp.files && inp.files[0]; if (!f) return;
+  var img = new Image(); img.onload = function() { RTS.img = img; rtsDibujar(); }; img.src = URL.createObjectURL(f);
+  inp.value = '';
+}
+function rtsSinFoto() { RTS.img = null; rtsDibujar(); }
+function rtsEstilo(e, btn) { RTS.estilo = e; document.querySelectorAll('#rts-estilos button').forEach(function(x) { x.classList.toggle('on', x === btn); }); rtsDibujar(); }
+// Diseño minimalista (tipo apps de running): su foto limpia, letras blancas
+// y pocos datos. 3 estilos para elegir.
+function rtsDibujar() {
+  var cv = document.getElementById('rts-canvas'), x = cv.getContext('2d'), W = 1080, H = 1920, r = rtsDatos(), est = RTS.estilo || 'a';
+  x.clearRect(0, 0, W, H); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  if (RTS.img) {
+    var iw = RTS.img.naturalWidth, ih = RTS.img.naturalHeight, k = Math.max(W / iw, H / ih);
+    x.drawImage(RTS.img, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
+  } else {
+    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2B2B2E'); g.addColorStop(1, '#0E0E10'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  }
+  var sombra = function(y0) { var sh = x.createLinearGradient(0, y0, 0, H); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.55)'); x.fillStyle = sh; x.fillRect(0, y0, W, H - y0); };
+  var min = Math.max(1, Math.round(r.seg / 60));
+  // De qué se trató el entreno: lo que va después del "·" en el nombre del día
+  // (Full body, Pierna completa, Glúteos…).
+  var partesDia = String(r.dia).split('·'), foco = (partesDia.length > 1 ? partesDia.slice(1).join('·') : partesDia[0]).trim();
+  foco = foco.charAt(0).toUpperCase() + foco.slice(1).toLowerCase();
+  var metaTxt = r.meta ? 'Día ' + r.mes + ' de ' + r.meta : 'Día ' + r.mes;
+  var txt = function(t, X, Y, peso, tam, alpha, align, esp, maxW) {
+    x.globalAlpha = alpha == null ? 1 : alpha; x.fillStyle = '#fff'; x.textAlign = align || 'left';
+    var f = tam; x.font = peso + ' ' + f + 'px "DM Sans", sans-serif';
+    if (maxW) while (x.measureText(t).width > maxW && f > 24) { f -= 2; x.font = peso + ' ' + f + 'px "DM Sans", sans-serif'; }
+    if (x.letterSpacing !== undefined) x.letterSpacing = (esp || 0) + 'px';
+    x.fillText(t, X, Y); x.globalAlpha = 1; if (x.letterSpacing !== undefined) x.letterSpacing = '0px';
+  };
+  x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 18;
+  if (est === 'a') {
+    // Estilo 1 · entreno del día grande y, debajo, tiempo y meta del mes
+    sombra(H * 0.55);
+    txt('Entreno de hoy', 80, 1440, 400, 34, 0.75);
+    txt(foco, 80, 1540, 700, 96, 1, 'left', 0, W - 160);
+    txt('Tiempo', 80, 1660, 400, 34, 0.75); txt(min + ' min', 80, 1752, 700, 80, 1);
+    txt('Meta del mes', 550, 1660, 400, 34, 0.75); txt(metaTxt, 550, 1752, 700, 80, 1, 'left', 0, W - 630);
+    txt('fridaactive', 80, 1855, 500, 30, 0.8, 'left', 2);
+  } else {
+    // Estilo 2 · barra traslúcida con los 3 datos
+    x.shadowBlur = 0;
+    txt('fridaactive', 80, 130, 700, 34, 0.95, 'left', 2);
+    var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    txt(r.fecha.getDate() + ' ' + MES[r.fecha.getMonth()], W - 80, 130, 400, 32, 0.85, 'right');
+    var y0 = 1560, h0 = 250;
+    x.fillStyle = 'rgba(0,0,0,0.42)'; x.beginPath(); x.roundRect(60, y0, W - 120, h0, 40); x.fill();
+    var cols = [[foco, 'entreno'], [min + ' min', 'tiempo'], [r.meta ? r.mes + ' de ' + r.meta : String(r.mes), 'meta del mes']], cw = (W - 120) / 3;
+    cols.forEach(function(c, i) { var X = 60 + cw * i + cw / 2; txt(c[0], X, y0 + 135, 700, 60, 1, 'center', 0, cw - 30); txt(c[1], X, y0 + 192, 400, 30, 0.75, 'center'); });
+  }
+  x.shadowBlur = 0;
+}
+function rtsCompartir() {
+  var cv = document.getElementById('rts-canvas');
+  cv.toBlob(function(b) {
+    if (!b) return;
+    var file = new File([b], 'mi-entreno-fridaactive.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function() {}); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  }, 'image/png');
+}
+
 // ── Video que se acerca y crece al tocar play ──
 function rttZoom(poster) {
   if (!RTT || !RTT.videoUrl || document.getElementById('rtt-zoom')) return;
@@ -5365,9 +5520,11 @@ function rttZoom(poster) {
     + '<div class="rttz-top"><b>' + escapeHtml(st.ex.name) + '</b><span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(st.block, st.ex)) + '</span></div>'
     + '<div class="rttz-frame" id="rttz-frame"><img src="' + jsAttrEscape(poster.querySelector('img') ? poster.querySelector('img').src : '') + '" alt=""></div>'
     + (tiempo ? '<div class="rttz-timer" id="rttz-t"></div>' : '')
+    + '<div class="rttz-ex">⏱ <b id="rttz-ex"></b></div>'
     + '<div class="rttz-bottom"><button type="button" class="rttz-min" onclick="rttZoomCerrar()">‹ Volver</button>'
     + '<button type="button" class="rtt-main-btn rttz-go" onclick="rttZoomListo()">' + (tiempo ? '⏸ Pausar' : '✓ Siguiente ejercicio') + '</button></div>';
   document.getElementById('rt-train-modal').appendChild(z);
+  rttPaintExClock();
   var f = document.getElementById('rttz-frame');
   // Arranca exactamente donde está la tarjeta y se anima hasta el centro.
   var H = Math.min(window.innerHeight * 0.72, 760), W = H * 9 / 16;
@@ -5556,6 +5713,16 @@ function rttFinish() {
   clearInterval(RTT.clockInterval); clearInterval(RTT.timerInterval);
   rttEndRest();
   RTT.finished = true; RTT.duracion = rttElapsed();
+  // Datos para la historia: series registradas y libras movidas (reps × peso).
+  var series = 0, libras = 0;
+  (RTT.day.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) {
+    var p = RT_PENDING[rtPendingKey(RTT.day.id, e.id)]; if (!p) return;
+    var partes = String(p.reps || p.segundos || '').split('·').filter(function(x) { return x !== ''; });
+    series += partes.length;
+    var c = parseFloat(p.carga) || 0;
+    if (c && p.reps) partes.forEach(function(r) { libras += (parseInt(r, 10) || 0) * c; });
+  }); });
+  RTT.stats = { series: series, libras: Math.round(libras) };
   var antes = !!RTT.terminadoAntes;
   document.getElementById('rtt-end-tag').textContent = antes ? '¡HOY TAMBIÉN CUENTA!' : '¡HOY CUENTA!';
   document.getElementById('rtt-end-h').innerHTML = antes ? 'Entreno<br><span class="fa-marker">terminado</span>' : 'Entreno<br><span class="fa-marker">completado</span>';
