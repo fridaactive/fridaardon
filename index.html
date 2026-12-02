@@ -1773,8 +1773,7 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-agua-it i{font-style:normal;width:42px;height:42px;border-radius:50%;background:#EEF3FF;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;flex-shrink:0}
 .al-agua-it b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1rem}.al-agua-it small{font-size:.72rem;opacity:.65}
 .al-agua-it.ok{border-color:#1C55E5;box-shadow:0 4px 0 #0F3FA8}.al-agua-it.ok i{background:#1C55E5;color:#fff}
-.al-beb-n{width:34px;height:34px;border-radius:12px;background:#1C55E5;color:#fff;font-family:'Archivo Black','DM Sans',sans-serif;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 0 #0F3FA8;transform:rotate(-6deg);margin-right:-.2rem}
-.al-beb-it:nth-child(even) .al-beb-n{background:#F5ECCB;color:#0B1B3F;box-shadow:0 4px 0 #D9C98E;transform:rotate(5deg)}
+.al-beb-n{width:2.1rem;flex-shrink:0;text-align:center;font-family:'Archivo Black','DM Sans',sans-serif;font-size:2.3rem;line-height:1;color:#F5ECCB;text-shadow:3px 3px 0 #1C55E5;transform:rotate(-4deg);margin-right:-.15rem}
 .al-beb-tag{display:inline-block;font-style:normal;font-size:.6rem;font-weight:800;background:rgba(245,236,203,.15);color:#F5ECCB;border-radius:100px;padding:.1rem .5rem;margin:.2rem 0 .1rem}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
@@ -4785,10 +4784,10 @@ var AL_BEBIDAS = [
   { icono: '🍋', nombre: '*Salutaris* de sabor', nota: 'Limón, mandarina, toronja o frutos rojos.', grupo: 'gustito', foto: 'fotos/productos/bebida-salutaris-sabor.jpg' }
 ];
 function alBebidasDe(g) { return (g.bebidas && g.bebidas.length) ? g.bebidas : AL_BEBIDAS; }
-// Dentro de cada comida: botón que lleva a las bebidas sugeridas.
+// Dentro de cada comida salada: botón que lleva a las bebidas sugeridas.
 function alTomarEnComidaHtml(g, c) {
-  // Va en todas las comidas, menos cuando la comida ya es una bebida (licuado, batido, café, yogurt líquido).
-  if (!c.bebida && /licuado|batido|shake|smoothie|caf[eé]\b|yogurt l[ií]quido|\byes 25/i.test(alPlano(alNombre(c)))) return '';
+  // Solo en comidas saladas: no en las dulces (avena, yogurt, galletas, waffles…) ni en las que ya son bebida.
+  if (!c.bebida && /licuado|batido|shake|smoothie|caf[eé]\b|\byes\b|yogurt|avena|galleta|waffle|panquec|pancake|granola|cereal|d[aá]tiles|fruta|cheesecake|mug cake|postre|helado|parfait|tostada francesa|pan franc[eé]s/i.test(alPlano(alNombre(c)))) return '';
   return '<button type="button" class="al-beb-btn faUp" onclick="alIr(\'bebidas\')"><span class="al-beb-btn-e">🥤</span><span class="al-beb-btn-x"><b>Bebidas sugeridas</b><small>' + (c.bebida ? alTxt(c.bebida) : 'Qué tomar con tu comida') + '</small></span><span class="al-beb-btn-a">›</span></button>';
 }
 function alBebFoto(b) { var u = alUrl(b.foto), u2 = alUrl(b.foto2); if (u && u2) return '<span class="al-beb-ft dos"><i style="background-image:url(\'' + u + '\')"></i><i style="background-image:url(\'' + u2 + '\')"></i></span>'; return u ? '<span class="al-beb-ft" style="background-image:url(\'' + u + '\')"></span>' : '<span class="al-beb-ft">' + (b.icono || '🥤') + '</span>'; }
@@ -4797,9 +4796,9 @@ function alBebidasHtml(g) {
   var item = function(b, n, tag) { return '<div class="al-beb-it">' + (n ? '<span class="al-beb-n">' + n + '</span>' : '') + alBebFoto(b) + '<span class="al-li-n"><b>' + alTxt(b.nombre || '') + '</b>' + (tag ? '<em class="al-beb-tag">' + tag + '</em>' : '') + (b.nota ? '<small>' + alTxt(b.nota) + '</small>' : '') + '</span></div>'; };
   var h = '<div class="guia-hero"><span class="fa-tag">BEBIDAS SUGERIDAS</span><h2>Qué tomar <span>en tu día</span></h2><p>Tu bebida principal es el agua: por lo menos 3 litros al día. Para cuando quieras algo diferente, aquí van mis favoritas.</p></div>';
   var m = de('mejor'), t = de('top'), gu = de('gustito');
-  if (m.length) h += '<div class="guia-sec">Mi favorita, sin sabor</div><div class="al-beb-list faUp">' + m.map(function(b) { return item(b); }).join('') + '</div>';
-  if (t.length) h += '<div class="guia-sec">Mi top ' + t.length + ' con sabor y sin azúcar</div><div class="al-beb-list faUp">' + t.map(function(b, i) { return item(b, i + 1); }).join('') + '</div>';
-  if (gu.length) h += '<div class="guia-sec">También te puedes dar el gustito</div><div class="al-beb-list faUp">' + gu.map(function(b) { return item(b, 0, 'Trae azúcar'); }).join('') + '</div>';
+  if (m.length) h += '<div class="guia-sec">🫧 Mi favorita, sin sabor</div><div class="al-beb-list faUp">' + m.map(function(b) { return item(b); }).join('') + '</div>';
+  if (t.length) h += '<div class="guia-sec">⭐ Mi top ' + t.length + ' con sabor y sin azúcar</div><div class="al-beb-list faUp">' + t.map(function(b, i) { return item(b, i + 1); }).join('') + '</div>';
+  if (gu.length) h += '<div class="guia-sec">💛 También te puedes dar el gustito</div><div class="al-beb-list faUp">' + gu.map(function(b) { return item(b, 0, 'Trae azúcar'); }).join('') + '</div>';
   return h;
 }
 function alAtajosHtml(g) {
