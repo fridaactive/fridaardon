@@ -513,6 +513,14 @@
     .in-hero.con-portada .in-hero-bottom { padding-right:calc(440px * 9 / 16); }
     .in-hero.con-portada .fa-sticker-spark { right:calc(440px * 9 / 16 + 16px); }
   }
+  .in-hero.con-portada.pc-horiz { aspect-ratio:4/5; }
+  .pc-horiz .pc-figura { background-size:cover !important; background-position:center !important; }
+  @media (min-width:600px) {
+    .in-hero.con-portada.pc-horiz .pc-figura { width:auto; left:0; border-radius:inherit; }
+    .in-hero.con-portada.pc-horiz .pc-grad { background:linear-gradient(90deg, rgba(10,20,48,0.85) 0%, rgba(10,20,48,0.2) 60%), linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(7,11,26,0.75) 100%) !important; }
+    .in-hero.con-portada.pc-horiz .in-hero-bottom { padding-right:0; }
+    .in-hero.con-portada.pc-horiz .fa-sticker-spark { right:16px; }
+  }
   .pc-figura.pc-vert { background-size:cover !important; background-position:center top !important; }
   .rtt-start-hero.con-portada { min-height:320px; }
   .pc-grad { inset:0; }
@@ -6158,19 +6166,61 @@ function rtPintarPortada(el, video, grad) {
   el.classList.add('con-portada');
   capa.querySelector('.pc-grad').style.background = 'linear-gradient(180deg, ' + grad + ')';
   var fig = capa.querySelector('.pc-figura');
-  var poner = function(src, vertical) {
+  var poner = function(src, modo) {
     capa.querySelector('.pc-fondo').style.backgroundImage = "url('" + src + "')";
     fig.style.backgroundImage = "url('" + src + "')";
-    fig.classList.toggle('pc-vert', !!vertical);
+    fig.classList.toggle('pc-vert', modo === 'vert' || modo === 'limpia');
+    el.classList.toggle('pc-horiz', modo === 'horiz');
   };
-  // Primero la portada chiquita (sale al instante); luego la mejor que haya:
-  // la vertical original de los Shorts (nítida, sin barras) o, si no existe,
-  // la de 640 px.
-  var id = m[1], hq = 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg', sd = 'https://img.youtube.com/vi/' + id + '/sddefault.jpg';
-  poner(hq);
-  var probar = function(src, ok, si, no) { var im = new Image(); im.onload = function() { if (ok(im)) si(src); else no(); }; im.onerror = no; im.src = src; };
-  var conSd = function() { probar(sd, function(im) { return im.naturalWidth > 200; }, function(u) { poner(u); }, function() {}); };
-  probar('https://i.ytimg.com/vi/' + id + '/oardefault.jpg', function(im) { return im.naturalHeight > im.naturalWidth && im.naturalHeight >= 480; }, function(u) { poner(u, true); }, conSd);
+  // Primero la portada chiquita (sale al instante). Luego la mejor que haya
+  // (la original del Short, la HD, la de 640 o la de 480) y, si el navegador
+  // deja leerla, se le quitan las franjas negras que YouTube agrega alrededor,
+  // para que solo quede la imagen llenando la tarjeta.
+  var id = m[1], base = 'https://i.ytimg.com/vi/' + id + '/';
+  poner('https://img.youtube.com/vi/' + id + '/hqdefault.jpg');
+  var lista = ['oardefault.jpg', 'maxresdefault.jpg', 'sddefault.jpg', 'hqdefault.jpg'];
+  var siguiente = function(i) {
+    // Si YouTube no deja leer ninguna, queda la de 640 px como antes.
+    if (i >= lista.length) { var sd = new Image(); sd.onload = function() { if (sd.naturalWidth > 200) poner(sd.src); }; sd.src = 'https://img.youtube.com/vi/' + id + '/sddefault.jpg'; return; }
+    var url = base + lista[i], im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function() {
+      if (im.naturalWidth <= 120) return siguiente(i + 1);
+      var limpia = rtSinFranjas(im);
+      if (limpia) return poner(limpia.src, limpia.ancho > 0.9 ? 'horiz' : 'limpia');
+      // No se pudo leer la imagen: se usa como antes.
+      if (im.naturalHeight > im.naturalWidth) poner(url, 'vert'); else if (i >= 2) poner(url); else siguiente(i + 1);
+    };
+    im.onerror = function() { siguiente(i + 1); };
+    im.src = url;
+  };
+  siguiente(0);
+}
+// Recorta las franjas negras (arriba/abajo/lados) de una portada de YouTube.
+// Devuelve { src: imagen recortada, ancho: proporción ancho/alto } o null si
+// no se puede leer (sin permiso del sitio) o no hay nada que recortar raro.
+function rtSinFranjas(im) {
+  try {
+    var W = im.naturalWidth, H = im.naturalHeight, k = 160 / W, w = 160, h = Math.max(1, Math.round(H * k));
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+    var d = x.getImageData(0, 0, w, h).data;
+    var claro = function(px, py) { var o = (py * w + px) * 4; return (d[o] * 0.3 + d[o + 1] * 0.59 + d[o + 2] * 0.11) > 26; };
+    var fila = function(py) { var n = 0; for (var px = 0; px < w; px++) if (claro(px, py)) n++; return n / w > 0.06; };
+    var col = function(px, y0, y1) { var n = 0; for (var py = y0; py <= y1; py++) if (claro(px, py)) n++; return n / (y1 - y0 + 1) > 0.06; };
+    var t = 0, bt = h - 1, l = 0, r = w - 1;
+    while (t < bt && !fila(t)) t++;
+    while (bt > t && !fila(bt)) bt--;
+    while (l < r && !col(l, t, bt)) l++;
+    while (r > l && !col(r, t, bt)) r--;
+    var cw = (r - l + 1) / k, ch = (bt - t + 1) / k;
+    if (cw < W * 0.2 || ch < H * 0.2) return null;
+    var m = 2 / k; // un margen chiquito para que no quede una línea negra
+    var sx = Math.min(W - 1, l / k + m), sy = Math.min(H - 1, t / k + m), sw = Math.max(1, cw - 2 * m), sh = Math.max(1, ch - 2 * m);
+    var o = document.createElement('canvas'); o.width = Math.round(sw); o.height = Math.round(sh);
+    o.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, o.width, o.height);
+    return { src: o.toDataURL('image/jpeg', 0.92), ancho: sw / sh };
+  } catch (e) { return null; }
 }
 
 function getYouTubeThumbnailUrl(url) {
