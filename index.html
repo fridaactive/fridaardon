@@ -499,10 +499,20 @@
   .portada-capa { position:absolute; inset:0; z-index:0; overflow:hidden; border-radius:inherit; pointer-events:none; }
   .portada-capa i { position:absolute; display:block; }
   .pc-fondo { inset:-30px; background:center/240% auto no-repeat; filter:blur(22px) brightness(0.55) saturate(1.2); }
-  .pc-fondo { display:none; }
+  .portada-capa .pc-fondo { display:none; }
   .pc-figura { inset:0; background:center 9%/calc(100% / 0.42) auto no-repeat; }
   .in-hero.con-portada { height:auto; aspect-ratio:9/16; max-height:82vh; }
   .in-hero.con-portada .pc-figura { background-position:center top; }
+  /* Pantallas anchas (iPad, compu): la tarjeta vuelve a ser horizontal y el
+     video vertical va completo a la derecha, sin estirarse. */
+  @media (min-width:600px) {
+    .in-hero.con-portada { aspect-ratio:auto; height:440px; max-height:none; }
+    .in-hero.con-portada .portada-capa { background:linear-gradient(120deg,#0F3FA8,#0A1430 70%); }
+    .in-hero.con-portada .pc-figura { left:auto; right:0; width:calc(440px * 9 / 16); border-radius:0 28px 28px 0; }
+    .in-hero.con-portada .pc-grad { background:linear-gradient(90deg, rgba(10,20,48,0) 45%, rgba(10,20,48,0.55) 100%), linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(7,11,26,0.75) 100%) !important; }
+    .in-hero.con-portada .in-hero-bottom { padding-right:calc(440px * 9 / 16); }
+    .in-hero.con-portada .fa-sticker-spark { right:calc(440px * 9 / 16 + 16px); }
+  }
   .pc-figura.pc-vert { background-size:cover !important; background-position:center top !important; }
   .rtt-start-hero.con-portada { min-height:320px; }
   .pc-grad { inset:0; }
