@@ -2650,26 +2650,37 @@ function rutinasAutoSync() {
 // con "Premio del mes" (recompensas/config + clients/{id}/premioMes), una sola
 // vez por versión y solo en el mes indicado. Si después Frida lo cambia a mano,
 // no se vuelve a pisar.
+var PREMIO_AUTO_HECHO = false;
 function premioAutoSync(pr) {
-  if (!pr || !pr.texto || !pr.version) return;
+  if (!pr || !pr.texto || !pr.version || PREMIO_AUTO_HECHO) return;
   var hoy = new Date(), mes = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0');
   if (pr.mes && pr.mes !== mes) return;
-  var marca = 'fa_premio_claude_' + mes;
-  try { if ((parseInt(localStorage.getItem(marca), 10) || 0) >= pr.version) return; } catch (e) {}
+  var marca = 'fa_premio_claude_' + mes, yaAplicado = 0;
+  try { yaAplicado = parseInt(localStorage.getItem(marca), 10) || 0; } catch (e) {}
   withAdminAuth(function() {
     fbGet('recompensas/config', function(cfg) {
       cfg = cfg || {};
-      try { localStorage.setItem(marca, String(pr.version)); } catch (e) {}
-      if (cfg.texto === pr.texto) return;
+      // Si ya se aplicó esta versión y Frida después lo cambió a mano, no se toca.
+      if (cfg.texto !== pr.texto && yaAplicado >= pr.version) return;
+      PREMIO_AUTO_HECHO = true;
+      var nuevo = cfg.texto !== pr.texto;
       PREMIO_CFG = { texto: pr.texto, meta: Number(cfg.meta) || 12 };
-      fbSet('recompensas/config', PREMIO_CFG);
+      if (nuevo) fbSet('recompensas/config', PREMIO_CFG);
+      // Se copia (o se repara) en cada cliente, que es lo que lee su cuenta.
       Object.keys(CLIENTS).forEach(function(id) { fbSet('clients/' + id + '/premioMes', { texto: pr.texto, meta: clientMetaMes(CLIENTS[id]) }); });
+      try { localStorage.setItem(marca, String(pr.version)); } catch (e) {}
       if (document.getElementById('premio-card')) renderPremioCard();
       if (typeof renderPcHubPremio === 'function') renderPcHubPremio();
-      var el = document.createElement('div'); el.className = 'rt-auto-aviso'; el.textContent = '✓ Premio del mes: ' + pr.texto;
-      document.body.appendChild(el); setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500);
+      if (nuevo) { var el = document.createElement('div'); el.className = 'rt-auto-aviso'; el.textContent = '✓ Premio del mes: ' + pr.texto;
+        document.body.appendChild(el); setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500); }
     });
   });
+}
+// Por si la carga inicial no termina (o la página ya estaba abierta), se
+// revisa también al entrar a Portal de clientes.
+function premioAutoSyncDesdeRepo() {
+  if (PREMIO_AUTO_HECHO || !window.fetch) return;
+  fetch('contenido/rutinas/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) { if (man && man.premio) premioAutoSync(man.premio); }).catch(function() {});
 }
 function rutinaAvisoAuto(nombre, actualizada) {
   var el = document.createElement('div');
@@ -3575,6 +3586,7 @@ function renderChatsInboxResults(results) {
 
 function renderPortalContentScreen() {
   pcOpen(null);
+  premioAutoSyncDesdeRepo();
   if (typeof movAdminResumen === 'function') movAdminResumen();
   (function() { var el = document.getElementById('pc-hub-banco-sub'); if (!el) return; var t = Object.keys(EXERCISE_BANK).map(function(k) { return EXERCISE_BANK[k]; }).filter(function(x) { return x && x.nombre; }); var cv = t.filter(function(x) { return x.video; }).length; el.textContent = t.length ? cv + ' de ' + t.length + ' ejercicios con video' : 'Tus ejercicios y sus videos'; })();
   renderClientsProgressOverview();
@@ -6374,6 +6386,7 @@ function syncAllFirebaseData() {
     var totalRequests = 12;
     var completedRequests = 0;
 
+    setTimeout(premioAutoSyncDesdeRepo, 9000);
     function onFirebaseReady() {
       completedRequests++;
       if (completedRequests >= totalRequests) {
