@@ -2622,6 +2622,7 @@ function rutinasAutoSync() {
   fetch('contenido/rutinas/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) {
     if (!man) return;
     if (Array.isArray(man.banco) && man.banco.length) bancoAgregar(man.banco);
+    if (man.premio) premioAutoSync(man.premio);
     if (!Array.isArray(man.rutinas) || !man.rutinas.length) return;
     var ids = Object.keys(CLIENTS || {});
     return Promise.all(ids.map(function(id) { return rutinaHuella(CLIENTS[id] && CLIENTS[id].name).then(function(h) { return [h, id]; }); })).then(function(pares) {
@@ -2644,6 +2645,31 @@ function rutinasAutoSync() {
       });
     });
   }).catch(function(e) { console.warn('rutinas auto', e); });
+}
+// Premio del mes que Frida le pidió a Claude publicar: se guarda igual que
+// con "Premio del mes" (recompensas/config + clients/{id}/premioMes), una sola
+// vez por versión y solo en el mes indicado. Si después Frida lo cambia a mano,
+// no se vuelve a pisar.
+function premioAutoSync(pr) {
+  if (!pr || !pr.texto || !pr.version) return;
+  var hoy = new Date(), mes = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0');
+  if (pr.mes && pr.mes !== mes) return;
+  var marca = 'fa_premio_claude_' + mes;
+  try { if ((parseInt(localStorage.getItem(marca), 10) || 0) >= pr.version) return; } catch (e) {}
+  withAdminAuth(function() {
+    fbGet('recompensas/config', function(cfg) {
+      cfg = cfg || {};
+      try { localStorage.setItem(marca, String(pr.version)); } catch (e) {}
+      if (cfg.texto === pr.texto) return;
+      PREMIO_CFG = { texto: pr.texto, meta: Number(cfg.meta) || 12 };
+      fbSet('recompensas/config', PREMIO_CFG);
+      Object.keys(CLIENTS).forEach(function(id) { fbSet('clients/' + id + '/premioMes', { texto: pr.texto, meta: clientMetaMes(CLIENTS[id]) }); });
+      if (document.getElementById('premio-card')) renderPremioCard();
+      if (typeof renderPcHubPremio === 'function') renderPcHubPremio();
+      var el = document.createElement('div'); el.className = 'rt-auto-aviso'; el.textContent = '✓ Premio del mes: ' + pr.texto;
+      document.body.appendChild(el); setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500);
+    });
+  });
 }
 function rutinaAvisoAuto(nombre, actualizada) {
   var el = document.createElement('div');

@@ -20,5 +20,10 @@
   "Círculos de cadera",
   "Círculos de rodillas",
   "Círculos de tobillos"
- ]
+ ],
+ "premio": {
+  "mes": "2026-12",
+  "texto": "la clase gratis del 20 de diciembre",
+  "version": 1
+ }
 }
