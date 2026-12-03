@@ -3003,7 +3003,9 @@ function saveAcpPlanMeses(clientId) {
 // Marcar/desmarcar un día entrenado desde el admin — escribe en el mismo
 // nodo que lee/escribe la app del cliente, así que queda reflejado para
 // las dos sin duplicar nada.
+function acpSoloVerDias(c) { return !!c && (c.type === 'online' || c.type === 'rutina-personalizada'); }
 function toggleAdminDiaEntrenado(uid, key, el) {
+  if (acpSoloVerDias(CLIENTS[acpState.clientId])) return;
   if (!uid) { alert('Este cliente todavía no vinculó su portal.'); return; }
   if (!acpState.portal) acpState.portal = {};
   if (!acpState.portal.diasEntrenados) acpState.portal.diasEntrenados = {};
@@ -3142,6 +3144,10 @@ function renderAdminClientProfile(clientId, uid, portal) {
   // Caritas de cómo se sintió (clientasPortal/{uid}/sentir) y resumen del mes
   var sentirMap = (portal && portal.sentir) || {};
   var comMap = acpComentariosPorDia(portal);
+  // Clientes online: sus días los marca la página al terminar cada entreno.
+  // Aquí solo se ven, para no borrar uno por error.
+  var soloVer = acpSoloVerDias(c);
+  if (soloVer) calHtml += '<div style="font-size:0.68rem;color:var(--muted);margin:-0.2rem 0 0.5rem;">🔒 Los días se marcan solos cuando ella termina su entreno.</div>';
   calHtml += '<div class="track-days">';
   DAY_NAMES_ADMIN.forEach(function(d) { calHtml += '<div class="track-day-header">' + d + '</div>'; });
   for (var i = 0; i < firstDay; i++) calHtml += '<div class="track-day empty"></div>';
@@ -3149,7 +3155,7 @@ function renderAdminClientProfile(clientId, uid, portal) {
     var key = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
     var done = !!diasEntrenados[key];
     var cara = SENTIR_LABELS[sentirMap[key]] ? sentirMap[key] : null;
-    calHtml += '<div class="track-day' + (done ? ' done' : '') + '" style="cursor:pointer;position:relative;overflow:visible;" onclick="toggleAdminDiaEntrenado(\'' + uid + '\',\'' + key + '\',this)" title="Marcar/desmarcar como entrenado' + (cara ? ' · ' + SENTIR_LABELS[cara] : '') + '">' + day + (cara ? '<span class="track-face"><span class="fa-emoji">' + SENTIR_EMOJI[cara] + '</span></span>' : '') + (comMap[key] ? '<span class="track-com" title="Dejó un comentario" onclick="event.stopPropagation();acpVerComentarios(\'' + key + '\')">💬</span>' : '') + '</div>';
+    calHtml += '<div class="track-day' + (done ? ' done' : '') + '" style="cursor:' + (soloVer ? 'default' : 'pointer') + ';position:relative;overflow:visible;"' + (soloVer ? '' : ' onclick="toggleAdminDiaEntrenado(\'' + uid + '\',\'' + key + '\',this)"') + ' title="' + (soloVer ? 'Lo marca ella al entrenar' : 'Marcar/desmarcar como entrenado') + (cara ? ' · ' + SENTIR_LABELS[cara] : '') + '">' + day + (cara ? '<span class="track-face"><span class="fa-emoji">' + SENTIR_EMOJI[cara] + '</span></span>' : '') + (comMap[key] ? '<span class="track-com" title="Dejó un comentario" onclick="event.stopPropagation();acpVerComentarios(\'' + key + '\')">💬</span>' : '') + '</div>';
   }
   calHtml += '</div>';
   // Comentarios del mes escritos debajo (para leerlos sin tener que tocar el puntito).
