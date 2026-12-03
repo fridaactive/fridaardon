@@ -3061,7 +3061,7 @@ function medallasEstado() {
     { id: 'primer', kind: 'bronce', tier: 'Bronce', name: 'Primer paso', how: 'Marca tu primer día entrenado.', ok: anyDia },
     { id: 'perfil', kind: 'plata', tier: 'Plata', name: 'Perfil completo', how: 'Pon tu foto, cuéntanos de ti, llena tu ficha y sube tu primera foto de progreso (solo la vemos tú y yo).', ok: perfilOk },
     { id: 'semanas2', kind: 'oro', tier: 'Oro', name: 'Semanas completas', how: 'Completa tus ' + metaSemanal() + ' entrenos de la semana durante 2 semanas (no tienen que ser seguidas). Llevas ' + Math.min(semanasCompletas(dias), 2) + ' de 2.', ok: semanasCompletas(dias) >= 2 },
-    { id: 'meta-' + localKey(now).slice(0, 7), kind: 'trofeo', tier: 'Trofeo', name: 'Meta de ' + mesNombre, how: 'Completa tus ' + meta + ' entrenos del mes, tu perfil y ficha, sube tu foto del mes y ' + PREMIO_HISTORIAS + ' historias de tus entrenos etiquetándome' + (PREMIO_MES && PREMIO_MES.texto ? '. Ganas: ' + PREMIO_MES.texto : '') + '.', ok: premioRequisitos(c, meta).every(function(r) { return r.ok; }) },
+    { id: 'meta-' + localKey(now).slice(0, 7), kind: 'trofeo', tier: 'Trofeo', name: 'Meta de ' + mesNombre, how: 'Completa tus entrenos de las primeras ' + PREMIO_SEMANAS + ' semanas del mes, tu perfil y ficha, sube tu foto del mes y ' + PREMIO_HISTORIAS + ' historias de tus entrenos etiquetándome' + (PREMIO_MES && PREMIO_MES.texto ? '. Ganas: ' + PREMIO_MES.texto : '') + '.', ok: premioRequisitos(c, meta).every(function(r) { return r.ok; }) },
     { id: 'diamante', kind: 'diamante', tier: 'Diamante', name: 'Constancia', how: 'Completa tu meta del mes en 3 meses distintos (por ejemplo noviembre, diciembre y enero). Llevas ' + Math.min(metasCumplidas, 3) + ' de 3. ¡La más valiosa de todas!', ok: metasCumplidas >= 3 }
   ];
 }
@@ -3201,13 +3201,16 @@ function premioRequisitos(c, meta) {
   var irPerfil = "showTab('tab-perfil')";
   var irFoto = "showTab('tab-perfil');setTimeout(function(){var t=document.querySelector('.transf-card');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},350)";
   return [
-    { ok: c.mes >= meta, txt: c.mes + '/' + meta + ' entrenos' },
+    // Entrenos de las primeras 3 semanas del mes (hasta la clase del 20): sus
+    // entrenos por semana × 3, según el plan de cada clienta.
+    { ok: c.mes >= premioEntrenos(), txt: Math.min(c.mes, premioEntrenos()) + '/' + premioEntrenos() + ' entrenos' },
     { ok: perfilOk, txt: 'Perfil y ficha completos', go: perfilOk ? '' : irPerfil },
     { ok: fotoMes, txt: 'Foto del mes', go: fotoMes ? '' : irFoto }
   ];
 }
 // Requisito que revisa Frida en Instagram (no se puede contar solo).
-var PREMIO_HISTORIAS = 3;
+var PREMIO_HISTORIAS = 3, PREMIO_SEMANAS = 3;
+function premioEntrenos() { return metaSemanal() * PREMIO_SEMANAS; }
 
 function rewardsInicioHtml(c) {
   var h = '';
@@ -3228,7 +3231,7 @@ function rewardsInicioHtml(c) {
   var premio = PREMIO_MES && PREMIO_MES.texto ? escapeHtml(PREMIO_MES.texto) : '';
   var rq = premioRequisitos(c, meta), logrado = rq.every(function(r) { return r.ok; }), faltan = rq.filter(function(r) { return !r.ok; }).length;
   var rqTxt = [
-    { ok: rq[0].ok, txt: 'Completa tus <b>' + meta + ' entrenos</b> del mes <small>(llevas ' + c.mes + ')</small>' },
+    { ok: rq[0].ok, txt: 'Completa tus entrenos de las <b>primeras ' + PREMIO_SEMANAS + ' semanas</b> del mes <small>(llevas ' + Math.min(c.mes, premioEntrenos()) + ' de ' + premioEntrenos() + ')</small>' },
     { ok: rq[1].ok, txt: 'Completa tu <b>perfil y ficha</b>', go: rq[1].go },
     { ok: rq[2].ok, txt: 'Sube tu <b>foto del mes</b>', go: rq[2].go },
     { ok: null, txt: 'Sube <b>' + PREMIO_HISTORIAS + ' historias</b> de tus entrenos etiquetándome <small>(yo las reviso)</small>' }
