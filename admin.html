@@ -836,7 +836,15 @@
 .acp-basic-meta{font-size:0.78rem;color:var(--muted);margin-top:0.15rem;}
 .acp-basic-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;margin-top:0.8rem;}
 .acp-basic-facts span{font-size:0.7rem;background:#F4F7FF;border:1px solid var(--border);border-radius:100px;padding:0.3rem 0.7rem;color:var(--text);}
-.track-com{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#E5383B;border:2px solid #fff;box-shadow:0 1px 4px rgba(229,56,59,0.5);cursor:pointer;z-index:2;}
+.track-com{position:absolute;top:-9px;left:-7px;width:22px;height:22px;border-radius:50%;background:#E5383B;border:2px solid #fff;box-shadow:0 2px 5px rgba(229,56,59,0.5);cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:#fff;-webkit-tap-highlight-color:transparent;}
+.track-com::after{content:'';position:absolute;inset:-10px;}
+.acp-coms{margin-top:1rem;border-top:1px solid var(--border);padding-top:0.85rem;}
+.acp-coms-t{font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.55rem;}
+.acp-coms-i{display:flex;gap:0.7rem;align-items:flex-start;background:#FFF5F5;border:1px solid #F7D4D5;border-radius:14px;padding:0.7rem 0.8rem;margin-bottom:0.5rem;}
+.acp-coms-d{flex-shrink:0;width:2.6rem;text-align:center;background:#E5383B;color:#fff;border-radius:10px;padding:0.3rem 0;font-weight:800;font-size:1rem;line-height:1.05;}
+.acp-coms-d small{display:block;font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;opacity:0.9;}
+.acp-coms-b{flex:1;min-width:0;font-size:0.8rem;line-height:1.45;color:var(--text);}
+.acp-coms-b .m{font-size:0.68rem;color:var(--muted);margin-bottom:0.15rem;}
 .acp-com-bg{position:fixed;inset:0;z-index:10001;background:rgba(5,14,40,0.45);display:flex;align-items:flex-end;justify-content:center;padding:1rem;animation:faCelIn .2s ease;}
 .acp-com-card{background:#fff;border-radius:22px;padding:1.1rem 1.2rem 1.2rem;width:100%;max-width:440px;max-height:70vh;overflow-y:auto;box-shadow:0 6px 0 #0F3FA8;}
 .acp-com-top{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.7rem;}
@@ -3141,9 +3149,20 @@ function renderAdminClientProfile(clientId, uid, portal) {
     var key = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
     var done = !!diasEntrenados[key];
     var cara = SENTIR_LABELS[sentirMap[key]] ? sentirMap[key] : null;
-    calHtml += '<div class="track-day' + (done ? ' done' : '') + '" style="cursor:pointer;position:relative;overflow:visible;" onclick="toggleAdminDiaEntrenado(\'' + uid + '\',\'' + key + '\',this)" title="Marcar/desmarcar como entrenado' + (cara ? ' · ' + SENTIR_LABELS[cara] : '') + '">' + day + (cara ? '<span class="track-face"><span class="fa-emoji">' + SENTIR_EMOJI[cara] + '</span></span>' : '') + (comMap[key] ? '<span class="track-com" title="Dejó un comentario" onclick="event.stopPropagation();acpVerComentarios(\'' + key + '\')"></span>' : '') + '</div>';
+    calHtml += '<div class="track-day' + (done ? ' done' : '') + '" style="cursor:pointer;position:relative;overflow:visible;" onclick="toggleAdminDiaEntrenado(\'' + uid + '\',\'' + key + '\',this)" title="Marcar/desmarcar como entrenado' + (cara ? ' · ' + SENTIR_LABELS[cara] : '') + '">' + day + (cara ? '<span class="track-face"><span class="fa-emoji">' + SENTIR_EMOJI[cara] + '</span></span>' : '') + (comMap[key] ? '<span class="track-com" title="Dejó un comentario" onclick="event.stopPropagation();acpVerComentarios(\'' + key + '\')">💬</span>' : '') + '</div>';
   }
   calHtml += '</div>';
+  // Comentarios del mes escritos debajo (para leerlos sin tener que tocar el puntito).
+  var mesPref = year + '-' + String(month + 1).padStart(2, '0'), MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var comDias = Object.keys(comMap).filter(function(k) { return k.indexOf(mesPref) === 0; }).sort().reverse();
+  if (comDias.length) {
+    calHtml += '<div class="acp-coms"><div class="acp-coms-t">💬 Comentarios de ' + MESES_LARGOS_ADMIN[month] + '</div>';
+    comDias.forEach(function(k) { comMap[k].slice().sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); }).forEach(function(l) {
+      var min = l.duracionSeg ? Math.round(l.duracionSeg / 60) : 0;
+      calHtml += '<div class="acp-coms-i"><span class="acp-coms-d">' + parseInt(k.slice(8), 10) + '<small>' + MC[month] + '</small></span><div class="acp-coms-b"><div class="m">' + escapeHtmlAdmin(l.dayName || 'Entreno') + (min ? ' · ' + min + ' min' : '') + (l.terminadoAntes ? ' · terminó antes' : '') + '</div>' + escapeHtmlAdmin(l.comentario) + '</div></div>';
+    }); });
+    calHtml += '</div>';
+  }
 
   // ── Fotos de transformación ──
   var fotoMonthKeys = Object.keys(fotosProgreso).filter(function(k) {
