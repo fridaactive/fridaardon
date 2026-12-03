@@ -3234,7 +3234,7 @@ function rewardsInicioHtml(c) {
     { ok: rq[0].ok, txt: 'Completa tus entrenos de las <b>primeras ' + PREMIO_SEMANAS + ' semanas</b> del mes <small>(llevas ' + Math.min(c.mes, premioEntrenos()) + ' de ' + premioEntrenos() + ')</small>' },
     { ok: rq[1].ok, txt: 'Completa tu <b>perfil y ficha</b>', go: rq[1].go },
     { ok: rq[2].ok, txt: 'Sube tu <b>foto del mes</b>', go: rq[2].go },
-    { ok: null, txt: 'Sube <b>' + PREMIO_HISTORIAS + ' historias</b> de tus entrenos etiquetándome <small>(yo las reviso)</small>' }
+    { ok: null, txt: 'Sube <b>' + PREMIO_HISTORIAS + ' historias</b> de tus entrenos etiquetándome' }
   ];
   h += '<div class="in-goal' + (logrado ? ' won' : '') + '">'
     + '<div class="in-goal-top"><span class="fa-tag">META DE ' + MESES_LARGOS[new Date().getMonth()].toUpperCase() + '</span></div>'
