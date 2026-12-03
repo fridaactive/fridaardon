@@ -2507,6 +2507,20 @@ function rutinaCopiarDatos() {
   else prompt('Copia este texto:', txt);
 }
 
+// Si la copia local no tiene la rutina (otro dispositivo, ventana privada),
+// se pide a Firebase una vez y se vuelve a dibujar la pestaña.
+var ACP_RT_PEDIDA = {};
+function acpRutinaTraer(clientId) {
+  if (ACP_RT_PEDIDA[clientId]) return;
+  ACP_RT_PEDIDA[clientId] = true;
+  withAdminAuth(function() {
+    fbGet('rutinas/' + clientId, function(data) {
+      if (!(data && data.days && data.days.length)) return;
+      try { var st = JSON.parse(localStorage.getItem('fa_rutinas') || '{}'); st[clientId] = data; localStorage.setItem('fa_rutinas', JSON.stringify(st)); } catch (e) {}
+      if (acpState.clientId === clientId && acpState.tab === 'rutina') acpRenderShell();
+    });
+  });
+}
 function renderAcpRutinaHtml(clientId, c) {
   // Una sola tarjeta: objetivo + días + un botón principal. Abajo, dos
   // herramientas discretas (copiar datos para Claude, repetir cuestionario).
@@ -2517,8 +2531,12 @@ function renderAcpRutinaHtml(clientId, c) {
     // Caso especial heredado: Herberth tiene su rutina como HTML aparte.
     html += '<a class="acp-rt-main" href="' + escapeHtmlAdmin(c.rutina) + '" target="_blank">Ver rutina ›</a></div>';
   } else {
-    var rd = (JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId]) || null;
+    // La rutina guardada (copia local de Firebase); si no hay, la plantilla
+    // que trae el panel para ese cliente (la misma que abre el editor).
+    var rd = null; try { rd = JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId] || null; } catch (e) {}
+    if (!(rd && rd.days && rd.days.length) && typeof DEFAULT_RUTINAS !== 'undefined' && DEFAULT_RUTINAS[clientId]) rd = DEFAULT_RUTINAS[clientId];
     var rdays = (rd && rd.days) || [];
+    if (!rdays.length) acpRutinaTraer(clientId);
     if (rdays.length) {
       html += '<div class="acp-rt-days">';
       rdays.forEach(function(d, i) {
