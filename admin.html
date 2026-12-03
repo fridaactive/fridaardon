@@ -836,7 +836,15 @@
 .acp-basic-meta{font-size:0.78rem;color:var(--muted);margin-top:0.15rem;}
 .acp-basic-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;margin-top:0.8rem;}
 .acp-basic-facts span{font-size:0.7rem;background:#F4F7FF;border:1px solid var(--border);border-radius:100px;padding:0.3rem 0.7rem;color:var(--text);}
-.track-com{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#E5383B;border:2px solid #fff;box-shadow:0 1px 4px rgba(229,56,59,0.5);cursor:pointer;z-index:2;}
+.track-com{position:absolute;top:-9px;left:-7px;width:22px;height:22px;border-radius:50%;background:#E5383B;border:2px solid #fff;box-shadow:0 2px 5px rgba(229,56,59,0.5);cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:#fff;-webkit-tap-highlight-color:transparent;}
+.track-com::after{content:'';position:absolute;inset:-10px;}
+.acp-coms{margin-top:1rem;border-top:1px solid var(--border);padding-top:0.85rem;}
+.acp-coms-t{font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.55rem;}
+.acp-coms-i{display:flex;gap:0.7rem;align-items:flex-start;background:#FFF5F5;border:1px solid #F7D4D5;border-radius:14px;padding:0.7rem 0.8rem;margin-bottom:0.5rem;}
+.acp-coms-d{flex-shrink:0;width:2.6rem;text-align:center;background:#E5383B;color:#fff;border-radius:10px;padding:0.3rem 0;font-weight:800;font-size:1rem;line-height:1.05;}
+.acp-coms-d small{display:block;font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;opacity:0.9;}
+.acp-coms-b{flex:1;min-width:0;font-size:0.8rem;line-height:1.45;color:var(--text);}
+.acp-coms-b .m{font-size:0.68rem;color:var(--muted);margin-bottom:0.15rem;}
 .acp-com-bg{position:fixed;inset:0;z-index:10001;background:rgba(5,14,40,0.45);display:flex;align-items:flex-end;justify-content:center;padding:1rem;animation:faCelIn .2s ease;}
 .acp-com-card{background:#fff;border-radius:22px;padding:1.1rem 1.2rem 1.2rem;width:100%;max-width:440px;max-height:70vh;overflow-y:auto;box-shadow:0 6px 0 #0F3FA8;}
 .acp-com-top{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.7rem;}
@@ -1618,7 +1626,7 @@
             <option>🛒 Supermercado</option><option>💡 Servicios</option><option>⛽ Gasolina</option>
             <option>👗 Personal</option><option>💊 Salud</option><option>💳 Pago de tarjeta</option>
             <option>🍔 Comida extra</option><option>🎁 Regalos</option><option>🛵 Pedidos Ya</option>
-            <option>📦 Otros</option>
+            <option>💼 Inversión laboral</option><option>📦 Otros</option>
           </select>
         </div>
         <div class="fin-form-row"><div class="fin-form-label">Monto ($)</div><input class="fin-form-input" id="fin-exp-amount" type="number" placeholder="0.00"/></div>
@@ -2499,6 +2507,20 @@ function rutinaCopiarDatos() {
   else prompt('Copia este texto:', txt);
 }
 
+// Si la copia local no tiene la rutina (otro dispositivo, ventana privada),
+// se pide a Firebase una vez y se vuelve a dibujar la pestaña.
+var ACP_RT_PEDIDA = {};
+function acpRutinaTraer(clientId) {
+  if (ACP_RT_PEDIDA[clientId]) return;
+  ACP_RT_PEDIDA[clientId] = true;
+  withAdminAuth(function() {
+    fbGet('rutinas/' + clientId, function(data) {
+      if (!(data && data.days && data.days.length)) return;
+      try { var st = JSON.parse(localStorage.getItem('fa_rutinas') || '{}'); st[clientId] = data; localStorage.setItem('fa_rutinas', JSON.stringify(st)); } catch (e) {}
+      if (acpState.clientId === clientId && acpState.tab === 'rutina') acpRenderShell();
+    });
+  });
+}
 function renderAcpRutinaHtml(clientId, c) {
   // Una sola tarjeta: objetivo + días + un botón principal. Abajo, dos
   // herramientas discretas (copiar datos para Claude, repetir cuestionario).
@@ -2509,8 +2531,12 @@ function renderAcpRutinaHtml(clientId, c) {
     // Caso especial heredado: Herberth tiene su rutina como HTML aparte.
     html += '<a class="acp-rt-main" href="' + escapeHtmlAdmin(c.rutina) + '" target="_blank">Ver rutina ›</a></div>';
   } else {
-    var rd = (JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId]) || null;
+    // La rutina guardada (copia local de Firebase); si no hay, la plantilla
+    // que trae el panel para ese cliente (la misma que abre el editor).
+    var rd = null; try { rd = JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId] || null; } catch (e) {}
+    if (!(rd && rd.days && rd.days.length) && typeof DEFAULT_RUTINAS !== 'undefined' && DEFAULT_RUTINAS[clientId]) rd = DEFAULT_RUTINAS[clientId];
     var rdays = (rd && rd.days) || [];
+    if (!rdays.length) acpRutinaTraer(clientId);
     if (rdays.length) {
       html += '<div class="acp-rt-days">';
       rdays.forEach(function(d, i) {
@@ -2622,6 +2648,7 @@ function rutinasAutoSync() {
   fetch('contenido/rutinas/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) {
     if (!man) return;
     if (Array.isArray(man.banco) && man.banco.length) bancoAgregar(man.banco);
+    if (man.premio) premioAutoSync(man.premio);
     if (!Array.isArray(man.rutinas) || !man.rutinas.length) return;
     var ids = Object.keys(CLIENTS || {});
     return Promise.all(ids.map(function(id) { return rutinaHuella(CLIENTS[id] && CLIENTS[id].name).then(function(h) { return [h, id]; }); })).then(function(pares) {
@@ -2644,6 +2671,42 @@ function rutinasAutoSync() {
       });
     });
   }).catch(function(e) { console.warn('rutinas auto', e); });
+}
+// Premio del mes que Frida le pidió a Claude publicar: se guarda igual que
+// con "Premio del mes" (recompensas/config + clients/{id}/premioMes), una sola
+// vez por versión y solo en el mes indicado. Si después Frida lo cambia a mano,
+// no se vuelve a pisar.
+var PREMIO_AUTO_HECHO = false;
+function premioAutoSync(pr) {
+  if (!pr || !pr.texto || !pr.version || PREMIO_AUTO_HECHO) return;
+  var hoy = new Date(), mes = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0');
+  if (pr.mes && pr.mes !== mes) return;
+  var marca = 'fa_premio_claude_' + mes, yaAplicado = 0;
+  try { yaAplicado = parseInt(localStorage.getItem(marca), 10) || 0; } catch (e) {}
+  withAdminAuth(function() {
+    fbGet('recompensas/config', function(cfg) {
+      cfg = cfg || {};
+      // Si ya se aplicó esta versión y Frida después lo cambió a mano, no se toca.
+      if (cfg.texto !== pr.texto && yaAplicado >= pr.version) return;
+      PREMIO_AUTO_HECHO = true;
+      var nuevo = cfg.texto !== pr.texto;
+      PREMIO_CFG = { texto: pr.texto, meta: Number(cfg.meta) || 12 };
+      if (nuevo) fbSet('recompensas/config', PREMIO_CFG);
+      // Se copia (o se repara) en cada cliente, que es lo que lee su cuenta.
+      Object.keys(CLIENTS).forEach(function(id) { fbSet('clients/' + id + '/premioMes', { texto: pr.texto, meta: clientMetaMes(CLIENTS[id]) }); });
+      try { localStorage.setItem(marca, String(pr.version)); } catch (e) {}
+      if (document.getElementById('premio-card')) renderPremioCard();
+      if (typeof renderPcHubPremio === 'function') renderPcHubPremio();
+      if (nuevo) { var el = document.createElement('div'); el.className = 'rt-auto-aviso'; el.textContent = '✓ Premio del mes: ' + pr.texto;
+        document.body.appendChild(el); setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500); }
+    });
+  });
+}
+// Por si la carga inicial no termina (o la página ya estaba abierta), se
+// revisa también al entrar a Portal de clientes.
+function premioAutoSyncDesdeRepo() {
+  if (PREMIO_AUTO_HECHO || !window.fetch) return;
+  fetch('contenido/rutinas/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) { if (man && man.premio) premioAutoSync(man.premio); }).catch(function() {});
 }
 function rutinaAvisoAuto(nombre, actualizada) {
   var el = document.createElement('div');
@@ -2958,7 +3021,9 @@ function saveAcpPlanMeses(clientId) {
 // Marcar/desmarcar un día entrenado desde el admin — escribe en el mismo
 // nodo que lee/escribe la app del cliente, así que queda reflejado para
 // las dos sin duplicar nada.
+function acpSoloVerDias(c) { return !!c && (c.type === 'online' || c.type === 'rutina-personalizada'); }
 function toggleAdminDiaEntrenado(uid, key, el) {
+  if (acpSoloVerDias(CLIENTS[acpState.clientId])) return;
   if (!uid) { alert('Este cliente todavía no vinculó su portal.'); return; }
   if (!acpState.portal) acpState.portal = {};
   if (!acpState.portal.diasEntrenados) acpState.portal.diasEntrenados = {};
@@ -3097,6 +3162,10 @@ function renderAdminClientProfile(clientId, uid, portal) {
   // Caritas de cómo se sintió (clientasPortal/{uid}/sentir) y resumen del mes
   var sentirMap = (portal && portal.sentir) || {};
   var comMap = acpComentariosPorDia(portal);
+  // Clientes online: sus días los marca la página al terminar cada entreno.
+  // Aquí solo se ven, para no borrar uno por error.
+  var soloVer = acpSoloVerDias(c);
+  if (soloVer) calHtml += '<div style="font-size:0.68rem;color:var(--muted);margin:-0.2rem 0 0.5rem;">🔒 Los días se marcan solos cuando ella termina su entreno.</div>';
   calHtml += '<div class="track-days">';
   DAY_NAMES_ADMIN.forEach(function(d) { calHtml += '<div class="track-day-header">' + d + '</div>'; });
   for (var i = 0; i < firstDay; i++) calHtml += '<div class="track-day empty"></div>';
@@ -3104,9 +3173,20 @@ function renderAdminClientProfile(clientId, uid, portal) {
     var key = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
     var done = !!diasEntrenados[key];
     var cara = SENTIR_LABELS[sentirMap[key]] ? sentirMap[key] : null;
-    calHtml += '<div class="track-day' + (done ? ' done' : '') + '" style="cursor:pointer;position:relative;overflow:visible;" onclick="toggleAdminDiaEntrenado(\'' + uid + '\',\'' + key + '\',this)" title="Marcar/desmarcar como entrenado' + (cara ? ' · ' + SENTIR_LABELS[cara] : '') + '">' + day + (cara ? '<span class="track-face"><span class="fa-emoji">' + SENTIR_EMOJI[cara] + '</span></span>' : '') + (comMap[key] ? '<span class="track-com" title="Dejó un comentario" onclick="event.stopPropagation();acpVerComentarios(\'' + key + '\')"></span>' : '') + '</div>';
+    calHtml += '<div class="track-day' + (done ? ' done' : '') + '" style="cursor:' + (soloVer ? 'default' : 'pointer') + ';position:relative;overflow:visible;"' + (soloVer ? '' : ' onclick="toggleAdminDiaEntrenado(\'' + uid + '\',\'' + key + '\',this)"') + ' title="' + (soloVer ? 'Lo marca ella al entrenar' : 'Marcar/desmarcar como entrenado') + (cara ? ' · ' + SENTIR_LABELS[cara] : '') + '">' + day + (cara ? '<span class="track-face"><span class="fa-emoji">' + SENTIR_EMOJI[cara] + '</span></span>' : '') + (comMap[key] ? '<span class="track-com" title="Dejó un comentario" onclick="event.stopPropagation();acpVerComentarios(\'' + key + '\')">💬</span>' : '') + '</div>';
   }
   calHtml += '</div>';
+  // Comentarios del mes escritos debajo (para leerlos sin tener que tocar el puntito).
+  var mesPref = year + '-' + String(month + 1).padStart(2, '0'), MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var comDias = Object.keys(comMap).filter(function(k) { return k.indexOf(mesPref) === 0; }).sort().reverse();
+  if (comDias.length) {
+    calHtml += '<div class="acp-coms"><div class="acp-coms-t">💬 Comentarios de ' + MESES_LARGOS_ADMIN[month] + '</div>';
+    comDias.forEach(function(k) { comMap[k].slice().sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); }).forEach(function(l) {
+      var min = l.duracionSeg ? Math.round(l.duracionSeg / 60) : 0;
+      calHtml += '<div class="acp-coms-i"><span class="acp-coms-d">' + parseInt(k.slice(8), 10) + '<small>' + MC[month] + '</small></span><div class="acp-coms-b"><div class="m">' + escapeHtmlAdmin(l.dayName || 'Entreno') + (min ? ' · ' + min + ' min' : '') + (l.terminadoAntes ? ' · terminó antes' : '') + '</div>' + escapeHtmlAdmin(l.comentario) + '</div></div>';
+    }); });
+    calHtml += '</div>';
+  }
 
   // ── Fotos de transformación ──
   var fotoMonthKeys = Object.keys(fotosProgreso).filter(function(k) {
@@ -3549,6 +3629,7 @@ function renderChatsInboxResults(results) {
 
 function renderPortalContentScreen() {
   pcOpen(null);
+  premioAutoSyncDesdeRepo();
   if (typeof movAdminResumen === 'function') movAdminResumen();
   (function() { var el = document.getElementById('pc-hub-banco-sub'); if (!el) return; var t = Object.keys(EXERCISE_BANK).map(function(k) { return EXERCISE_BANK[k]; }).filter(function(x) { return x && x.nombre; }); var cv = t.filter(function(x) { return x.video; }).length; el.textContent = t.length ? cv + ' de ' + t.length + ' ejercicios con video' : 'Tus ejercicios y sus videos'; })();
   renderClientsProgressOverview();
@@ -6348,6 +6429,7 @@ function syncAllFirebaseData() {
     var totalRequests = 12;
     var completedRequests = 0;
 
+    setTimeout(premioAutoSyncDesdeRepo, 9000);
     function onFirebaseReady() {
       completedRequests++;
       if (completedRequests >= totalRequests) {
@@ -7491,6 +7573,7 @@ var FIN_CAT_COLORS = {
   '🍔 Comida extra': '#4a3aa7',
   '🎁 Regalos': '#e34948',
   '🛵 Pedidos Ya': '#0c8599',
+  '💼 Inversión laboral': '#8a6d14',
   '📦 Otros': '#898781',
   // Categorías que ya no están en la lista pero que gastos viejos todavía
   // usan — les damos el color de la categoría actual más parecida, en vez
