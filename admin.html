@@ -1518,12 +1518,17 @@
   <div class="plan-tabs">
     <button type="button" class="plan-tab active" id="plan-tab-cal" onclick="switchPlanTab('cal')">📅 Calendario</button>
     <button type="button" class="plan-tab" id="plan-tab-content" onclick="switchPlanTab('content')">🎬 Contenido</button>
+    <button type="button" class="plan-tab" id="plan-tab-videos" onclick="switchPlanTab('videos')">🎥 Videos web</button>
   </div>
 
   <div class="content-wrap" id="content-view" style="display:none">
-    <div id="grab-card"></div>
     <div class="content-intro">Tus videos de Instagram: cuándo grabar, editar y publicar cada uno. Toca un video para ver el guion completo.</div>
     <div id="content-list"><div class="content-intro">Cargando…</div></div>
+  </div>
+
+  <div class="content-wrap" id="videos-view" style="display:none">
+    <div class="content-intro">Ejercicios de las rutinas que te faltan grabar para subir a YouTube/tu sitio. Aparte de tus videos de Instagram.</div>
+    <div id="grab-card"></div>
   </div>
 
   <div class="plan-wrap" id="plan-cal-view">
@@ -6857,9 +6862,12 @@ function contentTasksFor(dk) {
 function switchPlanTab(tab) {
   document.getElementById('plan-tab-cal').classList.toggle('active', tab === 'cal');
   document.getElementById('plan-tab-content').classList.toggle('active', tab === 'content');
+  document.getElementById('plan-tab-videos').classList.toggle('active', tab === 'videos');
   document.getElementById('plan-cal-view').style.display = tab === 'cal' ? '' : 'none';
   document.getElementById('content-view').style.display = tab === 'content' ? '' : 'none';
+  document.getElementById('videos-view').style.display = tab === 'videos' ? '' : 'none';
   if (tab === 'content') renderContentList();
+  else if (tab === 'videos') { if (!GRAB_LIST.length) grabCargar(); else grabRender(); }
   else renderCalendar();
 }
 
@@ -6971,7 +6979,6 @@ function grabRender() {
 }
 
 function renderContentList() {
-  if (!GRAB_LIST.length) grabCargar(); else grabRender();
   var el = document.getElementById('content-list');
   if (!el) return;
   if (!CONTENT_PLAN.length) {
