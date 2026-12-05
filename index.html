@@ -2642,7 +2642,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     </div>
     <div class="rtt-big" id="rtt-big">
       <div class="rtt-stepper"><small id="rtt-unit">Reps</small><div class="row"><button type="button" onclick="rttStep('reps',-1)">−</button><span class="v" id="rtt-reps">0</span><button type="button" onclick="rttStep('reps',1)">+</button></div></div>
-      <div class="rtt-stepper"><small>Libras</small><div class="row"><button type="button" onclick="rttStep('carga',-5)">−</button><span class="v" id="rtt-carga">0</span><button type="button" onclick="rttStep('carga',5)">+</button></div></div>
+      <div class="rtt-stepper"><small>Libras a cargar</small><div class="row"><button type="button" onclick="rttStep('carga',-5)">−</button><span class="v" id="rtt-carga">0</span><button type="button" onclick="rttStep('carga',5)">+</button></div></div>
     </div>
     <button type="button" class="rtt-main-btn" id="rtt-done-btn" onclick="rttMainBtn()"></button>
     <div class="rtt-sub-row"><span class="exs-last" id="rtt-last" style="display:none;">↗ La vez pasada: <b id="rtt-last-val"></b></span><button type="button" class="rtt-skip" onclick="rttSkipEx()">Saltar ›</button></div>
@@ -5507,7 +5507,7 @@ function rttPaint() {
   } else {
     RTT.repsVal = parseInt(ex.reps, 10) || 0;
     RTT.cargaVal = parseInt(ex.carga, 10) || 0;
-    document.getElementById('rtt-unit').textContent = /lado|pierna/i.test(ex.reps || '') ? 'Reps por lado' : 'Reps';
+    document.getElementById('rtt-unit').textContent = /lado|pierna/i.test(ex.reps || '') ? 'Reps a realizar por lado' : 'Reps a realizar';
     document.getElementById('rtt-reps').textContent = RTT.repsVal;
     document.getElementById('rtt-carga').textContent = RTT.cargaVal;
   }
