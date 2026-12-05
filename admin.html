@@ -836,6 +836,53 @@
 .acp-basic-meta{font-size:0.78rem;color:var(--muted);margin-top:0.15rem;}
 .acp-basic-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;margin-top:0.8rem;}
 .acp-basic-facts span{font-size:0.7rem;background:#F4F7FF;border:1px solid var(--border);border-radius:100px;padding:0.3rem 0.7rem;color:var(--text);}
+.pl-ov{position:fixed;inset:0;z-index:9990;background:#f4f6fb;overflow-y:auto;font-family:'DM Sans',sans-serif;}
+.pl-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;background:linear-gradient(135deg,#1C55E5,#0F3FA8);}
+.pl-back{background:#F5ECCB;color:#0D1B3E;border:none;border-radius:999px;padding:0.5rem 1rem;font:700 0.82rem 'DM Sans',sans-serif;box-shadow:0 4px 0 #C9B57A;cursor:pointer;}
+.pl-brand{color:rgba(255,255,255,.6);font-size:.7rem;letter-spacing:.2em;font-weight:700;}
+.pl-body{max-width:760px;margin:0 auto;padding:1.1rem 1rem 3rem;}
+.pl-h{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.35rem;color:var(--text);margin:.2rem 0 .3rem;}
+.pl-sub{font-size:.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.45;}
+.pl-sec{display:flex;align-items:center;gap:.5rem;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.2rem 0 .55rem;}
+.pl-sec i{font-style:normal;background:#E5383B;color:#fff;border-radius:999px;padding:.1rem .5rem;letter-spacing:0;}
+.pl-sec.am i{background:#E8A317;}
+.pl-row{background:#fff;border:1px solid var(--border);border-radius:18px;padding:.9rem 1rem;margin-bottom:.6rem;box-shadow:0 4px 0 #E4EAF7;}
+.pl-row.venc{border-color:#F4C2C3;box-shadow:0 4px 0 #F9DADB;}
+.pl-row.porv{border-color:#F2DC9E;box-shadow:0 4px 0 #F7EBC6;}
+.pl-r1{display:flex;align-items:center;gap:.7rem;}
+.pl-av{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pl-n{flex:1;min-width:0;font-weight:800;font-size:.92rem;color:var(--text);}
+.pl-n small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);margin-top:.1rem;}
+.pl-tag{font-size:.64rem;font-weight:800;padding:.3rem .6rem;border-radius:999px;white-space:nowrap;}
+.pl-tag.venc{background:#FDE8E8;color:#C8282E;}
+.pl-tag.porv{background:#FDF3D8;color:#8A6100;}
+.pl-weeks{display:flex;gap:.3rem;margin:.75rem 0 .2rem;}
+.pl-weeks span{flex:1;height:6px;border-radius:6px;background:#EEF1F7;}
+.pl-weeks span.on{background:var(--blue);}
+.pl-row.venc .pl-weeks span.on{background:#E5383B;}
+.pl-row.porv .pl-weeks span.on{background:#E8A317;}
+.pl-act{display:flex;gap:.5rem;margin-top:.75rem;}
+.pl-btn{flex:1;border:none;border-radius:12px;padding:.65rem;font:700 .78rem 'DM Sans',sans-serif;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 4px 0 #0F3FA8;}
+.pl-btn.sec{background:#fff;color:var(--text);border:1px solid var(--border);box-shadow:0 3px 0 #E4EAF7;}
+.pl-empty{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5rem 0;}
+.rp-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.4rem 0 1rem;}
+.rp-sum div{background:#fff;border:1px solid var(--border);border-radius:16px;padding:.7rem .6rem;text-align:center;}
+.rp-sum b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:1.3rem;color:var(--text);}
+.rp-sum small{font-size:.66rem;color:var(--muted);}
+.rp-leg{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem;}
+.rp-leg span{font-size:.66rem;font-weight:700;padding:.25rem .55rem;border-radius:999px;}
+.rp-day{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:1.1rem 0 .5rem;}
+.rp-ex{display:flex;align-items:center;gap:.7rem;background:#fff;border:1px solid var(--border);border-left:5px solid #ccc;border-radius:14px;padding:.7rem .8rem;margin-bottom:.45rem;}
+.rp-ex.g{border-left-color:#34C77B;} .rp-ex.y{border-left-color:#E8A317;} .rp-ex.r{border-left-color:#E5383B;} .rp-ex.w{border-left-color:#CBD2E0;background:#FAFBFD;}
+.rp-ex-t{flex:1;min-width:0;}
+.rp-ex-t b{display:block;font-size:.84rem;color:var(--text);}
+.rp-ex-t small{font-size:.7rem;color:var(--muted);}
+.rp-ex-c{font-size:1.5rem;line-height:1;}
+.rp-ex-tag{font-size:.62rem;font-weight:800;padding:.25rem .5rem;border-radius:999px;white-space:nowrap;}
+.g .rp-ex-tag,.rp-leg .g{background:#E3F7EC;color:#1F8A52;} .y .rp-ex-tag,.rp-leg .y{background:#FDF3D8;color:#8A6100;} .r .rp-ex-tag,.rp-leg .r{background:#FDE8E8;color:#C8282E;} .w .rp-ex-tag,.rp-leg .w{background:#EEF1F7;color:#6B7590;}
+.rp-com{background:#FFF5F5;border:1px solid #F7D4D5;border-radius:14px;padding:.65rem .8rem;margin-bottom:.45rem;font-size:.8rem;line-height:1.45;color:var(--text);}
+.rp-com small{display:block;font-size:.68rem;color:var(--muted);}
+.rp-copy{width:100%;margin-top:1.2rem;border:none;border-radius:16px;padding:.9rem;font:800 .9rem 'DM Sans',sans-serif;background:#0D1B3E;color:#F5ECCB;box-shadow:0 5px 0 #0F3FA8;cursor:pointer;}
 .track-com{position:absolute;top:-9px;left:-7px;width:22px;height:22px;border-radius:50%;background:#E5383B;border:2px solid #fff;box-shadow:0 2px 5px rgba(229,56,59,0.5);cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:#fff;-webkit-tap-highlight-color:transparent;}
 .track-com::after{content:'';position:absolute;inset:-10px;}
 .acp-coms{margin-top:1rem;border-top:1px solid var(--border);padding-top:0.85rem;}
@@ -1083,6 +1130,18 @@
         <div class="menu-info">
           <div class="menu-title">Mis Finanzas</div>
           <div class="menu-desc">Ingresos · Gastos · Metas · Ahorros</div>
+        </div>
+        <div class="menu-arrow">›</div>
+      </div>
+    </div>
+
+    <div class="menu-card" onclick="planesAbrir()">
+      <div class="menu-card-header">
+        <div class="menu-icon cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9 15l2 2 4-4"/></svg></div>
+        <div class="menu-info">
+          <div class="menu-title">Planes por renovar</div>
+          <div class="menu-desc">Rutina y alimentación · reporte de la semana 4</div>
+          <div class="dash-pc-alert" id="dash-planes-alert" style="display:none;"></div>
         </div>
         <div class="menu-arrow">›</div>
       </div>
@@ -1805,6 +1864,12 @@
       <button onclick="showAnuncioModal()" style="width:100%;background:var(--blue-lt);color:var(--blue);border:none;border-radius:10px;padding:0.7rem;font-weight:700;font-size:0.78rem;font-family:'DM Sans',sans-serif;cursor:pointer;">+ Agregar anuncio</button>
     </div>
   </div>
+</div>
+
+<!-- PLANES POR RENOVAR + REPORTE DE LA SEMANA 4 -->
+<div id="planes-ov" class="pl-ov" style="display:none;">
+  <div class="pl-top"><button type="button" class="pl-back" id="pl-back" onclick="planesAtras()">← Volver</button><span class="pl-brand">FRIDAACTIVE</span></div>
+  <div class="pl-body" id="planes-body"></div>
 </div>
 
 <!-- MODAL BENEFICIO -->
@@ -3026,6 +3091,114 @@ function saveAcpPlanMeses(clientId) {
 // Marcar/desmarcar un día entrenado desde el admin — escribe en el mismo
 // nodo que lee/escribe la app del cliente, así que queda reflejado para
 // las dos sin duplicar nada.
+
+// ── Planes por renovar (clientes online y de rutina personalizada) ──
+// El plan (rutina + alimentación) dura 4 semanas desde clients_custom/{id}/cicloInicio
+// (o su fecha de inicio). Una semana antes sale "Por vencer" y, al terminar,
+// "Vencido" hasta que Frida marca "Plan nuevo entregado" (eso reinicia el ciclo).
+var PLANES_VISTA = null;
+function planFecha(iso) { return new Date(iso + 'T00:00:00'); }
+function planIso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function planCiclo(c) {
+  var ini = (c && (c.cicloInicio || c.initDate)) || null;
+  if (!ini) return null;
+  var start = planFecha(ini), fin = new Date(start); fin.setDate(fin.getDate() + 28);
+  var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  var dias = Math.round((fin - hoy) / 86400000); // días que faltan para que termine
+  var semana = Math.min(4, Math.max(1, Math.floor((hoy - start) / 604800000) + 1));
+  return { inicio: ini, fin: planIso(fin), faltan: dias, semana: semana, estado: dias <= 0 ? 'venc' : dias <= 7 ? 'porv' : 'ok' };
+}
+function planesLista() {
+  return Object.keys(CLIENTS).filter(function(id) { var c = CLIENTS[id]; return c && (c.type === 'online' || c.type === 'rutina-personalizada') && c.status !== 'inactiva'; })
+    .map(function(id) { return { id: id, c: CLIENTS[id], ciclo: planCiclo(CLIENTS[id]) }; })
+    .filter(function(x) { return x.ciclo && x.ciclo.estado !== 'ok' && x.ciclo.faltan >= -45; }); // más de 45 días vencido: ya no es cliente activo
+}
+function planesAviso() {
+  var l = planesLista(), v = l.filter(function(x) { return x.ciclo.estado === 'venc'; }).length, p = l.length - v;
+  var el = document.getElementById('dash-planes-alert'); if (!el) return;
+  var t = []; if (v) t.push('🔴 ' + v + (v === 1 ? ' vencido' : ' vencidos')); if (p) t.push('🟡 ' + p + ' por vencer');
+  el.innerHTML = t.join(' · '); el.style.display = t.length ? '' : 'none';
+}
+function planesAbrir() { PLANES_VISTA = null; document.getElementById('planes-ov').style.display = 'block'; planesPintar(); }
+function planesAtras() { if (PLANES_VISTA) { PLANES_VISTA = null; planesPintar(); } else { document.getElementById('planes-ov').style.display = 'none'; planesAviso(); } }
+function planFechaTxt(iso) { var d = planFecha(iso); return d.getDate() + ' de ' + MESES_LARGOS_ADMIN[d.getMonth()]; }
+function planesPintar() {
+  var body = document.getElementById('planes-body'); document.getElementById('planes-ov').scrollTop = 0;
+  if (PLANES_VISTA) return reportePintar(PLANES_VISTA);
+  var l = planesLista(), venc = l.filter(function(x) { return x.ciclo.estado === 'venc'; }), porv = l.filter(function(x) { return x.ciclo.estado === 'porv'; });
+  var fila = function(x) {
+    var cl = x.ciclo, v = cl.estado === 'venc';
+    return '<div class="pl-row ' + cl.estado + '"><div class="pl-r1"><span class="pl-av">' + escapeHtmlAdmin(initials(x.c.name || '')) + '</span><span class="pl-n">' + escapeHtmlAdmin(x.c.name || x.id)
+      + '<small>' + (v ? 'Terminó el ' + planFechaTxt(cl.fin) + (cl.faltan < 0 ? ' · hace ' + (-cl.faltan) + (cl.faltan === -1 ? ' día' : ' días') : '') : 'Semana ' + cl.semana + ' de 4 · termina el ' + planFechaTxt(cl.fin)) + '</small></span>'
+      + '<span class="pl-tag ' + cl.estado + '">' + (v ? 'Vencido' : (cl.faltan === 1 ? 'Falta 1 día' : 'Faltan ' + cl.faltan + ' días')) + '</span></div>'
+      + '<div class="pl-weeks">' + [1, 2, 3, 4].map(function(n) { return '<span class="' + (v || n <= cl.semana ? 'on' : '') + '"></span>'; }).join('') + '</div>'
+      + '<div class="pl-act"><button type="button" class="pl-btn" onclick="reporteAbrir(\'' + x.id + '\')">📊 Ver reporte</button><button type="button" class="pl-btn sec" onclick="planEntregado(\'' + x.id + '\')">✓ Plan nuevo entregado</button></div></div>';
+  };
+  body.innerHTML = '<div class="pl-h">Planes por renovar</div><div class="pl-sub">Rutina y alimentación de tus clientes online. Te aviso una semana antes de que termine su semana 4, para que tengas tu semana para armarles el plan nuevo.</div>'
+    + (venc.length ? '<div class="pl-sec">Vencidos <i>' + venc.length + '</i></div>' + venc.map(fila).join('') : '')
+    + (porv.length ? '<div class="pl-sec am">Por vencer · esta semana <i>' + porv.length + '</i></div>' + porv.map(fila).join('') : '')
+    + (l.length ? '' : '<div class="pl-empty">🎉 Nadie está por vencer. Todo al día.</div>');
+}
+function planEntregado(id) {
+  var c = CLIENTS[id]; if (!c) return;
+  if (!confirm('¿Ya le entregaste a ' + (c.name || 'tu cliente') + ' su rutina y alimentación nuevas?\nSu nuevo ciclo de 4 semanas empieza hoy.')) return;
+  c.cicloInicio = planIso(new Date());
+  fbSet('clients_custom/' + id + '/cicloInicio', c.cicloInicio);
+  planesPintar(); planesAviso();
+}
+// ── Reporte de la semana 4 ──
+var REPORTE = {};
+function reporteAbrir(id) {
+  PLANES_VISTA = id; REPORTE = { id: id, cargando: true }; planesPintar();
+  var uid = CLIENT_LINKS[id], listo = 0, fin = function() { if (++listo === 2) { REPORTE.cargando = false; if (PLANES_VISTA === id) planesPintar(); } };
+  withAdminAuth(function() {
+    fbGet('rutinas/' + id, function(r) { REPORTE.rutina = r || (JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[id]) || null; fin(); });
+    if (uid) fbGet('clientasPortal/' + uid, function(pt) { REPORTE.portal = pt || {}; fin(); }); else { REPORTE.portal = {}; fin(); }
+  });
+}
+var RP_CARA = { 2: '😌', 4: '🙂', 6: '😤', 8: '🥵', 10: '😵' }, RP_TXT = { 2: 'Muy fácil', 4: 'Fácil', 6: 'Retador', 8: 'Muy difícil', 10: 'Al límite' };
+function reporteDatos(id) {
+  var c = CLIENTS[id] || {}, cl = planCiclo(c), rt = REPORTE.rutina || {}, pt = REPORTE.portal || {};
+  var ini = cl.inicio, fin = cl.fin, s4 = new Date(planFecha(fin)); s4.setDate(s4.getDate() - 7); var s4i = planIso(s4);
+  var logs = Object.keys(pt.entrenoLogs || {}).map(function(k) { return pt.entrenoLogs[k]; }).filter(function(l) { return l && l.fecha >= ini && l.fecha < fin; }).sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); });
+  var dias = Object.keys(pt.diasEntrenados || {}).filter(function(k) { return pt.diasEntrenados[k] && k >= ini && k < fin; }).length;
+  var mins = logs.filter(function(l) { return l.duracionSeg; }).map(function(l) { return l.duracionSeg / 60; });
+  var meta = (c.days && c.days.length) ? c.days.length * 4 : (c.sessions || 12);
+  var ex = [];
+  (rt.days || []).forEach(function(d) { (d.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) {
+    var recs = logs.filter(function(l) { return l.ejercicios && l.ejercicios[e.id]; }).map(function(l) { return { f: l.fecha, r: l.ejercicios[e.id] }; });
+    var u4 = recs.filter(function(x) { return x.f >= s4i; }).pop() || null, primero = recs[0] || null, ult = u4 || recs[recs.length - 1] || null;
+    var rpe = u4 && u4.r.rpe ? Number(u4.r.rpe) : null;
+    var col = !u4 ? 'w' : !rpe ? 'w' : rpe <= 4 ? 'g' : rpe <= 6 ? 'y' : 'r';
+    var tag = !u4 ? (recs.length ? 'No lo hizo en la semana 4' : 'No lo hizo') : !rpe ? 'Sin esfuerzo anotado' : rpe <= 4 ? 'Subir peso' : rpe <= 6 ? 'Va bien' : 'Bajar o cambiar';
+    ex.push({ dia: d.name, nombre: e.name, col: col, tag: tag, rpe: rpe, u4: u4, primero: primero, ult: ult });
+  }); }); });
+  var coms = logs.filter(function(l) { return l.comentario; });
+  return { c: c, cl: cl, dias: dias, meta: meta, prom: mins.length ? Math.round(mins.reduce(function(a, b) { return a + b; }, 0) / mins.length) : 0, antes: logs.filter(function(l) { return l.terminadoAntes; }).length, ex: ex, coms: coms };
+}
+function rpCarga(r) { if (!r) return ''; var x = r.r || r; return (x.carga ? x.carga + ' lbs' : 'sin peso') + (x.reps ? ' · ' + String(x.reps).split('·').filter(Boolean).join('-') + ' reps' : x.segundos ? ' · ' + String(x.segundos).split('·').filter(Boolean).join('-') + ' s' : ''); }
+function reportePintar(id) {
+  var body = document.getElementById('planes-body'), c = CLIENTS[id] || {};
+  if (REPORTE.cargando) { body.innerHTML = '<div class="pl-h">Reporte · ' + escapeHtmlAdmin(c.name || '') + '</div><div class="pl-empty">Cargando…</div>'; return; }
+  var R = reporteDatos(id), h = '<div class="pl-h">Reporte · ' + escapeHtmlAdmin(c.name || '') + '</div><div class="pl-sub">Su plan del ' + planFechaTxt(R.cl.inicio) + ' al ' + planFechaTxt(planIso(new Date(planFecha(R.cl.fin).getTime() - 86400000))) + '. Las libras y caritas son de su <b>semana 4</b>.</div>';
+  h += '<div class="rp-sum"><div><b>' + R.dias + '<small style="font-size:.8rem">/' + R.meta + '</small></b><small>entrenos hechos</small></div><div><b>' + (R.prom || '–') + '</b><small>min promedio</small></div><div><b>' + R.antes + '</b><small>veces terminó antes</small></div></div>';
+  h += '<div class="rp-leg"><span class="g">🟢 Subir peso · le fue fácil</span><span class="y">🟡 Va bien · retador</span><span class="r">🔴 Bajar o cambiar · muy difícil</span><span class="w">⚪ No lo hizo</span></div>';
+  var dia = null;
+  R.ex.forEach(function(e) {
+    if (e.dia !== dia) { dia = e.dia; h += '<div class="rp-day">' + escapeHtmlAdmin(dia || 'Día') + '</div>'; }
+    var sube = e.primero && e.ult && e.primero !== e.ult && (e.primero.r.carga || e.ult.r.carga) ? ' <span style="color:var(--muted)">(semana 1: ' + (e.primero.r.carga || 0) + ' lbs)</span>' : '';
+    h += '<div class="rp-ex ' + e.col + '"><span class="rp-ex-c">' + (e.rpe ? RP_CARA[e.rpe] || '' : '<span style="opacity:.3;font-size:1.2rem">○</span>') + '</span><span class="rp-ex-t"><b>' + escapeHtmlAdmin(e.nombre) + '</b><small>' + (e.u4 ? rpCarga(e.u4) + sube + (e.rpe ? ' · ' + RP_TXT[e.rpe] : '') : '—') + '</small></span><span class="rp-ex-tag">' + e.tag + '</span></div>';
+  });
+  if (R.coms.length) { h += '<div class="rp-day" style="color:#C8282E">💬 Sus comentarios</div>'; R.coms.forEach(function(l) { h += '<div class="rp-com"><small>' + planFechaTxt(l.fecha) + ' · ' + escapeHtmlAdmin(l.dayName || '') + '</small>' + escapeHtmlAdmin(l.comentario) + '</div>'; }); }
+  h += '<button type="button" class="rp-copy" onclick="reporteCopiar(\'' + id + '\', this)">📋 Copiar reporte para Claude</button>';
+  body.innerHTML = h;
+}
+function reporteCopiar(id, btn) {
+  var R = reporteDatos(id), t = 'REPORTE SEMANA 4 · ' + (R.c.name || '') + '\nPlan: ' + R.cl.inicio + ' a ' + R.cl.fin + '\nEntrenos: ' + R.dias + '/' + R.meta + ' · promedio ' + R.prom + ' min · terminó antes ' + R.antes + ' veces\n';
+  var dia = null; R.ex.forEach(function(e) { if (e.dia !== dia) { dia = e.dia; t += '\n' + dia + '\n'; } t += '- ' + e.nombre + ': ' + (e.u4 ? rpCarga(e.u4) : 'no lo hizo') + (e.rpe ? ' · esfuerzo ' + e.rpe + '/10 (' + RP_TXT[e.rpe] + ')' : '') + ' → ' + e.tag + '\n'; });
+  if (R.coms.length) { t += '\nComentarios:\n'; R.coms.forEach(function(l) { t += '- ' + l.fecha + ': ' + l.comentario + '\n'; }); }
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function() { btn.textContent = '✓ Copiado. Pégalo en el chat con Claude'; }, function() { prompt('Copia este reporte:', t); });
+}
 function acpSoloVerDias(c) { return !!c && (c.type === 'online' || c.type === 'rutina-personalizada'); }
 function toggleAdminDiaEntrenado(uid, key, el) {
   if (acpSoloVerDias(CLIENTS[acpState.clientId])) return;
@@ -6440,6 +6613,7 @@ function syncAllFirebaseData() {
       if (completedRequests >= totalRequests) {
         showScreen('dashboard');
         setTimeout(rutinasAutoSync, 1500);
+        setTimeout(planesAviso, 500);
         setTimeout(guiasAutoSync, 2500);
       }
     }
