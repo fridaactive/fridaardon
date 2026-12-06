@@ -5,8 +5,9 @@
   "Entrenas 3 días por semana, con un día de descanso entre cada uno (por ejemplo lunes, miércoles y viernes).",
   "Cada día tiene un calentamiento (2 rondas) y 2 bloques de 3 ejercicios que repites 4 veces.",
   "Descansa 45 segundos entre ejercicios y 90 segundos al terminar cada ronda.",
-  "Press de hombro sentada: usa una silla de comedor firme y ancha, con los pies bien apoyados en el piso y la espalda recta sin recostarte.",
+  "Press de hombro: hazlo sentada, usa una silla de comedor firme y ancha, con los pies bien apoyados en el piso y la espalda recta sin recostarte.",
   "Hip thrust: apoya la parte alta de la espalda (justo bajo los omóplatos) en el borde de un sillón o un banco firme pegado a la pared, para que no se mueva. La mancuerna va sobre tu cadera.",
+  "Mountain climbers: hazlos lentos y controlados, llevando cada rodilla al pecho sin brincar.",
   "Las libras son una guía: si te sale muy fácil y marcas 😌 o 🙂, sube un poquito; si te cuesta mucho, baja.",
   "Cuando diga c/lado, haz las repeticiones o el tiempo de cada lado.",
   "Si sientes dolor (no es lo mismo que cansancio), para ese ejercicio y escríbeme.",
@@ -176,7 +177,7 @@
        "carga": "10"
       },
       {
-       "name": "Press de hombro sentada con mancuernas",
+       "name": "Press de hombro con mancuernas",
        "series": "4",
        "reps": "10",
        "tipo": "reps",
@@ -245,7 +246,7 @@
        "carga": "10"
       },
       {
-       "name": "Mountain climbers lentos",
+       "name": "Mountain climbers",
        "series": "4",
        "tipo": "tiempo",
        "segundos": "20"
