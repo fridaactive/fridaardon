@@ -5767,7 +5767,7 @@ function rttSkipEx() { clearInterval(RTT.timerInterval); RTT.timerRunning = fals
 function rttAdvance() {
   var st = RTT.steps[RTT.s], next = RTT.steps[RTT.s + 1];
   // ¿Fue la última ronda de este ejercicio? Entonces se le pregunta cuánto le costó.
-  RTT.rpeEx = RTT.steps.slice(RTT.s + 1).some(function(x) { return x.ex === st.ex; }) ? null : st;
+  RTT.rpeEx = (/calentamiento|movilidad/i.test(st.block.name || '') || RTT.steps.slice(RTT.s + 1).some(function(x) { return x.ex === st.ex; })) ? null : st;
   if (!next) { rttFinish(); return; }
   var finBloque = next.block !== st.block, finRonda = !finBloque && next.r !== st.r;
   var sec = (finBloque || finRonda) ? (parseInt(st.block.descansoRonda, 10) || st.block.restSecs || 40) : (st.block.restSecs || 40);
