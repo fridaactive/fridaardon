@@ -7146,7 +7146,8 @@ function renderBeneficiosList() {
 
   // Destacada: la que la admin marcó, o si no hay ninguna, la primera
   // disponible con foto (sin foto se ve muy vacía para ir en grande).
-  var feat = items.find(function(b) { return b.destacada; }) || items.find(function(b) { return b.fotos && b.fotos.length; });
+  // Si ninguna está marcada como destacada en el panel, la destacada es Elixir.
+  var feat = items.find(function(b) { return b.destacada; }) || items.find(function(b) { return benefClave(b.marca) === 'elixir'; }) || items.find(function(b) { return b.fotos && b.fotos.length; });
   if (feat) html += renderBenefFeatHtml(feat);
 
   var gridItems = items.filter(function(b) { return !feat || b.id !== feat.id; });
