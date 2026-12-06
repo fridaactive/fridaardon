@@ -60,6 +60,8 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 |---|---|---|---|---|---|---|
 | Pan de masa madre | 1 rebanada mediana (50 g) | 130 | 5 | 25 | 1 | 🔎 |
 | Pan integral | 1 rebanada | 80 | 4 | 14 | 1 | 🔎 |
+| **Pan de hamburguesa Bimbo con ajonjolí, tamaño chica** (bolsa 450 g, 8 piezas) | 1 pan (≈ 56 g) | ≈ 150 | 5 | 27 | 2.5 | 🧮 falta tabla · Super Selectos $2.15 · el "CH chica" es el tamaño para la hamburguesa fit |
+| ⭐ **Pan árabe Joseph Gyro Jumbo** (bolsa 300 g, 5 unidades; 0 % grasa, sin manteca ni aceite) | 1 pan (60 g) | 160 | 6 | 30 | 1.5 | ✅ etiqueta: ½ pan (30 g) = 80 kcal, 3 g proteína, 15 g carbohidratos, <1 g grasa, 1 g fibra · Super Selectos · **base para pizza fit** |
 | Tortilla de maíz | 1 mediana | 70 | 2 | 14 | 1 | 🔎 |
 | ⭐ **Tortillas de maíz Milpa Real** (bolsa 288 g, 24 unidades, tamaño taco) | 1 tortilla (12 g) | 31 | 0.7 | 6 | 0.2 | ✅ etiqueta del frente (31 kcal, sodio 18 mg) · Maxi Despensa · **ideales para tacos: 4 tacos ≈ 125 cal** |
 | Tortillas de maíz Milpa Real (bolsa 310 g, 14 unidades, tamaño normal) | 1 tortilla (≈ 22 g) | ≈ 57 | 1.2 | 11 | 0.6 | ✅ etiqueta del frente (porción de 22 g) · más grande que la de 24 unidades |
@@ -81,6 +83,9 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | Special K Proteína Chocolate | 1 barrita (45 g) | ≈ 180 | ≈ 10 | ≈ 20 | ≈ 6 | 🧮 falta etiqueta · Super Selectos ≈ $1.75 · [link](https://www.superselectos.com/products?category=0313136&productId=115612) |
 | Barra de granola normal | 1 unidad | 120 | 2 | 20 | 4 | 🔎 promedio · poca proteína, mejor una de proteína |
 | Barra de cereal Tosh (varios sabores) | 1 barra (23 g) | 70 a 100 | 1 | 15 a 18 | 1 a 3 | 🔎 FatSecret · baratas y ligeras, casi sin proteína · buenas junto a un batido |
+| ⭐ **Galletas Tosh María Sin Azúcar** (168 g) | 4 galletas | ≈ 80 | 1.5 | 13 | 2.5 | 🧮 falta etiqueta · Super Selectos ≈ $1.80 · la mejor para snacks y el cheesecake en vaso |
+| Galletas Tosh Avena Granola y Arándano (156 g) | 3 galletas | ≈ 110 | 2 | 17 | 4 | 🧮 · Super Selectos ≈ $2.50 · más azúcar |
+| Galleta de avena Quaker Granola (38 g) | 1 paquetito | ≈ 170 | 3 | 25 | 6 | 🧮 · Super Selectos ≈ $0.41 · poca avena integral |
 
 ### Frutas
 | Alimento | Porción | cal | P | C | G |
@@ -118,6 +123,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | **El Panal galletas de arroz y amaranto con chocolate** (bolsa 198 g, 9 paquetitos de 2) | 1 paquetito (2 galletas) | ≈ 90 | 1 | 18 | 2 | 🧮 la tienda dice 40 cal por 12 g; se usa 90 para no quedarse corto · Super Selectos ≈ $3.35 · falta foto de etiqueta |
 | Tortitas de arroz integral con chocolate negro (tipo Bicentury) | 1 tortita (16 g) | 76 | 1 | 10 | 3.5 | 🔎 FatSecret |
 | Miel | 1 cucharadita | 20 | 0 | 6 | 0 | 🔎 |
+| ⭐ **Salsa de tomate Prego Tradicional** (frasco 680 g) | ½ taza (125 g) | 70 | 2 | 13 | 1.5 | 🔎 etiqueta EE. UU. (falta foto de la de aquí) · trae ≈ 10 g de azúcar por ½ taza: usar porciones medidas · 3 cucharadas (para pizza) ≈ 25 cal · la que usa Frida |
 | ⭐ **Syrup Great Value Sugar Free** (sirope libre de azúcar, 24 porciones) | 2 cucharadas (30 ml) | 15 | 0 | 5 (alcohol de azúcar) | 0 | ✅ etiqueta El Salvador · Walmart · ¼ taza (60 ml) = 30 cal · para waffles y pancakes, el favorito de los clientes |
 | Chocolate oscuro 70 % | 1 cuadrito (10 g) | 60 | 1 | 4 | 4 | 🔎 |
 
@@ -157,6 +163,8 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - ½ taza de yogurt griego con granola y banano · 295 · 14
 
 ### Almuerzo / después de entrenar
+- ⭐ Pollo guisado en salsa Prego: 120 g de pollo + ½ taza de salsa Prego Tradicional + 1 papa mediana + verduras a tu gusto (güisquil, zucchini, zanahoria, cebolla), todo hervido junto en la salsa · 470 · 42
+- Bistec encebollado de posta negra (120 g) + 1 taza de arroz + verduras salteadas a tu gusto (zanahoria, cebolla, chile verde, zucchini) · 440 · 37
 - Pollo en salsa de tomate (120 g) + 2 papas medianas + verduras salteadas · 630 · 45
 - ⭐ Pollo a la plancha (120 g) + 1 taza de arroz + ensalada de papa (1 papa pequeña hervida, zanahoria rallada cruda, tomate picado, 1 cdita de aceite de oliva + 1 cdita de mayonesa o 1 cda de mayonesa light, sal y limón) + 1 fruta · 665 · 44
 - Bowl de meal prep: pollo (100 g) + 1½ taza de arroz + ½ taza de frijoles + vegetales + ¼ de aguacate · 670 · 44
@@ -167,6 +175,7 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - Fajitas de pollo con chile verde y cebolla + 3 tortillas + guacamole · 600 · 38
 
 ### Merienda de la tarde / antojo dulce 🍫
+- ⭐ Yogurt con galletas María · 250 · 14 — formato: 1) 1 tarrito de yogurt griego, 2) 1 paquetito de galletas Tosh María Sin Azúcar (4), 3) Topping: ¼ taza de arándanos + 1 cdita de miel. Otros toppings: ½ banano machacado o 1 cuadrito de chocolate oscuro.
 - ⭐ 1 Oikos Griego Selecto + 1 cda de crema de maní + 2 dátiles medjool picados · 370 · 17
 - ⭐ 2 paquetitos de galletas El Panal + 1 vasito de yogurt Yes Griego (o Oikos con proteína) + 1 fruta · 370 · 15
   - Variación: galletas El Panal + 1 cucharada de crema de maní o de almendra + fresas · 330 · 6
@@ -178,6 +187,9 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - 1 fruta + 1 cuadrito de chocolate oscuro · 120 · 1
 
 ### Cena
+- ⭐ Nuggets de pollo al horno: 120 g de pechuga en trocitos + 1 huevo batido + ¼ taza de avena molida (o pan rallado: ≈ +35 cal) con sal, ajo y paprika + papas en gajos + ketchup + ensalada; horno 200 °C 15-18 min o freidora de aire 190 °C 12 min · 485 · 49 · tip: empanizar 2 veces (+2 cdas de avena, ≈ +40 cal)
+- ⭐ Hamburguesa fit de carne: torta de 125 g de carne molida magra cruda (≈ 100 g cocida) + 1 pan de hamburguesa Bimbo chica + 20 g de mozzarella + vegetales a tu gusto (lechuga, tomate y cebolla) + mostaza; papas al horno (1 papa pequeña, sal y paprika, sin aceite) · 540 · 38
+- ⭐ Pizza fit en pan árabe: 1 pan árabe Joseph + salsa de tomate + 80 g de pollo desmenuzado + 50 g de mozzarella + chile verde y cebolla · 470 · 41
 - ⭐ Pollo cremoso con espinaca y mozzarella (salsa de Frida: 2 cdas de queso crema light Dos Pinos + ¼ taza de leche Proteína Plus, dejar que se evapore un poco, gratinar con 20 g de mozzarella; sal y pimienta) + puré de papa (1 papa mediana + 1 cda de queso crema light o un chorrito de leche) · 585 · 47 · *si el cliente come hongos, cambiar la espinaca por hongos enlatados (más baratos)*
 - ⭐ Enchiladas de huevo: 3 tostadas Milpa Real + ½ taza de frijoles molidos + 3 claras y 2 yemas revueltas con tomate y cebolla + 30 g de panela San Julián + ¼ de aguacate · 605 · 33
 - ⭐ Tilapia a la plancha (150 g) + 1 papa mediana + vegetales salteados · 420 · 43
@@ -198,3 +210,6 @@ Formato: plato · cal · proteína. Marcar con ⭐ las que a los clientes les gu
 - Desayuno típico con calma: huevos, frijoles, plátano, queso y tortillas
 - Comida en familia: la mitad del plato con verduras + porción de proteína + carbohidrato
 - 2 a 4 pupusas (frijol con queso o revueltas) con bastante curtido
+
+### Postres con proteína (para `postres`)
+- ⭐ 🍰 **Cheesecake de arándanos en vaso** · ≈ 385 cal · 27 g: crema de 1 tarro de yogurt griego + ½ scoop de proteína en polvo de vainilla + 1 cda de queso crema light Dos Pinos + gotitas de vainilla; en capas con 4 galletas Tosh María Sin Azúcar desmoronadas; ¼ taza de arándanos en medio y arriba; 10 g de chocolate oscuro 70 % rallado o en pedacitos encima. 5 minutos. *Sin proteína en polvo: endulzar con 2 cdas de syrup Great Value Sugar Free (≈ 310 cal · 15 g).*

@@ -12,6 +12,12 @@
    "clave": "02d3791c65bb7694a8d21e59d5336bddefff39f78648ff58baf083124fd6daaf",
    "archivo": "clientes/fatima.json",
    "version": 1
+  },
+  {
+   "cliente": "Glenda",
+   "clave": "f26cd038f0edb4b18bcfac83d15678c2c70ccfcacf5bb0ac13a7b160587f1fd3",
+   "archivo": "clientes/glenda.json",
+   "version": 2
   }
  ],
  "banco": [
@@ -20,5 +26,10 @@
   "Círculos de cadera",
   "Círculos de rodillas",
   "Círculos de tobillos"
- ]
+ ],
+ "premio": {
+  "mes": "2026-12",
+  "texto": "la clase gratis del 20 de diciembre",
+  "version": 1
+ }
 }

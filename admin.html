@@ -836,7 +836,62 @@
 .acp-basic-meta{font-size:0.78rem;color:var(--muted);margin-top:0.15rem;}
 .acp-basic-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;margin-top:0.8rem;}
 .acp-basic-facts span{font-size:0.7rem;background:#F4F7FF;border:1px solid var(--border);border-radius:100px;padding:0.3rem 0.7rem;color:var(--text);}
-.track-com{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#E5383B;border:2px solid #fff;box-shadow:0 1px 4px rgba(229,56,59,0.5);cursor:pointer;z-index:2;}
+.pl-ov{position:fixed;inset:0;z-index:9990;background:#f4f6fb;overflow-y:auto;font-family:'DM Sans',sans-serif;}
+.pl-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;background:linear-gradient(135deg,#1C55E5,#0F3FA8);}
+.pl-back{background:#F5ECCB;color:#0D1B3E;border:none;border-radius:999px;padding:0.5rem 1rem;font:700 0.82rem 'DM Sans',sans-serif;box-shadow:0 4px 0 #C9B57A;cursor:pointer;}
+.pl-brand{color:rgba(255,255,255,.6);font-size:.7rem;letter-spacing:.2em;font-weight:700;}
+.pl-body{max-width:760px;margin:0 auto;padding:1.1rem 1rem 3rem;}
+.pl-h{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.35rem;color:var(--text);margin:.2rem 0 .3rem;}
+.pl-sub{font-size:.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.45;}
+.pl-sec{display:flex;align-items:center;gap:.5rem;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.2rem 0 .55rem;}
+.pl-sec i{font-style:normal;background:#E5383B;color:#fff;border-radius:999px;padding:.1rem .5rem;letter-spacing:0;}
+.pl-sec.am i{background:#E8A317;}
+.pl-row{background:#fff;border:1px solid var(--border);border-radius:18px;padding:.9rem 1rem;margin-bottom:.6rem;box-shadow:0 4px 0 #E4EAF7;}
+.pl-row.venc{border-color:#F4C2C3;box-shadow:0 4px 0 #F9DADB;}
+.pl-row.porv{border-color:#F2DC9E;box-shadow:0 4px 0 #F7EBC6;}
+.pl-r1{display:flex;align-items:center;gap:.7rem;}
+.pl-av{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pl-n{flex:1;min-width:0;font-weight:800;font-size:.92rem;color:var(--text);}
+.pl-n small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);margin-top:.1rem;}
+.pl-tag{font-size:.64rem;font-weight:800;padding:.3rem .6rem;border-radius:999px;white-space:nowrap;}
+.pl-tag.venc{background:#FDE8E8;color:#C8282E;}
+.pl-tag.porv{background:#FDF3D8;color:#8A6100;}
+.pl-weeks{display:flex;gap:.3rem;margin:.75rem 0 .2rem;}
+.pl-weeks span{flex:1;height:6px;border-radius:6px;background:#EEF1F7;}
+.pl-weeks span.on{background:var(--blue);}
+.pl-row.venc .pl-weeks span.on{background:#E5383B;}
+.pl-row.porv .pl-weeks span.on{background:#E8A317;}
+.pl-act{display:flex;gap:.5rem;margin-top:.75rem;}
+.pl-btn{flex:1;border:none;border-radius:12px;padding:.65rem;font:700 .78rem 'DM Sans',sans-serif;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 4px 0 #0F3FA8;}
+.pl-btn.sec{background:#fff;color:var(--text);border:1px solid var(--border);box-shadow:0 3px 0 #E4EAF7;}
+.pl-empty{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5rem 0;}
+.rp-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.4rem 0 1rem;}
+.rp-sum div{background:#fff;border:1px solid var(--border);border-radius:16px;padding:.7rem .6rem;text-align:center;}
+.rp-sum b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:1.3rem;color:var(--text);}
+.rp-sum small{font-size:.66rem;color:var(--muted);}
+.rp-leg{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem;}
+.rp-leg span{font-size:.66rem;font-weight:700;padding:.25rem .55rem;border-radius:999px;}
+.rp-day{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:1.1rem 0 .5rem;}
+.rp-ex{display:flex;align-items:center;gap:.7rem;background:#fff;border:1px solid var(--border);border-left:5px solid #ccc;border-radius:14px;padding:.7rem .8rem;margin-bottom:.45rem;}
+.rp-ex.g{border-left-color:#34C77B;} .rp-ex.y{border-left-color:#E8A317;} .rp-ex.r{border-left-color:#E5383B;} .rp-ex.w{border-left-color:#CBD2E0;background:#FAFBFD;}
+.rp-ex-t{flex:1;min-width:0;}
+.rp-ex-t b{display:block;font-size:.84rem;color:var(--text);}
+.rp-ex-t small{font-size:.7rem;color:var(--muted);}
+.rp-ex-c{font-size:1.5rem;line-height:1;}
+.rp-ex-tag{font-size:.62rem;font-weight:800;padding:.25rem .5rem;border-radius:999px;white-space:nowrap;}
+.g .rp-ex-tag,.rp-leg .g{background:#E3F7EC;color:#1F8A52;} .y .rp-ex-tag,.rp-leg .y{background:#FDF3D8;color:#8A6100;} .r .rp-ex-tag,.rp-leg .r{background:#FDE8E8;color:#C8282E;} .w .rp-ex-tag,.rp-leg .w{background:#EEF1F7;color:#6B7590;}
+.rp-com{background:#FFF5F5;border:1px solid #F7D4D5;border-radius:14px;padding:.65rem .8rem;margin-bottom:.45rem;font-size:.8rem;line-height:1.45;color:var(--text);}
+.rp-com small{display:block;font-size:.68rem;color:var(--muted);}
+.rp-copy{width:100%;margin-top:1.2rem;border:none;border-radius:16px;padding:.9rem;font:800 .9rem 'DM Sans',sans-serif;background:#0D1B3E;color:#F5ECCB;box-shadow:0 5px 0 #0F3FA8;cursor:pointer;}
+.track-com{position:absolute;top:-9px;left:-7px;width:22px;height:22px;border-radius:50%;background:#E5383B;border:2px solid #fff;box-shadow:0 2px 5px rgba(229,56,59,0.5);cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:#fff;-webkit-tap-highlight-color:transparent;}
+.track-com::after{content:'';position:absolute;inset:-10px;}
+.acp-coms{margin-top:1rem;border-top:1px solid var(--border);padding-top:0.85rem;}
+.acp-coms-t{font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.55rem;}
+.acp-coms-i{display:flex;gap:0.7rem;align-items:flex-start;background:#FFF5F5;border:1px solid #F7D4D5;border-radius:14px;padding:0.7rem 0.8rem;margin-bottom:0.5rem;}
+.acp-coms-d{flex-shrink:0;width:2.6rem;text-align:center;background:#E5383B;color:#fff;border-radius:10px;padding:0.3rem 0;font-weight:800;font-size:1rem;line-height:1.05;}
+.acp-coms-d small{display:block;font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;opacity:0.9;}
+.acp-coms-b{flex:1;min-width:0;font-size:0.8rem;line-height:1.45;color:var(--text);}
+.acp-coms-b .m{font-size:0.68rem;color:var(--muted);margin-bottom:0.15rem;}
 .acp-com-bg{position:fixed;inset:0;z-index:10001;background:rgba(5,14,40,0.45);display:flex;align-items:flex-end;justify-content:center;padding:1rem;animation:faCelIn .2s ease;}
 .acp-com-card{background:#fff;border-radius:22px;padding:1.1rem 1.2rem 1.2rem;width:100%;max-width:440px;max-height:70vh;overflow-y:auto;box-shadow:0 6px 0 #0F3FA8;}
 .acp-com-top{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.7rem;}
@@ -858,6 +913,26 @@
 .rt-auto-aviso{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:10000;background:#0D1B3E;color:#F5ECCB;font:700 0.82rem 'DM Sans',sans-serif;padding:0.8rem 1.2rem;border-radius:999px;box-shadow:0 5px 0 #0F3FA8;animation:faUp .35s ease;transition:opacity .4s;max-width:90vw;text-align:center;}
 .rt-auto-aviso.out{opacity:0;}
 @keyframes faUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.bank-chips{display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.2rem 0 0.6rem;}
+.bank-chip{border:1.5px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:0.35rem 0.7rem;font:700 0.72rem 'DM Sans',sans-serif;cursor:pointer;}
+.bank-chip span{color:var(--muted);font-weight:600;}
+.bank-chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 #0F3FA8;} .bank-chip.on span{color:#C9D3EC;}
+.bank-resumen{font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;}
+.bank-row{display:flex;align-items:center;border-bottom:1px solid var(--border);}
+.bank-row.edit{background:#F4F7FF;border-radius:10px;}
+.bank-row-main{flex:1;display:flex;align-items:center;gap:0.5rem;background:none;border:none;padding:0.6rem 0.2rem;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;}
+.bank-row-t{flex:1;display:flex;flex-direction:column;gap:0.1rem;} .bank-row-t b{font-size:0.82rem;color:var(--text);} .bank-row-t small{font-size:0.68rem;color:var(--muted);}
+.bank-ok{color:#1E7A43;font-weight:700;} .bank-no{color:#C62828;font-weight:700;}
+.bank-row-ed{opacity:0.6;font-size:0.85rem;}
+.bank-row-del{background:none;border:none;color:#c44;font-size:0.85rem;cursor:pointer;padding:0.4rem;}
+.mov-bank-card{display:flex;align-items:center;gap:0.7rem;width:100%;text-align:left;background:linear-gradient(135deg,#1C55E5,#0F3FA8);color:#fff;border:none;border-radius:14px;padding:0.8rem 0.9rem;margin-bottom:1rem;cursor:pointer;box-shadow:0 4px 0 #0A2C7A;font-family:'DM Sans',sans-serif;font-size:1.1rem;}
+.mov-bank-t{flex:1;display:flex;flex-direction:column;} .mov-bank-t b{font-size:0.85rem;} .mov-bank-t small{font-size:0.7rem;color:#C9D3EC;}
+.mov-adm-row{border-top:1px solid var(--border);padding:0.7rem 0;}
+.mov-adm-top{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.45rem;}
+.mov-adm-n{font-family:'Archivo Black','DM Sans',sans-serif;color:var(--blue);min-width:1.2rem;}
+.mov-adm-t{flex:1;display:flex;flex-direction:column;} .mov-adm-t b{font-size:0.85rem;} .mov-adm-t small{font-size:0.7rem;color:var(--muted);}
+.mov-adm-st{font-size:0.65rem;font-weight:800;padding:0.2rem 0.55rem;border-radius:999px;background:#FDECEC;color:#C62828;white-space:nowrap;}
+.mov-adm-st.ok{background:#E6F6EC;color:#1E7A43;}
 .acp-rt-paste{margin-top:1rem;}
 .acp-rt-paste textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:12px;padding:0.7rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;resize:vertical;}
 .acp-rt-paste-msg{font-size:0.72rem;color:#c44;margin-top:0.35rem;min-height:0.9rem;}
@@ -946,6 +1021,17 @@
 .leads-archivo-item{border-top:1px solid var(--border);padding:.6rem 0;font-size:.75rem;display:flex;flex-direction:column;gap:.15rem}
 .leads-archivo-item span{color:var(--muted);font-size:.7rem}
 .leads-archivo-item details summary{font-size:.7rem;font-weight:700;color:var(--blue);cursor:pointer;margin-top:.2rem}
+.al-vista-btn{display:flex;align-items:center;gap:0.75rem;width:100%;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:0.85rem 0.9rem;margin-bottom:0.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 3px 0 rgba(15,63,168,.12)}
+.al-vista-btn-e{font-size:1.6rem}
+.al-vista-btn-t{flex:1;min-width:0}.al-vista-btn-t>b{display:block;font-size:0.88rem;color:var(--text,#0B1B3F)}.al-vista-btn-t small{font-size:0.7rem;color:var(--muted)}
+.al-vista-btn-go{background:var(--blue);color:#fff;font-weight:700;font-size:0.75rem;border-radius:100px;padding:0.4rem 0.8rem;box-shadow:0 3px 0 #0F3FA8}
+.al-vista-ov{display:none;position:fixed;inset:0;z-index:10000;background:rgba(7,18,46,.92);align-items:center;justify-content:center;padding:12px}
+.al-vista-box{display:flex;flex-direction:column;align-items:center;max-height:100%}
+.al-vista-head{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:375px;color:#fff;margin-bottom:8px;font-size:0.85rem}
+.al-vista-head button{background:#F5ECCB;color:#0B1B3F;border:none;border-radius:50%;width:2rem;height:2rem;font-weight:800;cursor:pointer}
+.al-vista-nota{font-size:0.7rem;color:rgba(255,255,255,.75);text-align:center;margin-top:8px;max-width:340px}
+.al-vista-tel{width:100%;max-width:375px;height:min(680px,calc(100vh - 110px));margin:0 auto;border:8px solid #0B1B3F;border-radius:36px;overflow:hidden;background:#07122E;box-shadow:0 10px 30px rgba(11,27,63,.25)}
+.al-vista-tel iframe{width:100%;height:100%;border:0;display:block}
 .al-btn{display:block;width:100%;margin-top:0.7rem;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.7rem;font-weight:700;font-size:0.8rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0F3FA8}
 .acp-tabs{display:flex;gap:0.35rem;background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:0.35rem;margin-bottom:1.1rem;box-shadow:0 2px 14px rgba(15,63,168,0.06);}
 .acp-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0.3rem;padding:0.6rem 0.3rem 0.55rem;background:none;border:none;border-radius:15px;color:#7A86A8;font-family:'Archivo Black','DM Sans',sans-serif;font-size:0.62rem;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .15s,box-shadow .2s;touch-action:manipulation;}
@@ -1044,6 +1130,18 @@
         <div class="menu-info">
           <div class="menu-title">Mis Finanzas</div>
           <div class="menu-desc">Ingresos · Gastos · Metas · Ahorros</div>
+        </div>
+        <div class="menu-arrow">›</div>
+      </div>
+    </div>
+
+    <div class="menu-card" onclick="planesAbrir()">
+      <div class="menu-card-header">
+        <div class="menu-icon cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9 15l2 2 4-4"/></svg></div>
+        <div class="menu-info">
+          <div class="menu-title">Planes por renovar</div>
+          <div class="menu-desc">Rutina y alimentación · reporte de la semana 4</div>
+          <div class="dash-pc-alert" id="dash-planes-alert" style="display:none;"></div>
         </div>
         <div class="menu-arrow">›</div>
       </div>
@@ -1479,12 +1577,17 @@
   <div class="plan-tabs">
     <button type="button" class="plan-tab active" id="plan-tab-cal" onclick="switchPlanTab('cal')">📅 Calendario</button>
     <button type="button" class="plan-tab" id="plan-tab-content" onclick="switchPlanTab('content')">🎬 Contenido</button>
+    <button type="button" class="plan-tab" id="plan-tab-videos" onclick="switchPlanTab('videos')">🎥 Videos web</button>
   </div>
 
   <div class="content-wrap" id="content-view" style="display:none">
-    <div id="grab-card"></div>
     <div class="content-intro">Tus videos de Instagram: cuándo grabar, editar y publicar cada uno. Toca un video para ver el guion completo.</div>
     <div id="content-list"><div class="content-intro">Cargando…</div></div>
+  </div>
+
+  <div class="content-wrap" id="videos-view" style="display:none">
+    <div class="content-intro">Ejercicios de las rutinas que te faltan grabar para subir a YouTube/tu sitio. Aparte de tus videos de Instagram.</div>
+    <div id="grab-card"></div>
   </div>
 
   <div class="plan-wrap" id="plan-cal-view">
@@ -1587,7 +1690,7 @@
             <option>🛒 Supermercado</option><option>💡 Servicios</option><option>⛽ Gasolina</option>
             <option>👗 Personal</option><option>💊 Salud</option><option>💳 Pago de tarjeta</option>
             <option>🍔 Comida extra</option><option>🎁 Regalos</option><option>🛵 Pedidos Ya</option>
-            <option>📦 Otros</option>
+            <option>💼 Inversión laboral</option><option>📦 Otros</option>
           </select>
         </div>
         <div class="fin-form-row"><div class="fin-form-label">Monto ($)</div><input class="fin-form-input" id="fin-exp-amount" type="number" placeholder="0.00"/></div>
@@ -1717,6 +1820,8 @@
       <div class="pc-hub-lbl">Atender</div>
       <button type="button" class="pc-hub-card" onclick="pcOpen('chats')"><span class="pc-hub-ico">💬</span><span class="pc-hub-txt"><b>Mensajes</b><small id="pc-hub-chats-sub">Chats con tus clientes</small></span><span class="pc-tab-badge" id="pc-chats-badge" style="display:none;"></span><span class="pc-hub-arrow">›</span></button>
       <button type="button" class="pc-hub-card" onclick="pcOpen('solicitudes')"><span class="pc-hub-ico">🙋</span><span class="pc-hub-txt"><b>Solicitudes nuevas</b><small id="pc-hub-leads-sub">Personas que se registraron desde tu link</small></span><span class="pc-tab-badge" id="pc-leads-badge" style="display:none;"></span><span class="pc-hub-arrow">›</span></button>
+      <div class="pc-hub-lbl">Entrenamiento</div>
+      <button type="button" class="pc-hub-card pc-hub-banco" onclick="showExerciseBankModal()"><span class="pc-hub-ico">📚</span><span class="pc-hub-txt"><b>Banco de ejercicios</b><small id="pc-hub-banco-sub">Tus ejercicios y sus videos · movilidad articular</small></span><span class="pc-hub-arrow">›</span></button>
       <div class="pc-hub-lbl">Lo que ven en su cuenta</div>
       <button type="button" class="pc-hub-card" onclick="pcOpen('beneficios')"><span class="pc-hub-ico">🎁</span><span class="pc-hub-txt"><b>Beneficios de marcas</b><small id="pc-hub-benef-sub">Descuentos en la pestaña Beneficios</small></span><span class="pc-hub-arrow">›</span></button>
       <button type="button" class="pc-hub-card" onclick="pcOpen('anuncios')"><span class="pc-hub-ico">📣</span><span class="pc-hub-txt"><b>Anuncios</b><small id="pc-hub-anun-sub">Avisos arriba de su perfil</small></span><span class="pc-hub-arrow">›</span></button>
@@ -1761,6 +1866,12 @@
   </div>
 </div>
 
+<!-- PLANES POR RENOVAR + REPORTE DE LA SEMANA 4 -->
+<div id="planes-ov" class="pl-ov" style="display:none;">
+  <div class="pl-top"><button type="button" class="pl-back" id="pl-back" onclick="planesAtras()">← Volver</button><span class="pl-brand">FRIDAACTIVE</span></div>
+  <div class="pl-body" id="planes-body"></div>
+</div>
+
 <!-- MODAL BENEFICIO -->
 <div id="beneficio-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9999;align-items:flex-end;justify-content:center;">
   <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-sizing:border-box;">
@@ -1779,6 +1890,7 @@
         <option value="Otros">Otros</option>
       </select>
     </div>
+    <div class="fin-form-row"><label style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;cursor:pointer;"><input type="checkbox" id="bn-destacada" style="width:1.1rem;height:1.1rem;"> Destacar esta marca (aparece grande arriba en Beneficios — debería haber solo una)</label></div>
     <div class="fin-form-row"><div class="fin-form-label">Quiénes son (descripción)</div><textarea class="fin-form-input" id="bn-descripcion" rows="2" placeholder="Quiénes son, dónde usarlo..." style="resize:vertical;"></textarea></div>
     <div class="fin-form-row"><div class="fin-form-label">Qué venden / servicios (opcional)</div><textarea class="fin-form-input" id="bn-servicios" rows="2" placeholder="Ej: Consultas quiroprácticas, masajes, terapia física..." style="resize:vertical;"></textarea></div>
     <div class="fin-form-row">
@@ -2465,6 +2577,20 @@ function rutinaCopiarDatos() {
   else prompt('Copia este texto:', txt);
 }
 
+// Si la copia local no tiene la rutina (otro dispositivo, ventana privada),
+// se pide a Firebase una vez y se vuelve a dibujar la pestaña.
+var ACP_RT_PEDIDA = {};
+function acpRutinaTraer(clientId) {
+  if (ACP_RT_PEDIDA[clientId]) return;
+  ACP_RT_PEDIDA[clientId] = true;
+  withAdminAuth(function() {
+    fbGet('rutinas/' + clientId, function(data) {
+      if (!(data && data.days && data.days.length)) return;
+      try { var st = JSON.parse(localStorage.getItem('fa_rutinas') || '{}'); st[clientId] = data; localStorage.setItem('fa_rutinas', JSON.stringify(st)); } catch (e) {}
+      if (acpState.clientId === clientId && acpState.tab === 'rutina') acpRenderShell();
+    });
+  });
+}
 function renderAcpRutinaHtml(clientId, c) {
   // Una sola tarjeta: objetivo + días + un botón principal. Abajo, dos
   // herramientas discretas (copiar datos para Claude, repetir cuestionario).
@@ -2475,8 +2601,12 @@ function renderAcpRutinaHtml(clientId, c) {
     // Caso especial heredado: Herberth tiene su rutina como HTML aparte.
     html += '<a class="acp-rt-main" href="' + escapeHtmlAdmin(c.rutina) + '" target="_blank">Ver rutina ›</a></div>';
   } else {
-    var rd = (JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId]) || null;
+    // La rutina guardada (copia local de Firebase); si no hay, la plantilla
+    // que trae el panel para ese cliente (la misma que abre el editor).
+    var rd = null; try { rd = JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId] || null; } catch (e) {}
+    if (!(rd && rd.days && rd.days.length) && typeof DEFAULT_RUTINAS !== 'undefined' && DEFAULT_RUTINAS[clientId]) rd = DEFAULT_RUTINAS[clientId];
     var rdays = (rd && rd.days) || [];
+    if (!rdays.length) acpRutinaTraer(clientId);
     if (rdays.length) {
       html += '<div class="acp-rt-days">';
       rdays.forEach(function(d, i) {
@@ -2494,6 +2624,7 @@ function renderAcpRutinaHtml(clientId, c) {
     html += '<div class="acp-rt-tools">';
     html += '<button type="button" onclick="rutinaCopiarDatos()">📋 Copiar datos para Claude</button>';
     html += '<button type="button" onclick="acpRepetirCuestionario()">🔁 Repetir cuestionario</button>';
+
     html += '</div>';
     html += '<div class="card acp-rt-paste" id="rt-paste" style="display:none;">'
       + '<div class="card-label">📥 Pegar la rutina que te dio Claude</div>'
@@ -2587,6 +2718,7 @@ function rutinasAutoSync() {
   fetch('contenido/rutinas/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) {
     if (!man) return;
     if (Array.isArray(man.banco) && man.banco.length) bancoAgregar(man.banco);
+    if (man.premio) premioAutoSync(man.premio);
     if (!Array.isArray(man.rutinas) || !man.rutinas.length) return;
     var ids = Object.keys(CLIENTS || {});
     return Promise.all(ids.map(function(id) { return rutinaHuella(CLIENTS[id] && CLIENTS[id].name).then(function(h) { return [h, id]; }); })).then(function(pares) {
@@ -2610,6 +2742,42 @@ function rutinasAutoSync() {
     });
   }).catch(function(e) { console.warn('rutinas auto', e); });
 }
+// Premio del mes que Frida le pidió a Claude publicar: se guarda igual que
+// con "Premio del mes" (recompensas/config + clients/{id}/premioMes), una sola
+// vez por versión y solo en el mes indicado. Si después Frida lo cambia a mano,
+// no se vuelve a pisar.
+var PREMIO_AUTO_HECHO = false;
+function premioAutoSync(pr) {
+  if (!pr || !pr.texto || !pr.version || PREMIO_AUTO_HECHO) return;
+  var hoy = new Date(), mes = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0');
+  if (pr.mes && pr.mes !== mes) return;
+  var marca = 'fa_premio_claude_' + mes, yaAplicado = 0;
+  try { yaAplicado = parseInt(localStorage.getItem(marca), 10) || 0; } catch (e) {}
+  withAdminAuth(function() {
+    fbGet('recompensas/config', function(cfg) {
+      cfg = cfg || {};
+      // Si ya se aplicó esta versión y Frida después lo cambió a mano, no se toca.
+      if (cfg.texto !== pr.texto && yaAplicado >= pr.version) return;
+      PREMIO_AUTO_HECHO = true;
+      var nuevo = cfg.texto !== pr.texto;
+      PREMIO_CFG = { texto: pr.texto, meta: Number(cfg.meta) || 12 };
+      if (nuevo) fbSet('recompensas/config', PREMIO_CFG);
+      // Se copia (o se repara) en cada cliente, que es lo que lee su cuenta.
+      Object.keys(CLIENTS).forEach(function(id) { fbSet('clients/' + id + '/premioMes', { texto: pr.texto, meta: clientMetaMes(CLIENTS[id]) }); });
+      try { localStorage.setItem(marca, String(pr.version)); } catch (e) {}
+      if (document.getElementById('premio-card')) renderPremioCard();
+      if (typeof renderPcHubPremio === 'function') renderPcHubPremio();
+      if (nuevo) { var el = document.createElement('div'); el.className = 'rt-auto-aviso'; el.textContent = '✓ Premio del mes: ' + pr.texto;
+        document.body.appendChild(el); setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500); }
+    });
+  });
+}
+// Por si la carga inicial no termina (o la página ya estaba abierta), se
+// revisa también al entrar a Portal de clientes.
+function premioAutoSyncDesdeRepo() {
+  if (PREMIO_AUTO_HECHO || !window.fetch) return;
+  fetch('contenido/rutinas/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) { if (man && man.premio) premioAutoSync(man.premio); }).catch(function() {});
+}
 function rutinaAvisoAuto(nombre, actualizada) {
   var el = document.createElement('div');
   el.className = 'rt-auto-aviso';
@@ -2617,6 +2785,56 @@ function rutinaAvisoAuto(nombre, actualizada) {
   document.body.appendChild(el);
   setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 4500);
 }
+// ── Movilidad articular (botón general en la Rutina de las clientes) ──
+// Los nombres tienen que ser iguales a MOV_ARTICULAR del portal (index.html):
+// el video se busca en el banco de ejercicios por ese nombre.
+var MOV_ARTICULAR_ADMIN = [
+  { nombre: 'Movilidad de cuello', parte: 'Cuello' },
+  { nombre: 'Círculos de brazos', parte: 'Brazos y hombros' },
+  { nombre: 'Círculos de cadera', parte: 'Cadera' },
+  { nombre: 'Círculos de rodillas', parte: 'Rodillas' },
+  { nombre: 'Círculos de tobillos', parte: 'Tobillos' }
+];
+function movAdminAbrir() {
+  document.getElementById('mov-admin-list').innerHTML = MOV_ARTICULAR_ADMIN.map(function(m, i) {
+    var id = bancoBuscar(m.nombre), v = id && EXERCISE_BANK[id].video ? EXERCISE_BANK[id].video : '';
+    return '<div class="mov-adm-row"><div class="mov-adm-top"><span class="mov-adm-n">' + (i + 1) + '</span><span class="mov-adm-t"><b>' + escapeHtmlAdmin(m.parte) + '</b><small>' + escapeHtmlAdmin(m.nombre) + '</small></span>'
+      + '<span class="mov-adm-st' + (v ? ' ok' : '') + '">' + (v ? '✓ Con video' : 'Sin video') + '</span></div>'
+      + '<input type="text" id="mov-adm-' + i + '" class="fin-form-input" placeholder="Pega aquí el link de YouTube" value="' + escapeHtmlAdmin(v) + '"></div>';
+  }).join('');
+  document.getElementById('mov-admin-msg').textContent = '';
+  document.getElementById('mov-admin-modal').style.display = 'flex';
+}
+function movAdminResumen() {
+  var n = MOV_ARTICULAR_ADMIN.filter(function(m) { var id = bancoBuscar(m.nombre); return id && EXERCISE_BANK[id].video; }).length;
+  var t = n + ' de 5 con video · para todas';
+  ['pc-hub-mov-sub', 'mov-bank-sub'].forEach(function(i) { var el = document.getElementById(i); if (el) el.textContent = t; });
+}
+function movAdminCerrar() { document.getElementById('mov-admin-modal').style.display = 'none'; movAdminResumen(); }
+function movAdminGuardar() {
+  withAdminAuth(function() {
+    var db = getDB(); if (!db) { alert('No se pudo conectar con Firebase.'); return; }
+    var tareas = [];
+    MOV_ARTICULAR_ADMIN.forEach(function(m, i) {
+      var link = (document.getElementById('mov-adm-' + i).value || '').trim();
+      var id = bancoBuscar(m.nombre), actual = id ? (EXERCISE_BANK[id].video || '') : '';
+      if (link === actual) return;
+      if (id) {
+        tareas.push(db.ref('exerciseBank/' + id).update({ video: link || null }).then(function() { if (link) EXERCISE_BANK[id].video = link; else delete EXERCISE_BANK[id].video; }));
+      } else if (link) {
+        var item = { nombre: m.nombre, grupo: 'Movilidad', video: link }, r = db.ref('exerciseBank').push();
+        tareas.push(r.set(item).then(function() { EXERCISE_BANK[r.key] = item; }));
+      }
+    });
+    Promise.all(tareas).then(function() {
+      localStorage.setItem('fa_exercise_bank', JSON.stringify(EXERCISE_BANK));
+      renderExerciseBankDatalist();
+      movAdminAbrir();
+      document.getElementById('mov-admin-msg').textContent = tareas.length ? '✓ Guardado. Tus clientes ya ven los videos.' : 'No hubo cambios.';
+    }).catch(function(e) { alert('No se pudo guardar: ' + (e && e.message ? e.message : 'error')); });
+  });
+}
+
 function bancoBuscar(nombre) {
   var n = String(nombre || '').trim().toLowerCase();
   var id = Object.keys(EXERCISE_BANK).find(function(k) { return EXERCISE_BANK[k] && String(EXERCISE_BANK[k].nombre || '').trim().toLowerCase() === n; });
@@ -2722,6 +2940,34 @@ function alComentarios(al) {
     return { menu: (menus[k] && menus[k].nombre) || ('Menú ' + 'ABCDEFG'.charAt(+k)), texto: cm[k].texto, fecha: cm[k].fecha };
   });
 }
+// 👀 Vista de la guía publicada, para que Frida la revise desde su panel
+// (menús con recetas, súper, tips y postres). Solo lectura.
+function alGuiaAdminHtml(g) {
+  ACP_VISTA_GUIA = g;
+  var cal = g.calorias || {}, mac = g.macros || {}, datos = [];
+  if (cal.meta) datos.push('<b>' + cal.meta + '</b> cal meta');
+  if (cal.mantenimiento) datos.push(cal.mantenimiento + ' mantenimiento');
+  if (mac.proteina || g.proteinaG) datos.push((mac.proteina || g.proteinaG) + ' g proteína');
+  var h = '<button type="button" class="al-vista-btn" onclick="alVistaAbrir()"><span class="al-vista-btn-e">🥗</span><span class="al-vista-btn-t"><b>Guía de alimentación</b><small>' + (datos.length ? datos.join(' · ') : 'Ver cómo la ve tu cliente') + '</small></span><span class="al-vista-btn-go">Ver ›</span></button>';
+  return h;
+}
+// Vista ampliada: la guía real en un marco de celular, encima del panel.
+function alVistaAbrir() {
+  var ov = document.getElementById('al-vista-ov');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'al-vista-ov'; ov.className = 'al-vista-ov'; document.body.appendChild(ov); }
+  ov.innerHTML = '<div class="al-vista-box"><div class="al-vista-head"><b>👀 Así la ve tu cliente</b><button type="button" onclick="alVistaCerrar()" aria-label="Cerrar">✕</button></div>'
+    + '<div class="al-vista-tel"><iframe id="al-vista-frame" src="index.html?vistaGuia=1" title="Vista previa de la guía" onload="alVistaEnviar()"></iframe></div>'
+    + '<div class="al-vista-nota">Es su guía real: toca los días, las comidas, Mi súper y Postres. Aquí no se guarda nada.</div></div>';
+  ov.style.display = 'flex';
+  ov.onclick = function(e) { if (e.target === ov) alVistaCerrar(); };
+}
+function alVistaCerrar() { var ov = document.getElementById('al-vista-ov'); if (ov) { ov.style.display = 'none'; ov.innerHTML = ''; } }
+var ACP_VISTA_GUIA = null;
+function alVistaEnviar() {
+  var f = document.getElementById('al-vista-frame');
+  if (f && f.contentWindow && ACP_VISTA_GUIA) try { f.contentWindow.postMessage({ tipo: 'fa-vista-guia', guia: ACP_VISTA_GUIA }, location.origin); } catch (e) {}
+}
+window.addEventListener('message', function(e) { if (e.origin === location.origin && e.data && e.data.tipo === 'fa-vista-lista') alVistaEnviar(); });
 function renderAcpAlimentacionHtml(clientId, c) {
   var portal = acpState.portal || {}, al = portal.alimentacion || {}, enc = al.encuesta, g = al.guia;
   var html = '';
@@ -2730,6 +2976,7 @@ function renderAcpAlimentacionHtml(clientId, c) {
   html += '<div class="card"><div class="card-label">🥗 Guía de alimentación</div><div style="font-size:0.85rem;font-weight:700;">' + estado + '</div>';
   if (g && g.actualizada) html += '<div style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem;">Se actualiza una vez al mes.</div>';
   html += '</div>';
+  if (g) html += alGuiaAdminHtml(g);
   if (enc && alNecesitaProfesional(enc)) html += '<div class="card" style="background:#FFF6E0;border-color:#F0DFA0;font-size:0.8rem;">⚠️ Marcó una condición (diabetes, riñones, embarazo o trastorno alimentario). La guía debe ser muy general, sin calorías ni números, y recomendarle hablarlo con su médico.</div>';
   if (enc) {
     html += '<div class="card"><div class="card-label">📋 Sus respuestas</div>';
@@ -2742,11 +2989,10 @@ function renderAcpAlimentacionHtml(clientId, c) {
     var coms = alComentarios(al);
     if (coms.length) html += '<div style="margin-top:0.7rem;"><div style="font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;">✏️ No le gustó / cambiaría</div>' + coms.map(function(x) { return '<div style="font-size:0.75rem;padding:0.35rem 0;border-bottom:1px solid var(--border);"><b>' + escapeHtmlAdmin(x.menu) + ':</b> ' + escapeHtmlAdmin(x.texto) + (x.fecha ? ' <span style="color:var(--muted);font-size:0.66rem;">· ' + new Date(x.fecha).toLocaleDateString('es-SV') + '</span>' : '') + '</div>'; }).join('') + '</div>';
     html += '<button type="button" class="al-btn" onclick="alCopiarDatos()">📋 Copiar datos para Claude</button>';
-    html += '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.4rem;">Pégalos en el chat de Guía de alimentación y Claude te devuelve la guía lista.</div></div>';
+    html += '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.4rem;">Pégalos en el chat de Guía de alimentación: Claude arma la guía contigo y la sube sola.</div></div>';
   }
-  html += '<div class="card"><div class="card-label">' + (g ? '✏️ Actualizar guía' : '📥 Pegar la guía que te dio Claude') + '</div>'
-    + '<textarea id="al-guia-input" rows="5" placeholder="Pega aquí el texto que empieza con { y termina con }" style="width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:10px;padding:0.6rem;font-size:0.72rem;font-family:monospace;"></textarea>'
-    + '<button type="button" class="al-btn" onclick="alGuardarGuia(\'' + clientId + '\')">Publicar guía en su cuenta</button><div id="al-guia-msg" style="font-size:0.72rem;margin-top:0.4rem;"></div></div>';
+  // La guía la publica Claude sola (contenido/guias/publicar.json); ya no se pega a mano.
+  if (!g && enc) html += '<div style="font-size:0.72rem;color:var(--muted);text-align:center;margin:-0.2rem 0 0.8rem;">Cuando Claude termine su guía, se publica sola al abrir tu panel.</div>';
   return html;
 }
 function alCopiarDatos() {
@@ -2845,7 +3091,117 @@ function saveAcpPlanMeses(clientId) {
 // Marcar/desmarcar un día entrenado desde el admin — escribe en el mismo
 // nodo que lee/escribe la app del cliente, así que queda reflejado para
 // las dos sin duplicar nada.
+
+// ── Planes por renovar (clientes online y de rutina personalizada) ──
+// El plan (rutina + alimentación) dura 4 semanas desde clients_custom/{id}/cicloInicio
+// (o su fecha de inicio). Una semana antes sale "Por vencer" y, al terminar,
+// "Vencido" hasta que Frida marca "Plan nuevo entregado" (eso reinicia el ciclo).
+var PLANES_VISTA = null;
+function planFecha(iso) { return new Date(iso + 'T00:00:00'); }
+function planIso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function planCiclo(c) {
+  var ini = (c && (c.cicloInicio || c.initDate)) || null;
+  if (!ini) return null;
+  var start = planFecha(ini), fin = new Date(start); fin.setDate(fin.getDate() + 28);
+  var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  var dias = Math.round((fin - hoy) / 86400000); // días que faltan para que termine
+  var semana = Math.min(4, Math.max(1, Math.floor((hoy - start) / 604800000) + 1));
+  return { inicio: ini, fin: planIso(fin), faltan: dias, semana: semana, estado: dias <= 0 ? 'venc' : dias <= 7 ? 'porv' : 'ok' };
+}
+function planesLista() {
+  return Object.keys(CLIENTS).filter(function(id) { var c = CLIENTS[id]; return c && (c.type === 'online' || c.type === 'rutina-personalizada') && c.status !== 'inactiva'; })
+    .map(function(id) { return { id: id, c: CLIENTS[id], ciclo: planCiclo(CLIENTS[id]) }; })
+    .filter(function(x) { return x.ciclo && x.ciclo.estado !== 'ok' && x.ciclo.faltan >= -45; }); // más de 45 días vencido: ya no es cliente activo
+}
+function planesAviso() {
+  var l = planesLista(), v = l.filter(function(x) { return x.ciclo.estado === 'venc'; }).length, p = l.length - v;
+  var el = document.getElementById('dash-planes-alert'); if (!el) return;
+  var t = []; if (v) t.push('🔴 ' + v + (v === 1 ? ' vencido' : ' vencidos')); if (p) t.push('🟡 ' + p + ' por vencer');
+  el.innerHTML = t.join(' · '); el.style.display = t.length ? '' : 'none';
+}
+function planesAbrir() { PLANES_VISTA = null; document.getElementById('planes-ov').style.display = 'block'; planesPintar(); }
+function planesAtras() { if (PLANES_VISTA) { PLANES_VISTA = null; planesPintar(); } else { document.getElementById('planes-ov').style.display = 'none'; planesAviso(); } }
+function planFechaTxt(iso) { var d = planFecha(iso); return d.getDate() + ' de ' + MESES_LARGOS_ADMIN[d.getMonth()]; }
+function planesPintar() {
+  var body = document.getElementById('planes-body'); document.getElementById('planes-ov').scrollTop = 0;
+  if (PLANES_VISTA) return reportePintar(PLANES_VISTA);
+  var l = planesLista(), venc = l.filter(function(x) { return x.ciclo.estado === 'venc'; }), porv = l.filter(function(x) { return x.ciclo.estado === 'porv'; });
+  var fila = function(x) {
+    var cl = x.ciclo, v = cl.estado === 'venc';
+    return '<div class="pl-row ' + cl.estado + '"><div class="pl-r1"><span class="pl-av">' + escapeHtmlAdmin(initials(x.c.name || '')) + '</span><span class="pl-n">' + escapeHtmlAdmin(x.c.name || x.id)
+      + '<small>' + (v ? 'Terminó el ' + planFechaTxt(cl.fin) + (cl.faltan < 0 ? ' · hace ' + (-cl.faltan) + (cl.faltan === -1 ? ' día' : ' días') : '') : 'Semana ' + cl.semana + ' de 4 · termina el ' + planFechaTxt(cl.fin)) + '</small></span>'
+      + '<span class="pl-tag ' + cl.estado + '">' + (v ? 'Vencido' : (cl.faltan === 1 ? 'Falta 1 día' : 'Faltan ' + cl.faltan + ' días')) + '</span></div>'
+      + '<div class="pl-weeks">' + [1, 2, 3, 4].map(function(n) { return '<span class="' + (v || n <= cl.semana ? 'on' : '') + '"></span>'; }).join('') + '</div>'
+      + '<div class="pl-act"><button type="button" class="pl-btn" onclick="reporteAbrir(\'' + x.id + '\')">📊 Ver reporte</button><button type="button" class="pl-btn sec" onclick="planEntregado(\'' + x.id + '\')">✓ Plan nuevo entregado</button></div></div>';
+  };
+  body.innerHTML = '<div class="pl-h">Planes por renovar</div><div class="pl-sub">Rutina y alimentación de tus clientes online. Te aviso una semana antes de que termine su semana 4, para que tengas tu semana para armarles el plan nuevo.</div>'
+    + (venc.length ? '<div class="pl-sec">Vencidos <i>' + venc.length + '</i></div>' + venc.map(fila).join('') : '')
+    + (porv.length ? '<div class="pl-sec am">Por vencer · esta semana <i>' + porv.length + '</i></div>' + porv.map(fila).join('') : '')
+    + (l.length ? '' : '<div class="pl-empty">🎉 Nadie está por vencer. Todo al día.</div>');
+}
+function planEntregado(id) {
+  var c = CLIENTS[id]; if (!c) return;
+  if (!confirm('¿Ya le entregaste a ' + (c.name || 'tu cliente') + ' su rutina y alimentación nuevas?\nSu nuevo ciclo de 4 semanas empieza hoy.')) return;
+  c.cicloInicio = planIso(new Date());
+  fbSet('clients_custom/' + id + '/cicloInicio', c.cicloInicio);
+  planesPintar(); planesAviso();
+}
+// ── Reporte de la semana 4 ──
+var REPORTE = {};
+function reporteAbrir(id) {
+  PLANES_VISTA = id; REPORTE = { id: id, cargando: true }; planesPintar();
+  var uid = CLIENT_LINKS[id], listo = 0, fin = function() { if (++listo === 2) { REPORTE.cargando = false; if (PLANES_VISTA === id) planesPintar(); } };
+  withAdminAuth(function() {
+    fbGet('rutinas/' + id, function(r) { REPORTE.rutina = r || (JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[id]) || null; fin(); });
+    if (uid) fbGet('clientasPortal/' + uid, function(pt) { REPORTE.portal = pt || {}; fin(); }); else { REPORTE.portal = {}; fin(); }
+  });
+}
+var RP_CARA = { 2: '😌', 4: '🙂', 6: '😤', 8: '🥵', 10: '😵' }, RP_TXT = { 2: 'Muy fácil', 4: 'Fácil', 6: 'Retador', 8: 'Muy difícil', 10: 'Al límite' };
+function reporteDatos(id) {
+  var c = CLIENTS[id] || {}, cl = planCiclo(c), rt = REPORTE.rutina || {}, pt = REPORTE.portal || {};
+  var ini = cl.inicio, fin = cl.fin, s4 = new Date(planFecha(fin)); s4.setDate(s4.getDate() - 7); var s4i = planIso(s4);
+  var logs = Object.keys(pt.entrenoLogs || {}).map(function(k) { return pt.entrenoLogs[k]; }).filter(function(l) { return l && l.fecha >= ini && l.fecha < fin; }).sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); });
+  var dias = Object.keys(pt.diasEntrenados || {}).filter(function(k) { return pt.diasEntrenados[k] && k >= ini && k < fin; }).length;
+  var mins = logs.filter(function(l) { return l.duracionSeg; }).map(function(l) { return l.duracionSeg / 60; });
+  var meta = (c.days && c.days.length) ? c.days.length * 4 : (c.sessions || 12);
+  var ex = [];
+  (rt.days || []).forEach(function(d) { (d.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) {
+    var recs = logs.filter(function(l) { return l.ejercicios && l.ejercicios[e.id]; }).map(function(l) { return { f: l.fecha, r: l.ejercicios[e.id] }; });
+    var u4 = recs.filter(function(x) { return x.f >= s4i; }).pop() || null, primero = recs[0] || null, ult = u4 || recs[recs.length - 1] || null;
+    var rpe = u4 && u4.r.rpe ? Number(u4.r.rpe) : null;
+    var col = !u4 ? 'w' : !rpe ? 'w' : rpe <= 4 ? 'g' : rpe <= 6 ? 'y' : 'r';
+    var tag = !u4 ? (recs.length ? 'No lo hizo en la semana 4' : 'No lo hizo') : !rpe ? 'Sin esfuerzo anotado' : rpe <= 4 ? 'Subir peso' : rpe <= 6 ? 'Va bien' : 'Bajar o cambiar';
+    ex.push({ dia: d.name, nombre: e.name, col: col, tag: tag, rpe: rpe, u4: u4, primero: primero, ult: ult });
+  }); }); });
+  var coms = logs.filter(function(l) { return l.comentario; });
+  return { c: c, cl: cl, dias: dias, meta: meta, prom: mins.length ? Math.round(mins.reduce(function(a, b) { return a + b; }, 0) / mins.length) : 0, antes: logs.filter(function(l) { return l.terminadoAntes; }).length, ex: ex, coms: coms };
+}
+function rpCarga(r) { if (!r) return ''; var x = r.r || r; return (x.carga ? x.carga + ' lbs' : 'sin peso') + (x.reps ? ' · ' + String(x.reps).split('·').filter(Boolean).join('-') + ' reps' : x.segundos ? ' · ' + String(x.segundos).split('·').filter(Boolean).join('-') + ' s' : ''); }
+function reportePintar(id) {
+  var body = document.getElementById('planes-body'), c = CLIENTS[id] || {};
+  if (REPORTE.cargando) { body.innerHTML = '<div class="pl-h">Reporte · ' + escapeHtmlAdmin(c.name || '') + '</div><div class="pl-empty">Cargando…</div>'; return; }
+  var R = reporteDatos(id), h = '<div class="pl-h">Reporte · ' + escapeHtmlAdmin(c.name || '') + '</div><div class="pl-sub">Su plan del ' + planFechaTxt(R.cl.inicio) + ' al ' + planFechaTxt(planIso(new Date(planFecha(R.cl.fin).getTime() - 86400000))) + '. Las libras y caritas son de su <b>semana 4</b>.</div>';
+  h += '<div class="rp-sum"><div><b>' + R.dias + '<small style="font-size:.8rem">/' + R.meta + '</small></b><small>entrenos hechos</small></div><div><b>' + (R.prom || '–') + '</b><small>min promedio</small></div><div><b>' + R.antes + '</b><small>veces terminó antes</small></div></div>';
+  h += '<div class="rp-leg"><span class="g">🟢 Subir peso · le fue fácil</span><span class="y">🟡 Va bien · retador</span><span class="r">🔴 Bajar o cambiar · muy difícil</span><span class="w">⚪ No lo hizo</span></div>';
+  var dia = null;
+  R.ex.forEach(function(e) {
+    if (e.dia !== dia) { dia = e.dia; h += '<div class="rp-day">' + escapeHtmlAdmin(dia || 'Día') + '</div>'; }
+    var sube = e.primero && e.ult && e.primero !== e.ult && (e.primero.r.carga || e.ult.r.carga) ? ' <span style="color:var(--muted)">(semana 1: ' + (e.primero.r.carga || 0) + ' lbs)</span>' : '';
+    h += '<div class="rp-ex ' + e.col + '"><span class="rp-ex-c">' + (e.rpe ? RP_CARA[e.rpe] || '' : '<span style="opacity:.3;font-size:1.2rem">○</span>') + '</span><span class="rp-ex-t"><b>' + escapeHtmlAdmin(e.nombre) + '</b><small>' + (e.u4 ? rpCarga(e.u4) + sube + (e.rpe ? ' · ' + RP_TXT[e.rpe] : '') : '—') + '</small></span><span class="rp-ex-tag">' + e.tag + '</span></div>';
+  });
+  if (R.coms.length) { h += '<div class="rp-day" style="color:#C8282E">💬 Sus comentarios</div>'; R.coms.forEach(function(l) { h += '<div class="rp-com"><small>' + planFechaTxt(l.fecha) + ' · ' + escapeHtmlAdmin(l.dayName || '') + '</small>' + escapeHtmlAdmin(l.comentario) + '</div>'; }); }
+  h += '<button type="button" class="rp-copy" onclick="reporteCopiar(\'' + id + '\', this)">📋 Copiar reporte para Claude</button>';
+  body.innerHTML = h;
+}
+function reporteCopiar(id, btn) {
+  var R = reporteDatos(id), t = 'REPORTE SEMANA 4 · ' + (R.c.name || '') + '\nPlan: ' + R.cl.inicio + ' a ' + R.cl.fin + '\nEntrenos: ' + R.dias + '/' + R.meta + ' · promedio ' + R.prom + ' min · terminó antes ' + R.antes + ' veces\n';
+  var dia = null; R.ex.forEach(function(e) { if (e.dia !== dia) { dia = e.dia; t += '\n' + dia + '\n'; } t += '- ' + e.nombre + ': ' + (e.u4 ? rpCarga(e.u4) : 'no lo hizo') + (e.rpe ? ' · esfuerzo ' + e.rpe + '/10 (' + RP_TXT[e.rpe] + ')' : '') + ' → ' + e.tag + '\n'; });
+  if (R.coms.length) { t += '\nComentarios:\n'; R.coms.forEach(function(l) { t += '- ' + l.fecha + ': ' + l.comentario + '\n'; }); }
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function() { btn.textContent = '✓ Copiado. Pégalo en el chat con Claude'; }, function() { prompt('Copia este reporte:', t); });
+}
+function acpSoloVerDias(c) { return !!c && (c.type === 'online' || c.type === 'rutina-personalizada'); }
 function toggleAdminDiaEntrenado(uid, key, el) {
+  if (acpSoloVerDias(CLIENTS[acpState.clientId])) return;
   if (!uid) { alert('Este cliente todavía no vinculó su portal.'); return; }
   if (!acpState.portal) acpState.portal = {};
   if (!acpState.portal.diasEntrenados) acpState.portal.diasEntrenados = {};
@@ -2984,6 +3340,10 @@ function renderAdminClientProfile(clientId, uid, portal) {
   // Caritas de cómo se sintió (clientasPortal/{uid}/sentir) y resumen del mes
   var sentirMap = (portal && portal.sentir) || {};
   var comMap = acpComentariosPorDia(portal);
+  // Clientes online: sus días los marca la página al terminar cada entreno.
+  // Aquí solo se ven, para no borrar uno por error.
+  var soloVer = acpSoloVerDias(c);
+  if (soloVer) calHtml += '<div style="font-size:0.68rem;color:var(--muted);margin:-0.2rem 0 0.5rem;">🔒 Los días se marcan solos cuando ella termina su entreno.</div>';
   calHtml += '<div class="track-days">';
   DAY_NAMES_ADMIN.forEach(function(d) { calHtml += '<div class="track-day-header">' + d + '</div>'; });
   for (var i = 0; i < firstDay; i++) calHtml += '<div class="track-day empty"></div>';
@@ -2991,9 +3351,20 @@ function renderAdminClientProfile(clientId, uid, portal) {
     var key = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
     var done = !!diasEntrenados[key];
     var cara = SENTIR_LABELS[sentirMap[key]] ? sentirMap[key] : null;
-    calHtml += '<div class="track-day' + (done ? ' done' : '') + '" style="cursor:pointer;position:relative;overflow:visible;" onclick="toggleAdminDiaEntrenado(\'' + uid + '\',\'' + key + '\',this)" title="Marcar/desmarcar como entrenado' + (cara ? ' · ' + SENTIR_LABELS[cara] : '') + '">' + day + (cara ? '<span class="track-face"><span class="fa-emoji">' + SENTIR_EMOJI[cara] + '</span></span>' : '') + (comMap[key] ? '<span class="track-com" title="Dejó un comentario" onclick="event.stopPropagation();acpVerComentarios(\'' + key + '\')"></span>' : '') + '</div>';
+    calHtml += '<div class="track-day' + (done ? ' done' : '') + '" style="cursor:' + (soloVer ? 'default' : 'pointer') + ';position:relative;overflow:visible;"' + (soloVer ? '' : ' onclick="toggleAdminDiaEntrenado(\'' + uid + '\',\'' + key + '\',this)"') + ' title="' + (soloVer ? 'Lo marca ella al entrenar' : 'Marcar/desmarcar como entrenado') + (cara ? ' · ' + SENTIR_LABELS[cara] : '') + '">' + day + (cara ? '<span class="track-face"><span class="fa-emoji">' + SENTIR_EMOJI[cara] + '</span></span>' : '') + (comMap[key] ? '<span class="track-com" title="Dejó un comentario" onclick="event.stopPropagation();acpVerComentarios(\'' + key + '\')">💬</span>' : '') + '</div>';
   }
   calHtml += '</div>';
+  // Comentarios del mes escritos debajo (para leerlos sin tener que tocar el puntito).
+  var mesPref = year + '-' + String(month + 1).padStart(2, '0'), MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var comDias = Object.keys(comMap).filter(function(k) { return k.indexOf(mesPref) === 0; }).sort().reverse();
+  if (comDias.length) {
+    calHtml += '<div class="acp-coms"><div class="acp-coms-t">💬 Comentarios de ' + MESES_LARGOS_ADMIN[month] + '</div>';
+    comDias.forEach(function(k) { comMap[k].slice().sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); }).forEach(function(l) {
+      var min = l.duracionSeg ? Math.round(l.duracionSeg / 60) : 0;
+      calHtml += '<div class="acp-coms-i"><span class="acp-coms-d">' + parseInt(k.slice(8), 10) + '<small>' + MC[month] + '</small></span><div class="acp-coms-b"><div class="m">' + escapeHtmlAdmin(l.dayName || 'Entreno') + (min ? ' · ' + min + ' min' : '') + (l.terminadoAntes ? ' · terminó antes' : '') + '</div>' + escapeHtmlAdmin(l.comentario) + '</div></div>';
+    }); });
+    calHtml += '</div>';
+  }
 
   // ── Fotos de transformación ──
   var fotoMonthKeys = Object.keys(fotosProgreso).filter(function(k) {
@@ -3436,6 +3807,9 @@ function renderChatsInboxResults(results) {
 
 function renderPortalContentScreen() {
   pcOpen(null);
+  premioAutoSyncDesdeRepo();
+  if (typeof movAdminResumen === 'function') movAdminResumen();
+  (function() { var el = document.getElementById('pc-hub-banco-sub'); if (!el) return; var t = Object.keys(EXERCISE_BANK).map(function(k) { return EXERCISE_BANK[k]; }).filter(function(x) { return x && x.nombre; }); var cv = t.filter(function(x) { return x.video; }).length; el.textContent = t.length ? cv + ' de ' + t.length + ' ejercicios con video' : 'Tus ejercicios y sus videos'; })();
   renderClientsProgressOverview();
   renderChatsInbox();
   renderLeadsSection();
@@ -3470,6 +3844,7 @@ function renderPortalContentScreen() {
         html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:var(--blue-lt);color:var(--blue);">' + (it.data.categoria || 'Otros') + '</span>';
         html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:' + (vencido ? '#fff0f0;color:#c44' : '#F0FFF0;color:#2a7a2a') + ';">' + (vencido ? 'Vencido' : (it.data.vencimiento ? 'Vence ' + it.data.vencimiento : 'Sin vencimiento')) + '</span>';
         html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:var(--blue-lt);color:var(--blue);">' + canjesCount + ' canje' + (canjesCount !== 1 ? 's' : '') + '</span>';
+        if (it.data.destacada) html += '<span style="font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:#FFF6E0;color:#9a7700;">⭐ Destacada</span>';
         html += '</div>';
         html += '</div>'; // close text-column
         html += '</div>'; // close avatar+text flex
@@ -3566,6 +3941,7 @@ function showBeneficioModal(id) {
   document.getElementById('bn-aplica').value = data.detalleDescuento || '';
   document.getElementById('bn-limite-num').value = data.limiteUsos || '';
   document.getElementById('bn-categoria').value = data.categoria || 'Fitness y deporte';
+  document.getElementById('bn-destacada').checked = !!data.destacada;
   document.getElementById('bn-descripcion').value = data.descripcion || '';
   document.getElementById('bn-servicios').value = data.servicios || '';
   document.getElementById('bn-logo').value = data.logoUrl || '';
@@ -3684,6 +4060,7 @@ function saveBeneficio() {
     detalleDescuento: document.getElementById('bn-aplica').value.trim() || null,
     limiteUsos: limiteUsos,
     categoria: document.getElementById('bn-categoria').value,
+    destacada: document.getElementById('bn-destacada').checked || null,
     descripcion: document.getElementById('bn-descripcion').value.trim(),
     servicios: document.getElementById('bn-servicios').value.trim() || null,
     vencimiento: vencimiento || null,
@@ -4202,7 +4579,13 @@ var EXERCISE_BANK = JSON.parse(localStorage.getItem('fa_exercise_bank') || '{}')
 // hacía imposible filtrar de forma confiable (cada quien lo escribía
 // distinto). Con una lista fija, filtrar "Espalda" siempre encuentra todo
 // lo de espalda, sin importar cómo se haya escrito antes.
-var EXERCISE_GROUPS = ['Pierna', 'Glúteos', 'Espalda', 'Pecho', 'Hombros', 'Brazos', 'Bíceps', 'Tríceps', 'Isquiotibiales', 'Core/Abdomen', 'Cardio', 'Full body', 'Otro'];
+var EXERCISE_GROUPS = ['Movilidad', 'Pierna', 'Cuádriceps', 'Isquiotibiales', 'Glúteos', 'Espalda', 'Pecho', 'Hombros', 'Brazos', 'Bíceps', 'Tríceps', 'Core/Abdomen', 'Cardio', 'Full body', 'Estiramiento', 'Otro'];
+// Llena los selectores de grupo (banco y video) con la lista de arriba.
+function llenarGruposSelect(id) {
+  var sel = document.getElementById(id); if (!sel || sel.dataset.ok) return;
+  sel.innerHTML = '<option value="">— Elige un grupo —</option>' + EXERCISE_GROUPS.map(function(g) { return '<option>' + g + '</option>'; }).join('');
+  sel.dataset.ok = '1';
+}
 var currentClient = null;
 
 function countSessionsInCycle(id, c) {
@@ -6224,11 +6607,13 @@ function syncAllFirebaseData() {
     var totalRequests = 12;
     var completedRequests = 0;
 
+    setTimeout(premioAutoSyncDesdeRepo, 9000);
     function onFirebaseReady() {
       completedRequests++;
       if (completedRequests >= totalRequests) {
         showScreen('dashboard');
         setTimeout(rutinasAutoSync, 1500);
+        setTimeout(planesAviso, 500);
         setTimeout(guiasAutoSync, 2500);
       }
     }
@@ -6651,9 +7036,12 @@ function contentTasksFor(dk) {
 function switchPlanTab(tab) {
   document.getElementById('plan-tab-cal').classList.toggle('active', tab === 'cal');
   document.getElementById('plan-tab-content').classList.toggle('active', tab === 'content');
+  document.getElementById('plan-tab-videos').classList.toggle('active', tab === 'videos');
   document.getElementById('plan-cal-view').style.display = tab === 'cal' ? '' : 'none';
   document.getElementById('content-view').style.display = tab === 'content' ? '' : 'none';
+  document.getElementById('videos-view').style.display = tab === 'videos' ? '' : 'none';
   if (tab === 'content') renderContentList();
+  else if (tab === 'videos') { if (!GRAB_LIST.length) grabCargar(); else grabRender(); }
   else renderCalendar();
 }
 
@@ -6765,7 +7153,6 @@ function grabRender() {
 }
 
 function renderContentList() {
-  if (!GRAB_LIST.length) grabCargar(); else grabRender();
   var el = document.getElementById('content-list');
   if (!el) return;
   if (!CONTENT_PLAN.length) {
@@ -7367,6 +7754,7 @@ var FIN_CAT_COLORS = {
   '🍔 Comida extra': '#4a3aa7',
   '🎁 Regalos': '#e34948',
   '🛵 Pedidos Ya': '#0c8599',
+  '💼 Inversión laboral': '#8a6d14',
   '📦 Otros': '#898781',
   // Categorías que ya no están en la lista pero que gastos viejos todavía
   // usan — les damos el color de la categoría actual más parecida, en vez
@@ -8886,6 +9274,9 @@ function renderExerciseBankDatalist() {
 }
 
 function showExerciseBankModal() {
+  movAdminResumen();
+  llenarGruposSelect('eb-grupo');
+  BANK_EDIT = null; var sb = document.getElementById('eb-save-btn'); if (sb) sb.textContent = '+ Agregar al banco';
   document.getElementById('eb-nombre').value = '';
   document.getElementById('eb-grupo').value = '';
   document.getElementById('eb-video').value = '';
@@ -8907,25 +9298,47 @@ function bancoCopiarParaClaude() {
 function hideExerciseBankModal() {
   document.getElementById('exercise-bank-modal').style.display = 'none';
 }
+var BANK_FILTRO = 'Todos', BANK_EDIT = null;
+function bancoGrupoDe(d) {
+  if (d.grupo) return d.grupo;
+  var n = String(d.nombre || '').toLowerCase();
+  if (MOV_ARTICULAR_ADMIN.some(function(m) { return m.nombre.toLowerCase() === n; }) || /^movilidad|^c[ií]rculos de/.test(n)) return 'Movilidad';
+  if (/^estiramiento|postura del ni/.test(n)) return 'Estiramiento';
+  return '';
+}
 function renderExerciseBankList() {
   var el = document.getElementById('exercise-bank-list');
-  var items = Object.keys(EXERCISE_BANK).map(function(k) { return { id: k, data: EXERCISE_BANK[k] }; });
-  if (items.length === 0) {
-    el.innerHTML = '<div style="font-size:0.75rem;color:var(--muted);padding:0.5rem 0;">Sin ejercicios guardados todavía.</div>';
-    return;
-  }
-  items.sort(function(a,b) { return (a.data.nombre||'').localeCompare(b.data.nombre||''); });
-  var html = '';
-  items.forEach(function(it) {
-    html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0;border-bottom:1px solid var(--border);font-size:0.8rem;">';
-    html += '<div><div style="font-weight:600;">' + it.data.nombre + '</div>';
-    if (it.data.grupo) html += '<div style="font-size:0.68rem;color:var(--muted);">' + it.data.grupo + (it.data.video ? ' · 🎥 con video' : '') + '</div>';
-    else if (it.data.video) html += '<div style="font-size:0.68rem;color:var(--muted);">🎥 con video</div>';
-    html += '</div>';
-    html += '<button onclick="deleteExerciseBankItem(\'' + it.id + '\')" style="background:none;border:none;color:#c44;font-size:0.85rem;cursor:pointer;">✕</button>';
-    html += '</div>';
+  var items = Object.keys(EXERCISE_BANK).map(function(k) { return { id: k, data: EXERCISE_BANK[k] }; }).filter(function(it) { return it.data && it.data.nombre; });
+  if (items.length === 0) { el.innerHTML = '<div style="font-size:0.75rem;color:var(--muted);padding:0.5rem 0;">Sin ejercicios guardados todavía.</div>'; return; }
+  items.sort(function(a, b) { return (a.data.nombre || '').localeCompare(b.data.nombre || ''); });
+  var cuenta = { 'Todos': items.length };
+  items.forEach(function(it) { var g = bancoGrupoDe(it.data) || 'Sin categoría'; cuenta[g] = (cuenta[g] || 0) + 1; });
+  var chips = ['Todos'].concat(EXERCISE_GROUPS, ['Sin categoría']).filter(function(g) { return cuenta[g]; });
+  if (chips.indexOf(BANK_FILTRO) === -1) BANK_FILTRO = 'Todos';
+  var html = '<div class="bank-chips">' + chips.map(function(g) { return '<button type="button" class="bank-chip' + (g === BANK_FILTRO ? ' on' : '') + '" onclick="BANK_FILTRO=\'' + g + '\';renderExerciseBankList()">' + g + ' <span>' + cuenta[g] + '</span></button>'; }).join('') + '</div>';
+  var vis = items.filter(function(it) { return BANK_FILTRO === 'Todos' || (bancoGrupoDe(it.data) || 'Sin categoría') === BANK_FILTRO; });
+  var conVideo = vis.filter(function(it) { return it.data.video; }).length;
+  html += '<div class="bank-resumen">' + vis.length + ' ejercicios · ' + conVideo + ' con video</div>';
+  vis.forEach(function(it) {
+    var g = bancoGrupoDe(it.data);
+    html += '<div class="bank-row' + (BANK_EDIT === it.id ? ' edit' : '') + '"><button type="button" class="bank-row-main" onclick="bancoEditar(\'' + it.id + '\')">'
+      + '<span class="bank-row-t"><b>' + escapeHtmlAdmin(it.data.nombre) + '</b><small>' + (g ? escapeHtmlAdmin(g) + ' · ' : '') + (it.data.video ? '<span class="bank-ok">🎥 con video</span>' : '<span class="bank-no">sin video</span>') + '</small></span><span class="bank-row-ed">✏️</span></button>'
+      + '<button onclick="deleteExerciseBankItem(\'' + it.id + '\')" class="bank-row-del" aria-label="Eliminar">✕</button></div>';
   });
   el.innerHTML = html;
+}
+// Tocar un ejercicio lo carga arriba para cambiarle el grupo o pegarle el video.
+function bancoEditar(id) {
+  var d = EXERCISE_BANK[id]; if (!d) return;
+  BANK_EDIT = id;
+  llenarGruposSelect('eb-grupo');
+  document.getElementById('eb-nombre').value = d.nombre || '';
+  document.getElementById('eb-grupo').value = bancoGrupoDe(d) || '';
+  document.getElementById('eb-video').value = d.video || '';
+  document.getElementById('eb-vertical').checked = !!d.vertical;
+  var sb = document.getElementById('eb-save-btn'); if (sb) sb.textContent = 'Guardar cambios';
+  renderExerciseBankList();
+  document.getElementById('eb-nombre').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 // ── SELECTOR DE EJERCICIOS DEL BANCO (desde un bloque de la rutina) ──
@@ -9020,12 +9433,19 @@ function saveExerciseBankItem() {
   withAdminAuth(function() {
     var db = getDB();
     if (!db) { alert('No se pudo conectar con Firebase.'); return; }
-    var existente = bancoBuscar(nombre);
+    // Editando (se tocó un ejercicio de la lista): se guarda tal cual el
+    // formulario, también el nombre y quitar el video si se borró el link.
+    var editando = BANK_EDIT && EXERCISE_BANK[BANK_EDIT] ? BANK_EDIT : null;
+    var existente = editando || bancoBuscar(nombre);
+    var cambios = editando
+      ? { nombre: nombre, video: item.video || null, grupo: item.grupo || null, vertical: item.vertical || null }
+      : { video: item.video || (existente ? EXERCISE_BANK[existente].video : null) || null, grupo: item.grupo || (existente ? EXERCISE_BANK[existente].grupo : null) || null, vertical: item.vertical || null };
     var guardar = existente
-      ? db.ref('exerciseBank/' + existente).update({ video: item.video || EXERCISE_BANK[existente].video || null, grupo: item.grupo || EXERCISE_BANK[existente].grupo || null, vertical: item.vertical || null }).then(function() { return { key: existente }; })
+      ? db.ref('exerciseBank/' + existente).update(cambios).then(function() { return { key: existente }; })
       : (function() { var r = db.ref('exerciseBank').push(); return r.set(item).then(function() { return { key: r.key }; }); })();
     guardar.then(function(ref) {
-      EXERCISE_BANK[ref.key] = Object.assign({}, EXERCISE_BANK[ref.key] || {}, item, existente ? { video: item.video || EXERCISE_BANK[existente].video } : {});
+      if (existente) { var d = Object.assign({}, EXERCISE_BANK[ref.key] || {}); Object.keys(cambios).forEach(function(k) { if (cambios[k] == null) delete d[k]; else d[k] = cambios[k]; }); EXERCISE_BANK[ref.key] = d; }
+      else EXERCISE_BANK[ref.key] = item;
       localStorage.setItem('fa_exercise_bank', JSON.stringify(EXERCISE_BANK));
       renderExerciseBankDatalist();
       renderExerciseBankList();
@@ -9033,6 +9453,8 @@ function saveExerciseBankItem() {
       document.getElementById('eb-grupo').value = '';
       document.getElementById('eb-video').value = '';
       document.getElementById('eb-vertical').checked = false;
+      BANK_EDIT = null; var sb = document.getElementById('eb-save-btn'); if (sb) sb.textContent = '+ Agregar al banco';
+      renderExerciseBankList();
     }).catch(function(e) { alert('No se pudo guardar: ' + e.message); });
   });
 }
@@ -9079,6 +9501,7 @@ function getYouTubeEmbedUrl(url) {
 var evModalExerciseName = null;
 
 function openExerciseVideoModal(name) {
+  llenarGruposSelect('ev-grupo');
   if (!name) return;
   evModalExerciseName = name;
   document.getElementById('ev-modal-title').textContent = '🎥 ' + name;
@@ -10023,6 +10446,7 @@ function renderAhorrosMes() {
     <div class="back-row">
       <button class="back-btn" id="rutina-back-btn">← Volver</button>
       <div class="sub-brand">fridaactive</div>
+      <button onclick="movAdminAbrir()" class="rv-edit-btn" style="margin-right:0.4rem;">🔄 Movilidad</button>
       <button onclick="showExerciseBankModal()" class="rv-edit-btn" style="margin-right:0.4rem;">📚 Banco</button>
       <button onclick="showTemplateModal()" class="rv-edit-btn" style="margin-right:0.4rem;">📋 Plantillas</button>
       <button id="rutina-mode-btn" class="rv-edit-btn">✏️ Editar</button>
@@ -10057,18 +10481,32 @@ function renderAhorrosMes() {
 </div>
 
 <!-- ══════════ MODAL BANCO DE EJERCICIOS ══════════ -->
+<div id="mov-admin-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9999;align-items:flex-end;justify-content:center;overflow-y:auto;">
+  <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+      <div style="font-size:1rem;font-weight:700;color:var(--text);">🔄 Movilidad articular</div>
+      <button onclick="movAdminCerrar()" style="background:none;border:none;font-size:1.2rem;color:var(--muted);cursor:pointer;">✕</button>
+    </div>
+    <div style="font-size:0.75rem;color:var(--muted);margin-bottom:1rem;line-height:1.45;">Son los 5 videos del botón "Movilidad articular" que ven todas tus clientes en su Rutina, antes de entrenar. Pega el link de YouTube de cada uno y toca Guardar.</div>
+    <div id="mov-admin-list"></div>
+    <button type="button" onclick="movAdminGuardar()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:0.85rem;font-weight:700;font-size:0.85rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 #0F3FA8;margin-top:0.6rem;">Guardar</button>
+    <div id="mov-admin-msg" style="font-size:0.75rem;text-align:center;margin-top:0.6rem;color:var(--blue);font-weight:700;"></div>
+  </div>
+</div>
+
 <div id="exercise-bank-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9999;align-items:flex-end;justify-content:center;overflow-y:auto;">
   <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
       <div style="font-size:1rem;font-weight:700;color:var(--text);">📚 Banco de ejercicios</div>
       <button onclick="hideExerciseBankModal()" style="background:none;border:none;font-size:1.2rem;color:var(--muted);cursor:pointer;">✕</button>
     </div>
+    <button type="button" class="mov-bank-card" onclick="hideExerciseBankModal();movAdminAbrir()"><span>🔄</span><span class="mov-bank-t"><b>Movilidad articular</b><small id="mov-bank-sub">Los 5 videos que ven antes de entrenar</small></span><span>›</span></button>
     <div style="font-size:0.72rem;color:var(--muted);margin-bottom:1rem;">Los ejercicios que agregués acá aparecen como sugerencia al escribir el nombre en cualquier rutina.</div>
     <div class="fin-form-row"><div class="fin-form-label">Nombre del ejercicio</div><input class="fin-form-input" id="eb-nombre" type="text" placeholder="Ej: Sentadilla búlgara"></div>
     <div class="fin-form-row"><div class="fin-form-label">Grupo muscular (opcional)</div><select class="fin-form-input" id="eb-grupo"><option value="">— Elegí un grupo —</option><option>Pierna</option><option>Glúteos</option><option>Espalda</option><option>Pecho</option><option>Hombros</option><option>Brazos</option><option>Bíceps</option><option>Tríceps</option><option>Isquiotibiales</option><option>Core/Abdomen</option><option>Cardio</option><option>Full body</option><option>Otro</option></select></div>
     <div class="fin-form-row"><div class="fin-form-label">Video de YouTube (opcional)</div><input class="fin-form-input" id="eb-video" type="text" placeholder="Pegá el link — subilo como 'No listado' en YouTube"></div>
     <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--text);margin:-0.4rem 0 1rem;cursor:pointer;"><input type="checkbox" id="eb-vertical" style="width:1.1rem;height:1.1rem;"> Video vertical (grabado con el celular)</label>
-    <button onclick="saveExerciseBankItem()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.75rem;font-weight:700;font-size:0.82rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:0.6rem;">+ Agregar al banco</button>
+    <button id="eb-save-btn" onclick="saveExerciseBankItem()" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0.75rem;font-weight:700;font-size:0.82rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:0.6rem;">+ Agregar al banco</button>
     <button onclick="bancoCopiarParaClaude()" style="width:100%;background:none;color:var(--blue);border:1.5px solid var(--blue);border-radius:10px;padding:0.65rem;font-weight:700;font-size:0.78rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:1.25rem;">📋 Copiar banco para Claude (qué videos tengo)</button>
     <div id="exercise-bank-list"></div>
   </div>

@@ -280,6 +280,30 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rt-ex-thumb { width:2.9rem; height:2.9rem; border-radius:12px; flex-shrink:0; background:linear-gradient(180deg, rgba(15,63,168,0.2), rgba(7,11,26,0.7)), var(--blue); display:flex; align-items:center; justify-content:center; overflow:hidden; }
   .rt-ex-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .rt-ex-thumb svg { width:13px; height:13px; }
+  .mov-paso { margin-left:auto; font:800 0.75rem 'DM Sans',sans-serif; color:var(--cream); background:rgba(245,236,203,0.12); padding:0.3rem 0.7rem; border-radius:999px; }
+  .mov-head { text-align:center; }
+  .mov-head .mov-tag { display:inline-block; }
+  .mov-head .mov-title { font-size:1.6rem; margin:0.6rem 0 0.3rem; }
+  .mov-head .mov-sub { margin-bottom:0.9rem; }
+  .mov-player { display:flex; align-items:center; justify-content:center; gap:0.6rem; }
+  .mov-frame { position:relative; aspect-ratio:9/16; height:min(50vh, 560px); max-width:calc(100% - 5.5rem); border-radius:24px; overflow:hidden; background:#000; box-shadow:0 0 0 3px var(--blue), 0 12px 30px rgba(0,0,0,0.45); }
+  .mov-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+  .mov-frame .mov-nov { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; border:none; border-radius:0; }
+  .mov-nav { width:2.4rem; height:2.4rem; flex-shrink:0; border-radius:50%; border:none; background:var(--blue); color:#fff; font-size:1.4rem; line-height:1; cursor:pointer; box-shadow:0 4px 0 #0F3FA8; }
+  .mov-nav:disabled { opacity:0.25; cursor:default; }
+  .mov-actual { text-align:center; margin:0.8rem 0 0.9rem; display:flex; flex-direction:column; gap:0.15rem; }
+  .mov-actual b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.15rem; color:#fff; }
+  .mov-actual small { font-size:0.75rem; color:var(--muted); }
+  .mov-cards { display:flex; gap:0.5rem; padding:0.3rem 0 0.6rem; justify-content:center; }
+  .mov-cards::-webkit-scrollbar { display:none; }
+  .mov-card { flex:1 1 0; min-width:0; max-width:5.2rem; background:none; border:none; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:0.35rem; color:var(--text); font-family:'DM Sans',sans-serif; animation:faUp 0.4s cubic-bezier(0.2,0.8,0.2,1) both; }
+  .mov-card-img { position:relative; width:100%; aspect-ratio:9/16; border-radius:14px; overflow:hidden; background:var(--blue); display:flex; align-items:center; justify-content:center; border:2px solid transparent; transition:border-color .2s, transform .2s; }
+  .mov-card-img img { width:100%; height:100%; object-fit:cover; }
+  .mov-card-img svg { width:18px; height:18px; }
+  .mov-card-n { position:absolute; top:0.3rem; left:0.3rem; width:1.3rem; height:1.3rem; border-radius:50%; background:var(--cream); color:#0D1B3E; font:800 0.65rem 'DM Sans',sans-serif; display:flex; align-items:center; justify-content:center; }
+  .mov-card-t { font-size:0.7rem; font-weight:700; text-align:center; line-height:1.2; }
+  .mov-card.on .mov-card-img { border-color:var(--cream); transform:translateY(-3px); box-shadow:0 5px 0 #C9B57A; }
+  .mov-card.on .mov-card-t { color:var(--cream); }
   .mov-btn { position:relative; display:flex; align-items:center; gap:0.8rem; width:100%; text-align:left; border:none; cursor:pointer; color:#fff; font-family:'DM Sans',sans-serif; padding:0.95rem 1rem; margin:0 0 0.9rem; border-radius:22px; background:linear-gradient(135deg,#1C55E5,#0F3FA8); box-shadow:0 5px 0 #0A2C7A; transition:transform .12s, box-shadow .12s; animation:faUp 0.4s cubic-bezier(0.2,0.8,0.2,1) both; }
   .mov-btn:active { transform:translateY(4px); box-shadow:0 1px 0 #0A2C7A; }
   .mov-btn .fa-sticker-spark { width:22px; height:22px; top:8px; right:44px; }
@@ -317,6 +341,12 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rt-day-btn .rt-day-info { display:flex; flex-direction:column; flex:1; min-width:0; }
   .rt-day-go { width:2.4rem; height:2.4rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 3px 0 #0F3FA8; }
   .rt-day-go svg { width:15px; height:15px; margin-left:2px; }
+  .rt-acl-det > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:0.45rem; margin-bottom:0 !important; -webkit-tap-highlight-color:transparent; }
+  .rt-acl-det > summary::-webkit-details-marker { display:none; }
+  .rt-acl-n { background:var(--cream); color:#0D1B3E; font-size:0.62rem; font-weight:800; padding:0.1rem 0.5rem; border-radius:999px; letter-spacing:0; }
+  .rt-acl-chev { margin-left:auto; color:var(--muted); transition:transform .2s; }
+  .rt-acl-det[open] .rt-acl-chev { transform:rotate(180deg); }
+  .rt-acl-det[open] .rt-acl-body { margin-top:0.8rem; animation:faExpand .3s ease; }
   .rt-ex-t { flex:1; min-width:0; }
   .rt-ex-t .ex-name, .rt-ex-t .ex-prescribed { display:block; }
   .rt-ex-t .ex-prescribed { margin-bottom:0; }
@@ -367,6 +397,95 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rtt-clock b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.35rem; color:var(--text); letter-spacing:0.02em; }
   .rtt-clock small { font-size:0.62rem; color:var(--muted); font-weight:700; margin-top:0.2rem; }
   .rtt-clock.over b { color:var(--cream); }
+  /* ── Modo entreno vertical ── */
+  .rtt-vframe { position:relative; aspect-ratio:9/16; border-radius:22px; overflow:hidden; background:#000; box-shadow:0 0 0 3px var(--blue), 0 10px 26px rgba(0,0,0,0.45); }
+  .rtt-vframe iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+  .rtt-vnone { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; color:var(--muted); font-size:0.75rem; font-weight:700; background:var(--surface); }
+  .rtt-vnone svg { width:26px; height:26px; }
+  /* Pantallas anchas (iPad / computadora): una columna centrada y el video más alto */
+  @media (min-width: 700px) {
+    #rtt-train-view:not(.rtt-ancha), #rtt-start-view, #rtt-end-view { width:100%; max-width:560px; margin:0 auto; box-sizing:border-box; }
+    .rtt-tv-1 .rtt-vframe { height:min(52vh, 620px); }
+  }
+  /* Pantalla ancha: diseño anterior (video horizontal), en una columna amplia */
+  #rtt-train-view.rtt-ancha { width:100%; max-width:980px; margin:0 auto; box-sizing:border-box; }
+  #rtt-train-view.rtt-ancha .rtt-stage { display:block; }
+  #rtt-train-view.rtt-ancha .rtt-strip { display:none; }
+  .rtt-poster { display:block; padding:0; border:none; cursor:pointer; }
+  .rtt-poster img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .rtt-poster-play { position:absolute; left:50%; top:50%; width:4.2rem; height:4.2rem; margin:-2.1rem 0 0 -2.1rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 8px rgba(28,85,229,0.35), 0 6px 0 #0F3FA8; animation:fa-chat-pulse 2s ease-in-out infinite; }
+  .rtt-poster-play svg { width:26px; height:26px; margin-left:3px; }
+  .rttz { position:fixed; inset:0; z-index:10002; pointer-events:none; }
+  .rttz.on { pointer-events:auto; }
+  .rttz-bg { position:absolute; inset:0; background:rgba(5,9,22,0.94); opacity:0; transition:opacity .4s ease; }
+  .rttz.on .rttz-bg { opacity:1; }
+  .rttz-frame { position:fixed; border-radius:24px; overflow:hidden; background:#000; box-shadow:0 0 0 3px var(--blue), 0 20px 50px rgba(0,0,0,0.6); transition:left .42s cubic-bezier(.2,.8,.2,1), top .42s cubic-bezier(.2,.8,.2,1), width .42s cubic-bezier(.2,.8,.2,1), height .42s cubic-bezier(.2,.8,.2,1); }
+  .rttz-frame img, .rttz-frame iframe { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:none; }
+  .rttz-top { position:absolute; top:1rem; left:1rem; right:1rem; display:flex; flex-direction:column; align-items:center; gap:0.4rem; text-align:center; opacity:0; transform:translateY(-10px); transition:opacity .35s .2s, transform .35s .2s; }
+  .rttz-top b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; color:#fff; font-size:1.05rem; }
+  .rttz-top .rtt-target-tag { font-size:0.85rem !important; padding:0.3rem 0.8rem !important; }
+  .rttz-timer { position:absolute; right:1.2rem; top:50%; background:var(--cream); color:#0D1B3E; font:800 1.3rem 'Archivo Black','DM Sans',sans-serif; padding:0.5rem 0.8rem; border-radius:16px; box-shadow:0 4px 0 #C9B57A; opacity:0; transition:opacity .3s .3s; }
+  .rttz-bottom { position:absolute; left:1rem; right:1rem; bottom:1rem; display:flex; gap:0.6rem; align-items:center; opacity:0; transform:translateY(10px); transition:opacity .35s .2s, transform .35s .2s; }
+  .rttz-bottom .rttz-go { flex:1; }
+  .rttz-min { background:rgba(255,255,255,0.1); color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:999px; padding:0.85rem 1rem; font:800 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
+  .rttz.on .rttz-top, .rttz.on .rttz-bottom, .rttz.on .rttz-timer { opacity:1; transform:none; }
+  .rtt-sc { display:flex; align-items:center; gap:0.5rem; opacity:0.55; transition:opacity .2s, transform .2s; }
+  .rtt-sc.actual { opacity:1; } .rtt-sc.hecho { opacity:0.4; }
+  .rtt-sc-img { position:relative; flex-shrink:0; width:2.6rem; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:var(--blue); border:2px solid transparent; }
+  .rtt-sc.actual .rtt-sc-img { border-color:var(--cream); box-shadow:0 4px 0 #C9B57A; }
+  .rtt-sc-img img { width:100%; height:100%; object-fit:cover; }
+  .rtt-sc-n { position:absolute; top:0.2rem; left:0.2rem; width:1.05rem; height:1.05rem; border-radius:50%; background:var(--cream); color:#0D1B3E; font:800 0.58rem 'DM Sans',sans-serif; display:flex; align-items:center; justify-content:center; }
+  .rtt-sc.hecho .rtt-sc-n { background:#34C77B; color:#fff; }
+  .rtt-sc-t { font-size:0.7rem; font-weight:700; color:var(--text); line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .rtt-sc.actual .rtt-sc-t { color:var(--cream); }
+  /* Video al centro y la tira del bloque abajo */
+  .rtt-tv-1 .rtt-stage { display:flex; flex-direction:column; align-items:center; gap:0.7rem; margin-bottom:0.6rem; }
+  .rtt-tv-1 .rtt-vframe { height:min(44vh, 520px); }
+  .rtt-tv-1 .rtt-strip { display:flex; gap:0.5rem; justify-content:center; width:100%; }
+  .rtt-tv-1 .rtt-sc { flex-direction:column; gap:0.25rem; width:4.4rem; text-align:center; }
+  .rtt-tv-1 .rtt-sc-img { width:3rem; }
+  .rtt-tv-1 .rtt-sc-t { font-size:0.62rem; }
+  .rtt-story-btn { display:flex; align-items:center; gap:0.75rem; width:100%; margin-top:0.2rem; border:none; border-radius:20px; padding:0.8rem 0.9rem; text-align:left; cursor:pointer; font-family:'DM Sans',sans-serif; position:relative; overflow:hidden; }
+  .rtt-story-btn:active { transform:translateY(3px); }
+  .rsb-ico { width:2.6rem; height:2.6rem; border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .rsb-ico svg { width:22px; height:22px; }
+  .rsb-t { flex:1; display:flex; flex-direction:column; gap:0.1rem; min-width:0; }
+  .rsb-t b { font-size:0.92rem; } .rsb-t small { font-size:0.72rem; opacity:0.75; }
+  .rsb-mini { display:none; }
+  /* Opción A: degradado tipo Instagram */
+  .rsb-a .rtt-story-btn { background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); color:#fff; box-shadow:0 5px 0 #6B2490; }
+  .rsb-a .rsb-ico { background:rgba(255,255,255,0.2); }
+  /* Opción B: tarjeta crema con mini vista previa de la historia */
+  .rsb-b .rtt-story-btn { background:var(--cream); color:#0D1B3E; box-shadow:0 5px 0 #C9B57A; }
+  .rsb-b .rsb-ico { display:none; }
+  .rsb-b .rsb-mini { display:block; width:2.6rem; aspect-ratio:9/16; border-radius:8px; background:#1a1a1d center/cover; flex-shrink:0; transform:rotate(-6deg); box-shadow:0 4px 10px rgba(0,0,0,0.3); order:-1; }
+  /* Opción C: borde brillante animado */
+  .rsb-c .rtt-story-btn { background:var(--night); color:#fff; border:2px solid transparent; background-image:linear-gradient(var(--night),var(--night)), linear-gradient(90deg,#1C55E5,#F5ECCB,#1C55E5); background-origin:border-box; background-clip:padding-box, border-box; background-size:100% 100%, 200% 100%; animation:rsbBrillo 3s linear infinite; }
+  .rsb-c .rsb-ico { background:var(--blue); color:#fff; }
+  @keyframes rsbBrillo { to { background-position:0 0, 200% 0; } }
+  .rtt-promo { font-size:0.74rem; color:var(--muted); text-align:center; line-height:1.4; padding:0 0.4rem; }
+  .rtt-promo b { color:var(--cream); }
+  .rtt-promo-bar { display:block; height:5px; border-radius:5px; background:rgba(255,255,255,0.1); margin:0.45rem auto 0.25rem; max-width:220px; overflow:hidden; }
+  .rtt-promo-bar i { display:block; height:100%; background:var(--cream); border-radius:5px; }
+  .rtt-promo small { font-size:0.68rem; }
+  .rts-body { display:flex; flex-direction:column; gap:0.8rem; padding-top:0.8rem; }
+  .rts-prev { display:flex; justify-content:center; }
+  .rts-prev canvas { height:min(56vh, 620px); aspect-ratio:9/16; width:auto; border-radius:20px; box-shadow:0 0 0 3px var(--blue), 0 12px 30px rgba(0,0,0,0.5); }
+  .rts-estilos { display:flex; gap:0.4rem; justify-content:center; }
+  .rts-estilos button { border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:999px; padding:0.4rem 0.9rem; font:800 0.74rem 'DM Sans',sans-serif; cursor:pointer; }
+  .rts-estilos button.on { background:#fff; color:#0D1B3E; border-color:#fff; }
+  .rts-fotos { display:flex; gap:0.5rem; }
+  .rts-op { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:14px; padding:0.7rem 0.3rem; font:800 0.78rem 'DM Sans',sans-serif; cursor:pointer; }
+  .rts-tip { text-align:center; font-size:0.75rem; color:var(--muted); }
+  .rtt-top-der { display:flex; align-items:center; gap:0.7rem; }
+  .rtt-exclock { position:relative; width:2.7rem; height:2.7rem; flex-shrink:0; }
+  .rtt-exclock svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .rtt-exclock circle { fill:none; stroke-width:3.5; }
+  .rtt-exclock .bg { stroke:rgba(143,176,255,0.18); }
+  .rtt-exclock .fg { stroke:#8FB0FF; stroke-linecap:round; transition:stroke-dashoffset 1s linear; }
+  .rtt-exclock b { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:800 0.62rem 'DM Sans',sans-serif; color:#C9D6FF; font-variant-numeric:tabular-nums; }
+  .rttz-ex { position:absolute; top:1rem; right:1rem; background:rgba(143,176,255,0.16); color:#C9D6FF; border:1px solid rgba(143,176,255,0.35); border-radius:999px; padding:0.3rem 0.7rem; font:800 0.8rem 'DM Sans',sans-serif; font-variant-numeric:tabular-nums; opacity:0; transition:opacity .3s .3s; }
+  .rttz.on .rttz-ex { opacity:1; }
   .rtt-chips { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.5rem; }
   .rtt-chip { font-size:0.62rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.65rem; border-radius:999px; background:var(--blue); color:#fff; }
   .rtt-chip-cream { background:var(--cream); color:#0D1B3E; }
@@ -498,6 +617,17 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rtt-rest .ring .fg { stroke:var(--cream); stroke-linecap:round; transition:stroke-dashoffset 1s linear; }
   .rtt-rest-t { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:2.6rem; color:#fff; font-variant-numeric:tabular-nums; }
   .rtt-rest h3 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; margin:0; font-size:1.3rem; color:#fff; }
+  .rtt-rpe-wrap { width:100%; max-width:24rem; position:relative; z-index:7; }
+  .rtt-rpe { width:100%; max-width:24rem; background:rgba(18,28,60,0.92); border:1px solid rgba(245,236,203,0.25); border-radius:20px; padding:0.75rem 0.6rem 0.65rem; animation:faUp .35s cubic-bezier(.2,.8,.2,1); }
+  .rtt-rpe-q { font-size:0.8rem; color:rgba(255,255,255,0.85); margin-bottom:0.55rem; line-height:1.35; }
+  .rtt-rpe-q b { color:var(--cream); }
+  .rtt-rpe-row { display:flex; justify-content:space-between; gap:0.3rem; }
+  .rtt-rpe-row button { flex:1; display:flex; flex-direction:column; align-items:center; gap:0.2rem; background:rgba(255,255,255,0.05); border:1.5px solid transparent; border-radius:14px; padding:0.45rem 0.1rem; color:rgba(255,255,255,0.8); font:700 0.58rem 'DM Sans',sans-serif; cursor:pointer; transition:transform .15s, background .15s, border-color .15s; }
+  .rtt-rpe-row button span { font-size:1.6rem; line-height:1; }
+  .rtt-rpe-row button.on { background:rgba(245,236,203,0.16); border-color:var(--cream); color:var(--cream); transform:translateY(-3px) scale(1.06); }
+  .rtt-rpe-ok { font-size:0.7rem; color:var(--cream); margin-top:0.45rem; min-height:1em; }
+  .rtt-end-rpe { width:100%; }
+  .rtt-end-rpe .rtt-rpe { max-width:none; margin:0 auto; }
   .rtt-rest p { margin:0; color:rgba(255,255,255,0.75); font-size:0.85rem; }
   .rtt-rest .row { display:flex; gap:0.6rem; }
   .rtt-done-scr { display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.7rem; padding-top:3.2rem; }
@@ -505,6 +635,47 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rtt-done-scr h2 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.6rem; line-height:1; margin:0; color:var(--text); }
 
   /* ── RUTINA: mensaje + días desplegables ── */
+  .con-portada { background:var(--blue) !important; }
+  .con-portada > *:not(.portada-capa) { position:relative; z-index:1; }
+  .con-portada > .fa-sticker { position:absolute; }
+  .portada-capa { position:absolute; inset:0; z-index:0; overflow:hidden; border-radius:inherit; pointer-events:none; }
+  .portada-capa i { position:absolute; display:block; }
+  .pc-fondo { inset:-30px; background:center/240% auto no-repeat; filter:blur(22px) brightness(0.55) saturate(1.2); }
+  .portada-capa .pc-fondo { display:none; }
+  .pc-figura { inset:0; background:center 9%/calc(100% / 0.42) auto no-repeat; }
+  .in-hero.con-portada { height:auto; aspect-ratio:9/16; max-height:82vh; }
+  .in-hero.con-portada .pc-figura { background-position:center top; }
+  /* Pantallas anchas (iPad, compu): la tarjeta vuelve a ser horizontal y el
+     video vertical va completo a la derecha, sin estirarse. */
+  @media (min-width:600px) {
+    .in-hero.con-portada { aspect-ratio:auto; height:440px; max-height:none; }
+    .in-hero.con-portada .portada-capa { background:linear-gradient(120deg,#0F3FA8,#0A1430 70%); }
+    .in-hero.con-portada .pc-figura { left:auto; right:0; width:calc(440px * 9 / 16); border-radius:0 28px 28px 0; }
+    .in-hero.con-portada .pc-grad { background:linear-gradient(90deg, rgba(10,20,48,0) 45%, rgba(10,20,48,0.55) 100%), linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(7,11,26,0.75) 100%) !important; }
+    .in-hero.con-portada .in-hero-bottom { padding-right:calc(440px * 9 / 16); }
+    .in-hero.con-portada .fa-sticker-spark { right:calc(440px * 9 / 16 + 16px); }
+  }
+  .in-hero.con-portada.pc-horiz { aspect-ratio:4/5; }
+  .pc-horiz .pc-figura { background-size:cover !important; background-position:center !important; }
+  @media (min-width:600px) {
+    .in-hero.con-portada.pc-horiz .pc-figura { width:auto; left:0; border-radius:inherit; }
+    .in-hero.con-portada.pc-horiz .pc-grad { background:linear-gradient(90deg, rgba(10,20,48,0.85) 0%, rgba(10,20,48,0.2) 60%), linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(7,11,26,0.75) 100%) !important; }
+    .in-hero.con-portada.pc-horiz .in-hero-bottom { padding-right:0; }
+    .in-hero.con-portada.pc-horiz .fa-sticker-spark { right:16px; }
+  }
+  .pc-figura.pc-vert { background-size:cover !important; background-position:center top !important; }
+  .rtt-start-hero.con-portada { min-height:320px; }
+  .pc-grad { inset:0; }
+  .in-ig-pill { position:relative; overflow:hidden; display:flex; align-items:center; gap:0.6rem; width:100%; border:1.5px solid rgba(221,42,123,0.55); background:rgba(221,42,123,0.08); animation:igPill 3.2s ease-in-out infinite; color:var(--text); border-radius:999px; padding:0.55rem 0.9rem 0.55rem 0.55rem; margin:-0.3rem 0 0.9rem; font:700 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
+  .in-ig-pill .ig-dot { width:1.9rem; height:1.9rem; border-radius:50%; background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
+  .in-ig-pill .ig-dot svg { width:16px; height:16px; }
+  .in-ig-pill::after { content:''; position:absolute; top:0; bottom:0; left:-40%; width:30%; background:linear-gradient(100deg, transparent, rgba(255,255,255,0.22), transparent); transform:skewX(-20deg); animation:igBrillo 3.2s ease-in-out infinite; pointer-events:none; }
+  .in-ig-pill .ig-dot { animation:igLatido 1.6s ease-in-out infinite; }
+  @keyframes igPill { 0%,70%,100% { transform:none; border-color:rgba(221,42,123,0.55); } 76% { transform:rotate(-1.2deg) scale(1.015); border-color:#DD2A7B; } 82% { transform:rotate(1.2deg) scale(1.015); } 88% { transform:none; } }
+  @keyframes igBrillo { 0%,45% { left:-40%; } 75%,100% { left:120%; } }
+  @keyframes igLatido { 0%,100% { box-shadow:0 0 0 0 rgba(221,42,123,0.55); } 50% { box-shadow:0 0 0 7px rgba(221,42,123,0); } }
+  @media (prefers-reduced-motion: reduce) { .in-ig-pill, .in-ig-pill::after, .in-ig-pill .ig-dot { animation:none; } }
+  .in-ig-pill small { margin-left:auto; color:var(--muted); font-weight:600; font-size:0.72rem; }
   .rt-msg-card { background:var(--grad); border:1.5px solid var(--border); border-radius:16px; padding:1.15rem 1.25rem; margin-bottom:1.1rem; position:relative; overflow:hidden; }
   .rt-msg-label { font-size:0.6rem; text-transform:uppercase; letter-spacing:0.18em; color:var(--blue); font-weight:700; margin-bottom:0.5rem; }
   .rt-msg-text { font-size:0.85rem; color:var(--text); line-height:1.6; font-weight:400; white-space:pre-wrap; }
@@ -575,32 +746,41 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .rt-day-comment:focus { border-color:var(--blue); }
 
   /* ── BENEFICIOS ── */
-  #beneficios-list, #bc-list { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; }
-  .benef-cat-tile { aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.55rem; border:1px solid var(--border); border-radius:18px; background:#fff; cursor:pointer; padding:0.75rem; text-align:center; box-shadow:0 2px 10px rgba(10,22,40,0.05); transition:transform 0.18s cubic-bezier(.34,1.56,.64,1), box-shadow 0.18s ease; }
-  .benef-cat-tile.hero { border-color:transparent; box-shadow:0 6px 16px rgba(28,85,229,0.28); }
-  .benef-cat-tile:active { transform:scale(0.93); box-shadow:0 1px 4px rgba(10,22,40,0.08); }
-  .benef-cat-tile:active .benef-cat-tile-icon { transform:scale(1.12) rotate(-4deg); }
-  @media (hover:hover) {
-    .benef-cat-tile:hover { transform:translateY(-3px); box-shadow:0 10px 20px rgba(10,22,40,0.09); }
-    .benef-cat-tile.hero:hover { box-shadow:0 10px 24px rgba(28,85,229,0.32); }
-  }
-  .benef-cat-tile-icon { width:2.7rem; height:2.7rem; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:transform 0.18s ease; }
-  .benef-cat-tile-icon svg { width:21px; height:21px; }
-  .benef-cat-tile-name { font-size:0.76rem; font-weight:800; line-height:1.25; }
-  .benef-cat-tile-count { font-size:0.6rem; font-weight:700; padding:0.15rem 0.55rem; border-radius:100px; }
-  .benef-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.4rem; border:1px solid var(--border); border-radius:16px; padding:1.1rem 0.7rem 0.85rem; cursor:pointer; background:#fff; transition:transform 0.15s ease, box-shadow 0.15s ease; height:100%; box-sizing:border-box; }
-  .benef-card:active { transform:scale(0.96); }
-  .benef-card.is-vencida { opacity:0.55; }
-  .benef-logo { width:3.1rem; height:3.1rem; border-radius:50%; object-fit:cover; border:1px solid var(--border); flex-shrink:0; }
-  .benef-logo-fallback { width:3.1rem; height:3.1rem; border-radius:50%; background:var(--blue-lt); color:var(--blue); font-weight:700; font-size:1.05rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .benef-check-badge { position:absolute; top:0.55rem; right:0.55rem; width:1.3rem; height:1.3rem; border-radius:50%; background:#2a7a2a; color:#fff; display:flex; align-items:center; justify-content:center; }
-  .benef-check-badge svg { width:10px; height:10px; }
-  .benef-marca { font-size:0.76rem; font-weight:700; line-height:1.25; min-height:1.9rem; }
-  .benef-marca-text { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .benef-descuento-pill { font-size:0.64rem; font-weight:700; color:#2a7a2a; background:#F0FFF0; border:1px solid #cdeed9; border-radius:10px; padding:0.2rem 0.6rem; min-height:1.7rem; }
-  .benef-descuento-pill-text { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .benef-descuento-pill.muted { color:var(--muted); background:#f2f2f2; border-color:var(--border); }
-  .benef-status-txt { font-size:0.6rem; color:var(--muted); margin-top:auto; padding-top:0.2rem; }
+  /* Todas las marcas a la vista: banda de categorías fija + destacada + grilla.
+     La pestaña solo se ve dentro del dashboard (siempre oscuro), así que va
+     directo al estilo real en vez de un base claro que nunca se muestra. */
+  .benef-band { position:sticky; top:0; z-index:5; background:var(--night); margin:0 -1.25rem; padding:0.6rem 1.25rem 0.5rem; display:flex; gap:0.5rem; overflow-x:auto; scrollbar-width:none; }
+  .benef-band::-webkit-scrollbar { display:none; }
+  .benef-pill { flex-shrink:0; display:flex; align-items:center; gap:0.35rem; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:100px; padding:0.5rem 0.8rem; font:800 0.72rem 'DM Sans',sans-serif; cursor:pointer; transition:transform 0.15s ease, background 0.2s ease; }
+  .benef-pill:active { transform:scale(0.94); }
+  .benef-pill.on { background:var(--cream); color:#0D1B3E; border-color:var(--cream); box-shadow:0 4px 0 #C9BB8A; }
+  .benef-pill svg { width:14px; height:14px; flex-shrink:0; }
+  .benef-count { font-size:0.68rem; color:var(--muted); margin:-0.2rem 0 0.7rem; }
+
+  .benef-feat { position:relative; border-radius:22px; overflow:hidden; height:11.875rem; margin-bottom:0.8rem; background:var(--surface-2) center/cover; cursor:pointer; animation:faUp 0.4s ease both; }
+  .benef-feat::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,11,26,0) 25%, rgba(7,11,26,0.92) 100%); }
+  .benef-feat .fe-tag { position:absolute; left:0.85rem; top:0.85rem; z-index:2; background:var(--cream); color:#0D1B3E; font:800 0.62rem 'DM Sans',sans-serif; letter-spacing:0.05em; padding:0.25rem 0.6rem; border-radius:100px; }
+  .benef-feat .fe-logo { position:absolute; right:0.85rem; top:0.85rem; z-index:2; width:2.75rem; height:2.75rem; border-radius:10px; background:#fff; padding:0.3rem; object-fit:contain; }
+  .benef-feat .fe-info { position:absolute; left:0.85rem; right:0.85rem; bottom:0.85rem; z-index:2; }
+  .benef-feat .fe-info b { display:block; font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.15rem; line-height:1.1; color:#fff; }
+  .benef-feat .fe-dc { display:inline-block; margin-top:0.4rem; background:var(--blue); color:#fff; font:800 0.72rem 'DM Sans',sans-serif; padding:0.3rem 0.7rem; border-radius:100px; box-shadow:0 3px 0 var(--blue-dk); }
+
+  #beneficios-list { display:block; }
+  .benef-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; }
+  .bgc { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; cursor:pointer; animation:faUp 0.4s ease both; transition:transform 0.15s ease; }
+  .bgc:active { transform:scale(0.97); }
+  .bgc-cv { height:5.75rem; background:linear-gradient(135deg, var(--blue-lt), var(--surface-2)) center/cover; }
+  .bgc-logo { position:absolute; left:0.65rem; top:4.125rem; width:2.625rem; height:2.625rem; border-radius:10px; background:#fff; padding:0.25rem; object-fit:contain; box-shadow:0 4px 10px rgba(0,0,0,0.3); }
+  .bgc-bd { padding:1.625rem 0.65rem 0.7rem; }
+  .bgc-marca { display:block; font-size:0.78rem; font-weight:700; line-height:1.25; }
+  .bgc-cat { display:block; font-size:0.62rem; color:var(--muted); margin:0.1rem 0 0.45rem; }
+  .bgc-dc { display:inline-block; background:rgba(245,236,203,0.12); color:var(--cream); font:800 0.68rem 'DM Sans',sans-serif; padding:0.25rem 0.55rem; border-radius:100px; }
+  /* opacity va en una animación propia: la de faUp termina en opacity:1
+     y "both" la deja puesta por encima de cualquier regla normal. */
+  .bgc.is-vencida { animation:faUpDim 0.4s ease both; }
+  @keyframes faUpDim { from { opacity:0; transform:translateY(16px); } to { opacity:0.55; transform:none; } }
+  .bgc.is-canjeado .bgc-dc { background:rgba(142,240,191,0.12); color:#8EF0BF; }
+  .bgc.is-canjeado::after { content:'✓'; position:absolute; right:0.5rem; top:0.5rem; width:1.4rem; height:1.4rem; border-radius:50%; background:#34C77B; color:#06261a; display:flex; align-items:center; justify-content:center; font:800 0.7rem 'DM Sans',sans-serif; }
 
   /* ── PERFIL (tab) ── */
   .pf-hero { border-radius:22px; background:#fff; border:1px solid var(--border); margin-bottom:0.75rem; padding:1.75rem 1.25rem 1.5rem; text-align:center; box-shadow:0 4px 18px rgba(10,22,40,0.05); }
@@ -714,8 +894,7 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   .chat-bubble-media.mine { margin-left:auto; }
   .chat-bubble-media img, .chat-bubble-media video { display:block; width:100%; max-height:280px; object-fit:cover; cursor:pointer; background:#000; }
 
-  /* ── MARCAS POR CATEGORÍA / PERFIL DE MARCA ── */
-  #benef-category-modal { display:none; position:fixed; inset:0; background:#fff; z-index:9997; overflow-y:auto; }
+  /* ── PERFIL DE MARCA ── */
   #benef-profile-modal { display:none; position:fixed; inset:0; background:#fff; z-index:9998; overflow-y:auto; }
   .bp-header { position:sticky; top:0; background:#fff; padding:1rem 1.1rem; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:0.75rem; z-index:2; }
   .bp-back-btn { background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--text); line-height:1; padding:0.2rem; }
@@ -994,8 +1173,6 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark .rt-acl-card,
   body.portal-dark .rt-day,
   body.portal-dark .pf-hero,
-  body.portal-dark .benef-cat-tile,
-  body.portal-dark .benef-card,
   body.portal-dark .benef-faq-body,
   body.portal-dark .rt-blq-item,
   body.portal-dark .track-day { background:var(--surface); box-shadow:none; }
@@ -1019,8 +1196,6 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark .transf-uploading { background:rgba(7,11,26,0.85); }
   body.portal-dark .track-day.done { background:rgba(28,85,229,0.22); color:#fff; border-color:var(--blue); }
   body.portal-dark .track-day.empty { background:transparent; }
-  body.portal-dark .benef-descuento-pill { background:rgba(42,122,42,0.2); color:#9BE3A9; border-color:rgba(155,227,169,0.3); }
-  body.portal-dark .benef-descuento-pill.muted { background:var(--surface-2); color:var(--muted); border-color:var(--border); }
   body.portal-dark .benef-faq { background:linear-gradient(135deg,#F5ECCB,#E9D79B); box-shadow:none; }
   body.portal-dark .benef-faq-label,
   body.portal-dark .benef-faq-chevron { color:#0D1B3E; }
@@ -1040,20 +1215,14 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark .btn-secondary:active { background:#22305C; }
   /* Pastilla "Historial" (estilo escrito en línea desde JS) */
   body.portal-dark button[style*="background:#F0F1F4"] { background:#1B2550 !important; color:#C9D3EC !important; }
-  /* Categorías de beneficios: los colores vienen desde JS; las no destacadas pasan a oscuro */
-  body.portal-dark .benef-cat-tile:not(.hero) { background:var(--surface) !important; }
-  body.portal-dark .benef-cat-tile:not(.hero) .benef-cat-tile-name { color:var(--text) !important; }
-  body.portal-dark .benef-cat-tile:not(.hero) .benef-cat-tile-icon { background:var(--blue-lt) !important; color:var(--cream) !important; }
-  body.portal-dark .benef-cat-tile:not(.hero) .benef-cat-tile-count { background:var(--surface-2) !important; color:var(--muted) !important; }
 
   /* Textos y botones en azul escritos en línea: azul más claro para que se lean sobre fondo oscuro */
   body.portal-dark #screen-dashboard [style*="color:var(--blue)"],
   body.portal-dark [id$="-modal"] [style*="color:var(--blue)"] { color:#8FB0FF !important; }
   body.portal-dark .ex-stepper-btn { color:#8FB0FF; }
 
-  /* Pantallas internas (beneficio, categoría, chat) */
+  /* Pantallas internas (beneficio, chat) */
   body.portal-dark .bp-header { background:var(--night); }
-  body.portal-dark #benef-category-modal,
   body.portal-dark #benef-profile-modal { background:var(--night); color:var(--text); }
   body.portal-dark .bp-ig-btn,
   body.portal-dark .bp-coupon-label { color:#8FB0FF; }
@@ -1156,7 +1325,7 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   /* Botones: se hunden un poquito al tocarlos + onda */
   body.portal-dark .in-hero, body.portal-dark .in-link, body.portal-dark .in-stat, body.portal-dark .bnav-btn,
   body.portal-dark .rt-day-summary, body.portal-dark .btn-secondary, body.portal-dark .pf-edit-btn,
-  body.portal-dark .benef-cat-tile, body.portal-dark .benef-card, body.portal-dark .pf-logout { position:relative; overflow:hidden; transition:transform 0.18s ease, background 0.25s ease, color 0.25s ease, padding 0.25s ease; }
+  body.portal-dark .bgc, body.portal-dark .benef-pill, body.portal-dark .benef-feat, body.portal-dark .pf-logout { position:relative; overflow:hidden; transition:transform 0.18s ease, background 0.25s ease, color 0.25s ease, padding 0.25s ease; }
   body.portal-dark .in-hero:active, body.portal-dark .in-link:active, body.portal-dark .in-stat:active,
   body.portal-dark .btn-secondary:active, body.portal-dark .pf-edit-btn:active, body.portal-dark .pf-logout:active { transform:scale(0.97); }
   body.portal-dark .bnav-btn:active { transform:scale(0.92); }
@@ -1169,7 +1338,7 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark #ex-session-modal, body.portal-dark #rt-train-modal { animation:faFade 0.25s ease; }
   body.portal-dark #ficha-modal > div, body.portal-dark #ex-progress-modal > div,
   body.portal-dark #transf-caption-modal > div { animation:faSheetUp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  body.portal-dark #chat-modal, body.portal-dark #benef-category-modal, body.portal-dark #benef-profile-modal { animation:faSlideIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  body.portal-dark #chat-modal, body.portal-dark #benef-profile-modal { animation:faSlideIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
   @media (prefers-reduced-motion: reduce) {
     body.portal-dark *, body.portal-dark *::before { animation:none !important; transition:none !important; }
   }
@@ -1214,18 +1383,12 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark .transf-month.current { border-color:var(--blue); box-shadow:none; }
 
   /* ── Beneficios ── */
-  body.portal-dark .benef-cat-tile { border-radius:22px; }
-  body.portal-dark .benef-cat-tile.hero { box-shadow:0 5px 0 #0F3FA8; }
-  body.portal-dark .benef-cat-tile-name { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:0.78rem; letter-spacing:0.01em; text-transform:uppercase; }
-  body.portal-dark .benef-card { background:var(--surface); border-color:var(--border); border-radius:22px; padding:1.2rem 0.8rem 1rem; }
-  body.portal-dark .benef-logo-fallback, body.portal-dark .bp-hero-logo-fallback { background:var(--cream); color:#0D1B3E; }
+  body.portal-dark .bp-hero-logo-fallback { background:var(--cream); color:#0D1B3E; }
   body.portal-dark .bp-marca { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; }
   body.portal-dark .bp-coupon { border-color:var(--cream); background:var(--surface); }
   .bp-ig-btn svg { width:18px; height:18px; flex-shrink:0; }
   body.portal-dark .bp-ig-btn { display:flex; justify-content:center; width:100%; box-sizing:border-box; background:var(--surface); border:1.5px solid var(--cream); color:var(--cream); border-radius:999px; padding:0.75rem 1rem; font-size:0.85rem; box-shadow:0 4px 0 rgba(245,236,203,0.25); }
   body.portal-dark .bp-ig-btn:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(245,236,203,0.25); }
-  .benef-cover { width:calc(100% + 1.6rem); margin:-1.2rem -0.8rem 0.2rem; height:96px; background-size:cover; background-position:center; border-radius:22px 22px 0 0; }
-  .benef-logo.on-cover { margin-top:-1.9rem; border:3px solid var(--cream); background:#fff; position:relative; }
 
   /* ── Botones principales con relieve en todo el portal ── */
   body.portal-dark .btn-primary, body.portal-dark .pf-bio-save,
@@ -1282,7 +1445,6 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
   body.portal-dark .bp-gallery img:only-child { width:100%; }
   /* El descuento en todo el portal: crema tipo marcador, no verde */
   body.portal-dark .bp-descuento { color:var(--cream); }
-  body.portal-dark .benef-descuento-pill { background:var(--cream); color:#0D1B3E; border-color:transparent; box-shadow:0 3px 0 #C9B57A; transform:rotate(-2deg); }
 
   /* Botón de canjear: grande, azul, con relieve */
   body.portal-dark .bp-coupon .save-btn { width:100%; background:var(--blue); color:#fff; border:none; border-radius:999px; padding:0.95rem; font-family:'Archivo Black','DM Sans',sans-serif; font-size:0.95rem; letter-spacing:0.02em; box-shadow:0 5px 0 #0F3FA8; cursor:pointer; }
@@ -1376,6 +1538,31 @@ window.addEventListener("load", function(){ setTimeout(function(){ try { showTab
 .in-feel-tip{margin-top:.6rem;font-size:.75rem;line-height:1.45;background:rgba(255,255,255,.06);border-radius:12px;padding:.55rem .7rem}
 .in-feel-note{margin-top:.5rem;font-size:.66rem;opacity:.65}
 
+/* ══ Mi progreso mensual (Perfil) ══ */
+/* ══ Mi progreso mensual: acceso desde Perfil ══ */
+.rs-hist-btn{display:flex;align-items:center;gap:.5rem;width:calc(100% - 2.5rem);margin:.1rem 1.25rem .8rem;border:1px solid rgba(245,236,203,.35);background:rgba(245,236,203,.08);color:#F5ECCB;border-radius:14px;padding:.6rem .8rem;font:800 .8rem 'DM Sans',sans-serif;cursor:pointer;text-align:left}
+.rs-hist-btn b{margin-left:auto;font-size:1rem}
+/* A · tira con mini gráfica */
+.pfp-a{display:flex;align-items:center;gap:.8rem;width:100%;margin-top:1rem;border:0;cursor:pointer;text-align:left;border-radius:18px;padding:.7rem .8rem;color:#fff;font-family:'DM Sans',sans-serif;
+ background:linear-gradient(135deg,rgba(28,85,229,.35),rgba(15,63,168,.15));box-shadow:inset 0 0 0 1px rgba(143,176,255,.35);transition:transform .15s}
+.pfp-a:active{transform:scale(.98)}
+.pfp-a .bars{display:flex;align-items:flex-end;gap:4px;height:38px;padding:4px 6px;border-radius:10px;background:rgba(7,11,26,.45)}
+.pfp-a .bars i{width:7px;border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,#F5ECCB,#8FB0FF);transform-origin:bottom;animation:pfpGrow .8s cubic-bezier(.2,.9,.3,1.2) both}
+.pfp-a .bars i:nth-child(2){animation-delay:.08s}.pfp-a .bars i:nth-child(3){animation-delay:.16s}.pfp-a .bars i:nth-child(4){animation-delay:.24s}.pfp-a .bars i:nth-child(5){animation-delay:.32s}
+@keyframes pfpGrow{from{transform:scaleY(.1)}to{transform:none}}
+.pfp-a .t{flex:1;min-width:0}
+.pfp-a small{display:block;font-size:.6rem;font-weight:800;letter-spacing:.12em;color:#8FB0FF}
+.pfp-a b{display:block;font-size:.88rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfp-a .ar{width:30px;height:30px;border-radius:50%;background:#F5ECCB;color:#0D1B3E;display:grid;place-items:center;font-weight:800;box-shadow:0 3px 0 #C9BB8A}
+/* B · hoja de calendario */
+.pfp-b{display:flex;align-items:center;gap:.85rem;width:100%;margin-top:1rem;border:1px dashed rgba(245,236,203,.45);background:rgba(245,236,203,.06);cursor:pointer;text-align:left;border-radius:18px;padding:.65rem .8rem;color:#fff;font-family:'DM Sans',sans-serif}
+.pfp-b .leaf{width:50px;flex:none;border-radius:10px;overflow:hidden;background:#F5ECCB;color:#0D1B3E;text-align:center;box-shadow:0 4px 0 #C9BB8A;transform:rotate(-5deg)}
+.pfp-b .leaf span{display:block;background:#E8546A;color:#fff;font:800 .55rem 'DM Sans',sans-serif;letter-spacing:.08em;padding:3px 0}
+.pfp-b .leaf b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1.3rem;line-height:1.25}
+.pfp-b .t{flex:1;min-width:0}
+.pfp-b .t b{display:block;font-size:.92rem}
+.pfp-b .t small{font-size:.72rem;color:var(--muted)}
+.pfp-b .ar{color:#F5ECCB;font-size:1.3rem;font-weight:800}
 /* ══ Mi resumen del mes (Perfil) ══ */
 .rs-cta{position:relative;display:block;width:100%;border:0;text-align:left;cursor:pointer;border-radius:24px;padding:16px;color:#fff;overflow:hidden;margin:0 0 1rem;font-family:'DM Sans',sans-serif;
  background:radial-gradient(90% 120% at 100% 0%,#4C7DFF 0%,rgba(76,125,255,0) 55%),linear-gradient(135deg,#1C55E5 0%,#0F3FA8 100%);box-shadow:0 6px 0 #0A2C78;transition:transform .15s}
@@ -1630,9 +1817,9 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-li input{width:1.15rem;height:1.15rem;accent-color:#F5ECCB;flex-shrink:0;margin:0}
 .al-li-e{font-size:1.1rem;width:1.5rem;text-align:center;flex-shrink:0}
 .al-li-n{flex:1;min-width:0}.al-li-n b{display:block;font-weight:600}.al-li-n small{display:block;opacity:.55;font-size:.66rem}
-.al-li em{font-style:normal;color:#F5ECCB;font-weight:800;font-size:.72rem;white-space:nowrap}
+.al-li em{font-style:normal;color:#F5ECCB;font-weight:800;font-size:.72rem;max-width:38%;text-align:right;line-height:1.25}
 .al-li.on .al-li-n,.al-li.on .al-li-e{opacity:.45}.al-li.on .al-li-n b{text-decoration:line-through}
-.al-atajos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
+.al-atajos{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-top:1rem}
 .al-atajo{border:none;border-radius:22px;padding:.9rem .9rem .85rem;text-align:left;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:.1rem;position:relative;overflow:hidden;transition:transform .15s}
 .al-atajo:active{transform:translateY(3px)}
 .al-atajo.sup{background:#F5ECCB;color:#0B1B3F;box-shadow:0 5px 0 #D9C98E}
@@ -1677,11 +1864,100 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-steps li::marker{color:#F5ECCB;font-weight:800}
 .al-alt-box{display:flex;gap:.6rem;align-items:flex-start;background:rgba(245,236,203,.08);border:1px dashed rgba(245,236,203,.45);border-radius:20px;padding:.85rem 1rem}
 .al-alt-box>div{flex:1;min-width:0}.al-alt-box b{font-size:.82rem;color:#F5ECCB}.al-alt-box p{margin:.3rem 0 0;font-size:.84rem;line-height:1.45;color:rgba(255,255,255,.9)}
-.al-ing{display:flex;flex-wrap:wrap;gap:.4rem}
-.al-ing span{background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:.4rem .75rem;font-size:.78rem;line-height:1.25;color:rgba(255,255,255,.92)}
+.al-ing{list-style:none;counter-reset:ing;margin:0;padding:.2rem .9rem;background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:20px}
+.al-ing li{counter-increment:ing;display:flex;align-items:baseline;gap:.65rem;padding:.55rem 0;border-top:1px solid rgba(255,255,255,.08);font-size:.84rem;line-height:1.4;color:rgba(255,255,255,.92)}
+.al-ing li:first-child{border-top:0}
+.al-ing li::before{content:counter(ing);flex-shrink:0;width:1.35rem;height:1.35rem;border-radius:50%;background:#F5ECCB;color:#0B1B3F;font-size:.7rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-1px)}
 .al-steps{font-size:.82rem!important;line-height:1.5!important;padding:.75rem .9rem .75rem 2rem!important}
 .al-steps li+li{margin-top:.35rem!important}
 .al-marca{font-weight:800;color:#6E9BFF}
+.al-li-n b.al-marca,.al-li-n small b.al-marca{display:inline}
+.al-li-foto{width:2.6rem;height:2.6rem;border-radius:10px;object-fit:cover;flex-shrink:0;background:#fff}
+.al-frutas{display:flex;gap:.5rem;overflow-x:auto;margin:0 -1.1rem;padding:0 1.1rem .4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.al-frutas::-webkit-scrollbar{display:none}
+.al-fruta{flex-shrink:0;width:5.6rem;background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:.6rem .4rem .55rem;text-align:center}
+.al-fruta span{display:block;font-size:1.6rem;line-height:1.1}
+.al-fruta b{display:block;font-size:.74rem;margin-top:.3rem;line-height:1.2}
+.al-fruta small{display:block;font-size:.62rem;opacity:.6;margin-top:.1rem}
+.al-pos-nota{display:flex;gap:.75rem;align-items:flex-start;background:#F5ECCB;color:#0B1B3F;border-radius:20px;padding:.85rem 1rem;margin:1rem 0 .3rem;box-shadow:0 5px 0 #D9C98E;font-size:.8rem;line-height:1.4}.al-pos-nota span{font-size:1.6rem;line-height:1}.al-pos-nota b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:.9rem;margin-bottom:.2rem}
+.bw-pa{margin-top:1rem;background:#F5ECCB;color:#0B1B3F;border-radius:28px;padding:1.1rem;box-shadow:0 6px 0 #D9C98E}
+.bw-pa-row{display:flex;gap:1rem;align-items:center}
+.bw-pa .al-ring svg circle:first-child{stroke:rgba(11,27,63,.1)}.bw-pa .al-ring-fg{stroke:#1C55E5}.bw-pa .al-ring-c{color:#0B1B3F}.bw-pa .al-ring-c small{opacity:.6}
+.bw-pa-k{font-size:.64rem;font-weight:800;letter-spacing:.08em;opacity:.6;text-transform:uppercase}
+.bw-pa-t{font-family:'Archivo Black','DM Sans',sans-serif;text-transform:uppercase;font-size:1.3rem;line-height:1.05;margin:.2rem 0 .3rem}
+.bw-pa-s{font-size:.74rem;opacity:.7}
+.bw-pa-m{display:flex;justify-content:space-around;margin-top:1rem}
+.bw-pa-m button{background:none;border:0;padding:0;font-family:inherit;color:#0B1B3F;cursor:pointer;flex:1;min-width:0}
+.bw-pa-m i{font-style:normal;display:flex;width:50px;height:50px;margin:0 auto .3rem;border-radius:50%;align-items:center;justify-content:center;font-size:1.45rem;background:rgba(11,27,63,.05);border:2px dashed rgba(11,27,63,.3);position:relative}
+.bw-pa-m i.ok{background:#fff;border:2px solid #fff;box-shadow:0 3px 0 #D9C98E}
+.bw-pa-m i.ok::after{content:'✓';position:absolute;right:-4px;bottom:-4px;width:19px;height:19px;border-radius:50%;background:#1C55E5;color:#fff;font-size:.65rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.bw-pa-m i.now{border:2px solid #1C55E5;background:#fff;box-shadow:0 0 0 4px rgba(28,85,229,.18)}
+.bw-pa-m span{display:block;font-size:.6rem;font-weight:800;line-height:1.15}
+.bw-pa-next{width:100%;margin-top:.9rem;background:#0B1B3F;color:#fff;border:0;border-radius:20px;padding:.75rem .85rem;display:flex;align-items:center;gap:.75rem;text-align:left;font-family:inherit;cursor:pointer}
+.bw-pa-ne{width:44px;height:44px;border-radius:14px;background:#F5ECCB;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.bw-pa-nx{flex:1;min-width:0}.bw-pa-nx small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.06em;color:#F5ECCB;text-transform:uppercase}.bw-pa-nx b{font-size:.88rem}
+.bw-pa-ar{opacity:.6;font-size:1.2rem;font-weight:800}
+.bw-pa-go{display:block;width:100%;margin-top:.8rem;background:#1C55E5;color:#fff;border:0;border-radius:100px;padding:.8rem;font-family:inherit;font-weight:800;font-size:.9rem;box-shadow:0 4px 0 #0F3FA8;cursor:pointer}
+.bw-pa-go:active,.bw-tile:active,.bw-beb:active{transform:translateY(3px)}
+.bw-tiles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
+.bw-tile{position:relative;overflow:hidden;border-radius:24px;padding:1rem .9rem;min-height:130px;text-align:left;font-family:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start}
+.bw-tile.full{grid-column:span 2}
+.bw-tile b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1rem;position:relative}
+.bw-tile small{font-size:.68rem;font-weight:700;opacity:.8;position:relative;margin-top:.15rem}
+.bw-tile.sup{background:#1C55E5;border:0;box-shadow:0 5px 0 #0F3FA8}
+.bw-tile.pos{background:#2A1B12;border:1px solid rgba(245,236,203,.25)}
+.bw-tile-ill{position:absolute;right:-8px;bottom:-10px;font-size:4.4rem;transform:rotate(-10deg)}
+.bw-tile-bar{display:block;position:relative;width:65%;height:6px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:.5rem;overflow:hidden}.bw-tile-bar i{display:block;height:100%;background:#F5ECCB;border-radius:6px}
+.bw-beb{width:100%;margin-top:.7rem;display:flex;align-items:center;gap:.8rem;background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:.8rem .95rem;color:#fff;font-family:inherit;text-align:left;cursor:pointer}
+.bw-beb-e{width:46px;height:46px;border-radius:14px;background:#F5ECCB;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.bw-beb-x{flex:1}.bw-beb-x b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:.9rem}.bw-beb-x small{font-size:.7rem;opacity:.65}
+.al-box{background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:.9rem 1rem;margin-top:.9rem}
+.al-box-t{font-size:.74rem;font-weight:800;color:#F5ECCB;text-transform:uppercase;letter-spacing:.05em}
+.al-box-s{font-size:.78rem;opacity:.75;margin:.2rem 0 .55rem;line-height:1.4}
+.al-pills{display:flex;flex-wrap:wrap;gap:.35rem}.al-pills span{font-size:.72rem;font-weight:700;background:rgba(245,236,203,.1);border:1px solid rgba(245,236,203,.25);border-radius:100px;padding:.28rem .6rem}
+.al-box .al-frutas{margin:0 -1rem;padding:0 1rem .2rem}.al-box .al-fruta{width:5.2rem;background:rgba(255,255,255,.04)}
+.al-box-link{background:none;border:0;padding:0;margin-top:.7rem;color:#6E9BFF;font-family:inherit;font-weight:800;font-size:.76rem;cursor:pointer}
+.al-agua{display:flex;align-items:center;gap:.8rem;margin-top:1rem;background:#F5ECCB;color:#0B1B3F;border-radius:20px;padding:.85rem 1rem;box-shadow:0 5px 0 #D9C98E}
+.al-agua span{font-size:2rem}.al-agua b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1.05rem}.al-agua small{font-size:.7rem;font-weight:700;opacity:.7}
+.bw-carr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.1rem;padding:.2rem 1.1rem .5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bw-carr::-webkit-scrollbar{display:none}
+.bw-cc{flex:0 0 78%;scroll-snap-align:start;scroll-margin-left:1.1rem;border:0;text-align:left;font-family:inherit;cursor:pointer;border-radius:22px;padding:1rem 1.05rem;background:#F5ECCB;color:#0B1B3F;box-shadow:0 5px 0 #D9C98E;display:flex;flex-direction:column;align-items:flex-start}
+.bw-cc.agua{background:#fff;color:#0B1B3F;border:3px solid #1C55E5;box-shadow:0 5px 0 #0F3FA8;cursor:default}
+.bw-agua-b{display:flex;gap:.4rem;margin-top:.7rem;width:100%}
+.bw-agua-b button{flex:1;border:2px solid rgba(28,85,229,.35);background:#EEF3FF;border-radius:16px;padding:.45rem .2rem;font-family:inherit;color:#0B1B3F;cursor:pointer;text-align:center}
+.bw-agua-b button.ok{background:#1C55E5;border-color:#1C55E5;color:#fff}
+.bw-agua-b i{display:block;font-style:normal;font-size:1rem;font-weight:900}.bw-agua-b span{display:block;font-size:.58rem;font-weight:800;margin-top:.15rem}.bw-agua-b em{display:block;font-style:normal;font-size:.56rem;opacity:.7}
+.bw-cc small{font-size:.64rem;font-weight:800;letter-spacing:.08em;opacity:.75;text-transform:uppercase}
+.bw-cc b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.05rem;line-height:1.1;margin:.3rem 0 .35rem}
+.bw-cc p{margin:0;font-size:.76rem;line-height:1.4;opacity:.9}
+.bw-cc-bt{margin-top:.65rem;font-size:.7rem;font-weight:800;border-radius:100px;padding:.3rem .75rem;background:#0B1B3F;color:#F5ECCB}
+.bw-dots{display:flex;gap:.3rem;justify-content:center;margin-top:.5rem}.bw-dots i{width:7px;height:7px;border-radius:7px;background:rgba(255,255,255,.25);transition:all .2s}.bw-dots i.on{background:#F5ECCB;width:18px}
+.al-beb-btn{width:100%;margin-top:1rem;display:flex;align-items:center;gap:.8rem;background:#F5ECCB;color:#0B1B3F;border:0;border-radius:20px;padding:.75rem .9rem;box-shadow:0 5px 0 #D9C98E;font-family:inherit;text-align:left;cursor:pointer}
+.al-beb-btn:active{transform:translateY(3px)}
+.al-beb-btn-e{width:42px;height:42px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.al-beb-btn-x{flex:1}.al-beb-btn-x b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:.9rem}.al-beb-btn-x small{font-size:.72rem;opacity:.7}
+.al-beb-btn-a{font-size:1.4rem;font-weight:800;opacity:.6}
+.al-beb-list{background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:.2rem .9rem}
+.al-beb-it{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-top:1px solid rgba(255,255,255,.1)}.al-beb-it:first-child{border-top:0}
+.al-beb-ft{width:58px;height:58px;border-radius:16px;background:#fff center/contain no-repeat;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.al-beb-ft.dos{display:flex;padding:3px}.al-beb-ft.dos i{flex:1;align-self:stretch;background:center/contain no-repeat}
+.al-beb-it .al-li-n>b{display:block;font-size:.88rem}.al-beb-it .al-li-n b.al-marca{display:inline}.al-beb-it .al-li-n small{display:block;font-size:.72rem;opacity:.65;line-height:1.35;margin-top:.1rem}
+.bw-beb2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.bw-b2{border-radius:24px;padding:.95rem .9rem;text-align:left;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;min-height:150px}
+.bw-b2:active{transform:translateY(3px)}
+.bw-b2.agua{background:#fff;color:#0B1B3F;border:3px solid #1C55E5;box-shadow:0 5px 0 #0F3FA8}
+.bw-b2.beb{background:#F5ECCB;color:#0B1B3F;border:0;box-shadow:0 5px 0 #D9C98E}
+.bw-b2-e{font-size:1.8rem;line-height:1}
+.bw-b2 b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1rem;margin-top:.45rem}
+.bw-b2 small{font-size:.7rem;font-weight:700;opacity:.7;margin-top:.15rem;line-height:1.3}
+.bw-b2-go{margin-top:auto;padding-top:.6rem;font-size:.72rem;font-weight:800;color:#1C55E5}
+.al-agua-n{margin:1rem 0 .6rem;font-size:.8rem;font-weight:800;color:#F5ECCB}
+.al-agua-it{width:100%;display:flex;align-items:center;gap:.85rem;background:#fff;color:#0B1B3F;border:3px solid rgba(28,85,229,.35);border-radius:20px;padding:.8rem 1rem;margin-bottom:.6rem;font-family:inherit;text-align:left;cursor:pointer}
+.al-agua-it i{font-style:normal;width:42px;height:42px;border-radius:50%;background:#EEF3FF;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;flex-shrink:0}
+.al-agua-it b{display:block;font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:1rem}.al-agua-it small{font-size:.72rem;opacity:.65}
+.al-agua-it.ok{border-color:#1C55E5;box-shadow:0 4px 0 #0F3FA8}.al-agua-it.ok i{background:#1C55E5;color:#fff}
+.al-beb-n{width:2.1rem;flex-shrink:0;text-align:center;font-family:'Archivo Black','DM Sans',sans-serif;font-size:2.3rem;line-height:1;color:#F5ECCB;text-shadow:3px 3px 0 #1C55E5;transform:rotate(-4deg);margin-right:-.15rem}
+.al-beb-tag{display:inline-block;font-style:normal;font-size:.6rem;font-weight:800;background:rgba(245,236,203,.15);color:#F5ECCB;border-radius:100px;padding:.1rem .5rem;margin:.2rem 0 .1rem}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -1728,6 +2004,16 @@ body.portal-dark .anuncio-text{font-size:.76rem!important;color:#F5ECCB!importan
 .in-goal-how[open] summary b{transform:rotate(180deg)}
 .in-goal-how ul{margin:.45rem 0 0;padding-left:1.1rem;font-size:.76rem;line-height:1.5;color:rgba(255,255,255,.85)}
 .in-goal-how li+li{margin-top:.25rem}
+.in-goal-gift{display:flex;align-items:flex-start;gap:.6rem;font-size:1.25rem;line-height:1.35;margin-top:.15rem}
+.in-goal-gift span{font-size:.95rem;font-weight:600;color:rgba(255,255,255,.9)}
+.in-goal-gift b{color:#F5ECCB}
+.in-goal-list{list-style:none;margin:.55rem 0 0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.in-goal-list li{display:flex;align-items:center;gap:.55rem;font-size:.8rem;line-height:1.4;color:rgba(255,255,255,.85);cursor:default}
+.in-goal-list li[onclick]{cursor:pointer}
+.in-goal-list li b{color:#fff}
+.in-goal-list li small{color:rgba(255,255,255,.55)}
+.igl-ck{flex-shrink:0;width:1.25rem;height:1.25rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#fff}
+.in-goal-list li.ok .igl-ck{background:#34C77B;border-color:#34C77B}
 .in-goal-rq{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.65rem}
 .in-goal-rq span{font-size:.7rem;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:.28rem .6rem;color:rgba(255,255,255,.8)}
 .in-goal-rq span[onclick]{cursor:pointer;border-style:dashed}
@@ -2128,6 +2414,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <div class="pf-ring-label">Programa</div>
           </div>
         </div>
+        <div id="pf-prog-entry"></div>
 
         <div class="pf-complete-wrap" id="pf-complete-wrap" style="display:none;">
           <div class="pf-complete-label"><span>Tu perfil</span><span class="pf-complete-pct" id="pf-complete-pct">0%</span></div>
@@ -2180,6 +2467,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
               <span class="track-summary-chevron">▾</span>
             </span>
           </summary>
+          <button type="button" class="rs-hist-btn" onclick="rsAbrir()"><span>📊</span>Ver mi progreso mensual<b>›</b></button>
           <div class="track-body">
             <div class="track-stat" style="display:none;">
               <div class="track-stat-box"><div class="track-stat-num" id="track-mes">0</div><div class="track-stat-label">Este mes</div></div>
@@ -2477,15 +2765,18 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="rtt-go-sticky"><button type="button" class="rtt-go" onclick="rttStart()"><span class="rtt-go-ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>Comenzar entreno</button></div>
   </div>
   <!-- 2. Entreno por rondas -->
-  <div id="rtt-train-view" class="exs-body" style="display:none;padding-top:0.8rem;position:relative;">
+  <div id="rtt-train-view" class="exs-body rtt-tv-1" style="display:none;padding-top:0.8rem;position:relative;">
     <div class="rtt-bar-top">
       <button class="exs-close" onclick="rttExit()">✕ Salir</button>
-      <div class="rtt-clock" id="rtt-clock-box"><b id="rtt-clock">00:00</b><small id="rtt-clock-meta"></small></div>
+      <div class="rtt-top-der">
+        <div class="rtt-exclock" title="Tiempo en este ejercicio"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" id="rtt-ex-ring" cx="18" cy="18" r="15"/></svg><b id="rtt-ex-t">0:00</b></div>
+        <div class="rtt-clock" id="rtt-clock-box"><b id="rtt-clock">00:00</b><small id="rtt-clock-meta"></small></div>
+      </div>
     </div>
     <div class="rtt-progress"><i id="rtt-bar" style="width:0%"></i></div>
     <div class="rtt-chips"><span class="rtt-chip" id="rtt-blk"></span><span class="rtt-chip rtt-chip-cream" id="rtt-ronda"></span><span class="rtt-exn" id="rtt-exn"></span></div>
     <div class="exs-ex-title" id="rtt-ex-title"></div>
-    <div id="rtt-video"></div>
+    <div class="rtt-stage"><div id="rtt-video"></div><div class="rtt-strip" id="rtt-strip"></div></div>
     <div class="rtt-target" id="rtt-target"></div>
     <div class="rtt-timer" id="rtt-timer" hidden>
       <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="rtt-timer-ring" cx="32" cy="32" r="27"/></svg><div class="rtt-timer-t" id="rtt-timer-t">0:40</div></div>
@@ -2504,6 +2795,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <svg class="fa-sticker rtt-rest-spark1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
       <svg class="fa-sticker rtt-rest-spark2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
       <h3 id="rtt-rest-h">Descansa</h3>
+      <div class="rtt-rpe-wrap" id="rtt-rpe" hidden></div>
       <div class="ring">
         <svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="rtt-rest-ring" cx="32" cy="32" r="27"/></svg>
         <div class="rtt-rest-t" id="rtt-rest-t">0:00</div>
@@ -2513,7 +2805,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     </div>
   </div>
   <!-- 3. Final: tiempo total, comentario y guardar -->
-  <div id="rtt-end-view" class="exs-body" style="display:none;">
+  <div id="rtt-end-view" class="exs-body rsb-a" style="display:none;">
     <div class="rtt-confeti" id="rtt-end-conf"></div>
     <div class="rtt-done-scr">
       <svg class="fa-sticker rtt-end-spark1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
@@ -2522,7 +2814,10 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="medal">🏆</div>
       <h2 id="rtt-end-h">Entreno<br><span class="fa-marker">completado</span></h2>
       <div class="rtt-end-time"><b id="rtt-end-time"></b><small id="rtt-end-meta"></small></div>
+      <div class="rtt-end-rpe" id="rtt-end-rpe"></div>
       <textarea id="rtt-end-comment" class="rtt-end-comment" rows="3"></textarea>
+      <button type="button" class="rtt-story-btn" id="rtt-story-btn" onclick="rtsAbrir()"><span class="rsb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="rsb-t"><b>Comparte tu entreno en historias</b><small>Con tu foto y tus números de hoy</small></span><span class="rsb-mini" id="rsb-mini"></span></button>
+
       <button type="button" class="rtt-main-btn" onclick="rttSaveAndExit()">Guardar mi entreno</button>
     </div>
   </div>
@@ -2626,18 +2921,40 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 <div id="rs-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
   <div class="exs-body" style="padding-top:0.8rem;">
     <div class="rtt-bar-top"><button class="exs-close" onclick="rsCerrar()">‹ Perfil</button></div>
-    <div class="rs-title">Mi <span>resumen</span></div>
+    <div class="rs-title">Mi progreso <span>mensual</span></div>
     <div class="rs-month"><button type="button" id="rs-prev" onclick="rsMover(-1)" aria-label="Mes anterior">‹</button><b id="rs-mname"></b><button type="button" id="rs-next" onclick="rsMover(1)" aria-label="Mes siguiente">›</button></div>
     <div id="rs-content"></div>
   </div>
 </div>
+<!-- ══════════ HISTORIA DEL ENTRENO (foto + datos del entreno y del mes) ══════════ -->
+<div id="rts-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:10003;flex-direction:column;">
+  <div class="exs-body rts-body">
+    <div class="rtt-bar-top"><button class="exs-close" onclick="rtsCerrar()">‹ Volver</button><span class="mov-paso">Para tus historias</span></div>
+    <div class="rts-prev"><canvas id="rts-canvas" width="1080" height="1920"></canvas></div>
+    <div class="rts-estilos" id="rts-estilos"><button type="button" class="on" onclick="rtsEstilo('a',this)">Estilo 1</button><button type="button" onclick="rtsEstilo('c',this)">Estilo 2</button></div>
+    <div class="rts-fotos">
+      <label class="rts-op"><input type="file" accept="image/*" capture="user" onchange="rtsFoto(this)" hidden>📷 Tomar foto</label>
+      <label class="rts-op"><input type="file" accept="image/*" onchange="rtsFoto(this)" hidden>🖼 Elegir foto</label>
+      <button type="button" class="rts-op" onclick="rtsSinFoto()">✨ Sin foto</button>
+    </div>
+    <button type="button" class="rtt-main-btn" onclick="rtsCompartir()">Compartir / Guardar imagen</button>
+    <div class="rts-tip">Se guarda en tu celular para subirla a tus historias de Instagram. ¡Etiquétame! 💙</div>
+  </div>
+</div>
+
 <div id="mov-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
   <div class="exs-body" style="padding-top:0.8rem;">
-    <div class="rtt-bar-top"><button class="exs-close" onclick="movCerrar()">✕ Cerrar</button></div>
-    <span class="in-hero-tag mov-tag">🔄 ANTES DE ENTRENAR</span>
-    <h2 class="mov-title">Movilidad<br><span class="fa-marker">articular</span></h2>
-    <p class="mov-sub">Mueve cada articulación unos 30 segundos, suave y sin dolor.</p>
-    <div id="mov-list"></div>
+    <div class="rtt-bar-top"><button class="exs-close" onclick="movCerrar()">✕ Cerrar</button><span class="mov-paso" id="mov-paso"></span></div>
+    <div class="mov-head"><span class="in-hero-tag mov-tag">🔄 ANTES DE ENTRENAR</span>
+    <h2 class="mov-title">Movilidad <span class="fa-marker">articular</span></h2>
+    <p class="mov-sub">Mueve cada articulación unos 30 segundos, suave y sin dolor.</p></div>
+    <div class="mov-player">
+      <button type="button" class="mov-nav" id="mov-prev" onclick="movVer(MOV_I - 1)" aria-label="Anterior">‹</button>
+      <div class="mov-frame" id="mov-frame"></div>
+      <button type="button" class="mov-nav" id="mov-next" onclick="movVer(MOV_I + 1)" aria-label="Siguiente">›</button>
+    </div>
+    <div class="mov-actual" id="mov-actual"></div>
+    <div class="mov-cards" id="mov-list"></div>
   </div>
 </div>
 
@@ -2649,15 +2966,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     </div>
     <div id="ex-progress-list"></div>
   </div>
-</div>
-
-<!-- ══════════ MARCAS DE UNA CATEGORÍA (BENEFICIOS) ══════════ -->
-<div id="benef-category-modal">
-  <div class="bp-header">
-    <button class="bp-back-btn" onclick="closeBenefCategoryScreen()">←</button>
-    <div class="bp-header-title" id="bc-header-title">Categoría</div>
-  </div>
-  <div class="bp-content" id="bc-content"></div>
 </div>
 
 <!-- ══════════ PERFIL DE MARCA (BENEFICIOS) ══════════ -->
@@ -2808,10 +3116,11 @@ function renderInicioTab() {
   var sug = rutinaVisible ? inicioSuggestedDay() : null;
   var h = '';
 
+  var logHoy = rutinaVisible ? rtUltimoLogHoy() : null;
   if (sug) {
     var blocks = (sug.day.blocks || []).filter(function(b) { return b.exercises && b.exercises.length; });
     var nEx = blocks.reduce(function(n, b) { return n + b.exercises.length; }, 0);
-    h += '<button type="button" class="in-hero" onclick="goToRutinaDay(' + sug.index + ')">'
+    h += '<button type="button" class="in-hero" data-portada="' + jsAttrEscape(rtPortadaDia(sug.day) || '') + '" onclick="goToRutinaDay(' + sug.index + ')">'
       + '<svg class="fa-sticker fa-sticker-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 5.6 2.4 8 8 9-5.6 1-7.4 3.4-8 9-.6-5.6-2.4-8-8-9 5.6-1 7.4-3.4 8-9z"/></svg><span class="in-hero-tag">HOY · DÍA ' + (sug.index + 1) + '</span>'
       + '<span class="in-hero-bottom"><span><span class="in-hero-title">' + escapeHtml(sug.day.name || ('Día ' + (sug.index + 1))) + '</span>'
       + '<span class="in-hero-meta">' + nEx + ' ejercicio' + (nEx !== 1 ? 's' : '') + ' · ' + blocks.length + ' bloque' + (blocks.length !== 1 ? 's' : '') + '</span></span>'
@@ -2821,12 +3130,13 @@ function renderInicioTab() {
     h += '<div class="in-hero in-hero-static"><span class="in-hero-tag">TU PLAN</span><span class="in-hero-bottom"><span>'
       + '<span class="in-hero-title">Tu hora para ti</span><span class="in-hero-meta">Tus sesiones conmigo y tu progreso, en un solo lugar.</span></span></span></div>';
   }
+  if (logHoy) h += '<button type="button" class="in-ig-pill" onclick="rtsDesdeHoy()"><span class="ig-dot">' + RT_IG_SVG + '</span>Comparte tu entreno de hoy<small>' + Math.max(1, Math.round((logHoy.duracionSeg || 0) / 60)) + ' min ›</small></button>';
 
   // Orden: entreno de hoy → resumen (semana, mes, programa) → check-in → cómo te sientes → Mi ciclo → meta del mes
   h += '<div class="in-stats">'
     + '<div class="in-stat in-stat-hl">' + (c.semana >= metaSemanal() ? '<svg class="fa-sticker fa-sticker-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1L4 14h6.5L9 23l10-13.5h-6.6z"/></svg>' : '') + '<span class="in-stat-num">' + c.semana + '/' + metaSemanal() + '</span><span class="in-stat-lbl">esta semana</span></div>'
     + '<div class="in-stat"><span class="in-stat-num">' + c.mes + '</span><span class="in-stat-lbl">días este mes</span></div>'
-    + (prog ? '<div class="in-stat"><span class="in-stat-num in-cream">' + escapeHtml(prog) + '</span><span class="in-stat-lbl">del programa</span></div>'
+    + (prog ? '<div class="in-stat"><span class="in-stat-num in-cream">' + escapeHtml(prog) + '</span><span class="in-stat-lbl">de tu plan</span></div>'
             : '<div class="in-stat"><span class="in-stat-num in-cream">' + escapeHtml(meta || '-') + '</span><span class="in-stat-lbl">meta del mes</span></div>')
     + '</div>';
   h += rewardsInicioHtml(c);
@@ -2834,6 +3144,7 @@ function renderInicioTab() {
 
 
   el.innerHTML = h;
+  el.querySelectorAll('[data-portada]').forEach(function(x) { if (x.dataset.portada) rtPintarPortada(x, x.dataset.portada, 'rgba(15,63,168,0.15) 30%, rgba(7,11,26,0.95) 100%'); });
   if (currentTabId === 'tab-inicio') animateInicioNumbers();
   renderPerfilExtras();
   renderBienestarTab();
@@ -2912,14 +3223,14 @@ function medallasEstado() {
     { id: 'primer', kind: 'bronce', tier: 'Bronce', name: 'Primer paso', how: 'Marca tu primer día entrenado.', ok: anyDia },
     { id: 'perfil', kind: 'plata', tier: 'Plata', name: 'Perfil completo', how: 'Pon tu foto, cuéntanos de ti, llena tu ficha y sube tu primera foto de progreso (solo la vemos tú y yo).', ok: perfilOk },
     { id: 'semanas2', kind: 'oro', tier: 'Oro', name: 'Semanas completas', how: 'Completa tus ' + metaSemanal() + ' entrenos de la semana durante 2 semanas (no tienen que ser seguidas). Llevas ' + Math.min(semanasCompletas(dias), 2) + ' de 2.', ok: semanasCompletas(dias) >= 2 },
-    { id: 'meta-' + localKey(now).slice(0, 7), kind: 'trofeo', tier: 'Trofeo', name: 'Meta de ' + mesNombre, how: 'Completa tus ' + meta + ' entrenos del mes, tu perfil y ficha, y sube tu foto del mes' + (PREMIO_MES && PREMIO_MES.texto ? '. Ganas: ' + PREMIO_MES.texto : '') + '.', ok: premioRequisitos(c, meta).every(function(r) { return r.ok; }) },
+    { id: 'meta-' + localKey(now).slice(0, 7), kind: 'trofeo', tier: 'Trofeo', name: 'Meta de ' + mesNombre, how: 'Completa tus entrenos de las primeras ' + PREMIO_SEMANAS + ' semanas del mes, tu perfil y ficha, sube tu foto del mes y ' + PREMIO_HISTORIAS + ' historias de tus entrenos etiquetándome' + (PREMIO_MES && PREMIO_MES.texto ? '. Ganas: ' + PREMIO_MES.texto : '') + '.', ok: premioRequisitos(c, meta).every(function(r) { return r.ok; }) },
     { id: 'diamante', kind: 'diamante', tier: 'Diamante', name: 'Constancia', how: 'Completa tu meta del mes en 3 meses distintos (por ejemplo noviembre, diciembre y enero). Llevas ' + Math.min(metasCumplidas, 3) + ' de 3. ¡La más valiosa de todas!', ok: metasCumplidas >= 3 }
   ];
 }
 
 // Perfil: medallas y avisos (foto del mes, perfil incompleto), antes estaban en Inicio.
 function perfilExtrasHtml() {
-  var h = rsCtaHtml();
+  var h = '';
   // 3. Medallas
   var meds = medallasEstado(), nOk = meds.filter(function(m) { return m.ok; }).length;
   h += '<div class="in-section"><span class="fa-marker">TUS</span> MEDALLAS <span class="in-med-count">' + nOk + '/' + meds.length + '</span></div>';
@@ -2936,7 +3247,20 @@ function perfilExtrasHtml() {
   }
   return h;
 }
+function pfProgEntryHtml(estilo) {
+  if (!currentUid || PLAN_LOCKED) return '';
+  var t = new Date(), r = rsDatos(t.getFullYear(), t.getMonth()), mes = RS_MESES[t.getMonth()];
+  if (estilo === 'b') return '<button type="button" class="pfp-b" onclick="rsAbrir()"><span class="leaf"><span>' + mes.slice(0, 3).toUpperCase() + '</span><b>' + r.dias.length + '</b></span>'
+    + '<span class="t"><b>Mi progreso mensual</b><small>Entrenos, ánimo, sueño' + (rsEsMujer() ? ' y ciclo' : '') + '</small></span><span class="ar">›</span></button>';
+  // Mini gráfica: entrenos por semana del mes
+  var sem = [0, 0, 0, 0, 0]; r.dias.forEach(function(k) { sem[Math.min(4, Math.floor((parseInt(k.slice(8), 10) - 1) / 7))]++; });
+  var mx = Math.max(1, Math.max.apply(null, sem));
+  var bars = sem.map(function(v) { return '<i style="height:' + Math.max(12, v / mx * 100) + '%"></i>'; }).join('');
+  return '<button type="button" class="pfp-a" onclick="rsAbrir()"><span class="bars">' + bars + '</span><span class="t"><small>MI PROGRESO</small><b>' + mes + ' · ' + r.dias.length + ' entreno' + (r.dias.length === 1 ? '' : 's') + '</b></span><span class="ar">›</span></button>';
+}
 function renderPerfilExtras() {
+  var pe = document.getElementById('pf-prog-entry');
+  if (pe) pe.innerHTML = pfProgEntryHtml('b');
   var el = document.getElementById('perfil-extras');
   if (el) el.innerHTML = perfilExtrasHtml();
 }
@@ -2966,7 +3290,68 @@ function renderBienestarTab() {
   h += '<div class="bw-card faUp"' + (accion ? ' onclick="' + accion + '" role="button" tabindex="0"' : '') + '>' + top
     + '<b>' + titulo + '</b><p>' + texto + '</p>' + (boton ? '<span class="bw-card-btn">' + boton + ' →</span>' : '') + '</div>';
   if (eleg && d.guia) h += '<div class="bw-atajos">' + alAtajosHtml(d.guia) + '</div>';
+  if (eleg && d.guia && d.guia.menus && d.guia.menus.length && !alHoy(d.guia).menu.libre) h = alPortadaHtml(d.guia);
   el.innerHTML = h;
+}
+
+// Portada de Bienestar: tarjeta crema (anillo + burbujas de comidas + "ahora toca") y accesos.
+function alHoraMin(t) { var m = String(t || '').match(/(\d{1,2})(?::(\d{2}))?\s*([ap])/i); if (!m) return null; var h = +m[1] % 12; if (/p/i.test(m[3])) h += 12; return h * 60 + (+m[2] || 0); }
+function alAhoraIdx(cs, ch) {
+  var now = new Date(), min = now.getHours() * 60 + now.getMinutes(), best = -1, bd = 1e9;
+  cs.forEach(function(c, i) { if (ch[i]) return; var t = alHoraMin(c.hora); var d = t === null ? 500 : (t >= min - 90 ? Math.abs(t - min) : 900 + (min - t)); if (d < bd) { bd = d; best = i; } });
+  return best;
+}
+function alPortadaHtml(g) {
+  var hoy = alHoy(g), cal = g.calorias || null, cs = hoy.menu.comidas || [], ch = hoy.checks, mac = g.macros || {}, protMeta = mac.proteina || g.proteinaG;
+  var dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  var pct = (cal && cal.meta) ? hoy.cal / cal.meta : (hoy.total ? hoy.hechas / hoy.total : 0);
+  var centro = (cal && cal.meta) ? '<small>Hoy llevas</small><b>' + alNum(hoy.cal) + '</b><small>de ' + alNum(cal.meta) + ' cal</small>' : '<small>Hoy llevas</small><b>' + hoy.hechas + '/' + hoy.total + '</b><small>comidas</small>';
+  var ai = alAhoraIdx(cs, ch);
+  var h = '<div class="bw-hero"><span class="fa-tag">BIENESTAR</span><h2>La comida es <span>tu aliada</span></h2></div>';
+  h += '<div class="bw-pa faUp"><div class="bw-pa-row"><div class="al-ring">' + alRingSvg(pct, 108, 11) + '<div class="al-ring-c">' + centro + '</div></div>'
+    + '<div><div class="bw-pa-k">' + dias[hoy.idx] + ' · hoy toca</div><div class="bw-pa-t">' + escapeHtml(hoy.menu.nombre || 'Tu menú') + '</div>'
+    + (protMeta ? '<div class="bw-pa-s">Proteína: ' + alNum(hoy.prot) + ' de ' + alNum(protMeta) + ' g</div>' : '') + '</div></div>';
+  h += '<div class="bw-pa-m">' + cs.map(function(c, i) { return '<button type="button" onclick="alIr(\'comida:' + i + '\')"><i class="' + (ch[i] ? 'ok' : i === ai ? 'now' : '') + '">' + alIcoComida(c) + '</i><span>' + escapeHtml(c.momento || '') + '</span></button>'; }).join('') + '</div>';
+  if (ai >= 0) { var c = cs[ai]; h += '<button type="button" class="bw-pa-next" onclick="alIr(\'comida:' + ai + '\')"><span class="bw-pa-ne">' + alIcoComida(c) + '</span><span class="bw-pa-nx"><small>Ahora toca' + (c.hora ? ' · ' + escapeHtml(c.hora) : '') + '</small><b>' + escapeHtml(alPlano(alNombre(c))) + '</b></span><span class="bw-pa-ar">›</span></button>'; }
+  else h += '<div class="bw-pa-next"><span class="bw-pa-ne">🎉</span><span class="bw-pa-nx"><small>Tu día</small><b>¡Completaste todas tus comidas!</b></span></div>';
+  h += '<button type="button" class="bw-pa-go" onclick="alIr()">Guía de alimentación →</button></div>';
+  var sinPostres = Array.isArray(g.postres) && !g.postres.length;
+  h += '<div class="bw-tiles">';
+  if (g.super && g.super.secciones) { var sc = alSuperCuenta(g); h += '<button type="button" class="bw-tile sup faUp' + (sinPostres ? ' full' : '') + '" onclick="alIr(\'super\')"><b>Mi súper</b><small>' + (sc.listos ? sc.listos + ' de ' + sc.total + ' listos' : sc.total + ' productos') + '</small><span class="bw-tile-bar"><i style="width:' + (sc.total ? Math.round(sc.listos / sc.total * 100) : 0) + '%"></i></span><span class="bw-tile-ill">🛒</span></button>'; }
+  if (!sinPostres) h += '<button type="button" class="bw-tile pos faUp" onclick="alIr(\'postres\')"><b>Postres</b><small>con proteína</small><span class="bw-tile-ill">🍫</span></button>';
+  h += '</div>' + alParaHoyHtml(g);
+  return h;
+}
+// 💧 Agua por horarios (opcional, solo se guarda en el teléfono): 1 litro en cada bloque.
+var AL_AGUA_BLOQUES = ['7 – 11 am', '11 am – 3 pm', '3 – 7 pm'];
+function alAguaKey() { return alComiKey().replace('fa_comi_', 'fa_agua_'); }
+function alAguaChecks() { try { return JSON.parse(localStorage.getItem(alAguaKey()) || '{}'); } catch (e) { return {}; } }
+function alAguaToggle(i) {
+  var a = alAguaChecks(); if (a[i]) delete a[i]; else { a[i] = 1; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} }
+  try { localStorage.setItem(alAguaKey(), JSON.stringify(a)); } catch (e) {}
+  var el = document.getElementById('al-agua-bl'); if (el) el.outerHTML = alAguaBloquesHtml();
+}
+function alAguaBloquesHtml() {
+  var a = alAguaChecks(), n = AL_AGUA_BLOQUES.filter(function(x, i) { return a[i]; }).length;
+  return '<div id="al-agua-bl"><div class="al-agua-n">' + (n ? '💧 Llevas ' + n + ' de 3 litros' : 'Toca cada horario cuando termines tu litro') + '</div>'
+    + AL_AGUA_BLOQUES.map(function(t, i) { return '<button type="button" class="al-agua-it' + (a[i] ? ' ok' : '') + '" onclick="alAguaToggle(' + i + ')"><i>' + (a[i] ? '✓' : '💧') + '</i><span><b>' + t + '</b><small>1 litro de agua</small></span></button>'; }).join('') + '</div>';
+}
+function alAguaHtml() {
+  return '<div class="guia-hero"><span class="fa-tag">TU AGUA</span><h2>Por lo menos <span>3 litros al día</span></h2><p>Ve tomando durante el día, poquito a poco. Así te queda fácil: 1 litro en cada horario.</p></div>'
+    + alAguaBloquesHtml() + '<div class="al-hint" style="margin-top:.9rem">Marcarlo es opcional: si no lo usas, no pasa nada. Se reinicia cada día.</div>';
+}
+// Portada: 2 tarjetas, 💧 Tu agua (abre los horarios) y 🥤 Bebidas sugeridas (abre la lista).
+function alParaHoyHtml(g) {
+  var a = alAguaChecks(), n = AL_AGUA_BLOQUES.filter(function(x, i) { return a[i]; }).length;
+  return '<div class="bw-sec">Bebidas sugeridas</div><div class="bw-beb2">'
+    + '<button type="button" class="bw-b2 agua faUp" onclick="alIr(\'agua\')"><span class="bw-b2-e">💧</span><b>Tu agua</b><small>' + (n ? n + ' de 3 litros hoy' : 'Por lo menos 3 litros al día') + '</small><span class="bw-b2-go">Ver horarios ›</span></button>'
+    + '<button type="button" class="bw-b2 beb faUp" onclick="alIr(\'bebidas\')"><span class="bw-b2-e">🥤</span><b>Bebidas</b><small>Con sabor y sin azúcar</small><span class="bw-b2-go">Ver todas ›</span></button></div>';
+}
+function alCarrDots(el) {
+  var d = el.nextElementSibling; if (!d) return;
+  var w = el.firstElementChild ? el.firstElementChild.offsetWidth + 10 : 1, n = Math.round(el.scrollLeft / w);
+  if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) n = d.children.length - 1;
+  Array.prototype.forEach.call(d.children, function(x, i) { x.className = i === n ? 'on' : ''; });
 }
 
 // Premio del mes: entrenos del mes + perfil completo + foto de progreso del mes.
@@ -2978,11 +3363,16 @@ function premioRequisitos(c, meta) {
   var irPerfil = "showTab('tab-perfil')";
   var irFoto = "showTab('tab-perfil');setTimeout(function(){var t=document.querySelector('.transf-card');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},350)";
   return [
-    { ok: c.mes >= meta, txt: c.mes + '/' + meta + ' entrenos' },
+    // Entrenos de las primeras 3 semanas del mes (hasta la clase del 20): sus
+    // entrenos por semana × 3, según el plan de cada clienta.
+    { ok: c.mes >= premioEntrenos(), txt: Math.min(c.mes, premioEntrenos()) + '/' + premioEntrenos() + ' entrenos' },
     { ok: perfilOk, txt: 'Perfil y ficha completos', go: perfilOk ? '' : irPerfil },
     { ok: fotoMes, txt: 'Foto del mes', go: fotoMes ? '' : irFoto }
   ];
 }
+// Requisito que revisa Frida en Instagram (no se puede contar solo).
+var PREMIO_HISTORIAS = 3, PREMIO_SEMANAS = 3;
+function premioEntrenos() { return metaSemanal() * PREMIO_SEMANAS; }
 
 function rewardsInicioHtml(c) {
   var h = '';
@@ -2990,9 +3380,7 @@ function rewardsInicioHtml(c) {
   var hoy = !!(CURRENT_DIAS_ENTRENADOS || {})[today];
   // 1. Check-in de un toque
   if (entrenoAutoMarcado()) {
-    h += hoy
-      ? '<div class="in-checkin done"><span class="in-checkin-ico">✅</span><span class="in-checkin-txt"><b>¡Hoy cuenta!</b><span>Terminaste tu entreno de hoy 💪</span></span></div>'
-      : '';
+    // Ya entrenó: no hace falta la franja "¡Hoy cuenta!" (arriba ya le sale compartir su entreno).
   } else if (hoy) {
     h += '<div class="in-checkin done"><span class="in-checkin-ico">✅</span><span class="in-checkin-txt"><b>¡Hoy cuenta!</b><span>Tu entreno de hoy ya está marcado 💪</span></span><button type="button" class="in-checkin-undo" onclick="checkInHoy(false)">Deshacer</button></div>';
   } else {
@@ -3004,14 +3392,20 @@ function rewardsInicioHtml(c) {
   var meta = metaDelMes(), pct = Math.min(100, Math.round(c.mes / meta * 100));
   var premio = PREMIO_MES && PREMIO_MES.texto ? escapeHtml(PREMIO_MES.texto) : '';
   var rq = premioRequisitos(c, meta), logrado = rq.every(function(r) { return r.ok; }), faltan = rq.filter(function(r) { return !r.ok; }).length;
+  var rqTxt = [
+    { ok: rq[0].ok, txt: 'Completa tus entrenos de las <b>primeras ' + PREMIO_SEMANAS + ' semanas</b> del mes <small>(llevas ' + Math.min(c.mes, premioEntrenos()) + ' de ' + premioEntrenos() + ')</small>' },
+    { ok: rq[1].ok, txt: 'Completa tu <b>perfil y ficha</b>', go: rq[1].go },
+    { ok: rq[2].ok, txt: 'Sube tu <b>foto del mes</b>', go: rq[2].go },
+    { ok: null, txt: 'Sube <b>' + PREMIO_HISTORIAS + ' historias</b> de tus entrenos etiquetándome' }
+  ];
   h += '<div class="in-goal' + (logrado ? ' won' : '') + '">'
-    + '<div class="in-goal-top"><span class="fa-tag">META DE ' + MESES_LARGOS[new Date().getMonth()].toUpperCase() + '</span><span class="in-goal-num">' + c.mes + '<small>/' + meta + '</small></span></div>'
-    + '<div class="in-goal-track"><div class="in-goal-fill" style="width:' + pct + '%"></div></div>'
-    + '<div class="in-goal-rq">' + rq.map(function(r) { return '<span class="' + (r.ok ? 'ok' : '') + '"' + (r.go ? ' onclick="' + r.go + '"' : '') + '>' + (r.ok ? '✅' : '⬜') + ' ' + r.txt + '</span>'; }).join('') + '</div>'
+    + '<div class="in-goal-top"><span class="fa-tag">META DE ' + MESES_LARGOS[new Date().getMonth()].toUpperCase() + '</span></div>'
     + (logrado
-        ? '<div class="in-goal-prize">🎉 <b>¡Lo lograste!</b> ' + (premio ? 'Tu premio: ' + premio + '. Te escribiré para entregártelo.' : 'Te tengo una sorpresa.') + '</div>'
-        : '<div class="in-goal-prize">🎁 ' + (premio ? 'Ganas: <b>' + premio + '</b>' : 'Te tengo una sorpresa') + ' al completar las ' + rq.length + ' · te ' + (faltan === 1 ? 'falta 1' : 'faltan ' + faltan) + '</div>')
-    + '<div class="in-goal-how-txt">' + (entrenoAutoMarcado() ? 'Cada entreno que terminas en Rutina suma solo.' : 'Marca como entrenado cada día que entrenes.') + '</div>'
+        ? '<div class="in-goal-gift">🎉 <span><b>¡Lo lograste!</b> ' + (premio ? 'Te regalo ' + premio + '.' : 'Te tengo una sorpresa.') + ' Reviso tus historias y te confirmo 💙</span></div>'
+        : '<div class="in-goal-gift">🎁 <span>' + (premio ? 'Te regalo <b>' + premio + '</b>' : 'Te tengo una <b>sorpresa</b> este mes') + '</span></div>')
+    + '<details class="in-goal-how"><summary>¿Cómo lo ganas? <b>▾</b></summary><ol class="in-goal-list">'
+    + rqTxt.map(function(r) { return '<li class="' + (r.ok ? 'ok' : '') + '"' + (r.go ? ' onclick="' + r.go + '"' : '') + '><span class="igl-ck">' + (r.ok ? '✓' : '') + '</span><span>' + r.txt + '</span></li>'; }).join('')
+    + '</ol></details>'
     + '</div>';
   return h;
 }
@@ -3698,7 +4092,7 @@ function animateInicioNumbers() {
 }
 
 // Efecto de toque (onda) en los botones principales del portal
-var RIPPLE_SELECTOR = '.in-hero, .in-link, .in-stat, .bnav-btn, .rt-day-summary, .btn-secondary, .pf-edit-btn, .benef-cat-tile, .benef-card, .chat-fab, .pf-logout';
+var RIPPLE_SELECTOR = '.in-hero, .in-link, .in-stat, .bnav-btn, .rt-day-summary, .btn-secondary, .pf-edit-btn, .benef-pill, .benef-feat, .bgc, .chat-fab, .pf-logout';
 document.addEventListener('pointerdown', function(e) {
   if (!document.body.classList.contains('portal-dark')) return;
   var el = e.target.closest && e.target.closest(RIPPLE_SELECTOR);
@@ -4375,7 +4769,21 @@ var AL_QUESTIONS = [
 ];
 
 function alElegible() { return !!currentClientId && !PLAN_LOCKED && CURRENT_CLIENT_TYPE && CURRENT_CLIENT_TYPE !== 'presencial'; }
-function alData() { return (CURRENT_PORTAL_DATA && CURRENT_PORTAL_DATA.alimentacion) || {}; }
+// 👀 Vista previa para el panel de Frida: admin.html abre index.html?vistaGuia=1
+// en un marco de celular y le manda la guía; se muestra igual que en la cuenta
+// del cliente, pero sin guardar nada (ni ❤️, ni ✓, ni comentarios).
+var AL_PREVIEW = /[?&]vistaGuia=1/.test(location.search), AL_PREVIEW_DATA = null;
+if (AL_PREVIEW) {
+  window.addEventListener('message', function(e) {
+    if (e.origin !== location.origin || !e.data || e.data.tipo !== 'fa-vista-guia' || !e.data.guia) return;
+    AL_PREVIEW_DATA = { guia: e.data.guia, favoritos: {}, comentarios: {} };
+    AL_VISTA = null; AL_DIA_SEL = null; AL_SCROLL_G = 0;
+    try { localStorage.removeItem('fa_super_vista-previa'); } catch (err) {}
+    openGuiaAlimentacion();
+  });
+  window.addEventListener('load', function() { try { parent.postMessage({ tipo: 'fa-vista-lista' }, location.origin); } catch (err) {} });
+}
+function alData() { if (AL_PREVIEW_DATA) return AL_PREVIEW_DATA; return (CURRENT_PORTAL_DATA && CURRENT_PORTAL_DATA.alimentacion) || {}; }
 
 function startEncuestaAlimentacion() {
   CQ_SET = AL_QUESTIONS;
@@ -4414,7 +4822,10 @@ function alimentacionInicioHtml() {
 // (p. ej. clientes con alguna condición de salud), el anillo cuenta comidas.
 // Las ✓ de comidas y del súper se guardan solo en el celular (localStorage).
 var AL_ICO_MOMENTO = { desayuno: '🍳', merienda: '🍎', almuerzo: '🍗', 'antes de entrenar': '🍌', 'después de entrenar': '🥤', cena: '🥗' };
-var AL_ICO_SUPER = [[/galleta|cookie/i, '🍪'], [/syrup|miel/i, '🍯'], [/huevo/i, '🥚'], [/pollo|pechuga|pavo/i, '🍗'], [/carne|res|molida|posta|bistec/i, '🥩'], [/atún|atun|sardina|tilapia|pescado|salmón|salmon/i, '🐟'], [/queso|mozzarella|feta|cottage|requesón/i, '🧀'], [/yogurt|leche/i, '🥛'], [/arroz/i, '🍚'], [/pasta|espagueti|fideo/i, '🍝'], [/avena|granola|cereal/i, '🥣'], [/wrap|rapiditas/i, '🌯'], [/pan/i, '🍞'], [/tortilla/i, '🫓'], [/frijol/i, '🫘'], [/papa|camote|yuca/i, '🥔'], [/plátano|platano|banano/i, '🍌'], [/aguacate/i, '🥑'], [/maní|mani|almendra|nuez|semilla/i, '🥜'], [/aceite/i, '🫒'], [/espinaca|lechuga|brócoli|brocoli|verdura|ensalada|pepino|tomate|güisquil|ejote/i, '🥬'], [/fresa|manzana|fruta|piña|papaya|mango|naranja/i, '🍓'], [/proteína|proteina|whey/i, '💪'], [/chocolate/i, '🍫']];
+var AL_ICO_SUPER = [[/galleta|cookie/i, '🍪'], [/syrup|miel/i, '🍯'], [/huevo/i, '🥚'], [/pollo|pechuga|pavo/i, '🍗'], [/carne|\bres\b|molida|posta|bistec/i, '🥩'], [/atún|atun|sardina|tilapia|pescado|salmón|salmon/i, '🐟'], [/queso|mozzarella|feta|cottage|requesón/i, '🧀'], [/yogurt|leche/i, '🥛'], [/arroz/i, '🍚'], [/pasta|espagueti|fideo/i, '🍝'], [/avena|granola|cereal/i, '🥣'], [/wrap|rapiditas/i, '🌯'], [/pan/i, '🍞'], [/tortilla/i, '🫓'], [/frijol/i, '🫘'], [/papa|camote|yuca/i, '🥔'], [/plátano|platano|banano/i, '🍌'], [/aguacate/i, '🥑'], [/maní|mani|almendra|nuez|semilla/i, '🥜'], [/aceite/i, '🫒'], [/espinaca|lechuga|brócoli|brocoli|verdura|ensalada|pepino|tomate|güisquil|ejote/i, '🥬'], [/fresa|manzana|fruta|piña|papaya|mango|naranja/i, '🍓'], [/proteína|proteina|whey/i, '💪'], [/chocolate/i, '🍫']];
+// Fotos de productos (tomadas por Frida) que salen solas en la lista del súper.
+var AL_FOTO_PRODUCTO = [[/eggcelent|claras? de huevo pasteurizada/i, 'claras-eggcelent'], [/yes griego|yogurt griego/i, 'yes-griego'], [/oikos/i, 'oikos-griego-selecto'], [/salutaris/i, 'agua-salutaris'], [/yes 25|25 ?g prote/i, 'yes-25g-proteina'], [/queso crema/i, 'queso-crema-light-dos-pinos'], [/panela/i, 'queso-panela-san-julian'], [/joseph|pan árabe|pan arabe/i, 'pan-arabe-joseph'], [/pan (de )?hamburguesa/i, 'pan-hamburguesa-bimbo'], [/tostada.*milpa|milpa.*tostada/i, 'tostadas-milpa-real'], [/tortilla.*milpa|milpa.*tortilla/i, 'tortillas-milpa-real']];
+function alFotoProducto(it) { var t = (it.producto || '') + ' ' + (it.marca || ''); for (var i = 0; i < AL_FOTO_PRODUCTO.length; i++) if (AL_FOTO_PRODUCTO[i][0].test(t)) return 'fotos/productos/' + AL_FOTO_PRODUCTO[i][1] + '.jpg'; return ''; }
 function alIcoSuper(it) { if (it.icono) return it.icono; var t = (it.producto || '') + ' ' + (it.marca || ''); for (var i = 0; i < AL_ICO_SUPER.length; i++) if (AL_ICO_SUPER[i][0].test(t)) return AL_ICO_SUPER[i][1]; return '🛒'; }
 // El dibujito sale del plato (para que nunca contradiga la comida); si no se reconoce, se usa el `icono` de la guía.
 var AL_ICO_PLATO = [[/tilapia|pescado|atún|atun|salmón|salmon/i, '🐟'], [/waffle/i, '🧇'], [/pancake|panqueque/i, '🥞'], [/pasta|espagueti|fideo/i, '🍝'], [/taco/i, '🌮'], [/burrito|wrap/i, '🌯'], [/pupusa/i, '🫓'], [/sándwich|sandwich/i, '🥪'], [/batido|licuado|shake/i, '🥤'], [/galleta/i, '🍪'], [/avena|granola|yogurt/i, '🥣'], [/huevo|omelette|tortilla de huevo/i, '🍳'], [/carne|bistec|posta|res\b/i, '🥩'], [/pollo|pechuga/i, '🍗'], [/ensalada/i, '🥗'], [/tostada|pan\b/i, '🍞'], [/fruta|manzana|banano/i, '🍎']];
@@ -4426,7 +4837,7 @@ function alIcoComida(c) {
 function alNum(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
 function alRot(g) { return (g.rotacion && g.rotacion.length === 7) ? g.rotacion : [0, 1, 2, 0, 1, 2, 'libre']; }
 function alMenuDe(g, i) { var r = alRot(g)[i]; return r === 'libre' ? { nombre: 'Flexible', libre: true } : ((g.menus || [])[r] || (g.menus || [])[0] || { comidas: [] }); }
-function alComiKey() { return 'fa_comi_' + currentUid + '_' + localKey(new Date()); }
+function alComiKey() { return 'fa_comi_' + (AL_PREVIEW ? 'vista-previa' : currentUid) + '_' + localKey(new Date()); }
 function alComiChecks() { try { return JSON.parse(localStorage.getItem(alComiKey()) || '{}'); } catch (e) { return {}; } }
 // Lo que lleva hoy según las comidas marcadas.
 function alHoy(g) {
@@ -4471,7 +4882,7 @@ function openGuiaAlimentacion() {
   h += '<div class="guia-hero"><span class="fa-tag">TU GUÍA</span><h2>La comida es <span>tu aliada</span></h2>' + (g.objetivo ? '<p>' + escapeHtml(g.objetivo) + '</p>' : '') + (g.actualizada ? '<small>Actualizada: ' + escapeHtml(g.actualizada) + '</small>' : '') + '</div>';
   if (g.alerta) h += '<div class="guia-alerta">💙 ' + escapeHtml(g.alerta) + '</div>';
   if (g.menus && g.menus.length) {
-    h += alResumenHtml(g) + alAtajosHtml(g);
+    h += alResumenHtml(g);
     var hoyIdx = (new Date().getDay() + 6) % 7;
     var sel = (typeof AL_DIA_SEL === 'number') ? AL_DIA_SEL : hoyIdx;
     var dias = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'], nombres = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -4538,17 +4949,64 @@ function alNombre(c) {
   return t.length > 48 ? t.slice(0, 46) + '…' : t;
 }
 // Marcas: en la guía van entre *asteriscos* ("1 taza de leche *Dos Pinos Doble Proteína*") y se resaltan.
+// Ingredientes numerados, en el orden de la guía (del principal al secundario).
+function alIngHtml(lista) { return '<ol class="al-ing faUp">' + lista.map(function(x) { return '<li><span>' + alTxt(String(x).trim()) + '</span></li>'; }).join('') + '</ol>'; }
 function alTxt(t) { return escapeHtml(String(t || '')).replace(/\*([^*]+)\*/g, '<b class="al-marca">$1</b>'); }
 function alPlano(t) { return String(t || '').replace(/\*/g, ''); }
 function alUrl(u) { u = String(u || ''); return /^(https:\/\/|[\w\-\/.]+$)/.test(u) ? escapeHtml(u) : ''; }
 function alThumbHtml(c) { var u = alUrl(c.foto); return u ? '<div class="al-em al-em-foto" style="background-image:url(\'' + u + '\')"></div>' : '<div class="al-em">' + alIcoComida(c) + '</div>'; }
-function alCerrarGuia() { AL_DIA_SEL = null; AL_VISTA = null; AL_SCROLL_G = 0; var m = document.getElementById('guia-modal'); if (m) m.style.display = 'none'; renderBienestarTab(); }
+function alCerrarGuia() { if (AL_PREVIEW) { AL_VISTA = null; AL_DIA_SEL = null; AL_SCROLL_G = 0; AL_NUEVA = true; openGuiaAlimentacion(); return; }
+  AL_DIA_SEL = null; AL_VISTA = null; AL_SCROLL_G = 0; var m = document.getElementById('guia-modal'); if (m) m.style.display = 'none'; renderBienestarTab(); }
 function alPostresDe(g) { return (g.postres && g.postres.length) ? g.postres : AL_POSTRES; }
 function alSuperCuenta(g) {
   var checks = {}, total = 0, listos = 0;
-  try { checks = JSON.parse(localStorage.getItem('fa_super_' + currentUid) || '{}'); } catch (e) {}
+  try { checks = JSON.parse(localStorage.getItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)) || '{}'); } catch (e) {}
   ((g.super || {}).secciones || []).forEach(function(sec, si) { (sec.items || []).forEach(function(it, ii) { total++; if (checks[si + '-' + ii]) listos++; }); });
   return { checks: checks, total: total, listos: listos };
+}
+// 🍎 Porciones de fruta (≈ 60 cal cada una). La guía puede traer `frutas`; si no, salen estas.
+var AL_FRUTAS = [{ icono: '🍎', nombre: 'Manzana', porcion: '1 mediana' }, { icono: '🥝', nombre: 'Kiwi', porcion: '2 unidades' }, { icono: '🫐', nombre: 'Arándanos', porcion: '½ taza' }, { icono: '🍓', nombre: 'Fresas', porcion: '1 taza' }, { icono: '🍌', nombre: 'Banano', porcion: '1 pequeño' }, { icono: '🍊', nombre: 'Mandarina', porcion: '2 unidades' }, { icono: '🍍', nombre: 'Piña', porcion: '1 taza' }, { icono: '🥭', nombre: 'Mango', porcion: '½ mediano' }, { icono: '🍉', nombre: 'Sandía o melón', porcion: '1½ taza' }, { icono: '🍐', nombre: 'Pera', porcion: '1 pequeña' }, { icono: '🍇', nombre: 'Uvas', porcion: '15 uvas' }, { icono: '🥭', nombre: 'Papaya', porcion: '1 taza' }];
+function alFrutasHtml(g) {
+  var fr = (g.frutas && g.frutas.length) ? g.frutas : AL_FRUTAS;
+  return '<div class="guia-sec">1 porción de fruta =</div><div class="al-hint">Cuando tu guía dice "1 fruta", escoge la que más te guste (≈ 60 cal).</div><div class="al-frutas">'
+    + fr.map(function(f) { return '<div class="al-fruta"><span>' + (f.icono || '🍎') + '</span><b>' + escapeHtml(f.porcion || '') + '</b><small>' + escapeHtml(f.nombre || '') + '</small></div>'; }).join('') + '</div>';
+}
+// 🍎 Si la comida trae "fruta", se muestran las opciones ahí mismo.
+function alFrutasDe(g) { return (g.frutas && g.frutas.length) ? g.frutas : AL_FRUTAS; }
+function alFrutaEnComidaHtml(g, c) {
+  var t = (c.ingredientes || []).join(' ') + ' ' + (c.plato || '');
+  if (!/\bfrutas?\b/i.test(t)) return '';
+  return '<div class="al-box faUp"><div class="al-box-t">🍎 ¿Qué fruta?</div><div class="al-box-s">1 porción de la que más te guste (desliza para ver más)</div><div class="al-frutas">'
+    + alFrutasDe(g).map(function(f) { return '<div class="al-fruta"><span>' + (f.icono || '🍎') + '</span><b>' + escapeHtml(f.porcion || '') + '</b><small>' + escapeHtml(f.nombre || '') + '</small></div>'; }).join('') + '</div></div>';
+}
+// 🥤 Bebidas: la guía puede traer `bebidas` [{icono, nombre, nota, grupo, foto}] para esa clienta; si no, salen estas.
+// grupo: 'mejor' (sin sabor, la principal) · 'top' (mi top 5 con sabor y sin azúcar) · 'gustito' (trae azúcar, de último).
+var AL_BEBIDAS = [
+  { icono: '🫧', nombre: 'Agua mineral *Salutaris* natural', nota: 'Sin sabor: no trae nada. Es la más saludable después del agua.', grupo: 'mejor', foto: 'fotos/productos/bebida-salutaris-natural.jpg' },
+  { icono: '✨', nombre: '*Sparkling Ice*', nota: 'Agua con gas de sabor.', grupo: 'top', foto: 'fotos/productos/bebida-sparkling-ice.jpg' },
+  { icono: '🫧', nombre: '*Alma Sparkling* de *Dos Pinos*', nota: 'Bebida con gas sabor fresa-kiwi y más: 0 azúcar y 0 calorías.', grupo: 'top', foto: 'fotos/productos/bebida-dos-pinos-alma.jpg' },
+  { icono: '🧃', nombre: '*Be Light*', nota: 'Bebida de sabor.', grupo: 'top', foto: 'fotos/productos/bebida-be-light.jpg' },
+  { icono: '🥤', nombre: '*Coca-Cola Sin Azúcar*', nota: 'Para cuando se te antoje una gaseosa.', grupo: 'top', foto: 'fotos/productos/bebida-coca-sin-azucar.jpg' },
+  { icono: '🥤', nombre: '*Pepsi Light*', nota: 'Para cuando se te antoje una gaseosa.', grupo: 'top', foto: 'fotos/productos/bebida-pepsi-light.jpg' },
+  { icono: '🍋', nombre: '*Salutaris* de sabor', nota: 'Limón, mandarina, toronja o frutos rojos. Tiene mucho menos azúcar que una gaseosa normal.', tag: 'Un poquito de azúcar', grupo: 'gustito', foto: 'fotos/productos/bebida-salutaris-sabor.jpg' }
+];
+function alBebidasDe(g) { return (g.bebidas && g.bebidas.length) ? g.bebidas : AL_BEBIDAS; }
+// Dentro de cada comida salada: botón que lleva a las bebidas sugeridas.
+function alTomarEnComidaHtml(g, c) {
+  // Solo en comidas saladas: no en las dulces (avena, yogurt, galletas, waffles…) ni en las que ya son bebida.
+  if (!c.bebida && /licuado|batido|shake|smoothie|caf[eé]\b|\byes\b|yogurt|avena|galleta|waffle|panquec|pancake|granola|cereal|d[aá]tiles|fruta|cheesecake|mug cake|postre|helado|parfait|tostada francesa|pan franc[eé]s/i.test(alPlano(alNombre(c)))) return '';
+  return '<button type="button" class="al-beb-btn faUp" onclick="alIr(\'bebidas\')"><span class="al-beb-btn-e">🥤</span><span class="al-beb-btn-x"><b>Bebidas sugeridas</b><small>' + (c.bebida ? alTxt(c.bebida) : 'Qué tomar con tu comida') + '</small></span><span class="al-beb-btn-a">›</span></button>';
+}
+function alBebFoto(b) { var u = alUrl(b.foto), u2 = alUrl(b.foto2); if (u && u2) return '<span class="al-beb-ft dos"><i style="background-image:url(\'' + u + '\')"></i><i style="background-image:url(\'' + u2 + '\')"></i></span>'; return u ? '<span class="al-beb-ft" style="background-image:url(\'' + u + '\')"></span>' : '<span class="al-beb-ft">' + (b.icono || '🥤') + '</span>'; }
+function alBebidasHtml(g) {
+  var todas = alBebidasDe(g), de = function(gr) { return todas.filter(function(b) { return (b.grupo || 'top') === gr; }); };
+  var item = function(b, n, tag) { return '<div class="al-beb-it">' + (n ? '<span class="al-beb-n">' + n + '</span>' : '') + alBebFoto(b) + '<span class="al-li-n"><b>' + alTxt(b.nombre || '') + '</b>' + (tag ? '<em class="al-beb-tag">' + tag + '</em>' : '') + (b.nota ? '<small>' + alTxt(b.nota) + '</small>' : '') + '</span></div>'; };
+  var h = '<div class="guia-hero"><span class="fa-tag">BEBIDAS SUGERIDAS</span><h2>Qué tomar <span>en tu día</span></h2><p>Tu bebida principal es el agua: por lo menos 3 litros al día. Para cuando quieras algo diferente, aquí van mis favoritas.</p></div>';
+  var m = de('mejor'), t = de('top'), gu = de('gustito');
+  if (m.length) h += '<div class="guia-sec">🫧 Mi favorita, sin sabor</div><div class="al-beb-list faUp">' + m.map(function(b) { return item(b); }).join('') + '</div>';
+  if (t.length) h += '<div class="guia-sec">⭐ Mi top ' + t.length + ' con sabor y sin azúcar</div><div class="al-beb-list faUp">' + t.map(function(b, i) { return item(b, i + 1); }).join('') + '</div>';
+  if (gu.length) h += '<div class="guia-sec">También te puedes dar el gustito</div><div class="al-beb-list faUp">' + gu.map(function(b) { return item(b, 0, b.tag || 'Un poquito de azúcar'); }).join('') + '</div>';
+  return h;
 }
 function alAtajosHtml(g) {
   var h = '<div class="al-atajos">';
@@ -4556,13 +5014,14 @@ function alAtajosHtml(g) {
     var sc = alSuperCuenta(g);
     h += '<button type="button" class="al-atajo sup faUp" onclick="alIr(\'super\')"><span class="al-atajo-e">🛒</span><b>Mi súper</b><small>' + (sc.listos ? sc.listos + ' de ' + sc.total + ' listos' : sc.total + ' productos') + '</small></button>';
   }
-  h += '<button type="button" class="al-atajo pos faUp" onclick="alIr(\'postres\')"><span class="al-atajo-e">🍫</span><b>Postres</b><small>con proteína</small></button>';
+  // Si la guía trae "postres": [] (vacío a propósito), no se muestra el botón de Postres.
+  if (!(Array.isArray(g.postres) && !g.postres.length)) h += '<button type="button" class="al-atajo pos faUp" onclick="alIr(\'postres\')"><span class="al-atajo-e">🍫</span><b>Postres</b><small>con proteína</small></button>';
   return h + '</div>';
 }
 function alVistaHtml(g) {
   var v = AL_VISTA, back = 'alIr(' + (v.indexOf('postre:') === 0 ? '\'postres\'' : '') + ')';
   if (v.indexOf('comida:') === 0) return alComidaHtml(g, +v.split(':')[1]);
-  var titulo = v === 'super' ? 'Mi súper' : 'Postres con proteína';
+  var titulo = v === 'super' ? 'Mi súper' : v === 'bebidas' ? 'Bebidas' : v === 'agua' ? 'Tu agua' : 'Postres con proteína';
   var h = '<div class="guia-top"><button type="button" class="guia-back" onclick="' + back + '">←</button><span>' + titulo + '</span></div><div class="guia-body">';
   if (v === 'super') {
     var sp = g.super || {}, sc = alSuperCuenta(g);
@@ -4572,13 +5031,18 @@ function alVistaHtml(g) {
       h += '<div class="al-list faUp"><div class="al-list-sec">' + escapeHtml(sec.nombre || '') + '</div>';
       (sec.items || []).forEach(function(it, ii) {
         var k = si + '-' + ii, on = !!sc.checks[k];
-        h += '<label class="al-li' + (on ? ' on' : '') + '"><input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="alToggleSuper(\'' + k + '\', this)"><span class="al-li-e">' + alIcoSuper(it) + '</span><span class="al-li-n"><b>' + alTxt(it.producto || '') + '</b>' + (it.marca ? '<small>' + alTxt(it.marca) + '</small>' : '') + '</span><em>' + escapeHtml(it.cantidad || '') + '</em></label>';
+        h += '<label class="al-li' + (on ? ' on' : '') + '"><input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="alToggleSuper(\'' + k + '\', this)">' + (alFotoProducto(it) ? '<img class="al-li-foto" src="' + alFotoProducto(it) + '" alt="" loading="lazy">' : '<span class="al-li-e">' + alIcoSuper(it) + '</span>') + '<span class="al-li-n"><b>' + alTxt(it.producto || '') + '</b>' + (it.marca ? '<small>' + alTxt(it.marca) + '</small>' : '') + '</span><em>' + escapeHtml(it.cantidad || '') + '</em></label>';
       });
       h += '</div>';
     });
     h += '<button type="button" class="guia-reset" onclick="alResetSuper()">Desmarcar todo para la próxima compra</button>';
+  } else if (v === 'agua') {
+    h += alAguaHtml();
+  } else if (v === 'bebidas') {
+    h += alBebidasHtml(g);
   } else if (v === 'postres') {
-    h += '<div class="guia-hero"><span class="fa-tag">PARA TUS ANTOJOS</span><h2>Postres <span>con proteína</span></h2><p>Ricos, fáciles y te ayudan con tu meta. Disfrútalos sin culpa.</p></div><div class="al-pos-grid">';
+    h += '<div class="guia-hero"><span class="fa-tag">PARA TUS ANTOJOS</span><h2>Postres <span>con proteína</span></h2><p>Ricos, fáciles y te ayudan con tu meta. Disfrútalos sin culpa.</p></div>'
+      + '<div class="al-pos-nota faUp"><span>🕐</span><div><b>No hay día ni hora para tu postre</b>Cómelo cuando se te antoje algo dulce. Para eso es este menú: para cuando te ataquen las ganas de algo rico.</div></div><div class="al-pos-grid">';
     alPostresDe(g).forEach(function(ps, i) {
       h += '<div class="al-pos faUp" style="animation-delay:' + (i * 60) + 'ms" onclick="alIr(\'postre:' + i + '\')" role="button" tabindex="0"><div class="al-pos-img c' + (i % 4) + '">' + (ps.icono || '🍫') + alLikeBtn(ps.nombre) + '</div><b>' + escapeHtml(ps.nombre || '') + '</b>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' prot</span>' : '') + '</div>';
     });
@@ -4586,8 +5050,8 @@ function alVistaHtml(g) {
   } else {
     var i = +v.split(':')[1], ps = alPostresDe(g)[i] || {};
     h += '<div class="al-rec-img c' + (i % 4) + ' faUp">' + (ps.icono || '🍫') + '</div><div class="al-rec-h"><h2>' + escapeHtml(ps.nombre || '') + '</h2>' + alLikeBtn(ps.nombre) + '</div>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' de proteína aprox.</span>' : '');
-    h += '<div class="guia-sec">Ingredientes</div><div class="al-list faUp">' + (ps.ingredientes || []).map(function(x) { return '<div class="al-li"><span class="al-li-e">•</span><span class="al-li-n">' + escapeHtml(x) + '</span></div>'; }).join('') + '</div>';
-    h += '<div class="guia-sec">Cómo se hace</div><div class="al-rec-p faUp">' + escapeHtml(ps.pasos || '') + '</div>';
+    h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(ps.ingredientes || []);
+    h += '<div class="guia-sec">Cómo se hace</div><div class="al-rec-p faUp">' + alTxt(ps.pasos || '') + '</div>';
   }
   return h + '</div>';
 }
@@ -4603,6 +5067,7 @@ function alGuardarComent(mi) {
   var ta = document.getElementById('al-com-' + mi), msg = document.getElementById('al-com-msg-' + mi);
   var txt = (ta.value || '').trim().slice(0, 1000);
   var val = txt ? { texto: txt, fecha: new Date().toISOString() } : null;
+  if (AL_PREVIEW) { msg.textContent = 'Vista previa: aquí tu cliente te deja sus comentarios.'; return; }
   msg.textContent = 'Guardando…';
   db().ref('clientasPortal/' + currentUid + '/alimentacion/comentarios/' + mi).set(val).then(function() {
     CURRENT_PORTAL_DATA.alimentacion = CURRENT_PORTAL_DATA.alimentacion || {};
@@ -4623,10 +5088,12 @@ function alComidaHtml(g, ci) {
   var ch = [c.cal ? '≈ ' + alNum(c.cal) + ' cal' : '', c.prot ? alNum(c.prot) + ' g proteína' : '', c.carb ? alNum(c.carb) + ' g carbohidratos' : '', c.grasa ? alNum(c.grasa) + ' g grasa' : ''].filter(Boolean);
   if (ch.length) h += '<div class="al-chips">' + ch.map(function(x, i) { return '<span class="al-chip' + (i === 1 ? ' b' : '') + '">' + x + '</span>'; }).join('') + '</div>';
   var ing = c.ingredientes || [];
-  if (ing.length) h += '<div class="guia-sec">Ingredientes</div><div class="al-ing faUp">' + ing.map(function(x) { return '<span>' + alTxt(x) + '</span>'; }).join('') + '</div>';
-  else if (c.plato && c.plato !== nom) h += '<div class="guia-sec">Ingredientes</div><div class="al-ing faUp">' + String(c.plato).split(/\s\+\s/).map(function(x) { return '<span>' + alTxt(x.trim()) + '</span>'; }).join('') + '</div>';
+  if (ing.length) h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(ing);
+  else if (c.plato && c.plato !== nom) h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(String(c.plato).split(/\s\+\s/));
+  h += alFrutaEnComidaHtml(g, c);
   var prep = c.preparacion;
   if (prep && prep.length) h += '<div class="guia-sec">Cómo se hace</div>' + (Array.isArray(prep) ? '<ol class="al-steps faUp">' + prep.map(function(x) { return '<li>' + alTxt(x) + '</li>'; }).join('') + '</ol>' : '<div class="al-rec-p faUp">' + alTxt(prep) + '</div>');
+  h += alTomarEnComidaHtml(g, c);
   if (c.alternativa) h += '<div class="guia-sec">¿Hoy no se te antoja?</div><div class="al-alt-box faUp"><div><b>🔄 Otra opción</b><p>' + alTxt(c.alternativa) + '</p></div>' + alLikeBtn(alPlano(c.alternativa)) + '</div>';
   return h + '</div>';
 }
@@ -4639,6 +5106,7 @@ function alToggleComida(ci) {
 var AL_DIA_SEL = null;
 // Postres con proteína (se usan si la guía no trae los suyos).
 var AL_POSTRES = [
+  { icono: '🍰', nombre: 'Cheesecake de arándanos en vaso', proteina: '27 g', ingredientes: ['1 tarro de yogurt griego natural sin azúcar (*Yes Griego* u *Oikos Griego Selecto*)', '½ scoop de proteína en polvo de vainilla', '1 cucharada de queso crema light *Dos Pinos*', 'Unas gotitas de vainilla', '4 galletas *Tosh María Sin Azúcar*', '¼ de taza de arándanos', '1 cuadrito (10 g) de chocolate oscuro 70 %'], pasos: 'Mezcla el yogurt con la proteína, el queso crema y la vainilla hasta que quede cremoso. En un vaso pon una capa de galletas desmoronadas, luego la crema y unos arándanos. Repite las capas y termina con arándanos y el chocolate rallado o en pedacitos encima. Listo en 5 minutos. Si no tienes proteína en polvo, endulza la crema con 2 cucharadas de syrup *Great Value Sugar Free*.' },
   { icono: '🍫', nombre: 'Mug cake de chocolate', proteina: '25 g', ingredientes: ['1 scoop de proteína de chocolate', '2 cucharadas de avena molida', '1 huevo', '3 cucharadas de leche', '½ cucharadita de polvo de hornear', 'Opcional: chispas de chocolate oscuro'], pasos: 'Mezcla todo en una taza grande hasta que no queden grumos. Mete la taza al microondas de 60 a 90 segundos, hasta que esté esponjoso. Deja reposar un minuto y disfrútalo tibio.' },
   { icono: '🍌', nombre: 'Helado de banano y proteína', proteina: '22 g', ingredientes: ['2 bananos maduros en rodajas, congelados', '1 scoop de proteína de vainilla o chocolate', 'Un chorrito de leche', 'Opcional: 1 cucharada de crema de maní'], pasos: 'Licúa el banano congelado con la proteína y un chorrito de leche, solo lo necesario para que se mueva la licuadora. Queda cremoso como helado suave. Si lo quieres más firme, mételo al congelador 30 minutos.' },
   { icono: '🥜', nombre: 'Yogurt griego con maní y chocolate', proteina: '20 g', ingredientes: ['1 taza de yogurt griego natural', '1 cucharada de crema de maní', 'Unas fresas o banano en trocitos', 'Unas chispas de chocolate oscuro'], pasos: 'Pon el yogurt en un bowl, agrega la fruta, la crema de maní y las chispas encima. Si quieres, endulza con un poquito de miel. Listo en 2 minutos.' },
@@ -4660,6 +5128,7 @@ function alToggleLike(btn) {
   if (on) favs[k] = txt; else delete favs[k];
   document.querySelectorAll('.guia-like').forEach(function(b) { if (alKey(b.getAttribute('data-txt')) === k) { b.classList.toggle('on', on); b.textContent = on ? '❤️' : '🤍'; } });
   if (on && navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+  if (AL_PREVIEW) return;
   db().ref('clientasPortal/' + currentUid + '/alimentacion/favoritos/' + k).set(on ? txt : null).catch(function(e) { console.warn('like', e.message); });
 }
 function alVerDia(i) {
@@ -4669,13 +5138,13 @@ function alVerDia(i) {
 }
 function alToggleSuper(k, el) {
   var checks = {};
-  try { checks = JSON.parse(localStorage.getItem('fa_super_' + currentUid) || '{}'); } catch (e) {}
+  try { checks = JSON.parse(localStorage.getItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)) || '{}'); } catch (e) {}
   if (el.checked) checks[k] = 1; else delete checks[k];
   el.closest('.al-li').classList.toggle('on', el.checked);
-  try { localStorage.setItem('fa_super_' + currentUid, JSON.stringify(checks)); } catch (e) {}
+  try { localStorage.setItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid), JSON.stringify(checks)); } catch (e) {}
   var m = document.getElementById('guia-modal'), y = m ? m.scrollTop : 0; openGuiaAlimentacion(); if (m) m.scrollTop = y;
 }
-function alResetSuper() { try { localStorage.removeItem('fa_super_' + currentUid); } catch (e) {} openGuiaAlimentacion(); }
+function alResetSuper() { try { localStorage.removeItem('fa_super_' + (AL_PREVIEW ? 'vista-previa' : currentUid)); } catch (e) {} openGuiaAlimentacion(); }
 
 // ── FOTO DE PERFIL ── (dos círculos la muestran: el del header y el de Perfil)
 var LAST_AVATAR_NOMBRE = '';
@@ -5101,9 +5570,9 @@ function startGuidedWorkout(dayId) {
   document.getElementById('rtt-start-meta').textContent = nEx + ' ejercicios · ' + blocks.length + ' bloques' + (RTT.meta ? ' · meta ' + RTT.meta + ' min' : '');
   document.getElementById('rtt-go-sub').textContent = nEx + ' ejercicios' + (RTT.meta ? ' · ' + RTT.meta + ' min' : '');
   // Foto de arriba: la imagen del primer video de ese día (si no hay, la de Frida).
-  var thumb = null;
-  blocks.some(function(b) { return b.exercises.some(function(e) { var bi = findExerciseBankItem(e.name); if (bi && bi.video) { thumb = getYouTubeThumbnailUrl(bi.video); } return !!thumb; }); });
-  document.getElementById('rtt-start-hero').style.backgroundImage = thumb ? "linear-gradient(180deg, rgba(15,63,168,0.1) 20%, rgba(7,11,26,0.92) 100%), url('" + thumb + "')" : '';
+  var heroEl = document.getElementById('rtt-start-hero'), thumb = rtPortadaDia(day);
+  var capaVieja = heroEl.querySelector('.portada-capa'); if (capaVieja) capaVieja.remove(); heroEl.classList.remove('con-portada');
+  if (thumb) setTimeout(function() { rtPintarPortada(heroEl, thumb, 'rgba(15,63,168,0.1) 20%, rgba(7,11,26,0.92) 100%'); }, 0);
   document.getElementById('rtt-start-mat').innerHTML = (day.notaAdmin ? '<div class="rt-msg-card"><div class="rt-msg-label">Nota del día</div><div class="rt-msg-text">' + escapeHtml(day.notaAdmin) + '</div></div>' : '') + rtMaterialHtml(day);
   document.getElementById('rtt-start-blocks').innerHTML = blocks.map(function(b, i) {
     var rondas = b.exercises.reduce(function(m, e) { return Math.max(m, exsSeriesCount(e)); }, 1);
@@ -5144,13 +5613,22 @@ function rttConfeti(n) {
 }
 function rttElapsed() { return RTT && RTT.startTs ? Math.floor((Date.now() - RTT.startTs) / 1000) : 0; }
 function rttClock() { var s = rttElapsed(); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+var RTT_EXRING = 2 * Math.PI * 15;
+function rttPaintExClock() {
+  var sec = RTT.exSec || 0, t = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  var el = document.getElementById('rtt-ex-t'); if (el) el.textContent = t;
+  var ring = document.getElementById('rtt-ex-ring'); if (ring) { ring.style.strokeDasharray = RTT_EXRING; ring.style.strokeDashoffset = RTT_EXRING * (1 - (sec % 60) / 60); }
+  var z = document.getElementById('rttz-ex'); if (z) z.textContent = t;
+}
 function rttPaintClock() {
   if (!RTT) return;
+  if (RTT.startTs && !RTT.finished && document.getElementById('rtt-rest').hidden) { RTT.exSec = (RTT.exSec || 0) + 1; rttPaintExClock(); }
   document.getElementById('rtt-clock').textContent = rttClock();
   document.getElementById('rtt-clock-meta').textContent = RTT.meta ? 'de ' + RTT.meta + ' min' : '';
   document.getElementById('rtt-clock-box').classList.toggle('over', !!RTT.meta && rttElapsed() > RTT.meta * 60);
 }
 function rttPaint() {
+  RTT.exSec = 0; if (typeof rttPaintExClock === 'function') rttPaintExClock();
   var st = RTT.steps[RTT.s], block = st.block, ex = st.ex, tipo = exTipo(block, ex);
   var bankItem = findExerciseBankItem(ex.name);
   clearInterval(RTT.timerInterval); RTT.timerRunning = false;
@@ -5162,9 +5640,7 @@ function rttPaint() {
   var tEl = document.getElementById('rtt-ex-title'); tEl.textContent = ex.name;
   ['rtt-ex-title', 'rtt-target', 'rtt-video'].forEach(function(id) { var el = document.getElementById(id); el.classList.remove('rtt-in'); void el.offsetWidth; el.classList.add('rtt-in'); });
   var videoUrl = bankItem && bankItem.video;
-  document.getElementById('rtt-video').innerHTML = videoUrl
-    ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(videoUrl) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>'
-    : '<div class="rtt-novideo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto</div>';
+  rttPintarVideo(st, videoUrl);
   document.getElementById('rtt-target').innerHTML = '<span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(block, ex)) + '</span>';
   var esTiempo = tipo === 'tiempo';
   document.getElementById('rtt-timer').hidden = !esTiempo;
@@ -5197,6 +5673,187 @@ function rttPaintTimer() {
   ring.style.strokeDasharray = EX_TIMER_RING_CIRC;
   ring.style.strokeDashoffset = EX_TIMER_RING_CIRC * (1 - Math.max(0, RTT.timerLeft) / (RTT.timerTotal || 1));
   document.getElementById('rtt-timer-lado').textContent = RTT.lado ? (RTT.lado === 1 ? 'Lado 1' : 'Lado 2') : '';
+  var zt = document.getElementById('rttz-t'); if (zt) zt.textContent = fmtMinSec(Math.max(0, RTT.timerLeft)) + (RTT.lado ? ' · lado ' + RTT.lado : '');
+}
+// ── Diseño según la pantalla ──
+// Pantalla vertical (celular, iPad parado): video vertical como tarjeta que
+// se acerca al tocar play + tira con los ejercicios del bloque.
+// Pantalla ancha (computadora, tele, iPad acostado): el diseño anterior,
+// con el video horizontal ancho que se reproduce ahí mismo.
+function rttEsAncha() { return !!(window.matchMedia && window.matchMedia('(min-width: 900px) and (orientation: landscape)').matches); }
+function rttPintarVideo(st, videoUrl) {
+  var block = st.block, ancha = rttEsAncha();
+  RTT.videoUrl = videoUrl || null; RTT.ancha = ancha;
+  rttZoomCerrar(true);
+  document.getElementById('rtt-train-view').classList.toggle('rtt-ancha', ancha);
+  var nada = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video muy pronto';
+  if (ancha) {
+    document.getElementById('rtt-video').innerHTML = videoUrl
+      ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(videoUrl) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>'
+      : '<div class="rtt-novideo">' + nada + '</div>';
+    document.getElementById('rtt-strip').innerHTML = '';
+    return;
+  }
+  var thumbV = videoUrl ? getYouTubeThumbnailUrl(videoUrl) : null;
+  document.getElementById('rtt-video').innerHTML = videoUrl
+    ? '<button type="button" class="rtt-vframe rtt-poster" onclick="rttZoom(this)" aria-label="Ver video">' + (thumbV ? '<img src="' + jsAttrEscape(thumbV) + '" alt="">' : '') + '<span class="rtt-poster-play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></button>'
+    : '<div class="rtt-vframe"><div class="rtt-vnone">' + nada + '</div></div>';
+  var enRonda = RTT.steps.filter(function(x) { return x.block === block && x.r === st.r; });
+  document.getElementById('rtt-strip').innerHTML = enRonda.map(function(x) {
+    var bi = findExerciseBankItem(x.ex.name), th = bi && bi.video ? getYouTubeThumbnailUrl(bi.video) : null;
+    var est = x.i < st.i ? 'hecho' : (x.i === st.i ? 'actual' : '');
+    return '<div class="rtt-sc ' + est + '"><span class="rtt-sc-img">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '') + '<span class="rtt-sc-n">' + (est === 'hecho' ? '✓' : (x.i + 1)) + '</span></span><span class="rtt-sc-t">' + escapeHtml(x.ex.name) + '</span></div>';
+  }).join('');
+}
+// Si gira el iPad (o cambia el tamaño) en medio del entreno, se cambia el
+// diseño del video sin tocar el reloj ni la cuenta.
+window.addEventListener('resize', function() {
+  if (!RTT || !RTT.startTs || RTT.finished || RTT.ancha === rttEsAncha()) return;
+  var st = RTT.steps[RTT.s]; if (!st) return;
+  var bi = findExerciseBankItem(st.ex.name);
+  rttPintarVideo(st, bi && bi.video);
+});
+// ── Historia del entreno ──
+// Imagen 1080×1920 con su foto (o fondo de marca) y encima los datos del
+// entreno (día, tiempo, ejercicios) y del mes (entrenos que lleva).
+var RTS = { img: null };
+function rtsDatos() {
+  var d = RTT || RTS.ultimo || {};
+  var hoy = new Date(), ym = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0');
+  var mes = Object.keys(CURRENT_DIAS_ENTRENADOS || {}).filter(function(k) { return CURRENT_DIAS_ENTRENADOS[k] && k.indexOf(ym) === 0; }).length;
+  var nEx = 0; ((d.day && d.day.blocks) || []).forEach(function(b) { nEx += (b.exercises || []).length; });
+  if (!(CURRENT_DIAS_ENTRENADOS || {})[localKey(hoy)]) mes++; // el de hoy cuenta aunque todavía no se haya guardado
+  var meta = 0; try { meta = typeof metaDelMes === 'function' ? metaDelMes() : 0; } catch (e) {}
+  var st = d.stats || {};
+  return { dia: (d.day && d.day.name) || 'Mi entreno', seg: d.duracion || 0, ejercicios: nEx, mes: mes, meta: meta, series: st.series || 0, libras: st.libras || 0, antes: !!d.terminadoAntes, fecha: hoy };
+}
+// Si ya entrenó hoy y cerró la pantalla final, puede volver a armar y
+// compartir su historia desde la pestaña Rutina (con el último entreno de hoy).
+function rtUltimoLogHoy() {
+  var hoy = localKey(new Date()), ult = null;
+  Object.keys(CURRENT_ENTRENO_LOGS || {}).forEach(function(k) { var l = CURRENT_ENTRENO_LOGS[k]; if (l && l.fecha === hoy && (!ult || (l.ts || 0) >= (ult.ts || 0))) ult = l; });
+  return ult;
+}
+var RT_IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+function rtsDesdeHoy() {
+  var l = rtUltimoLogHoy(); if (!l) return;
+  var day = ((currentRutinaData && currentRutinaData.days) || []).filter(function(d) { return d.id === l.dayId; })[0] || { name: l.dayName, blocks: [] };
+  RTS.ultimo = { day: day, duracion: l.duracionSeg || 0, terminadoAntes: !!l.terminadoAntes, stats: {} };
+  rtsAbrir();
+}
+function rtsAbrir() {
+  if (RTT) RTS.ultimo = { day: RTT.day, duracion: RTT.duracion, terminadoAntes: RTT.terminadoAntes, stats: RTT.stats };
+  document.getElementById('rts-modal').style.display = 'flex';
+  (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 80px "Archivo Black"'), document.fonts.load('800 40px "DM Sans"')]) : Promise.resolve()).then(rtsDibujar, rtsDibujar);
+}
+function rtsCerrar() { document.getElementById('rts-modal').style.display = 'none'; }
+function rtsFoto(inp) {
+  var f = inp.files && inp.files[0]; if (!f) return;
+  var img = new Image(); img.onload = function() { RTS.img = img; rtsDibujar(); }; img.src = URL.createObjectURL(f);
+  inp.value = '';
+}
+function rtsSinFoto() { RTS.img = null; rtsDibujar(); }
+function rtsEstilo(e, btn) { RTS.estilo = e; document.querySelectorAll('#rts-estilos button').forEach(function(x) { x.classList.toggle('on', x === btn); }); rtsDibujar(); }
+// Diseño minimalista (tipo apps de running): su foto limpia, letras blancas
+// y pocos datos. 3 estilos para elegir.
+function rtsDibujar() {
+  var cv = document.getElementById('rts-canvas'), x = cv.getContext('2d'), W = 1080, H = 1920, r = rtsDatos(), est = RTS.estilo || 'a';
+  x.clearRect(0, 0, W, H); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  if (RTS.img) {
+    var iw = RTS.img.naturalWidth, ih = RTS.img.naturalHeight, k = Math.max(W / iw, H / ih);
+    x.drawImage(RTS.img, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
+  } else {
+    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2B2B2E'); g.addColorStop(1, '#0E0E10'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  }
+  var sombra = function(y0) { var sh = x.createLinearGradient(0, y0, 0, H); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.55)'); x.fillStyle = sh; x.fillRect(0, y0, W, H - y0); };
+  var min = Math.max(1, Math.round(r.seg / 60));
+  // De qué se trató el entreno: lo que va después del "·" en el nombre del día
+  // (Full body, Pierna completa, Glúteos…).
+  var partesDia = String(r.dia).split('·'), foco = (partesDia.length > 1 ? partesDia.slice(1).join('·') : partesDia[0]).trim();
+  foco = foco.charAt(0).toUpperCase() + foco.slice(1).toLowerCase();
+  var metaTxt = r.meta ? 'Día ' + r.mes + ' de ' + r.meta : 'Día ' + r.mes;
+  var txt = function(t, X, Y, peso, tam, alpha, align, esp, maxW) {
+    x.globalAlpha = alpha == null ? 1 : alpha; x.fillStyle = '#fff'; x.textAlign = align || 'left';
+    var f = tam; x.font = peso + ' ' + f + 'px "DM Sans", sans-serif';
+    if (maxW) while (x.measureText(t).width > maxW && f > 24) { f -= 2; x.font = peso + ' ' + f + 'px "DM Sans", sans-serif'; }
+    if (x.letterSpacing !== undefined) x.letterSpacing = (esp || 0) + 'px';
+    x.fillText(t, X, Y); x.globalAlpha = 1; if (x.letterSpacing !== undefined) x.letterSpacing = '0px';
+  };
+  x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 18;
+  if (est === 'a') {
+    // Estilo 1 · entreno del día grande y, debajo, tiempo y meta del mes
+    sombra(H * 0.55);
+    txt('Entreno de hoy', 80, 1440, 400, 34, 0.75);
+    txt(foco, 80, 1540, 700, 96, 1, 'left', 0, W - 160);
+    txt('Tiempo', 80, 1660, 400, 34, 0.75); txt(min + ' min', 80, 1752, 700, 80, 1);
+    txt('Meta del mes', 550, 1660, 400, 34, 0.75); txt(metaTxt, 550, 1752, 700, 80, 1, 'left', 0, W - 630);
+    txt('fridaactive', 80, 1855, 500, 30, 0.8, 'left', 2);
+  } else {
+    // Estilo 2 · barra traslúcida con los 3 datos
+    x.shadowBlur = 0;
+    txt('fridaactive', 80, 130, 700, 34, 0.95, 'left', 2);
+    var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    txt(r.fecha.getDate() + ' ' + MES[r.fecha.getMonth()], W - 80, 130, 400, 32, 0.85, 'right');
+    var y0 = 1560, h0 = 250;
+    x.fillStyle = 'rgba(0,0,0,0.42)'; x.beginPath(); x.roundRect(60, y0, W - 120, h0, 40); x.fill();
+    var cols = [[foco, 'entreno'], [min + ' min', 'tiempo'], [r.meta ? r.mes + ' de ' + r.meta : String(r.mes), 'meta del mes']], cw = (W - 120) / 3;
+    cols.forEach(function(c, i) { var X = 60 + cw * i + cw / 2; txt(c[0], X, y0 + 135, 700, 60, 1, 'center', 0, cw - 30); txt(c[1], X, y0 + 192, 400, 30, 0.75, 'center'); });
+  }
+  x.shadowBlur = 0;
+}
+function rtsCompartir() {
+  var cv = document.getElementById('rts-canvas');
+  cv.toBlob(function(b) {
+    if (!b) return;
+    var file = new File([b], 'mi-entreno-fridaactive.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function() {}); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  }, 'image/png');
+}
+
+// ── Video que se acerca y crece al tocar play ──
+function rttZoom(poster) {
+  if (!RTT || !RTT.videoUrl || document.getElementById('rtt-zoom')) return;
+  var st = RTT.steps[RTT.s], tiempo = exTipo(st.block, st.ex) === 'tiempo';
+  var r = poster.getBoundingClientRect();
+  var z = document.createElement('div'); z.id = 'rtt-zoom'; z.className = 'rttz';
+  z.innerHTML = '<div class="rttz-bg"></div>'
+    + '<div class="rttz-top"><b>' + escapeHtml(st.ex.name) + '</b><span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(st.block, st.ex)) + '</span></div>'
+    + '<div class="rttz-frame" id="rttz-frame"><img src="' + jsAttrEscape(poster.querySelector('img') ? poster.querySelector('img').src : '') + '" alt=""></div>'
+    + (tiempo ? '<div class="rttz-timer" id="rttz-t"></div>' : '')
+    + '<div class="rttz-ex">⏱ <b id="rttz-ex"></b></div>'
+    + '<div class="rttz-bottom"><button type="button" class="rttz-min" onclick="rttZoomCerrar()">‹ Volver</button>'
+    + '<button type="button" class="rtt-main-btn rttz-go" onclick="rttZoomListo()">' + (tiempo ? '⏸ Pausar' : '✓ Siguiente ejercicio') + '</button></div>';
+  document.getElementById('rt-train-modal').appendChild(z);
+  rttPaintExClock();
+  var f = document.getElementById('rttz-frame');
+  // Arranca exactamente donde está la tarjeta y se anima hasta el centro.
+  var H = Math.min(window.innerHeight * 0.72, 760), W = H * 9 / 16;
+  if (W > window.innerWidth - 24) { W = window.innerWidth - 24; H = W * 16 / 9; }
+  var tx = (window.innerWidth - W) / 2, ty = Math.max(70, (window.innerHeight - H) / 2 - 10);
+  f.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;';
+  void f.offsetWidth;
+  z.classList.add('on');
+  f.style.cssText = 'left:' + tx + 'px;top:' + ty + 'px;width:' + W + 'px;height:' + H + 'px;';
+  setTimeout(function() {
+    if (!document.getElementById('rtt-zoom')) return;
+    f.innerHTML = '<iframe src="' + getYouTubeEmbedUrl(RTT.videoUrl) + '&autoplay=1&mute=1&playsinline=1&loop=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    if (tiempo && !RTT.timerRunning) rttMainBtn();
+    rttPaintTimer && tiempo && rttPaintTimer();
+  }, 420);
+}
+function rttZoomListo() {
+  var st = RTT && RTT.steps[RTT.s]; if (!st) return;
+  if (exTipo(st.block, st.ex) === 'tiempo') { rttMainBtn(); var b = document.querySelector('.rttz-go'); if (b) b.innerHTML = RTT.timerRunning ? '⏸ Pausar' : '▶ Seguir'; return; }
+  rttZoomCerrar(true); rttDoneSet();
+}
+function rttZoomCerrar(rapido) {
+  var z = document.getElementById('rtt-zoom'); if (!z) return;
+  if (rapido) { z.remove(); return; }
+  var poster = document.querySelector('#rtt-video .rtt-poster'), f = document.getElementById('rttz-frame');
+  if (poster && f) { var r = poster.getBoundingClientRect(); f.innerHTML = ''; f.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;'; }
+  z.classList.remove('on');
+  setTimeout(function() { z.remove(); }, 380);
 }
 function rttMainBtn() {
   var st = RTT.steps[RTT.s];
@@ -5240,6 +5897,8 @@ function rttDoneSet() {
 function rttSkipEx() { clearInterval(RTT.timerInterval); RTT.timerRunning = false; rttAdvance(); }
 function rttAdvance() {
   var st = RTT.steps[RTT.s], next = RTT.steps[RTT.s + 1];
+  // ¿Fue la última ronda de este ejercicio? Entonces se le pregunta cuánto le costó.
+  RTT.rpeEx = RTT.steps.slice(RTT.s + 1).some(function(x) { return x.ex === st.ex; }) ? null : st;
   if (!next) { rttFinish(); return; }
   var finBloque = next.block !== st.block, finRonda = !finBloque && next.r !== st.r;
   var sec = (finBloque || finRonda) ? (parseInt(st.block.descansoRonda, 10) || st.block.restSecs || 40) : (st.block.restSecs || 40);
@@ -5255,6 +5914,7 @@ function rttRest(sec, titulo, next) {
   var thumb = (function() { var b = findExerciseBankItem(next.ex.name); return b && b.video ? getYouTubeThumbnailUrl(b.video) : null; })();
   document.getElementById('rtt-rest-next').innerHTML = '<span class="rtt-next-thumb">' + (thumb ? '<img src="' + jsAttrEscape(thumb) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>'
     + '<span class="rtt-next-t"><small>Sigue · Bloque ' + next.nb + ' · ronda ' + (next.r + 1) + '/' + next.rondas + '</small><b>' + escapeHtml(next.ex.name) + '</b><small>' + escapeHtml(exDosisTxt(next.block, next.ex)) + '</small></span>';
+  rttRpePintar(document.getElementById('rtt-rpe'), RTT.rpeEx);
   document.getElementById('rtt-rest').hidden = false;
   rttPaintRest();
   rttSonido('dStart');
@@ -5265,6 +5925,33 @@ function rttRest(sec, titulo, next) {
     if (RTT.restSecs > 0) rttSonido('dTic');
     else { rttSonido('dFin'); rttEndRest(); rttAutoStart(); }
   }, 1000);
+}
+// ── Esfuerzo (RPE) con caritas ──
+// Se pregunta una vez por ejercicio, en el descanso después de su última
+// ronda (y el del último ejercicio, en la pantalla final). Se guarda como
+// número del 1 al 10 en entrenoLogs/…/ejercicios/{id}/rpe.
+var RTT_RPE = [
+  { v: 2, cara: '😌', txt: 'Muy fácil' },
+  { v: 4, cara: '🙂', txt: 'Fácil' },
+  { v: 6, cara: '😤', txt: 'Retador' },
+  { v: 8, cara: '🥵', txt: 'Muy difícil' },
+  { v: 10, cara: '😵', txt: 'Al límite' }
+];
+function rttRpePintar(el, st) {
+  if (!el) return;
+  if (!st) { el.hidden = true; el.innerHTML = ''; return; }
+  var key = rtPendingKey(RTT.dayId, st.ex.id), actual = (RT_PENDING[key] || {}).rpe;
+  el.hidden = false;
+  el.innerHTML = '<div class="rtt-rpe"><div class="rtt-rpe-q">¿Cuánto te costó <b>' + escapeHtml(st.ex.name) + '</b>?</div><div class="rtt-rpe-row">'
+    + RTT_RPE.map(function(o) { return '<button type="button" class="' + (actual === o.v ? 'on' : '') + '" onclick="rttRpe(this,\'' + jsAttrEscape(key) + '\',' + o.v + ')"><span>' + o.cara + '</span>' + o.txt + '</button>'; }).join('')
+    + '</div><div class="rtt-rpe-ok"></div></div>';
+}
+function rttRpe(btn, key, v) {
+  RT_PENDING[key] = RT_PENDING[key] || {};
+  RT_PENDING[key].rpe = v;
+  var box = btn.closest('.rtt-rpe');
+  box.querySelectorAll('button').forEach(function(b) { b.classList.toggle('on', b === btn); });
+  box.querySelector('.rtt-rpe-ok').textContent = '¡Anotado! 💙';
 }
 function rttPaintRest() {
   document.getElementById('rtt-rest-t').textContent = fmtMinSec(Math.max(0, RTT.restSecs));
@@ -5353,15 +6040,28 @@ function rttTerminarHoy() {
   rttFinish();
 }
 function rttFinish() {
+  rttZoomCerrar(true);
   clearInterval(RTT.clockInterval); clearInterval(RTT.timerInterval);
   rttEndRest();
   RTT.finished = true; RTT.duracion = rttElapsed();
+  // Datos para la historia: series registradas y libras movidas (reps × peso).
+  var series = 0, libras = 0;
+  (RTT.day.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) {
+    var p = RT_PENDING[rtPendingKey(RTT.day.id, e.id)]; if (!p) return;
+    var partes = String(p.reps || p.segundos || '').split('·').filter(function(x) { return x !== ''; });
+    series += partes.length;
+    var c = parseFloat(p.carga) || 0;
+    if (c && p.reps) partes.forEach(function(r) { libras += (parseInt(r, 10) || 0) * c; });
+  }); });
+  RTT.stats = { series: series, libras: Math.round(libras) };
   var antes = !!RTT.terminadoAntes;
   document.getElementById('rtt-end-tag').textContent = antes ? '¡HOY TAMBIÉN CUENTA!' : '¡HOY CUENTA!';
   document.getElementById('rtt-end-h').innerHTML = antes ? 'Entreno<br><span class="fa-marker">terminado</span>' : 'Entreno<br><span class="fa-marker">completado</span>';
   document.getElementById('rtt-end-time').textContent = rttClock();
   document.getElementById('rtt-end-meta').textContent = antes ? 'Cada minuto suma 💙' : RTT.meta ? (RTT.duracion <= RTT.meta * 60 ? 'Dentro de tu meta de ' + RTT.meta + ' min 🙌' : 'Tu meta es ' + RTT.meta + ' min') : 'de entreno';
   document.getElementById('rtt-end-conf').innerHTML = rttConfeti(34);
+  var ultimoSt = RTT.steps[RTT.steps.length - 1];
+  rttRpePintar(document.getElementById('rtt-end-rpe'), RTT.terminadoAntes ? null : ultimoSt);
   var c = document.getElementById('rtt-end-comment'); c.value = ''; c.placeholder = antes ? '¿Qué pasó hoy? Cuéntame por qué terminaste antes: cansancio, tiempo, alguna molestia…' : DAY_COMMENT_PLACEHOLDER;
   rttShow('end');
 }
@@ -5376,6 +6076,7 @@ function rttSaveSession(comentario) {
     var p = RT_PENDING[rtPendingKey(day.id, e.id)];
     if (!p) return;
     var rec = {}; ['reps', 'segundos', 'carga'].forEach(function(k) { if (p[k] != null && p[k] !== '') rec[k] = String(p[k]); });
+    if (p.rpe) rec.rpe = Number(p.rpe);
     if (Object.keys(rec).length) ejercicios[e.id] = rec;
   }); });
   if (!Object.keys(ejercicios).length && !comentario && !RTT.terminadoAntes) return;
@@ -5398,6 +6099,7 @@ function rttSaveAndExit() {
   celebrate('💪', '¡Entreno guardado!', 'Excelente trabajo hoy.');
 }
 function rttExit() {
+  rttZoomCerrar(true);
   if (RTT) {
     if (RTT.startTs && !RTT.finished && !confirm('¿Salir del entreno? Lo que llevas queda guardado.')) return;
     clearInterval(RTT.clockInterval); clearInterval(RTT.timerInterval); rttEndRest();
@@ -5475,26 +6177,33 @@ function movBotonHtml() {
     '<span class="mov-btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>' +
     '<span class="mov-btn-t"><b>Movilidad articular</b><small>Haz estos ejercicios antes de tu entrenamiento</small></span><span class="mov-btn-go">›</span></button>';
 }
+// Videos verticales (grabados con el celular): un reproductor vertical grande
+// y debajo las 5 articulaciones como tarjetitas para pasar de una a otra.
+var MOV_I = 0;
 function movAbrir() {
   document.getElementById('mov-list').innerHTML = MOV_ARTICULAR.map(function(m, i) {
     var b = findExerciseBankItem(m.nombre), v = b && b.video, th = v ? getYouTubeThumbnailUrl(v) : null;
-    return '<div class="mov-item" style="animation-delay:' + (0.08 + i * 0.07).toFixed(2) + 's" data-i="' + i + '"><button type="button" class="mov-row" onclick="movVer(' + i + ')">' +
-      '<span class="mov-n">' + String(i + 1).padStart(2, '0') + '</span>' +
-      '<span class="rt-ex-thumb">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>' +
-      '<span class="mov-row-t"><b>' + escapeHtml(m.parte) + '</b><small>' + escapeHtml(m.nombre) + ' · 30 s</small></span></button><div class="mov-video"></div></div>';
+    return '<button type="button" class="mov-card" data-i="' + i + '" onclick="movVer(' + i + ')" style="animation-delay:' + (0.06 + i * 0.06).toFixed(2) + 's">'
+      + '<span class="mov-card-img">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '<span class="mov-card-n">' + (i + 1) + '</span></span>'
+      + '<span class="mov-card-t">' + escapeHtml(m.parte) + '</span></button>';
   }).join('');
   document.getElementById('mov-modal').style.display = 'flex';
+  movVer(0);
 }
 function movVer(i) {
-  document.querySelectorAll('#mov-list .mov-item').forEach(function(it) {
-    var box = it.querySelector('.mov-video'), abrir = +it.dataset.i === i && !it.classList.contains('open');
-    it.classList.toggle('open', abrir);
-    if (!abrir) { box.innerHTML = ''; return; }
-    var b = findExerciseBankItem(MOV_ARTICULAR[i].nombre), v = b && b.video;
-    box.innerHTML = v ? '<div class="exs-video"><iframe src="' + getYouTubeEmbedUrl(v) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' : '<div class="mov-nov">🎥 Video muy pronto</div>';
-  });
+  if (i < 0 || i >= MOV_ARTICULAR.length) return;
+  MOV_I = i;
+  var m = MOV_ARTICULAR[i], b = findExerciseBankItem(m.nombre), v = b && b.video;
+  var fr = document.getElementById('mov-frame');
+  fr.innerHTML = v ? '<iframe src="' + getYouTubeEmbedUrl(v) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>' : '<div class="mov-nov">🎥 Video muy pronto</div>';
+  fr.classList.remove('rtt-in'); void fr.offsetWidth; fr.classList.add('rtt-in');
+  document.getElementById('mov-actual').innerHTML = '<b>' + escapeHtml(m.parte) + '</b><small>' + escapeHtml(m.nombre) + ' · 30 s</small>';
+  document.getElementById('mov-paso').textContent = (i + 1) + ' de ' + MOV_ARTICULAR.length;
+  document.getElementById('mov-prev').disabled = i === 0;
+  document.getElementById('mov-next').disabled = i === MOV_ARTICULAR.length - 1;
+  document.querySelectorAll('#mov-list .mov-card').forEach(function(c) { c.classList.toggle('on', +c.dataset.i === i); });
 }
-function movCerrar() { document.getElementById('mov-modal').style.display = 'none'; document.getElementById('mov-list').innerHTML = ''; }
+function movCerrar() { document.getElementById('mov-modal').style.display = 'none'; document.getElementById('mov-list').innerHTML = ''; document.getElementById('mov-frame').innerHTML = ''; }
 
 function renderExerciseBlocksHtml(day) {
   var html = rtDayHeroHtml(day) + rtMaterialHtml(day);
@@ -5550,6 +6259,7 @@ function renderExerciseBlocksHtml(day) {
 // sola pregunta que va rotando.
 var DAY_COMMENT_PLACEHOLDER = '¿Cómo estuvo tu ánimo hoy? ¿Alguna duda de algún ejercicio? ¿Sentiste algún dolor o molestia?';
 
+var RT_ACL_OPEN = false;
 function renderRutinaTab() {
   var el = document.getElementById('rutina-content');
   var days = currentRutinaData.days;
@@ -5562,11 +6272,13 @@ function renderRutinaTab() {
   }
 
   if (currentRutinaData.aclaraciones && currentRutinaData.aclaraciones.length) {
-    html += '<div class="rt-acl-card"><div class="rt-acl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg> Antes de empezar</div>';
+    // Desplegable (cerrado al entrar) para que la lista no ocupe toda la pantalla.
+    var nAcl = currentRutinaData.aclaraciones.length;
+    html += '<details class="rt-acl-card rt-acl-det"' + (RT_ACL_OPEN ? ' open' : '') + ' ontoggle="RT_ACL_OPEN=this.open"><summary class="rt-acl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg> Antes de empezar <span class="rt-acl-n">' + nAcl + '</span><span class="rt-acl-chev">▾</span></summary><div class="rt-acl-body">';
     currentRutinaData.aclaraciones.forEach(function(item, i) {
       html += '<div class="rt-acl-item"><div class="rt-acl-num">' + (i + 1) + '</div><div class="rt-acl-text">' + escapeHtml(item) + '</div></div>';
     });
-    html += '</div>';
+    html += '</div></details>';
   }
 
   html += movBotonHtml();
@@ -5609,6 +6321,83 @@ function getYouTubeEmbedUrl(url) {
   // botón de descanso, sin necesitar cargar la librería completa del
   // IFrame Player API.
   return id ? ('https://www.youtube.com/embed/' + id + '?enablejsapi=1') : url;
+}
+
+// ── Portada del día ──
+// La foto de arriba (en Inicio y en la pantalla del día) es la portada de
+// uno de los videos de ese día; si el día no tiene videos, queda la de Frida.
+function rtPortadaDia(day) {
+  var v = null;
+  ((day && day.blocks) || []).some(function(b) { return (b.exercises || []).some(function(e) { var bi = findExerciseBankItem(e.name); if (bi && bi.video) v = bi.video; return !!v; }); });
+  return v;
+}
+// Los videos son verticales y YouTube entrega la portada con barras negras a
+// los lados. La imagen se agranda para llenar toda la tarjeta (sin barras) y
+// se alinea arriba: siempre se ve la cabeza y el tronco; lo que se corta son
+// las piernas. La tarjeta crece un poco para que se vea más de la persona.
+function rtPintarPortada(el, video, grad) {
+  var m = (video || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
+  if (!m || !el) return;
+  var capa = el.querySelector(':scope > .portada-capa');
+  if (!capa) { capa = document.createElement('span'); capa.className = 'portada-capa'; capa.innerHTML = '<i class="pc-fondo"></i><i class="pc-figura"></i><i class="pc-grad"></i>'; el.insertBefore(capa, el.firstChild); }
+  el.classList.add('con-portada');
+  capa.querySelector('.pc-grad').style.background = 'linear-gradient(180deg, ' + grad + ')';
+  var fig = capa.querySelector('.pc-figura');
+  var poner = function(src, modo) {
+    capa.querySelector('.pc-fondo').style.backgroundImage = "url('" + src + "')";
+    fig.style.backgroundImage = "url('" + src + "')";
+    fig.classList.toggle('pc-vert', modo === 'vert' || modo === 'limpia');
+    el.classList.toggle('pc-horiz', modo === 'horiz');
+  };
+  // Primero la portada chiquita (sale al instante). Luego la mejor que haya
+  // (la original del Short, la HD, la de 640 o la de 480) y, si el navegador
+  // deja leerla, se le quitan las franjas negras que YouTube agrega alrededor,
+  // para que solo quede la imagen llenando la tarjeta.
+  var id = m[1], base = 'https://i.ytimg.com/vi/' + id + '/';
+  poner('https://img.youtube.com/vi/' + id + '/hqdefault.jpg');
+  var lista = ['oardefault.jpg', 'maxresdefault.jpg', 'sddefault.jpg', 'hqdefault.jpg'];
+  var siguiente = function(i) {
+    // Si YouTube no deja leer ninguna, queda la de 640 px como antes.
+    if (i >= lista.length) { var sd = new Image(); sd.onload = function() { if (sd.naturalWidth > 200) poner(sd.src); }; sd.src = 'https://img.youtube.com/vi/' + id + '/sddefault.jpg'; return; }
+    var url = base + lista[i], im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function() {
+      if (im.naturalWidth <= 120) return siguiente(i + 1);
+      var limpia = rtSinFranjas(im);
+      if (limpia) return poner(limpia.src, limpia.ancho > 0.9 ? 'horiz' : 'limpia');
+      // No se pudo leer la imagen: se usa como antes.
+      if (im.naturalHeight > im.naturalWidth) poner(url, 'vert'); else if (i >= 2) poner(url); else siguiente(i + 1);
+    };
+    im.onerror = function() { siguiente(i + 1); };
+    im.src = url;
+  };
+  siguiente(0);
+}
+// Recorta las franjas negras (arriba/abajo/lados) de una portada de YouTube.
+// Devuelve { src: imagen recortada, ancho: proporción ancho/alto } o null si
+// no se puede leer (sin permiso del sitio) o no hay nada que recortar raro.
+function rtSinFranjas(im) {
+  try {
+    var W = im.naturalWidth, H = im.naturalHeight, k = 160 / W, w = 160, h = Math.max(1, Math.round(H * k));
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+    var d = x.getImageData(0, 0, w, h).data;
+    var claro = function(px, py) { var o = (py * w + px) * 4; return (d[o] * 0.3 + d[o + 1] * 0.59 + d[o + 2] * 0.11) > 26; };
+    var fila = function(py) { var n = 0; for (var px = 0; px < w; px++) if (claro(px, py)) n++; return n / w > 0.06; };
+    var col = function(px, y0, y1) { var n = 0; for (var py = y0; py <= y1; py++) if (claro(px, py)) n++; return n / (y1 - y0 + 1) > 0.06; };
+    var t = 0, bt = h - 1, l = 0, r = w - 1;
+    while (t < bt && !fila(t)) t++;
+    while (bt > t && !fila(bt)) bt--;
+    while (l < r && !col(l, t, bt)) l++;
+    while (r > l && !col(r, t, bt)) r--;
+    var cw = (r - l + 1) / k, ch = (bt - t + 1) / k;
+    if (cw < W * 0.2 || ch < H * 0.2) return null;
+    var m = 2 / k; // un margen chiquito para que no quede una línea negra
+    var sx = Math.min(W - 1, l / k + m), sy = Math.min(H - 1, t / k + m), sw = Math.max(1, cw - 2 * m), sh = Math.max(1, ch - 2 * m);
+    var o = document.createElement('canvas'); o.width = Math.round(sw); o.height = Math.round(sh);
+    o.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, o.width, o.height);
+    return { src: o.toDataURL('image/jpeg', 0.92), ancho: sw / sh };
+  } catch (e) { return null; }
 }
 
 function getYouTubeThumbnailUrl(url) {
@@ -6440,53 +7229,63 @@ var BENEF_CAT_ICONS = {
 };
 function benefCatIcon(cat) { return BENEF_CAT_ICONS[cat] || BENEF_CAT_ICONS['Otros']; }
 
-// Cada categoría tiene su propio color, para que la pestaña se sienta viva
-// en vez de un mosaico plano de tarjetas iguales. "Todas" es la tarjeta
-// destacada, con un degradado sólido en vez de un tinte suave.
-var BENEF_CAT_COLORS = {
-  'Todas':                       { icon: '#fff', iconBg: 'rgba(255,255,255,0.22)', cardBg: 'linear-gradient(135deg,#1C55E5,#3E72F2)', text: '#fff', countBg: 'rgba(255,255,255,0.22)', countText: '#fff' },
-  'Fitness y deporte':           { icon: '#1C55E5', iconBg: '#EAF0FF', cardBg: '#fff', text: 'var(--text)', countBg: '#EAF0FF', countText: '#1C55E5' },
-  'Salud y bienestar':           { icon: '#E5486B', iconBg: '#FFEAF0', cardBg: '#fff', text: 'var(--text)', countBg: '#FFEAF0', countText: '#E5486B' },
-  'Nutrición y suplementos':     { icon: '#B08A00', iconBg: '#F5ECCB', cardBg: '#fff', text: 'var(--text)', countBg: '#F5ECCB', countText: '#7A5C00' },
-  'Belleza y cuidado personal':  { icon: '#9B5DE0', iconBg: '#F3EAFC', cardBg: '#fff', text: 'var(--text)', countBg: '#F3EAFC', countText: '#9B5DE0' },
-  'Moda y ropa deportiva':       { icon: '#E38B29', iconBg: '#FFF2E2', cardBg: '#fff', text: 'var(--text)', countBg: '#FFF2E2', countText: '#E38B29' },
-  'Otros':                       { icon: '#7a8499', iconBg: '#F0F0F0', cardBg: '#fff', text: 'var(--text)', countBg: '#F0F0F0', countText: '#7a8499' }
-};
-function benefCatColors(cat) { return BENEF_CAT_COLORS[cat] || BENEF_CAT_COLORS['Otros']; }
+// Todas las marcas a la vista, con una banda de categorías arriba que
+// filtra sin salir de la pantalla (antes había que entrar a una categoría
+// para ver sus marcas).
+var BENEF_ACTIVE_CAT = 'Todas';
 
-function renderCatTileHtml(cat, count) {
-  var c = benefCatColors(cat);
-  var isHero = cat === 'Todas';
-  return '<div class="benef-cat-tile' + (isHero ? ' hero' : '') + '" style="background:' + c.cardBg + ';" onclick="openBenefCategoryScreen(\'' + jsAttrEscape(cat) + '\')">'
-    + '<div class="benef-cat-tile-icon" style="background:' + c.iconBg + ';color:' + c.icon + ';">' + benefCatIcon(cat) + '</div>'
-    + '<div class="benef-cat-tile-name" style="color:' + c.text + ';">' + escapeHtml(cat) + '</div>'
-    + '<div class="benef-cat-tile-count" style="background:' + c.countBg + ';color:' + c.countText + ';">' + count + ' marca' + (count !== 1 ? 's' : '') + '</div>'
-    + '</div>';
+function benefSelectCat(cat) {
+  BENEF_ACTIVE_CAT = cat;
+  renderBeneficiosList();
 }
 
 function renderBeneficiosList() {
   var el = document.getElementById('beneficios-list');
   var allItems = Object.keys(LOADED_BENEFICIOS).map(function(k) { return LOADED_BENEFICIOS[k]; });
-  if (allItems.length === 0) { el.innerHTML = '<div class="empty-note" style="grid-column:1/-1;">Todavía no hay beneficios cargados.</div>'; return; }
+  if (allItems.length === 0) { el.innerHTML = '<div class="empty-note">Todavía no hay beneficios cargados.</div>'; return; }
 
   var counts = {};
-  allItems.forEach(function(b) {
-    var cat = b.categoria || 'Otros';
-    counts[cat] = (counts[cat] || 0) + 1;
-  });
+  allItems.forEach(function(b) { var cat = b.categoria || 'Otros'; counts[cat] = (counts[cat] || 0) + 1; });
   var categorias = Object.keys(counts).sort();
+  if (BENEF_ACTIVE_CAT !== 'Todas' && categorias.indexOf(BENEF_ACTIVE_CAT) === -1) BENEF_ACTIVE_CAT = 'Todas';
 
-  var html = renderCatTileHtml('Todas', allItems.length);
+  var bandHtml = '<button type="button" class="benef-pill' + (BENEF_ACTIVE_CAT === 'Todas' ? ' on' : '') + '" onclick="benefSelectCat(\'Todas\')">' + benefCatIcon('Todas') + '<span>Todas</span></button>';
   categorias.forEach(function(cat) {
-    html += renderCatTileHtml(cat, counts[cat]);
+    bandHtml += '<button type="button" class="benef-pill' + (BENEF_ACTIVE_CAT === cat ? ' on' : '') + '" onclick="benefSelectCat(\'' + jsAttrEscape(cat) + '\')">' + benefCatIcon(cat) + '<span>' + escapeHtml(cat) + '</span></button>';
   });
+
+  var items = BENEF_ACTIVE_CAT === 'Todas' ? allItems : allItems.filter(function(b) { return (b.categoria || 'Otros') === BENEF_ACTIVE_CAT; });
+  var countTxt = items.length + ' marca' + (items.length !== 1 ? 's' : '') + (BENEF_ACTIVE_CAT === 'Todas' ? ' aliadas' : ' en ' + BENEF_ACTIVE_CAT.toLowerCase());
+
+  var html = '<div class="benef-band">' + bandHtml + '</div>';
+  html += '<div class="benef-count">' + countTxt + '</div>';
+
+  // Destacada: la que la admin marcó, o si no hay ninguna, la primera
+  // disponible con foto (sin foto se ve muy vacía para ir en grande).
+  var feat = items.find(function(b) { return b.destacada; }) || items.find(function(b) { return b.fotos && b.fotos.length; });
+  if (feat) html += renderBenefFeatHtml(feat);
+
+  var gridItems = items.filter(function(b) { return !feat || b.id !== feat.id; });
+  html += '<div class="benef-grid">' + renderBenefGridCardsHtml(gridItems) + '</div>';
+
   el.innerHTML = html;
 }
 
-// Genera las tarjetas de marcas (usadas dentro de la pantalla de una
-// categoría), ordenadas: primero disponibles, luego ya canjeadas, y al
-// final las alianzas finalizadas.
-function renderBenefCardsHtml(items) {
+function renderBenefFeatHtml(b) {
+  var cover = (b.fotos && b.fotos.length) ? escapeHtml(b.fotos[0]).replace(/'/g, '%27') : '';
+  var h = '<div class="benef-feat"' + (cover ? " style=\"background-image:url('" + cover + "')\"" : '') + ' onclick="openBenefProfile(\'' + b.id + '\')">';
+  h += '<span class="fe-tag">⭐ DESTACADA</span>';
+  if (b.logoUrl) h += '<img class="fe-logo" src="' + escapeHtml(b.logoUrl) + '" onerror="this.style.display=\'none\'">';
+  h += '<div class="fe-info"><b>' + escapeHtml(b.marca || '') + '</b>';
+  if (b.descuento) h += '<span class="fe-dc">' + escapeHtml(b.descuento) + '</span>';
+  h += '</div></div>';
+  return h;
+}
+
+// Grilla de 2 columnas con todas las marcas (o las de la categoría activa),
+// ordenadas: primero disponibles, luego ya canjeadas, y al final las
+// alianzas finalizadas.
+function renderBenefGridCardsHtml(items) {
   var todayStr = new Date().toISOString().slice(0, 10);
   items.forEach(function(b) {
     b._vencida = !!(b.vencimiento && b.vencimiento < todayStr);
@@ -6498,46 +7297,19 @@ function renderBenefCardsHtml(items) {
   if (items.length === 0) return '<div class="empty-note" style="grid-column:1/-1;">Sin beneficios en esta categoría.</div>';
 
   var html = '';
-  items.forEach(function(b) {
-    html += '<div class="benef-card' + (b._vencida ? ' is-vencida' : '') + '" onclick="openBenefProfile(\'' + b.id + '\')">';
-    if (b._canjeado && !b._vencida) {
-      html += '<div class="benef-check-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>';
-    }
-    // Portada con la primera foto de la marca (si tiene), para que se vean
-    // las imágenes desde la lista y no solo al entrar al perfil.
-    if (b.fotos && b.fotos.length) {
-      html += '<div class="benef-cover" style="background-image:url(\'' + escapeHtml(b.fotos[0]).replace(/'/g, '%27') + '\')"></div>';
-    }
-    // Sin un logo real no se muestra ningún círculo en su lugar — una
+  items.forEach(function(b, i) {
+    // Sin foto, un degradado azul de la marca en vez de dejarla en blanco.
+    var coverStyle = (b.fotos && b.fotos.length) ? "background-image:url('" + escapeHtml(b.fotos[0]).replace(/'/g, '%27') + "')" : '';
+    html += '<div class="bgc' + (b._vencida ? ' is-vencida' : '') + (b._canjeado && !b._vencida ? ' is-canjeado' : '') + '" style="animation-delay:' + (i * 40) + 'ms;" onclick="openBenefProfile(\'' + b.id + '\')">';
+    html += '<div class="bgc-cv"' + (coverStyle ? ' style="' + coverStyle + '"' : '') + '></div>';
+    // Sin un logo real no se muestra ningún recuadro en su lugar — una
     // inicial inventada se puede confundir con el logo real de la marca.
-    if (b.logoUrl) {
-      html += '<img class="benef-logo' + (b.fotos && b.fotos.length ? ' on-cover' : '') + '" src="' + escapeHtml(b.logoUrl) + '" onerror="this.style.display=\'none\'">';
-    }
-    html += '<div class="benef-marca"><span class="benef-marca-text">' + escapeHtml(b.marca || '') + '</span></div>';
-    if (b.descuento) html += '<div class="benef-descuento-pill' + (b._vencida ? ' muted' : '') + '"><span class="benef-descuento-pill-text">' + escapeHtml(b.descuento) + '</span></div>';
-    if (b._vencida) {
-      html += '<div class="benef-status-txt">Alianza finalizada</div>';
-    } else if (b._canjeado) {
-      html += '<div class="benef-status-txt">Canjeado este ciclo</div>';
-    } else {
-      html += '<div class="benef-status-txt">Tocá para ver</div>';
-    }
-    html += '</div>';
+    if (b.logoUrl) html += '<img class="bgc-logo" src="' + escapeHtml(b.logoUrl) + '" onerror="this.style.display=\'none\'">';
+    html += '<div class="bgc-bd"><span class="bgc-marca">' + escapeHtml(b.marca || '') + '</span><span class="bgc-cat">' + escapeHtml(b.categoria || 'Otros') + '</span>';
+    if (b.descuento) html += '<span class="bgc-dc">' + escapeHtml(b.descuento) + '</span>';
+    html += '</div></div>';
   });
   return html;
-}
-
-function openBenefCategoryScreen(cat) {
-  var allItems = Object.keys(LOADED_BENEFICIOS).map(function(k) { return LOADED_BENEFICIOS[k]; });
-  var items = cat === 'Todas' ? allItems : allItems.filter(function(b) { return (b.categoria || 'Otros') === cat; });
-  document.getElementById('bc-header-title').textContent = cat;
-  document.getElementById('bc-content').innerHTML = '<div id="bc-list">' + renderBenefCardsHtml(items) + '</div>';
-  document.getElementById('benef-category-modal').style.display = 'block';
-  window.scrollTo(0, 0);
-}
-
-function closeBenefCategoryScreen() {
-  document.getElementById('benef-category-modal').style.display = 'none';
 }
 
 var currentBenefProfileId = null;

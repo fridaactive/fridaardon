@@ -230,6 +230,36 @@
    "ref": "https://www.youtube.com/results?search_query=copa%20de%20triceps%20con%20mancuerna%20t%C3%A9cnica"
   },
   {
+   "id": "remo-a-una-mano-con-apoyo-en-el-muslo",
+   "nombre": "Remo a una mano con apoyo en el muslo",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=remo%20a%20una%20mano%20con%20mancuerna%20apoyo%20en%20la%20pierna"
+  },
+  {
+   "id": "press-de-pecho-en-el-piso-con-mancuernas",
+   "nombre": "Press de pecho en el piso con mancuernas",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=floor%20press%20mancuernas%20tecnica"
+  },
+  {
+   "id": "puente-de-gluteo-sin-peso",
+   "nombre": "Puente de glúteo sin peso",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=puente%20de%20gluteo%20tecnica"
+  },
+  {
+   "id": "zancada-hacia-atras-alterna",
+   "nombre": "Zancada hacia atrás alterna",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=zancada%20hacia%20atras%20alterna%20tecnica"
+  },
+  {
+   "id": "flexiones-con-rodillas-apoyadas",
+   "nombre": "Flexiones con rodillas apoyadas",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=flexiones%20con%20rodillas%20apoyadas%20tecnica"
+  },
+  {
    "id": "hip-thrust-con-mancuerna",
    "nombre": "Hip thrust con mancuerna",
    "grupo": "Banco",

@@ -9,7 +9,7 @@ Este archivo es para el chat "Guía de alimentación", que arma las guías y tam
    - Su cuestionario de bienvenida: edad, sexo, peso en lbs, estatura, objetivo, nivel, días y tiempo de entreno, actividad diaria, ocupación, lesiones, etc.
    - La encuesta de alimentación: hora de despertar y de dormir, hora de entreno, comidas al día, tipo de alimentación (de todo / sin carnes rojas / vegetariana / vegana), alimentos que no come, alergias, condiciones de salud, relación con la comida, si cocina, cuántas veces come fuera, supermercados, presupuesto semanal, agua, suplementos y antojos.
    - "LE GUSTÓ": los platos que marcó con ❤️ en su guía anterior (cuando es una actualización).
-3. El chat devuelve UN bloque JSON (desde `{` hasta `}`). Frida lo pega en la misma pestaña → "Publicar guía en su cuenta" y el cliente la ve al instante en su pestaña Bienestar.
+3. El chat arma la guía con Frida y la publica solo con `dev/publicar-guia.js` (ver "Publicación automática"). Ya no existe el cuadro para pegar la guía en el panel.
 
 ## Publicación automática (sin que Frida pegue nada)
 
@@ -98,6 +98,13 @@ Este archivo es para el chat "Guía de alimentación", que arma las guías y tam
 - Fotos de productos del súper: `fotos/productos/` (tomadas por Frida) y la lista `AL_FOTO_PRODUCTO` en index.html. No copiar fotos de páginas de tiendas.
 - Porciones de fruta: la guía muestra una tira "1 porción de fruta =" (manzana, 2 kiwis, ½ taza de arándanos…). Se puede mandar `frutas: [{icono, nombre, porcion}]` para cambiarla; en los menús basta con escribir "1 fruta".
 - `ingredientes` se ven numerados: ordenarlos del principal (la proteína) al secundario (verduras, grasas, condimentos). `preparacion` con pasos detallados (tiempos, fuego, cómo saber que está listo).
+- Ensaladas: decir siempre qué lleva (p. ej. "lechuga, tomate y pepino con sal y limón"). Evitar detalles que la gente no sigue, como "1 cucharadita de aceite" en la ensalada.
+- Vegetales: escribir "vegetales a tu gusto: (sugerencia)", p. ej. "vegetales a tu gusto: tomate y cebolla". No imponer chile verde ni otros.
+- Salsa de tomate: siempre "salsa de tomate *Prego* Tradicional" con su medida (½ taza para guisos, 3 cucharadas para pizza).
+- Tortillas Milpa Real: solo para tacos (en El Salvador no se acompaña la comida con ese tipo de tortilla).
+- Presupuesto bajo: cortes económicos (posta negra), no lomito de aguja.
+- Verduras: dar varias opciones (zanahoria, cebolla, chile verde, zucchini, güisquil…).
+- `postres: []` (vacío) esconde el botón de Postres, para clientes que no los van a usar.
 - `foto`: ruta de una imagen guardada en la página (Frida manda la foto en el chat y se guarda en `fotos/comidas/`). Si no hay, sale el dibujito.
 - `calorias`, `macros`, `icono` y `cal`/`prot`/`carb`/`grasa` son opcionales. Sin `calorias`, el anillo de arriba cuenta comidas. Si no hay `icono`, la página pone uno según el momento (🍳 desayuno, 🍎 merienda, 🍗 almuerzo, 🍌 antes de entrenar, 🥗 cena) o el producto del súper.
 - Lo que ve el cliente: anillo "Hoy llevas X de [meta] cal" que se llena al marcar ✓ cada comida, barras de proteína/carbohidratos/grasas, su mantenimiento, la semana L-D con su menú, las comidas con dibujito y calorías, la lista de súper con ✓, postres y tips. Las ✓ se guardan solo en su celular.
