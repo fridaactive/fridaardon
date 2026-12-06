@@ -7076,12 +7076,27 @@ function cycleLabel(key) {
   return monthLabel(key);
 }
 
+var BENEF_PORTADAS = {
+  quirovida: 'fotos/beneficios/quirovida.jpg',
+  elixir: 'fotos/beneficios/elixir.jpg',
+  lospits: 'fotos/beneficios/lospits.jpg',
+  healthcoaching: 'fotos/beneficios/health-coaching.jpg',
+  empowerme: 'fotos/beneficios/empowerme.jpg',
+  nutrafitbar: 'fotos/beneficios/nutra-fit-bar.jpg'
+};
+function benefClave(m) { return String(m || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
 function loadBeneficios() {
   loadCycleKey(function() {
     db().ref('beneficios').once('value').then(function(snap) {
       var data = snap.val() || {};
       LOADED_BENEFICIOS = {};
-      Object.keys(data).forEach(function(k) { LOADED_BENEFICIOS[k] = Object.assign({ id: k }, data[k]); });
+      Object.keys(data).forEach(function(k) {
+        var b = Object.assign({ id: k }, data[k]);
+        // Portada por defecto (fotos/beneficios/) si la marca no tiene fotos subidas en el panel.
+        if (!(b.fotos && b.fotos.length)) { var p = BENEF_PORTADAS[benefClave(b.marca)]; if (p) b.fotos = [p]; }
+        LOADED_BENEFICIOS[k] = b;
+      });
       renderBeneficiosList();
     }).catch(function(e) { console.warn('loadBeneficios error', e.message); });
   });
