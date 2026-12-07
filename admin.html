@@ -490,7 +490,8 @@
   .content-intro { font-size:0.75rem; color:var(--muted); margin-bottom:0.9rem; line-height:1.5; }
 
   /* ══════════ EVENTOS (clases propias con el estilo del mockup, no el del resto del admin) ══════════ */
-  #eventos { --evt-navy:#0D1B3E; --evt-blue:#1C55E5; --evt-blue-lt:#EEF4FF; --evt-cream:#F5ECCB; --evt-bg:#F4F7FF; --evt-line:#E2E8F4; --evt-muted:#7a8499; --evt-ok:#1F9D6B; --evt-ok-lt:#E3F6EE; --evt-warn:#C98A12; --evt-warn-lt:#FFF4DC; --evt-bad:#E0565A; --evt-bad-lt:#FDECEC; background:var(--evt-bg); min-height:100vh; }
+  :root { --evt-navy:#0D1B3E; --evt-blue:#1C55E5; --evt-blue-lt:#EEF4FF; --evt-cream:#F5ECCB; --evt-bg:#F4F7FF; --evt-line:#E2E8F4; --evt-muted:#7a8499; --evt-ok:#1F9D6B; --evt-ok-lt:#E3F6EE; --evt-warn:#C98A12; --evt-warn-lt:#FFF4DC; --evt-bad:#E0565A; --evt-bad-lt:#FDECEC; }
+  #eventos { background:var(--evt-bg); min-height:100vh; }
   .evt-wrap { padding:1rem 1.25rem 5rem; max-width:900px; margin:0 auto; }
   .evt-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; }
   .evt-top h2 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.3rem; color:var(--evt-navy); margin:0; }
@@ -574,6 +575,11 @@
   .evt-checkin.on { background:var(--evt-ok); border-color:var(--evt-ok); color:#fff; }
 
   .evt-sim { margin-bottom:1rem; background:var(--evt-navy); color:#fff; border-radius:22px; padding:1.1rem; }
+
+  .evt-bar { height:8px; border-radius:99px; background:var(--evt-line); overflow:hidden; margin:0.4rem 0 1rem; }
+  .evt-bar i { display:block; height:100%; background:var(--evt-blue); border-radius:99px; }
+  .evt-chk { flex-shrink:0; width:1.6rem; height:1.6rem; border-radius:50%; border:2px solid var(--evt-line); background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .evt-chk.on { background:var(--evt-ok); border-color:var(--evt-ok); color:#fff; }
   .evt-sim small { font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.08em; color:var(--evt-cream); }
   .evt-sim-big { font:400 2.1rem 'Archivo Black','DM Sans',sans-serif; margin:0.4rem 0 0.25rem; }
   .evt-sim p { font:500 0.8rem/1.45 'DM Sans',sans-serif; opacity:0.85; margin:0 0 0.7rem; }
@@ -1695,6 +1701,7 @@
         <button type="button" class="evt-tab" id="evt-tab-resumen" onclick="evtSwitchTab('resumen')">Resumen de evento</button>
         <button type="button" class="evt-tab" id="evt-tab-asistentes" onclick="evtSwitchTab('asistentes')">Inscritas</button>
         <button type="button" class="evt-tab" id="evt-tab-cuentas" onclick="evtSwitchTab('cuentas')">Presupuesto</button>
+        <button type="button" class="evt-tab" id="evt-tab-checklist" onclick="evtSwitchTab('checklist')">Checklist</button>
       </div>
       <div id="evt-detail"></div>
     </div>
@@ -1783,6 +1790,25 @@
     </div>
     <div class="evt-form-actions" id="evt-gasto-del-row" style="display:none;">
       <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtGastoEliminar()">Eliminar gasto</button>
+    </div>
+  </div>
+</div>
+
+<div class="evt-modal" id="evt-chk-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-chk-title">Agregar tarea</h3>
+    <div class="evt-form-row"><label>Tarea</label><textarea id="evt-in-chk-texto" rows="2" placeholder="Ej: Mandar a hacer las camisetas"></textarea></div>
+    <div class="evt-form-row"><label>Fase</label>
+      <select id="evt-in-chk-fase"></select>
+    </div>
+    <div class="evt-form-row"><label>Fecha límite</label><input id="evt-in-chk-fecha" type="text" placeholder="Ej: 12 dic"></div>
+    <div class="evt-form-row"><label>Responsable</label><input id="evt-in-chk-responsable" type="text" placeholder="Ej: Frida"></div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtChkCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtChkGuardarForm()">Guardar</button>
+    </div>
+    <div class="evt-form-actions" id="evt-chk-del-row" style="display:none;">
+      <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtChkEliminar()">Eliminar tarea</button>
     </div>
   </div>
 </div>
@@ -7883,9 +7909,26 @@ var DEFAULT_EVENTOS = {
       g4: { concepto: 'Sticker FridaActive para el espejo', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' },
       g5: { concepto: 'Impresión', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' },
       g6: { concepto: 'Transporte del equipo', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' }
+    },
+    checklist: {
+      c1: { texto: 'Mandar a hacer las camisetas, con las tallas tomadas de la lista de inscritas', fase: '3semanas', fecha: '28 nov', responsable: 'Frida', hecho: false },
+      c2: { texto: 'Mandar a hacer el sticker FridaActive para el espejo', fase: '3semanas', fecha: '28 nov', responsable: 'Frida', hecho: false },
+      c3: { texto: 'Confirmar patrocinadores (ya se escribió a Electrolit y Con Huevos)', fase: '1semana', fecha: '12 dic', responsable: 'Frida', hecho: false },
+      c4: { texto: 'Publicar historias y post, y mostrar la imagen en la TV', fase: '1semana', fecha: '12 dic', responsable: 'Frida', hecho: false },
+      c5: { texto: 'Recordatorio a las inscritas 1 día antes', fase: 'diaAnterior', fecha: '18 dic', responsable: 'Frida', hecho: false },
+      c6: { texto: 'Tomar fotos y video del evento', fase: 'diaEvento', fecha: '19 dic', responsable: 'Frida', hecho: false },
+      c7: { texto: 'Agradecer a los patrocinadores', fase: 'despues', fecha: '20 dic', responsable: 'Frida', hecho: false },
+      c8: { texto: 'Anotar ingresos y gastos reales', fase: 'despues', fecha: '20 dic', responsable: 'Frida', hecho: false }
     }
   }
 };
+var EVT_FASES = [
+  { key: '3semanas', label: '3 semanas antes' },
+  { key: '1semana', label: '1 semana antes' },
+  { key: 'diaAnterior', label: 'Día anterior' },
+  { key: 'diaEvento', label: 'Día del evento' },
+  { key: 'despues', label: 'Después' }
+];
 
 function evtCargar() {
   if (EVENTOS_LOADED) { evtRender(); return; }
@@ -7905,7 +7948,7 @@ function evtVerLista() { EVT_VIEW_ID = null; evtRender(); }
 function evtVerDetalle(id) {
   EVT_VIEW_ID = id; EVT_TAB = 'resumen'; EVT_ASIST_FILTER = 'todas'; EVT_SIM = null;
   evtRender();
-  ['resumen', 'asistentes', 'cuentas'].forEach(function(t) {
+  ['resumen', 'asistentes', 'cuentas', 'checklist'].forEach(function(t) {
     var el = document.getElementById('evt-tab-' + t); if (el) el.classList.toggle('active', t === EVT_TAB);
   });
 }
@@ -7950,7 +7993,7 @@ function evtRender() {
 var EVT_TAB = 'resumen', EVT_ASIST_FILTER = 'todas';
 function evtSwitchTab(tab) {
   EVT_TAB = tab;
-  ['resumen', 'asistentes', 'cuentas'].forEach(function(t) {
+  ['resumen', 'asistentes', 'cuentas', 'checklist'].forEach(function(t) {
     document.getElementById('evt-tab-' + t).classList.toggle('active', t === tab);
   });
   evtRenderDetail(EVT_VIEW_ID);
@@ -7962,6 +8005,7 @@ function evtRenderDetail(id) {
   var ev = EVENTOS[id];
   if (EVT_TAB === 'asistentes') evtRenderAsistentes(id, ev);
   else if (EVT_TAB === 'cuentas') evtRenderCuentas(id, ev);
+  else if (EVT_TAB === 'checklist') evtRenderChecklist(id, ev);
   else evtRenderResumen(id, ev);
 }
 
@@ -8347,6 +8391,92 @@ function evtGastoEliminar() {
   evtGastoCerrarForm();
   EVT_SIM = null;
   evtRenderDetail(EVT_GASTO_EVENT_ID);
+}
+
+function evtChkCounts(tareas) {
+  var ids = Object.keys(tareas), done = 0;
+  ids.forEach(function(tid) { if (tareas[tid].hecho) done++; });
+  return { done: done, total: ids.length };
+}
+function evtRenderChecklist(id, ev) {
+  if (!ev.checklist) ev.checklist = {};
+  var c = evtChkCounts(ev.checklist);
+  var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+
+  var html = '<div class="evt-top" style="margin-bottom:0.8rem;"><h2 style="font-size:1.05rem;">Checklist por fases</h2><a style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-blue);cursor:pointer;" onclick="evtChkAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
+  html += '<p style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.3rem 0 0.3rem;">' + c.done + ' / ' + c.total + ' tareas hechas</p>';
+  html += '<div class="evt-bar"><i style="width:' + pct + '%"></i></div>';
+
+  EVT_FASES.forEach(function(faseDef) {
+    var tids = Object.keys(ev.checklist).filter(function(tid) { return ev.checklist[tid].fase === faseDef.key; });
+    if (!tids.length) return;
+    var done = tids.filter(function(tid) { return ev.checklist[tid].hecho; }).length;
+    var fasePct = Math.round(done / tids.length * 100);
+    html += '<div class="evt-sec"><h3>' + escHtml(faseDef.label) + '</h3><a style="color:var(--evt-muted);cursor:default;">' + done + '/' + tids.length + '</a></div>';
+    html += '<div class="evt-bar"><i style="width:' + fasePct + '%"></i></div>';
+    html += '<div class="evt-list">';
+    tids.forEach(function(tid) {
+      var t = ev.checklist[tid];
+      html += '<div class="evt-li">';
+      html += '<button type="button" class="evt-chk' + (t.hecho ? ' on' : '') + '" title="Hecho" onclick="evtChkToggle(\'' + id + '\',\'' + tid + '\')">' + (t.hecho ? '✓' : '') + '</button>';
+      html += '<span class="evt-t" style="cursor:pointer;" onclick="evtChkAbrirForm(\'' + id + '\',\'' + tid + '\')"><b style="' + (t.hecho ? 'text-decoration:line-through;opacity:0.6;' : '') + '">' + escHtml(t.texto) + '</b><i>' + escHtml(t.fecha || '') + (t.responsable ? ' · ' + escHtml(t.responsable) : '') + '</i></span>';
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+
+  if (!Object.keys(ev.checklist).length) {
+    html += '<div class="evt-list"><div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Todavía no agregas tareas.</span></div></div>';
+  }
+
+  document.getElementById('evt-detail').innerHTML = html;
+}
+function evtChkToggle(id, tid) {
+  var t = EVENTOS[id].checklist[tid]; t.hecho = !t.hecho;
+  evtGuardarEvento(id); evtRenderDetail(id);
+}
+var EVT_CHK_EVENT_ID = null, EVT_CHK_EDIT_ID = null;
+function evtChkAbrirForm(eventId, tid) {
+  EVT_CHK_EVENT_ID = eventId; EVT_CHK_EDIT_ID = tid;
+  var ev = EVENTOS[eventId];
+  var t = tid ? ev.checklist[tid] : null;
+  document.getElementById('evt-chk-title').textContent = tid ? 'Editar tarea' : 'Agregar tarea';
+  document.getElementById('evt-in-chk-texto').value = t ? t.texto || '' : '';
+  var selFase = document.getElementById('evt-in-chk-fase');
+  selFase.innerHTML = EVT_FASES.map(function(f) { return '<option value="' + f.key + '">' + escHtml(f.label) + '</option>'; }).join('');
+  selFase.value = t ? t.fase || EVT_FASES[0].key : EVT_FASES[0].key;
+  document.getElementById('evt-in-chk-fecha').value = t ? t.fecha || '' : '';
+  document.getElementById('evt-in-chk-responsable').value = t ? t.responsable || 'Frida' : 'Frida';
+  document.getElementById('evt-chk-del-row').style.display = tid ? '' : 'none';
+  document.getElementById('evt-chk-modal').classList.add('open');
+}
+function evtChkCerrarForm() { document.getElementById('evt-chk-modal').classList.remove('open'); }
+function evtChkGuardarForm() {
+  var texto = document.getElementById('evt-in-chk-texto').value.trim();
+  if (!texto) { alert('Escribe la tarea.'); return; }
+  var ev = EVENTOS[EVT_CHK_EVENT_ID];
+  var tid = EVT_CHK_EDIT_ID || ('c' + Date.now().toString(36));
+  if (!ev.checklist) ev.checklist = {};
+  var prev = EVT_CHK_EDIT_ID ? ev.checklist[EVT_CHK_EDIT_ID] : null;
+  ev.checklist[tid] = {
+    texto: texto,
+    fase: document.getElementById('evt-in-chk-fase').value,
+    fecha: document.getElementById('evt-in-chk-fecha').value.trim(),
+    responsable: document.getElementById('evt-in-chk-responsable').value.trim(),
+    hecho: prev ? !!prev.hecho : false
+  };
+  evtGuardarEvento(EVT_CHK_EVENT_ID);
+  evtChkCerrarForm();
+  evtRenderDetail(EVT_CHK_EVENT_ID);
+}
+function evtChkEliminar() {
+  if (!EVT_CHK_EDIT_ID) return;
+  var ev = EVENTOS[EVT_CHK_EVENT_ID];
+  if (!confirm('¿Eliminar esta tarea?')) return;
+  delete ev.checklist[EVT_CHK_EDIT_ID];
+  evtGuardarEvento(EVT_CHK_EVENT_ID);
+  evtChkCerrarForm();
+  evtRenderDetail(EVT_CHK_EVENT_ID);
 }
 
 function evtDuplicar(id) {
