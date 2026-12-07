@@ -1702,6 +1702,7 @@
         <button type="button" class="evt-tab" id="evt-tab-asistentes" onclick="evtSwitchTab('asistentes')">Inscritas</button>
         <button type="button" class="evt-tab" id="evt-tab-cuentas" onclick="evtSwitchTab('cuentas')">Presupuesto</button>
         <button type="button" class="evt-tab" id="evt-tab-checklist" onclick="evtSwitchTab('checklist')">Checklist</button>
+        <button type="button" class="evt-tab" id="evt-tab-equipo" onclick="evtSwitchTab('equipo')">Equipo</button>
       </div>
       <div id="evt-detail"></div>
     </div>
@@ -1809,6 +1810,22 @@
     </div>
     <div class="evt-form-actions" id="evt-chk-del-row" style="display:none;">
       <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtChkEliminar()">Eliminar tarea</button>
+    </div>
+  </div>
+</div>
+
+<div class="evt-modal" id="evt-equipo-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-equipo-title">Agregar al equipo</h3>
+    <div class="evt-form-row"><label>Nombre</label><input id="evt-in-equipo-nombre" type="text" placeholder="Ej: Mats"></div>
+    <div class="evt-form-row"><label>Cantidad</label><input id="evt-in-equipo-cantidad" type="number" min="1" placeholder="1"></div>
+    <div class="evt-form-row"><label>Dónde está</label><input id="evt-in-equipo-ubicacion" type="text" placeholder="Ej: Bodega, Casa"></div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtEquipoCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtEquipoGuardarForm()">Guardar</button>
+    </div>
+    <div class="evt-form-actions" id="evt-equipo-del-row" style="display:none;">
+      <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtEquipoEliminar()">Eliminar</button>
     </div>
   </div>
 </div>
@@ -7919,6 +7936,16 @@ var DEFAULT_EVENTOS = {
       c6: { texto: 'Tomar fotos y video del evento', fase: 'diaEvento', fecha: '19 dic', responsable: 'Frida', hecho: false },
       c7: { texto: 'Agradecer a los patrocinadores', fase: 'despues', fecha: '20 dic', responsable: 'Frida', hecho: false },
       c8: { texto: 'Anotar ingresos y gastos reales', fase: 'despues', fecha: '20 dic', responsable: 'Frida', hecho: false }
+    },
+    equipo: {
+      e1: { nombre: 'Mats', cantidad: 20, ubicacion: 'Bodega', llevado: false },
+      e2: { nombre: 'Bandas de resistencia y equipo de entrenamiento', cantidad: 1, ubicacion: 'Bodega', llevado: false },
+      e3: { nombre: 'Micrófono', cantidad: 1, ubicacion: 'Casa', llevado: false },
+      e4: { nombre: 'Bocina', cantidad: 1, ubicacion: 'Casa', llevado: false },
+      e5: { nombre: 'Espejo con sticker', cantidad: 1, ubicacion: 'Casa', llevado: false },
+      e6: { nombre: 'Kits de bienvenida y camisetas', cantidad: 20, ubicacion: 'Bodega', llevado: false },
+      e7: { nombre: 'Hielera con bebidas', cantidad: 1, ubicacion: 'Casa', llevado: false },
+      e8: { nombre: 'Extensión o cargadores', cantidad: 1, ubicacion: 'Casa', llevado: false }
     }
   }
 };
@@ -7948,7 +7975,7 @@ function evtVerLista() { EVT_VIEW_ID = null; evtRender(); }
 function evtVerDetalle(id) {
   EVT_VIEW_ID = id; EVT_TAB = 'resumen'; EVT_ASIST_FILTER = 'todas'; EVT_SIM = null;
   evtRender();
-  ['resumen', 'asistentes', 'cuentas', 'checklist'].forEach(function(t) {
+  ['resumen', 'asistentes', 'cuentas', 'checklist', 'equipo'].forEach(function(t) {
     var el = document.getElementById('evt-tab-' + t); if (el) el.classList.toggle('active', t === EVT_TAB);
   });
 }
@@ -7993,7 +8020,7 @@ function evtRender() {
 var EVT_TAB = 'resumen', EVT_ASIST_FILTER = 'todas';
 function evtSwitchTab(tab) {
   EVT_TAB = tab;
-  ['resumen', 'asistentes', 'cuentas', 'checklist'].forEach(function(t) {
+  ['resumen', 'asistentes', 'cuentas', 'checklist', 'equipo'].forEach(function(t) {
     document.getElementById('evt-tab-' + t).classList.toggle('active', t === tab);
   });
   evtRenderDetail(EVT_VIEW_ID);
@@ -8006,6 +8033,7 @@ function evtRenderDetail(id) {
   if (EVT_TAB === 'asistentes') evtRenderAsistentes(id, ev);
   else if (EVT_TAB === 'cuentas') evtRenderCuentas(id, ev);
   else if (EVT_TAB === 'checklist') evtRenderChecklist(id, ev);
+  else if (EVT_TAB === 'equipo') evtRenderEquipo(id, ev);
   else evtRenderResumen(id, ev);
 }
 
@@ -8477,6 +8505,78 @@ function evtChkEliminar() {
   evtGuardarEvento(EVT_CHK_EVENT_ID);
   evtChkCerrarForm();
   evtRenderDetail(EVT_CHK_EVENT_ID);
+}
+
+function evtEquipoCounts(equipo) {
+  var ids = Object.keys(equipo), done = 0;
+  ids.forEach(function(eid) { if (equipo[eid].llevado) done++; });
+  return { done: done, total: ids.length };
+}
+function evtRenderEquipo(id, ev) {
+  if (!ev.equipo) ev.equipo = {};
+  var c = evtEquipoCounts(ev.equipo);
+  var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+
+  var html = '<div class="evt-top" style="margin-bottom:0.8rem;"><h2 style="font-size:1.05rem;">Equipo a llevar</h2><a style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-blue);cursor:pointer;" onclick="evtEquipoAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
+  html += '<p style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.3rem 0 0.3rem;">' + c.done + ' / ' + c.total + ' listo</p>';
+  html += '<div class="evt-bar"><i style="width:' + pct + '%"></i></div>';
+
+  html += '<div class="evt-list">';
+  var eids = Object.keys(ev.equipo);
+  if (!eids.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Todavía no agregas nada al equipo.</span></div>';
+  eids.forEach(function(eid) {
+    var e = ev.equipo[eid];
+    html += '<div class="evt-li">';
+    html += '<button type="button" class="evt-chk' + (e.llevado ? ' on' : '') + '" title="Llevado" onclick="evtEquipoToggle(\'' + id + '\',\'' + eid + '\')">' + (e.llevado ? '✓' : '') + '</button>';
+    html += '<span class="evt-t" style="cursor:pointer;" onclick="evtEquipoAbrirForm(\'' + id + '\',\'' + eid + '\')"><b style="' + (e.llevado ? 'text-decoration:line-through;opacity:0.6;' : '') + '">' + escHtml(e.nombre) + (e.cantidad > 1 ? ' × ' + e.cantidad : '') + '</b><i>' + escHtml(e.ubicacion || '') + '</i></span>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  document.getElementById('evt-detail').innerHTML = html;
+}
+function evtEquipoToggle(id, eid) {
+  var e = EVENTOS[id].equipo[eid]; e.llevado = !e.llevado;
+  evtGuardarEvento(id); evtRenderDetail(id);
+}
+var EVT_EQUIPO_EVENT_ID = null, EVT_EQUIPO_EDIT_ID = null;
+function evtEquipoAbrirForm(eventId, eid) {
+  EVT_EQUIPO_EVENT_ID = eventId; EVT_EQUIPO_EDIT_ID = eid;
+  var ev = EVENTOS[eventId];
+  var e = eid ? ev.equipo[eid] : null;
+  document.getElementById('evt-equipo-title').textContent = eid ? 'Editar' : 'Agregar al equipo';
+  document.getElementById('evt-in-equipo-nombre').value = e ? e.nombre || '' : '';
+  document.getElementById('evt-in-equipo-cantidad').value = e ? e.cantidad || 1 : 1;
+  document.getElementById('evt-in-equipo-ubicacion').value = e ? e.ubicacion || '' : '';
+  document.getElementById('evt-equipo-del-row').style.display = eid ? '' : 'none';
+  document.getElementById('evt-equipo-modal').classList.add('open');
+}
+function evtEquipoCerrarForm() { document.getElementById('evt-equipo-modal').classList.remove('open'); }
+function evtEquipoGuardarForm() {
+  var nombre = document.getElementById('evt-in-equipo-nombre').value.trim();
+  if (!nombre) { alert('Ponle un nombre.'); return; }
+  var ev = EVENTOS[EVT_EQUIPO_EVENT_ID];
+  var eid = EVT_EQUIPO_EDIT_ID || ('e' + Date.now().toString(36));
+  if (!ev.equipo) ev.equipo = {};
+  var prev = EVT_EQUIPO_EDIT_ID ? ev.equipo[EVT_EQUIPO_EDIT_ID] : null;
+  ev.equipo[eid] = {
+    nombre: nombre,
+    cantidad: parseInt(document.getElementById('evt-in-equipo-cantidad').value, 10) || 1,
+    ubicacion: document.getElementById('evt-in-equipo-ubicacion').value.trim(),
+    llevado: prev ? !!prev.llevado : false
+  };
+  evtGuardarEvento(EVT_EQUIPO_EVENT_ID);
+  evtEquipoCerrarForm();
+  evtRenderDetail(EVT_EQUIPO_EVENT_ID);
+}
+function evtEquipoEliminar() {
+  if (!EVT_EQUIPO_EDIT_ID) return;
+  var ev = EVENTOS[EVT_EQUIPO_EVENT_ID];
+  if (!confirm('¿Eliminar esto del equipo?')) return;
+  delete ev.equipo[EVT_EQUIPO_EDIT_ID];
+  evtGuardarEvento(EVT_EQUIPO_EVENT_ID);
+  evtEquipoCerrarForm();
+  evtRenderDetail(EVT_EQUIPO_EVENT_ID);
 }
 
 function evtDuplicar(id) {
