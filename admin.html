@@ -1202,7 +1202,7 @@
         <div class="menu-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15.5" r="2.2"/></svg></div>
         <div class="menu-info">
           <div class="menu-title">Eventos</div>
-          <div class="menu-desc">Asistentes · Gastos · Cuentas</div>
+          <div class="menu-desc">Inscritas · Gastos · Cuentas</div>
         </div>
         <div class="menu-arrow">›</div>
       </div>
@@ -1693,7 +1693,7 @@
       <button type="button" class="evt-back" onclick="evtVerLista()">‹ Todos los eventos</button>
       <div class="evt-tabs">
         <button type="button" class="evt-tab" id="evt-tab-resumen" onclick="evtSwitchTab('resumen')">Resumen</button>
-        <button type="button" class="evt-tab" id="evt-tab-asistentes" onclick="evtSwitchTab('asistentes')">Asistentes</button>
+        <button type="button" class="evt-tab" id="evt-tab-asistentes" onclick="evtSwitchTab('asistentes')">Inscritas</button>
         <button type="button" class="evt-tab" id="evt-tab-cuentas" onclick="evtSwitchTab('cuentas')">Cuentas</button>
       </div>
       <div id="evt-detail"></div>
@@ -1704,7 +1704,7 @@
 <!-- MODAL ASISTENTE (agregar / editar) -->
 <div class="evt-modal" id="evt-asist-modal">
   <div class="evt-modal-card">
-    <h3 id="evt-asist-title">Agregar asistente</h3>
+    <h3 id="evt-asist-title">Agregar inscrita</h3>
     <div class="evt-form-row" id="evt-asist-clienta-row">
       <label>¿Es una clienta tuya?</label>
       <select id="evt-in-asist-clienta" onchange="evtAsistElegirClienta(this.value)">
@@ -8055,7 +8055,7 @@ function evtAsistCounts(ev) {
 
 function evtRenderAsistentes(id, ev) {
   var cnt = evtAsistCounts(ev);
-  var html = '<div class="evt-top" style="margin-bottom:0.8rem;"><h2 style="font-size:1.05rem;">Asistentes</h2><button type="button" class="evt-btn" onclick="evtAsistAbrirForm(\'' + id + '\', null)">+ Agregar</button></div>';
+  var html = '<div class="evt-top" style="margin-bottom:0.8rem;"><h2 style="font-size:1.05rem;">Inscritas</h2><button type="button" class="evt-btn" onclick="evtAsistAbrirForm(\'' + id + '\', null)">+ Agregar</button></div>';
   html += '<div class="evt-cnt"><div><b>' + cnt.pagadas + '</b><small>PAGADAS</small></div><div><b>' + cnt.pendientes + '</b><small>PENDIENTES</small></div><div><b>' + cnt.gratis + '</b><small>GRATIS</small></div><div><b>' + cnt.libres + '</b><small>LIBRES</small></div></div>';
 
   html += '<div class="evt-filters">';
@@ -8118,7 +8118,7 @@ function evtAsistAbrirForm(eventId, asistId) {
   EVT_ASIST_EVENT_ID = eventId; EVT_ASIST_EDIT_ID = asistId;
   var ev = EVENTOS[eventId];
   var a = asistId ? ev.asistentes[asistId] : null;
-  document.getElementById('evt-asist-title').textContent = asistId ? 'Editar asistente' : 'Agregar asistente';
+  document.getElementById('evt-asist-title').textContent = asistId ? 'Editar inscrita' : 'Agregar inscrita';
   var selClienta = document.getElementById('evt-in-asist-clienta');
   selClienta.innerHTML = '<option value="">— Escribir datos a mano —</option>' + Object.keys(CLIENTS || {}).sort(function(x, y) { return (CLIENTS[x].name || '').localeCompare(CLIENTS[y].name || ''); }).map(function(cid) { return '<option value="' + cid + '">' + escHtml(CLIENTS[cid].name || cid) + '</option>'; }).join('');
   selClienta.value = '';
@@ -8153,7 +8153,7 @@ function evtAsistTipoChange() {
 function evtAsistCerrarForm() { document.getElementById('evt-asist-modal').classList.remove('open'); }
 function evtAsistGuardarForm() {
   var nombre = document.getElementById('evt-in-asist-nombre').value.trim();
-  if (!nombre) { alert('Ponle un nombre a la asistente.'); return; }
+  if (!nombre) { alert('Ponle un nombre a la inscrita.'); return; }
   var ev = EVENTOS[EVT_ASIST_EVENT_ID];
   var id = EVT_ASIST_EDIT_ID || ('a' + Date.now().toString(36));
   var tipo = document.getElementById('evt-in-asist-tipo').value;
