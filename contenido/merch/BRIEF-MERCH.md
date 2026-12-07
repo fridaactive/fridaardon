@@ -43,6 +43,12 @@ Este documento sirve de punto de partida para el chat dedicado a la merch de Fri
   - Texto en arco ("Wellness Club").
   - Texto circular alrededor de una palabra ("Strong").
 - **Temas:** entrenamiento, progreso, esfuerzo, constancia, positividad y superación personal.
+- **Lo más importante: la frase es la protagonista, no la marca.**
+  - El centro del diseño es una frase motivacional y positiva con la que ellas se identifiquen, que las haga sentir que son esa camisa y que les den ganas de ponérsela.
+  - No debe parecer publicidad de la marca.
+  - La marca siempre aparece, pero como detalle secundario: el monograma FA pequeño, el wordmark chiquito abajo o en el cuello, o "fridaactive.com".
+  - "FRIDAACTIVE" en grande solo se usa si suma al diseño, nunca como el mensaje principal.
+  - Las frases se escriben desde la identidad de ella, la que la usa. Por ejemplo: "Hecha para más", "Más fuerte que ayer", "Siempre en progreso", "Constancia".
 - **Reglas:**
   - Los diseños se **adaptan** a su marca, nunca se copian de las referencias.
   - **Solo la marca**: nada de títulos de eventos específicos en la merch, porque es para que quede de recuerdo.
@@ -61,6 +67,7 @@ Este documento sirve de punto de partida para el chat dedicado a la merch de Fri
   - Se renderiza con Playwright usando `omitBackground: true` para obtener PNG transparentes.
 - `fuente-disenos/sheet5.html` contiene la hoja de presentación con el mockup de la camiseta en SVG.
 - Ella aún no ha escogido una de las 5.
+- La propuesta 4 pone la marca en grande ("FRIDAACTIVE TRAINING"), así que no sigue la regla de que la frase es la protagonista. Hay que rehacerla con una frase al centro.
 
 ## Cómo preparar los archivos para imprimir
 - Exportar en PNG con fondo transparente, a 300 dpi, con unos 30×35 cm para la espalda y de 8 a 10 cm de ancho para el pecho. Por ejemplo, renderizar con `deviceScaleFactor` 4 o más.
