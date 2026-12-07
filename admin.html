@@ -488,6 +488,110 @@
   .grab-vacio { text-align:center; padding:1rem; font-weight:700; color:var(--blue); }
     .grab-tip { font-size:0.7rem; color:var(--muted); margin-top:0.8rem; line-height:1.4; }
   .content-intro { font-size:0.75rem; color:var(--muted); margin-bottom:0.9rem; line-height:1.5; }
+
+  /* ══════════ EVENTOS (clases propias con el estilo del mockup, no el del resto del admin) ══════════ */
+  :root { --evt-navy:#0D1B3E; --evt-blue:#1C55E5; --evt-blue-lt:#EEF4FF; --evt-cream:#F5ECCB; --evt-bg:#F4F7FF; --evt-line:#E2E8F4; --evt-muted:#7a8499; --evt-ok:#1F9D6B; --evt-ok-lt:#E3F6EE; --evt-warn:#C98A12; --evt-warn-lt:#FFF4DC; --evt-bad:#E0565A; --evt-bad-lt:#FDECEC; }
+  #eventos { background:var(--evt-bg); min-height:100vh; }
+  .evt-wrap { padding:1rem 1.25rem 5rem; max-width:900px; margin:0 auto; }
+  .evt-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; }
+  .evt-top h2 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.3rem; color:var(--evt-navy); margin:0; }
+  .evt-btn { background:var(--evt-blue); color:#fff; border:none; border-radius:999px; padding:0.55rem 0.9rem; font:800 0.78rem 'DM Sans',sans-serif; cursor:pointer; }
+  .evt-btn.navy { background:var(--evt-navy); }
+  .evt-btn.ghost { background:#fff; color:var(--evt-blue); border:1.5px solid var(--evt-line); }
+
+  .evt-card { background:#fff; border:1px solid var(--evt-line); border-radius:22px; padding:1rem 1.1rem; margin-bottom:0.8rem; cursor:pointer; }
+  .evt-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; }
+  .evt-card-nombre { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.05rem; color:var(--evt-navy); margin:0.3rem 0 0.15rem; }
+  .evt-card-sub { font-size:0.78rem; color:var(--evt-muted); font-weight:500; }
+  .evt-card-row { display:flex; justify-content:space-between; align-items:center; margin-top:0.7rem; }
+  .evt-card-cupo { font:400 0.95rem 'Archivo Black','DM Sans',sans-serif; color:var(--evt-navy); }
+  .evt-card-gan { font:400 0.95rem 'Archivo Black','DM Sans',sans-serif; }
+  .evt-card-dup { background:none; border:none; color:var(--evt-blue); font:700 0.72rem 'DM Sans',sans-serif; cursor:pointer; padding:0.2rem 0; }
+  .evt-empty { text-align:center; padding:2.5rem 1rem; color:var(--evt-muted); font-size:0.85rem; }
+
+  .evt-chip { display:inline-block; border-radius:999px; padding:0.3rem 0.7rem; font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.08em; }
+  .evt-chip.cream { background:var(--evt-cream); color:var(--evt-navy); }
+  .evt-back { background:none; border:none; color:var(--evt-blue); font:700 0.8rem 'DM Sans',sans-serif; cursor:pointer; padding:0 0 0.8rem; }
+
+  .evt-hero { margin-bottom:0.9rem; border-radius:28px; padding:1.4rem; color:#fff; background:radial-gradient(60% 70% at 85% 10%, rgba(120,190,240,0.35), transparent 70%), linear-gradient(160deg, #0F5E9C, #0B2C6B 70%, #081C4A); }
+  .evt-hero h2 { font:400 1.75rem/1.05 'Archivo Black','DM Sans',sans-serif; margin:0.75rem 0 0.5rem; text-transform:uppercase; }
+  .evt-hero h2 span { color:var(--evt-cream); }
+  .evt-hero p { font:500 0.88rem/1.45 'DM Sans',sans-serif; opacity:0.85; margin:0; }
+
+  .evt-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:0.5rem; }
+  .evt-tile { background:#fff; border-radius:22px; padding:1rem; border:1px solid var(--evt-line); }
+  .evt-tile small { font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.08em; color:var(--evt-muted); }
+  .evt-tile b { display:block; font:400 1.6rem 'Archivo Black','DM Sans',sans-serif; margin-top:0.4rem; color:var(--evt-navy); }
+  .evt-tile i { font-style:normal; font:700 0.72rem 'DM Sans',sans-serif; color:var(--evt-muted); }
+  .evt-g { color:var(--evt-ok); } .evt-r { color:var(--evt-bad); }
+  .evt-tag { font:700 0.68rem 'DM Sans',sans-serif; color:var(--evt-warn); background:var(--evt-warn-lt); border-radius:8px; padding:0.2rem 0.45rem; }
+
+  .evt-sec { margin:1.25rem 0 0.5rem; display:flex; justify-content:space-between; align-items:baseline; }
+  .evt-sec h3 { font:400 1.05rem 'Archivo Black','DM Sans',sans-serif; color:var(--evt-navy); margin:0; }
+  .evt-sec a { font:700 0.78rem 'DM Sans',sans-serif; color:var(--evt-blue); cursor:pointer; }
+  .evt-list { background:#fff; border-radius:22px; border:1px solid var(--evt-line); overflow:hidden; }
+  .evt-li { display:flex; align-items:center; gap:0.75rem; padding:0.8rem 1rem; border-bottom:1px solid var(--evt-line); }
+  .evt-li:last-child { border-bottom:none; }
+
+  .evt-modal { display:none; position:fixed; inset:0; background:rgba(13,27,62,0.45); z-index:9999; align-items:flex-end; justify-content:center; }
+  .evt-modal.open { display:flex; }
+  .evt-modal-card { background:#fff; border-radius:24px 24px 0 0; padding:1.4rem 1.25rem 2rem; width:100%; max-width:480px; max-height:92vh; overflow-y:auto; box-sizing:border-box; }
+  .evt-modal-card h3 { font:400 1.15rem 'Archivo Black','DM Sans',sans-serif; color:var(--evt-navy); margin:0 0 1rem; }
+  .evt-form-row { margin-bottom:0.75rem; }
+  .evt-form-row label { display:block; font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.06em; text-transform:uppercase; color:var(--evt-muted); margin-bottom:0.35rem; }
+  .evt-form-row input, .evt-form-row select, .evt-form-row textarea { width:100%; box-sizing:border-box; border:1.5px solid var(--evt-line); border-radius:12px; padding:0.65rem 0.75rem; font:0.85rem 'DM Sans',sans-serif; background:#fff; color:var(--evt-navy); }
+  .evt-form-actions { display:flex; gap:0.6rem; margin-top:1rem; }
+  .evt-form-actions button { flex:1; border:none; border-radius:12px; padding:0.75rem; font:800 0.82rem 'DM Sans',sans-serif; cursor:pointer; }
+  .evt-save { background:var(--evt-blue); color:#fff; } .evt-cancel { background:#F4F7FF; color:var(--evt-muted); }
+
+  .evt-acc { background:#fff; border:1px solid var(--evt-line); border-radius:20px; margin-bottom:0.6rem; overflow:hidden; }
+  .evt-acc-hd { display:flex; align-items:center; gap:0.75rem; padding:0.9rem 1rem; cursor:pointer; }
+  .evt-acc.open .evt-acc-hd { border-bottom:1px solid var(--evt-line); }
+  .evt-ic { width:2.4rem; height:2.4rem; border-radius:12px; background:var(--evt-blue-lt); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .evt-acc-hd .evt-t { flex:1; min-width:0; }
+  .evt-acc-hd .evt-t b { font:700 0.95rem 'DM Sans',sans-serif; display:block; color:var(--evt-navy); }
+  .evt-acc-hd .evt-t i { font-style:normal; font:500 0.78rem 'DM Sans',sans-serif; color:var(--evt-muted); display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .evt-acc-ar { font:800 1.1rem 'DM Sans',sans-serif; color:var(--evt-muted); transition:transform 0.2s; flex-shrink:0; }
+  .evt-acc.open .evt-acc-ar { transform:rotate(90deg); }
+  .evt-acc-body { padding:1rem; }
+
+  .evt-cnt { display:flex; gap:0.5rem; margin-bottom:0.7rem; }
+  .evt-cnt div { flex:1; background:#fff; border-radius:16px; padding:0.6rem; text-align:center; border:1px solid var(--evt-line); }
+  .evt-cnt b { display:block; font:400 1.25rem 'Archivo Black','DM Sans',sans-serif; color:var(--evt-navy); }
+  .evt-cnt small { font:700 0.65rem 'DM Sans',sans-serif; color:var(--evt-muted); }
+
+  .evt-filters { display:flex; gap:0.4rem; margin-bottom:0.8rem; overflow-x:auto; }
+  .evt-filter { flex-shrink:0; border-radius:999px; padding:0.5rem 0.8rem; font:800 0.74rem 'DM Sans',sans-serif; background:#fff; border:1px solid var(--evt-line); color:var(--evt-navy); cursor:pointer; white-space:nowrap; }
+  .evt-filter.on { background:var(--evt-navy); color:#fff; border-color:var(--evt-navy); }
+
+  .evt-av { width:2.4rem; height:2.4rem; border-radius:50%; display:flex; align-items:center; justify-content:center; font:800 0.85rem 'DM Sans',sans-serif; background:var(--evt-blue-lt); color:var(--evt-blue); flex-shrink:0; }
+  .evt-li .evt-t { flex:1; min-width:0; }
+  .evt-li .evt-t b { font:700 0.9rem 'DM Sans',sans-serif; display:block; color:var(--evt-navy); }
+  .evt-li .evt-t i { font-style:normal; font:500 0.74rem 'DM Sans',sans-serif; color:var(--evt-muted); }
+  .evt-st { flex-shrink:0; border-radius:999px; padding:0.35rem 0.6rem; font:800 0.68rem 'DM Sans',sans-serif; border:none; cursor:pointer; }
+  .evt-st.ok { background:var(--evt-ok-lt); color:var(--evt-ok); }
+  .evt-st.pe { background:var(--evt-warn-lt); color:var(--evt-warn); }
+  .evt-st.fr { background:var(--evt-blue-lt); color:var(--evt-blue); }
+  .evt-st.bad { background:var(--evt-bad-lt); color:var(--evt-bad); }
+  .evt-li-edit { flex-shrink:0; background:none; border:none; font-size:0.85rem; cursor:pointer; opacity:0.6; padding:0.2rem; }
+  .evt-checkin { flex-shrink:0; width:1.6rem; height:1.6rem; border-radius:50%; border:2px solid var(--evt-line); background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .evt-checkin.on { background:var(--evt-ok); border-color:var(--evt-ok); color:#fff; }
+
+  .evt-sim { margin-bottom:1rem; background:var(--evt-navy); color:#fff; border-radius:22px; padding:1.1rem; }
+
+  .evt-bar { height:8px; border-radius:99px; background:var(--evt-line); overflow:hidden; margin:0.4rem 0 1rem; }
+  .evt-bar i { display:block; height:100%; background:var(--evt-blue); border-radius:99px; }
+  .evt-chk { flex-shrink:0; width:1.6rem; height:1.6rem; border-radius:50%; border:2px solid var(--evt-line); background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .evt-chk.on { background:var(--evt-ok); border-color:var(--evt-ok); color:#fff; }
+  .evt-sim small { font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.08em; color:var(--evt-cream); }
+  .evt-sim-big { font:400 2.1rem 'Archivo Black','DM Sans',sans-serif; margin:0.4rem 0 0.25rem; }
+  .evt-sim p { font:500 0.8rem/1.45 'DM Sans',sans-serif; opacity:0.85; margin:0 0 0.7rem; }
+  .evt-sim-row { display:flex; justify-content:space-between; align-items:center; font:700 0.8rem 'DM Sans',sans-serif; margin-top:0.6rem; }
+  .evt-sim-stepper { display:flex; gap:0.35rem; }
+  .evt-sim-stepper button { width:1.8rem; height:1.8rem; border-radius:8px; border:none; background:rgba(255,255,255,0.15); color:#fff; font:700 1rem 'DM Sans',sans-serif; cursor:pointer; }
+  .evt-sim-bar { height:0.5rem; border-radius:9px; background:rgba(255,255,255,0.2); margin:0.4rem 0 0; overflow:hidden; }
+  .evt-sim-bar i { display:block; height:100%; background:var(--evt-cream); border-radius:9px; }
+  .evt-alerta { background:var(--evt-warn-lt); color:var(--evt-warn); border-radius:14px; padding:0.75rem 0.9rem; font:700 0.8rem/1.4 'DM Sans',sans-serif; margin-bottom:1rem; }
   .content-week-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:1.1rem 0 0.5rem; }
   .content-card { display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--border-b,#ccdaf5); border-radius:14px; padding:0.9rem 1rem; margin-bottom:0.6rem; cursor:pointer; font-family:'DM Sans',sans-serif; }
   .content-card.next { border-color:var(--blue); box-shadow:0 0 0 3px #EBF0FF; }
@@ -583,6 +687,8 @@
   #finanzas.active { display:block; }
   #portal-content { display:none; }
   #portal-content.active { display:block; }
+  #eventos { display:none; }
+  #eventos.active { display:block; }
 
   .fin-body { font-family:'DM Sans',sans-serif; background:#fff; color:var(--text); min-height:100vh; }
   .fin-topbar { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.25rem; border-bottom:1px solid var(--border); background:#fff; position:sticky; top:0; z-index:100; }
@@ -1159,6 +1265,17 @@
       </div>
     </div>
 
+    <div class="menu-card" onclick="showScreen('eventos')">
+      <div class="menu-card-header">
+        <div class="menu-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15.5" r="2.2"/></svg></div>
+        <div class="menu-info">
+          <div class="menu-title">Eventos</div>
+          <div class="menu-desc">Inscritas · Gastos · Presupuesto</div>
+        </div>
+        <div class="menu-arrow">›</div>
+      </div>
+    </div>
+
     <button id="btn-quick-quote" style="width:100%;margin-top:0.5rem;background:linear-gradient(135deg,#1C55E5,#0F3FA8);color:#fff;border:none;border-radius:16px;padding:1.1rem 1.25rem;font-size:0.95rem;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;gap:0.75rem;text-align:left;">
       <span style="flex-shrink:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3" rx="1"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></span>
       <div>
@@ -1620,6 +1737,203 @@
       <div class="cal-grid-wrap" id="cal-grid-wrap">
         <div class="cal-grid" id="cal-grid"></div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EVENTOS ══════════ -->
+<div id="eventos">
+  <div class="sub-hero">
+    <div class="back-row">
+      <button class="back-btn" onclick="showScreen('dashboard')">← Volver</button>
+      <div class="sub-brand">fridaactive</div>
+    </div>
+    <div class="sub-title">Eventos</div>
+  </div>
+
+  <div class="evt-wrap">
+    <div id="evt-list-view">
+      <div class="evt-top"><h2>Tus eventos</h2><button type="button" class="evt-btn" onclick="evtAbrirForm(null)">+ Nuevo</button></div>
+      <div id="evt-list"></div>
+    </div>
+
+    <div id="evt-detail-view" style="display:none;">
+      <button type="button" class="evt-back" onclick="evtVerLista()">‹ Todos los eventos</button>
+      <div id="evt-detail"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ASISTENTE (agregar / editar) -->
+<div class="evt-modal" id="evt-asist-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-asist-title">Agregar inscrita</h3>
+    <div class="evt-form-row" id="evt-asist-clienta-row">
+      <label>¿Es una clienta tuya?</label>
+      <select id="evt-in-asist-clienta" onchange="evtAsistElegirClienta(this.value)">
+        <option value="">— Escribir datos a mano —</option>
+      </select>
+    </div>
+    <div class="evt-form-row"><label>Nombre</label><input id="evt-in-asist-nombre" type="text" placeholder="Ej: Andrea Martínez"></div>
+    <div class="evt-form-row"><label>WhatsApp o Instagram</label><input id="evt-in-asist-contacto" type="text" placeholder="Ej: +503 7000 0000"></div>
+    <div class="evt-form-row"><label>Tipo de entrada</label>
+      <select id="evt-in-asist-tipo" onchange="evtAsistTipoChange()">
+        <option value="pagada">Pagada</option>
+        <option value="clienta">Clienta FridaActive (gratis)</option>
+        <option value="descuento">Descuento</option>
+        <option value="cortesia">Cortesía o regalo</option>
+      </select>
+    </div>
+    <div class="evt-form-row" id="evt-asist-precio-row"><label>Precio aplicado ($)</label><input id="evt-in-asist-precio" type="number" min="0" step="0.01"></div>
+    <div class="evt-form-row" id="evt-asist-motivo-row" style="display:none;"><label>Motivo</label><input id="evt-in-asist-motivo" type="text" placeholder="Ej: invitada, prensa, patrocinador"></div>
+    <div class="evt-form-row" id="evt-asist-pago-row">
+      <label>Estado de pago</label>
+      <select id="evt-in-asist-estado">
+        <option value="pendiente">Pendiente</option>
+        <option value="pagado">Pagado</option>
+        <option value="reembolsado">Reembolsado</option>
+      </select>
+    </div>
+    <div class="evt-form-row" id="evt-asist-metodo-row">
+      <label>Método de pago</label>
+      <select id="evt-in-asist-metodo">
+        <option value="">—</option>
+        <option value="transferencia">Transferencia</option>
+        <option value="efectivo">Efectivo</option>
+        <option value="link">Link</option>
+      </select>
+    </div>
+    <div class="evt-form-row"><label>Talla de camiseta</label>
+      <select id="evt-in-asist-talla">
+        <option value="">—</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+      </select>
+    </div>
+    <div class="evt-form-row"><label>Notas</label><textarea id="evt-in-asist-notas" rows="2"></textarea></div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtAsistCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtAsistGuardarForm()">Guardar</button>
+    </div>
+    <div class="evt-form-actions" id="evt-asist-del-row" style="display:none;">
+      <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtAsistEliminar()">Eliminar de la lista</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GASTO (agregar / editar) -->
+<div class="evt-modal" id="evt-gasto-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-gasto-title">Agregar gasto</h3>
+    <div class="evt-form-row"><label>Concepto</label><input id="evt-in-gasto-concepto" type="text" placeholder="Ej: Camisetas"></div>
+    <div class="evt-form-row"><label>Proveedor (opcional)</label><input id="evt-in-gasto-proveedor" type="text"></div>
+    <div class="evt-form-row"><label>Tipo</label>
+      <select id="evt-in-gasto-tipo">
+        <option value="fijo">Fijo (se paga igual vengan 5 o 20)</option>
+        <option value="persona">Por persona (aplica a cada asistente)</option>
+      </select>
+    </div>
+    <div class="evt-form-row"><label>Costo unitario ($, déjalo vacío si todavía no lo sabes)</label><input id="evt-in-gasto-costo" type="number" min="0" step="0.01" placeholder="Por cotizar"></div>
+    <div class="evt-form-row"><label>Cantidad</label><input id="evt-in-gasto-cantidad" type="number" min="1" placeholder="1"></div>
+    <div class="evt-form-row"><label>Estado</label>
+      <select id="evt-in-gasto-estado">
+        <option value="porCotizar">Por cotizar</option>
+        <option value="cotizado">Cotizado</option>
+        <option value="pagado">Pagado</option>
+      </select>
+    </div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtGastoCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtGastoGuardarForm()">Guardar</button>
+    </div>
+    <div class="evt-form-actions" id="evt-gasto-del-row" style="display:none;">
+      <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtGastoEliminar()">Eliminar gasto</button>
+    </div>
+  </div>
+</div>
+
+<div class="evt-modal" id="evt-chk-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-chk-title">Agregar tarea</h3>
+    <div class="evt-form-row"><label>Tarea</label><textarea id="evt-in-chk-texto" rows="2" placeholder="Ej: Mandar a hacer las camisetas"></textarea></div>
+    <div class="evt-form-row"><label>Fase</label>
+      <select id="evt-in-chk-fase"></select>
+    </div>
+    <div class="evt-form-row"><label>Fecha límite</label><input id="evt-in-chk-fecha" type="text" placeholder="Ej: 12 dic"></div>
+    <div class="evt-form-row"><label>Responsable</label><input id="evt-in-chk-responsable" type="text" placeholder="Ej: Frida"></div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtChkCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtChkGuardarForm()">Guardar</button>
+    </div>
+    <div class="evt-form-actions" id="evt-chk-del-row" style="display:none;">
+      <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtChkEliminar()">Eliminar tarea</button>
+    </div>
+  </div>
+</div>
+
+<div class="evt-modal" id="evt-equipo-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-equipo-title">Agregar al equipo</h3>
+    <div class="evt-form-row"><label>Nombre</label><input id="evt-in-equipo-nombre" type="text" placeholder="Ej: Mats"></div>
+    <div class="evt-form-row"><label>Cantidad</label><input id="evt-in-equipo-cantidad" type="number" min="1" placeholder="1"></div>
+    <div class="evt-form-row"><label>Dónde está</label><input id="evt-in-equipo-ubicacion" type="text" placeholder="Ej: Bodega, Casa"></div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtEquipoCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtEquipoGuardarForm()">Guardar</button>
+    </div>
+    <div class="evt-form-actions" id="evt-equipo-del-row" style="display:none;">
+      <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtEquipoEliminar()">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<div class="evt-modal" id="evt-patro-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-patro-title">Agregar patrocinador</h3>
+    <div class="evt-form-row"><label>Marca</label><input id="evt-in-patro-marca" type="text" placeholder="Ej: Electrolit"></div>
+    <div class="evt-form-row"><label>Contacto (opcional)</label><input id="evt-in-patro-contacto" type="text" placeholder="Ej: nombre, WhatsApp o Instagram"></div>
+    <div class="evt-form-row"><label>Estado</label>
+      <select id="evt-in-patro-estado"></select>
+    </div>
+    <div class="evt-form-row"><label>Aporte</label>
+      <select id="evt-in-patro-aporte">
+        <option value="producto">Producto</option>
+        <option value="dinero">Dinero</option>
+        <option value="descuento">Descuento</option>
+      </select>
+    </div>
+    <div class="evt-form-row"><label>Detalle del aporte (opcional)</label><input id="evt-in-patro-aporte-detalle" type="text" placeholder="Ej: 2 cajas de bebidas, o $50"></div>
+    <div class="evt-form-row"><label>Qué se le ofrece</label><input id="evt-in-patro-ofrecido" type="text" placeholder="Ej: Logo, menciones y fotos"></div>
+    <div class="evt-form-row"><label>Fecha de último contacto</label><input id="evt-in-patro-fecha" type="text" placeholder="Ej: 5 dic"></div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtPatroCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtPatroGuardarForm()">Guardar</button>
+    </div>
+    <div class="evt-form-actions" id="evt-patro-del-row" style="display:none;">
+      <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtPatroEliminar()">Eliminar patrocinador</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EVENTO (crear / editar información general) -->
+<div class="evt-modal" id="evt-form-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-form-title">Nuevo evento</h3>
+    <div class="evt-form-row"><label>Nombre</label><input id="evt-in-nombre" type="text" placeholder="Ej: Active Christmas Morning"></div>
+    <div class="evt-form-row"><label>Fecha</label><input id="evt-in-fecha" type="date"></div>
+    <div class="evt-form-row"><label>Hora de encuentro</label><input id="evt-in-hora-encuentro" type="time"></div>
+    <div class="evt-form-row"><label>Hora de cierre (opcional)</label><input id="evt-in-hora-cierre" type="time"></div>
+    <div class="evt-form-row"><label>Lugar</label><input id="evt-in-lugar" type="text" placeholder="Ej: Presidente Plaza, frente al Sheraton"></div>
+    <div class="evt-form-row"><label>Link del mapa (opcional)</label><input id="evt-in-mapa" type="text" placeholder="https://maps.google.com/..."></div>
+    <div class="evt-form-row"><label>Descripción / enfoque</label><textarea id="evt-in-descripcion" rows="2" placeholder="Ej: Fuerza funcional + 3 km"></textarea></div>
+    <div class="evt-form-row"><label>Cupo máximo</label><input id="evt-in-cupo" type="number" min="1" placeholder="20"></div>
+    <div class="evt-form-row"><label>Precio base ($)</label><input id="evt-in-precio" type="number" min="0" step="0.01" placeholder="25"></div>
+    <div class="evt-form-row"><label>Estado</label>
+      <select id="evt-in-estado">
+        <option>Planeación</option><option>En venta</option><option>Lleno</option><option>Realizado</option><option>Cerrado</option>
+      </select>
+    </div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtGuardarForm()">Guardar</button>
     </div>
   </div>
 </div>
@@ -6530,7 +6844,7 @@ function showScreen(name) {
   var templateModal = document.getElementById('template-modal');
   if (templateModal) templateModal.style.display = 'none';
 
-  var screens = ['login','dashboard','clientes','planificacion','finanzas','rutina-editor','portal-content'];
+  var screens = ['login','dashboard','clientes','planificacion','finanzas','rutina-editor','portal-content','eventos'];
   screens.forEach(function(s) {
     var el = document.getElementById(s);
     if (el) el.classList.remove('active');
@@ -6543,6 +6857,7 @@ function showScreen(name) {
   currentScreen = name;
   if (name === 'clientes') updateClientBadges();
   if (name === 'portal-content') renderPortalContentScreen();
+  if (name === 'eventos') evtCargar();
   if (name === 'dashboard') { try { renderChatsInbox(); renderLeadsSection(); } catch (e) {} }
   if (name === 'planificacion') {
     // Plan de contenido (videos de Instagram): se dibuja en el calendario y en la pestaña Contenido
@@ -7775,6 +8090,903 @@ var DEFAULT_AHORROS = [
   { id:'a5', name:'👓 Anteojos', saved:0 },
   { id:'a6', name:'📦 Mudanza futura', saved:0 },
 ];
+
+// ══════════ EVENTOS (un evento especial al mes: clases, retos...) ══════════
+// Cada evento vive en Firebase bajo eventos/{id}:
+// { nombre, fecha, horaEncuentro, horaCierre, lugar, lugarMapaLink, descripcion,
+//   cronograma:[{hora,texto}], cupoMax, precioBase, estado,
+//   asistentes:{id:{...}}, listaEspera:{id:{...}} }
+var EVENTOS = {}, EVENTOS_LOADED = false, EVT_VIEW_ID = null, EVT_EDIT_ID = null;
+var EVT_ESTADOS = ['Planeación', 'En venta', 'Lleno', 'Realizado', 'Cerrado'];
+var DEFAULT_EVENTOS = {
+  'evt-dic-2026': {
+    nombre: 'Active Christmas Morning (Run & Strength)',
+    fecha: '2026-12-19',
+    horaEncuentro: '06:45',
+    horaCierre: '',
+    lugar: 'Entrada de Presidente Plaza, frente al Sheraton, San Salvador',
+    lugarMapaLink: '',
+    descripcion: 'Functional strength + 3 km, a tu ritmo.',
+    cronograma: [
+      { hora: '6:45', texto: 'Nos encontramos' },
+      { hora: '7:00', texto: 'Functional strength (30 min)' },
+      { hora: '7:30', texto: 'Corremos 3 km, recorrido juntas, a tu ritmo' }
+    ],
+    cupoMax: 20,
+    precioBase: 25,
+    estado: 'En venta',
+    asistentes: {},
+    listaEspera: {},
+    gastos: {
+      g1: { concepto: 'Camisetas', proveedor: '', tipo: 'persona', costoUnitario: null, cantidad: 20, estado: 'porCotizar' },
+      g2: { concepto: 'Bebidas', proveedor: '', tipo: 'persona', costoUnitario: null, cantidad: 20, estado: 'porCotizar' },
+      g3: { concepto: 'Snacks saludables', proveedor: '', tipo: 'persona', costoUnitario: null, cantidad: 20, estado: 'porCotizar' },
+      g4: { concepto: 'Sticker FridaActive para el espejo', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' },
+      g5: { concepto: 'Impresión', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' },
+      g6: { concepto: 'Transporte del equipo', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' }
+    },
+    checklist: {
+      c1: { texto: 'Mandar a hacer las camisetas, con las tallas tomadas de la lista de inscritas', fase: '3semanas', fecha: '28 nov', responsable: 'Frida', hecho: false },
+      c2: { texto: 'Mandar a hacer el sticker FridaActive para el espejo', fase: '3semanas', fecha: '28 nov', responsable: 'Frida', hecho: false },
+      c3: { texto: 'Confirmar patrocinadores (ya se escribió a Electrolit y Con Huevos)', fase: '1semana', fecha: '12 dic', responsable: 'Frida', hecho: false },
+      c4: { texto: 'Publicar historias y post, y mostrar la imagen en la TV', fase: '1semana', fecha: '12 dic', responsable: 'Frida', hecho: false },
+      c5: { texto: 'Recordatorio a las inscritas 1 día antes', fase: 'diaAnterior', fecha: '18 dic', responsable: 'Frida', hecho: false },
+      c6: { texto: 'Tomar fotos y video del evento', fase: 'diaEvento', fecha: '19 dic', responsable: 'Frida', hecho: false },
+      c7: { texto: 'Agradecer a los patrocinadores', fase: 'despues', fecha: '20 dic', responsable: 'Frida', hecho: false },
+      c8: { texto: 'Anotar ingresos y gastos reales', fase: 'despues', fecha: '20 dic', responsable: 'Frida', hecho: false }
+    },
+    equipo: {
+      e1: { nombre: 'Mats', cantidad: 20, ubicacion: 'Bodega', llevado: false },
+      e2: { nombre: 'Bandas de resistencia y equipo de entrenamiento', cantidad: 1, ubicacion: 'Bodega', llevado: false },
+      e3: { nombre: 'Micrófono', cantidad: 1, ubicacion: 'Casa', llevado: false },
+      e4: { nombre: 'Bocina', cantidad: 1, ubicacion: 'Casa', llevado: false },
+      e5: { nombre: 'Espejo con sticker', cantidad: 1, ubicacion: 'Casa', llevado: false },
+      e6: { nombre: 'Kits de bienvenida y camisetas', cantidad: 20, ubicacion: 'Bodega', llevado: false },
+      e7: { nombre: 'Hielera con bebidas', cantidad: 1, ubicacion: 'Casa', llevado: false },
+      e8: { nombre: 'Extensión o cargadores', cantidad: 1, ubicacion: 'Casa', llevado: false }
+    },
+    patrocinadores: {
+      p1: { marca: 'Electrolit', contacto: '', estado: 'contactada', aporte: 'producto', aporteDetalle: '', ofrecido: 'Logo, menciones y fotos', fechaContacto: '' },
+      p2: { marca: 'Con Huevos', contacto: '', estado: 'contactada', aporte: 'producto', aporteDetalle: '', ofrecido: 'Logo, menciones y fotos', fechaContacto: '' }
+    }
+  }
+};
+var EVT_PATRO_ESTADOS = [
+  { key: 'porContactar', label: 'Por contactar', cls: 'bad' },
+  { key: 'contactada', label: 'Contactada', cls: 'fr' },
+  { key: 'conversacion', label: 'En conversación', cls: 'pe' },
+  { key: 'confirmada', label: 'Confirmada', cls: 'ok' },
+  { key: 'rechazo', label: 'Rechazó', cls: 'bad' }
+];
+var EVT_FASES = [
+  { key: '3semanas', label: '3 semanas antes' },
+  { key: '1semana', label: '1 semana antes' },
+  { key: 'diaAnterior', label: 'Día anterior' },
+  { key: 'diaEvento', label: 'Día del evento' },
+  { key: 'despues', label: 'Después' }
+];
+
+function evtCargar() {
+  if (EVENTOS_LOADED) { evtRender(); return; }
+  fbGet('eventos', function(data) {
+    if (data && Object.keys(data).length > 0) {
+      EVENTOS = data;
+    } else {
+      EVENTOS = JSON.parse(JSON.stringify(DEFAULT_EVENTOS));
+      fbSet('eventos', EVENTOS);
+    }
+    EVENTOS_LOADED = true;
+    evtRender();
+  });
+}
+function evtGuardarEvento(id) { fbSet('eventos/' + id, EVENTOS[id]); }
+function evtVerLista() { EVT_VIEW_ID = null; evtRender(); }
+function evtVerDetalle(id) {
+  EVT_VIEW_ID = id; EVT_ASIST_FILTER = 'todas'; EVT_SIM = null;
+  EVT_OPEN = evtAccLoadOpen(id);
+  evtRender();
+}
+function evtAccLoadOpen(id) {
+  try { var raw = localStorage.getItem('evtAcc_' + id); return raw ? JSON.parse(raw) : {}; } catch (e) { return {}; }
+}
+function evtAccSaveOpen(id) {
+  try { localStorage.setItem('evtAcc_' + id, JSON.stringify(EVT_OPEN)); } catch (e) {}
+}
+function evtAccToggle(id, key) {
+  EVT_OPEN[key] = !EVT_OPEN[key];
+  evtAccSaveOpen(id);
+  evtRenderDetail(id);
+}
+function evtCupoOcupado(ev) { return Object.keys((ev && ev.asistentes) || {}).length; }
+
+function evtHoraLabel(hhmm) {
+  var p = String(hhmm).split(':'); var h = parseInt(p[0], 10); if (isNaN(h)) return '';
+  var m = p[1] || '00', ampm = h >= 12 ? 'p. m.' : 'a. m.', h12 = h % 12 || 12;
+  return h12 + ':' + m + ' ' + ampm;
+}
+function evtFechaLabel(ev) {
+  if (!ev.fecha) return 'Sin fecha';
+  var d = new Date(ev.fecha + 'T00:00:00');
+  var DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var txt = DIAS[d.getDay()] + ' ' + d.getDate() + ' ' + MESES[d.getMonth()];
+  var horaTxt = evtHoraLabel(ev.horaEncuentro);
+  if (horaTxt) txt += ' · ' + horaTxt;
+  return txt;
+}
+
+function evtRender() {
+  if (EVT_VIEW_ID && EVENTOS[EVT_VIEW_ID]) { evtRenderDetail(EVT_VIEW_ID); return; }
+  document.getElementById('evt-list-view').style.display = '';
+  document.getElementById('evt-detail-view').style.display = 'none';
+  var ids = Object.keys(EVENTOS).sort(function(a, b) { return (EVENTOS[a].fecha || '') < (EVENTOS[b].fecha || '') ? 1 : -1; });
+  var el = document.getElementById('evt-list');
+  if (!ids.length) { el.innerHTML = '<div class="evt-empty">Todavía no tienes eventos. Toca "+ Nuevo" para crear el primero.</div>'; return; }
+  var html = '';
+  ids.forEach(function(id) {
+    var ev = EVENTOS[id], ocupados = evtCupoOcupado(ev);
+    html += '<div class="evt-card" onclick="evtVerDetalle(\'' + id + '\')">';
+    html += '<div class="evt-card-top"><span class="evt-chip cream">' + escHtml((ev.estado || 'Planeación').toUpperCase()) + '</span></div>';
+    html += '<div class="evt-card-nombre">' + escHtml(ev.nombre || 'Sin nombre') + '</div>';
+    html += '<div class="evt-card-sub">' + evtFechaLabel(ev) + '</div>';
+    html += '<div class="evt-card-row"><span class="evt-card-cupo">' + ocupados + ' / ' + (ev.cupoMax || 0) + ' cupos</span>';
+    html += '<button type="button" class="evt-card-dup" onclick="event.stopPropagation();evtDuplicar(\'' + id + '\')">⧉ Duplicar</button></div>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+var EVT_ASIST_FILTER = 'todas';
+var EVT_OPEN = {};
+
+var EVT_ICONS = {
+  inscritas: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/>',
+  dinero: '<rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.8"/>',
+  pendientes: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  equipo: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+  patrocinadores: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+function evtIcHtml(key) {
+  return '<span class="evt-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C55E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + EVT_ICONS[key] + '</svg></span>';
+}
+function evtTruncar(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+function evtRenderDetail(id) {
+  document.getElementById('evt-list-view').style.display = 'none';
+  document.getElementById('evt-detail-view').style.display = '';
+  var ev = EVENTOS[id];
+  if (!ev.gastos) ev.gastos = {};
+  if (!ev.checklist) ev.checklist = {};
+  if (!ev.equipo) ev.equipo = {};
+  if (!ev.patrocinadores) ev.patrocinadores = {};
+
+  var html = evtHeroHtml(ev);
+
+  var secciones = [
+    { key: 'inscritas', label: 'Inscritas', sub: evtInscritasSub(ev), body: evtAsistBodyHtml },
+    { key: 'dinero', label: 'Dinero', sub: evtDineroSub(ev), body: evtDineroBodyHtml },
+    { key: 'pendientes', label: 'Pendientes', sub: evtPendientesSub(ev), body: evtPendientesBodyHtml },
+    { key: 'equipo', label: 'Qué llevar', sub: evtEquipoSub(ev), body: evtEquipoBodyHtml },
+    { key: 'patrocinadores', label: 'Patrocinadores', sub: evtPatroSub(ev), body: evtPatroBodyHtml },
+    { key: 'info', label: 'Info y cronograma', sub: evtInfoSub(ev), body: evtInfoBodyHtml }
+  ];
+
+  secciones.forEach(function(s) {
+    var abierto = !!EVT_OPEN[s.key];
+    html += '<div class="evt-acc' + (abierto ? ' open' : '') + '">';
+    html += '<div class="evt-acc-hd" onclick="evtAccToggle(\'' + id + '\',\'' + s.key + '\')">' + evtIcHtml(s.key)
+      + '<span class="evt-t"><b>' + escHtml(s.label) + '</b><i>' + s.sub + '</i></span>'
+      + '<span class="evt-acc-ar">›</span></div>';
+    if (abierto) html += '<div class="evt-acc-body">' + s.body(id, ev) + '</div>';
+    html += '</div>';
+  });
+
+  document.getElementById('evt-detail').innerHTML = html;
+}
+
+function evtHeroHtml(ev) {
+  var f = evtFinanzas(ev), ocupados = evtCupoOcupado(ev);
+  var html = '<div class="evt-hero" style="padding:1rem 1.1rem;">';
+  html += '<span class="evt-chip cream">' + escHtml((ev.estado || 'Planeación').toUpperCase()) + '</span>';
+  html += '<h2 style="font-size:1.35rem;margin:0.5rem 0 0.25rem;">' + escHtml(ev.nombre || 'Sin nombre') + '</h2>';
+  html += '<p>' + evtFechaLabel(ev) + ' · ' + ocupados + '/' + (ev.cupoMax || 0) + ' cupos · <span class="' + (f.gananciaHoy >= 0 ? 'evt-g' : 'evt-r') + '">' + (f.gananciaHoy >= 0 ? '+' : '-') + '$' + Math.abs(f.gananciaHoy).toFixed(0) + '</span></p>';
+  html += '</div>';
+  return html;
+}
+
+function evtInscritasSub(ev) {
+  var cnt = evtAsistCounts(ev), ocupados = evtCupoOcupado(ev);
+  return ocupados + '/' + (ev.cupoMax || 0) + (cnt.pendientes > 0 ? ' · ' + cnt.pendientes + ' pendiente' + (cnt.pendientes === 1 ? '' : 's') + ' de pago' : ' · todas al día');
+}
+function evtDineroSub(ev) {
+  var f = evtFinanzas(ev);
+  return 'Cobrado $' + f.cobrado.toFixed(0) + ' · Gastos $' + f.costosTotales.toFixed(0) + ' · <span class="' + (f.gananciaHoy >= 0 ? 'evt-g' : 'evt-r') + '">' + (f.gananciaHoy >= 0 ? '+' : '-') + '$' + Math.abs(f.gananciaHoy).toFixed(0) + '</span>';
+}
+function evtPendientesSub(ev) {
+  var c = evtChkCounts(ev.checklist);
+  if (!c.total) return 'Todavía no agregas tareas';
+  var proximo = null;
+  EVT_FASES.forEach(function(faseDef) {
+    if (proximo) return;
+    Object.keys(ev.checklist).forEach(function(tid) {
+      if (proximo) return;
+      var t = ev.checklist[tid];
+      if (t.fase === faseDef.key && !t.hecho) proximo = t;
+    });
+  });
+  return c.done + ' de ' + c.total + ' hechos' + (proximo ? ' · próximo: ' + escHtml(evtTruncar(proximo.texto, 22)) : ' · ¡todo listo!');
+}
+function evtEquipoSub(ev) {
+  var c = evtEquipoCounts(ev.equipo);
+  return c.total ? (c.done + ' de ' + c.total + ' listos') : 'Todavía no agregas nada';
+}
+function evtPatroSub(ev) {
+  var pids = Object.keys(ev.patrocinadores);
+  if (!pids.length) return 'Agrega el primero';
+  var contactadas = 0, confirmadas = 0;
+  pids.forEach(function(pid) {
+    var e = ev.patrocinadores[pid].estado;
+    if (e === 'confirmada') confirmadas++;
+    else if (e !== 'porContactar' && e !== 'rechazo') contactadas++;
+  });
+  var txt = contactadas + ' contactada' + (contactadas === 1 ? '' : 's');
+  if (confirmadas > 0) txt += ' · ' + confirmadas + ' confirmada' + (confirmadas === 1 ? '' : 's');
+  return txt;
+}
+function evtInfoSub(ev) {
+  if (ev.cronograma && ev.cronograma.length) return escHtml(ev.cronograma.slice(0, 3).map(function(c) { return c.hora; }).join(' · '));
+  return escHtml(ev.lugar || 'Sin información');
+}
+
+function evtInfoBodyHtml(id, ev) {
+  var html = '<div style="display:flex;justify-content:flex-end;margin-bottom:0.6rem;"><a style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-blue);cursor:pointer;" onclick="evtAbrirForm(\'' + id + '\')">Editar</a></div>';
+  html += '<div class="evt-list">';
+  html += '<div class="evt-li"><div>' + evtFechaLabel(ev) + (ev.lugar ? '<br><span style="color:var(--evt-muted);font-size:0.82rem;">' + escHtml(ev.lugar) + '</span>' : '') + '</div></div>';
+  if (ev.descripcion) html += '<div class="evt-li"><div>' + escHtml(ev.descripcion) + '</div></div>';
+  if (ev.lugarMapaLink) html += '<div class="evt-li"><a href="' + escHtml(ev.lugarMapaLink) + '" target="_blank" rel="noopener" style="color:var(--evt-blue);font-weight:700;text-decoration:none;">📍 Ver mapa del lugar</a></div>';
+  html += '</div>';
+
+  if (ev.cronograma && ev.cronograma.length) {
+    html += '<div class="evt-sec" style="margin-top:1rem;"><h3 style="font-size:0.95rem;">Cronograma</h3></div><div class="evt-list">';
+    ev.cronograma.forEach(function(c) {
+      html += '<div class="evt-li"><b style="min-width:3.5rem;flex-shrink:0;">' + escHtml(c.hora) + '</b><span>' + escHtml(c.texto) + '</span></div>';
+    });
+    html += '</div>';
+  }
+  return html;
+}
+
+// ── Asistentes ──
+// tipo: 'pagada' | 'clienta' | 'descuento' | 'cortesia'. Solo pagada/descuento
+// llevan estado de pago; clienta/cortesia siempre muestran su propio chip.
+function evtAsistIniciales(nombre) {
+  var p = String(nombre || '').trim().split(/\s+/);
+  return (p[0] ? p[0][0] : '') + (p[1] ? p[1][0] : '');
+}
+function evtAsistChip(a) {
+  if (a.tipo === 'clienta') return { cls: 'fr', txt: 'Gratis' };
+  if (a.tipo === 'cortesia') return { cls: 'fr', txt: 'Cortesía' };
+  if (a.estadoPago === 'pagado') return { cls: 'ok', txt: 'Pagado' };
+  if (a.estadoPago === 'reembolsado') return { cls: 'bad', txt: 'Reembolsado' };
+  return { cls: 'pe', txt: 'Pendiente' };
+}
+function evtAsistSubtxt(a) {
+  var partes = [];
+  if (a.tipo === 'clienta') partes.push('Clienta FridaActive');
+  else if (a.tipo === 'cortesia') partes.push('Cortesía' + (a.motivo ? ' · ' + a.motivo : ''));
+  else {
+    partes.push('$' + Number(a.precio || 0).toFixed(0) + (a.tipo === 'descuento' ? ' · Descuento' + (a.motivo ? ' ' + a.motivo : '') : ''));
+    if (a.metodoPago) partes.push(a.metodoPago.charAt(0).toUpperCase() + a.metodoPago.slice(1));
+  }
+  if (a.talla) partes.push('Talla ' + a.talla);
+  return partes.join(' · ');
+}
+function evtAsistCounts(ev) {
+  var list = Object.keys(ev.asistentes || {}).map(function(k) { return ev.asistentes[k]; });
+  var pagadas = 0, pendientes = 0, gratis = 0;
+  list.forEach(function(a) {
+    if (a.tipo === 'clienta' || a.tipo === 'cortesia') gratis++;
+    else if (a.estadoPago === 'pagado') pagadas++;
+    else if (a.estadoPago !== 'reembolsado') pendientes++;
+  });
+  return { total: list.length, pagadas: pagadas, pendientes: pendientes, gratis: gratis, libres: Math.max(0, (ev.cupoMax || 0) - list.length) };
+}
+
+function evtAsistBodyHtml(id, ev) {
+  var cnt = evtAsistCounts(ev);
+  var html = '<div style="display:flex;justify-content:flex-end;margin-bottom:0.6rem;"><button type="button" class="evt-btn" onclick="evtAsistAbrirForm(\'' + id + '\', null)">+ Agregar</button></div>';
+  html += '<div class="evt-cnt"><div><b>' + cnt.pagadas + '</b><small>PAGADAS</small></div><div><b>' + cnt.pendientes + '</b><small>PENDIENTES</small></div><div><b>' + cnt.gratis + '</b><small>GRATIS</small></div><div><b>' + cnt.libres + '</b><small>LIBRES</small></div></div>';
+
+  html += '<div class="evt-filters">';
+  [['todas', 'Todas'], ['pendientes', 'Pendientes'], ['pagadas', 'Pagadas'], ['gratis', 'Gratis']].forEach(function(f) {
+    html += '<button type="button" class="evt-filter' + (EVT_ASIST_FILTER === f[0] ? ' on' : '') + '" onclick="evtAsistFiltro(\'' + f[0] + '\')">' + f[1] + '</button>';
+  });
+  html += '</div>';
+
+  var asistIds = Object.keys(ev.asistentes || {});
+  var filtered = asistIds.filter(function(aid) {
+    var a = ev.asistentes[aid];
+    if (EVT_ASIST_FILTER === 'todas') return true;
+    if (EVT_ASIST_FILTER === 'gratis') return a.tipo === 'clienta' || a.tipo === 'cortesia';
+    if (EVT_ASIST_FILTER === 'pagadas') return a.tipo !== 'clienta' && a.tipo !== 'cortesia' && a.estadoPago === 'pagado';
+    if (EVT_ASIST_FILTER === 'pendientes') return a.tipo !== 'clienta' && a.tipo !== 'cortesia' && a.estadoPago !== 'pagado' && a.estadoPago !== 'reembolsado';
+    return true;
+  });
+  html += '<div class="evt-list">';
+  if (!filtered.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Nadie en este filtro todavía.</span></div>';
+  filtered.forEach(function(aid) {
+    var a = ev.asistentes[aid], chip = evtAsistChip(a);
+    var tappable = a.tipo !== 'clienta' && a.tipo !== 'cortesia';
+    html += '<div class="evt-li">';
+    html += '<span class="evt-av">' + escHtml(evtAsistIniciales(a.nombre).toUpperCase()) + '</span>';
+    html += '<span class="evt-t" onclick="evtAsistAbrirForm(\'' + id + '\',\'' + aid + '\')"><b>' + escHtml(a.nombre) + '</b><i>' + escHtml(evtAsistSubtxt(a)) + '</i></span>';
+    html += '<button type="button" class="evt-checkin' + (a.checkin ? ' on' : '') + '" title="Check-in" onclick="evtAsistToggleCheckin(\'' + id + '\',\'' + aid + '\')">' + (a.checkin ? '✓' : '') + '</button>';
+    html += '<button type="button" class="evt-st ' + chip.cls + '"' + (tappable ? ' onclick="evtAsistTogglePago(\'' + id + '\',\'' + aid + '\')"' : '') + '>' + chip.txt + '</button>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  var espera = Object.keys(ev.listaEspera || {});
+  html += '<div class="evt-sec"><h3>Lista de espera</h3><a onclick="evtEsperaAgregar(\'' + id + '\')">+ ' + espera.length + '</a></div>';
+  html += '<div class="evt-list">';
+  if (!espera.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Nadie en espera.</span></div>';
+  espera.forEach(function(eid) {
+    var e = ev.listaEspera[eid];
+    html += '<div class="evt-li"><span class="evt-av">' + escHtml(evtAsistIniciales(e.nombre).toUpperCase()) + '</span><span class="evt-t"><b>' + escHtml(e.nombre) + '</b><i>' + escHtml(e.contacto || '') + '</i></span>';
+    html += '<button type="button" class="evt-btn ghost" style="padding:0.35rem 0.6rem;font-size:0.68rem;" onclick="evtEsperaPasar(\'' + id + '\',\'' + eid + '\')">Pasar</button>';
+    html += '<button type="button" class="evt-li-edit" onclick="evtEsperaEliminar(\'' + id + '\',\'' + eid + '\')">✕</button></div>';
+  });
+  html += '</div>';
+  html += '<p style="font:500 0.78rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin-top:0.8rem;">Toca el estado para cambiarlo: Pendiente → Pagado. El día del evento, toca el circulito para el check-in.</p>';
+
+  return html;
+}
+function evtAsistFiltro(f) { EVT_ASIST_FILTER = f; evtRenderDetail(EVT_VIEW_ID); }
+function evtAsistToggleCheckin(id, aid) {
+  var a = EVENTOS[id].asistentes[aid]; a.checkin = !a.checkin;
+  evtGuardarEvento(id); evtRenderDetail(id);
+}
+function evtAsistTogglePago(id, aid) {
+  var a = EVENTOS[id].asistentes[aid];
+  a.estadoPago = a.estadoPago === 'pagado' ? 'pendiente' : 'pagado';
+  evtGuardarEvento(id); evtRenderDetail(id);
+}
+
+var EVT_ASIST_EVENT_ID = null, EVT_ASIST_EDIT_ID = null;
+function evtAsistAbrirForm(eventId, asistId) {
+  EVT_ASIST_EVENT_ID = eventId; EVT_ASIST_EDIT_ID = asistId;
+  var ev = EVENTOS[eventId];
+  var a = asistId ? ev.asistentes[asistId] : null;
+  document.getElementById('evt-asist-title').textContent = asistId ? 'Editar inscrita' : 'Agregar inscrita';
+  var selClienta = document.getElementById('evt-in-asist-clienta');
+  selClienta.innerHTML = '<option value="">— Escribir datos a mano —</option>' + Object.keys(CLIENTS || {}).sort(function(x, y) { return (CLIENTS[x].name || '').localeCompare(CLIENTS[y].name || ''); }).map(function(cid) { return '<option value="' + cid + '">' + escHtml(CLIENTS[cid].name || cid) + '</option>'; }).join('');
+  selClienta.value = '';
+  document.getElementById('evt-asist-clienta-row').style.display = asistId ? 'none' : '';
+  document.getElementById('evt-in-asist-nombre').value = a ? a.nombre || '' : '';
+  document.getElementById('evt-in-asist-contacto').value = a ? a.contacto || '' : '';
+  document.getElementById('evt-in-asist-tipo').value = a ? a.tipo || 'pagada' : 'pagada';
+  document.getElementById('evt-in-asist-precio').value = a ? (a.precio != null ? a.precio : '') : (ev.precioBase || '');
+  document.getElementById('evt-in-asist-motivo').value = a ? a.motivo || '' : '';
+  document.getElementById('evt-in-asist-estado').value = a ? a.estadoPago || 'pendiente' : 'pendiente';
+  document.getElementById('evt-in-asist-metodo').value = a ? a.metodoPago || '' : '';
+  document.getElementById('evt-in-asist-talla').value = a ? a.talla || '' : '';
+  document.getElementById('evt-in-asist-notas').value = a ? a.notas || '' : '';
+  document.getElementById('evt-asist-del-row').style.display = asistId ? '' : 'none';
+  evtAsistTipoChange();
+  document.getElementById('evt-asist-modal').classList.add('open');
+}
+function evtAsistElegirClienta(cid) {
+  if (!cid || !CLIENTS[cid]) return;
+  document.getElementById('evt-in-asist-nombre').value = CLIENTS[cid].name || '';
+  document.getElementById('evt-in-asist-tipo').value = 'clienta';
+  evtAsistTipoChange();
+}
+function evtAsistTipoChange() {
+  var tipo = document.getElementById('evt-in-asist-tipo').value;
+  var esGratis = tipo === 'clienta' || tipo === 'cortesia';
+  document.getElementById('evt-asist-precio-row').style.display = esGratis ? 'none' : '';
+  document.getElementById('evt-asist-pago-row').style.display = esGratis ? 'none' : '';
+  document.getElementById('evt-asist-metodo-row').style.display = esGratis ? 'none' : '';
+  document.getElementById('evt-asist-motivo-row').style.display = (tipo === 'descuento' || tipo === 'cortesia') ? '' : 'none';
+}
+function evtAsistCerrarForm() { document.getElementById('evt-asist-modal').classList.remove('open'); }
+function evtAsistGuardarForm() {
+  var nombre = document.getElementById('evt-in-asist-nombre').value.trim();
+  if (!nombre) { alert('Ponle un nombre a la inscrita.'); return; }
+  var ev = EVENTOS[EVT_ASIST_EVENT_ID];
+  var id = EVT_ASIST_EDIT_ID || ('a' + Date.now().toString(36));
+  var tipo = document.getElementById('evt-in-asist-tipo').value;
+  var esGratis = tipo === 'clienta' || tipo === 'cortesia';
+  if (!ev.asistentes) ev.asistentes = {};
+  ev.asistentes[id] = {
+    nombre: nombre,
+    contacto: document.getElementById('evt-in-asist-contacto').value.trim(),
+    tipo: tipo,
+    precio: esGratis ? 0 : (parseFloat(document.getElementById('evt-in-asist-precio').value) || 0),
+    estadoPago: esGratis ? null : document.getElementById('evt-in-asist-estado').value,
+    metodoPago: esGratis ? '' : document.getElementById('evt-in-asist-metodo').value,
+    motivo: document.getElementById('evt-in-asist-motivo').value.trim(),
+    talla: document.getElementById('evt-in-asist-talla').value,
+    notas: document.getElementById('evt-in-asist-notas').value.trim(),
+    checkin: (ev.asistentes[id] && ev.asistentes[id].checkin) || false
+  };
+  evtGuardarEvento(EVT_ASIST_EVENT_ID);
+  evtAsistCerrarForm();
+  evtRenderDetail(EVT_ASIST_EVENT_ID);
+}
+function evtAsistEliminar() {
+  if (!EVT_ASIST_EDIT_ID) return;
+  var ev = EVENTOS[EVT_ASIST_EVENT_ID];
+  if (!confirm('¿Quitar a "' + ev.asistentes[EVT_ASIST_EDIT_ID].nombre + '" de la lista?')) return;
+  delete ev.asistentes[EVT_ASIST_EDIT_ID];
+  evtGuardarEvento(EVT_ASIST_EVENT_ID);
+  evtAsistCerrarForm();
+  evtRenderDetail(EVT_ASIST_EVENT_ID);
+}
+function evtEsperaAgregar(id) {
+  var nombre = prompt('Nombre de la persona en espera:');
+  if (!nombre || !nombre.trim()) return;
+  var contacto = prompt('WhatsApp o Instagram (opcional):') || '';
+  var ev = EVENTOS[id];
+  if (!ev.listaEspera) ev.listaEspera = {};
+  ev.listaEspera['w' + Date.now().toString(36)] = { nombre: nombre.trim(), contacto: contacto.trim() };
+  evtGuardarEvento(id);
+  evtRenderDetail(id);
+}
+function evtEsperaEliminar(id, eid) {
+  delete EVENTOS[id].listaEspera[eid];
+  evtGuardarEvento(id);
+  evtRenderDetail(id);
+}
+function evtEsperaPasar(id, eid) {
+  var ev = EVENTOS[id], e = ev.listaEspera[eid];
+  if (!e) return;
+  if (!ev.asistentes) ev.asistentes = {};
+  ev.asistentes['a' + Date.now().toString(36)] = { nombre: e.nombre, contacto: e.contacto || '', tipo: 'pagada', precio: ev.precioBase || 0, estadoPago: 'pendiente', metodoPago: '', motivo: '', talla: '', notas: '', checkin: false };
+  delete ev.listaEspera[eid];
+  evtGuardarEvento(id);
+  evtRenderDetail(id);
+}
+
+// ── Finanzas del evento ──
+// costoPersonaRate aplica a TODAS las asistentes (también las gratis,
+// porque todas reciben camiseta y kit) — por eso se multiplica por el
+// total de asistentes, no solo por las pagadas.
+function evtFinanzas(ev) {
+  var asistList = Object.keys(ev.asistentes || {}).map(function(k) { return ev.asistentes[k]; });
+  var gastosList = Object.keys(ev.gastos || {}).map(function(k) { return ev.gastos[k]; });
+  var totalAsistentes = asistList.length;
+  var payingList = asistList.filter(function(a) { return a.tipo === 'pagada' || a.tipo === 'descuento'; });
+  var gratisCount = totalAsistentes - payingList.length;
+  var cobrado = payingList.filter(function(a) { return a.estadoPago === 'pagado'; }).reduce(function(s, a) { return s + Number(a.precio || 0); }, 0);
+  var porCobrar = payingList.filter(function(a) { return a.estadoPago !== 'pagado' && a.estadoPago !== 'reembolsado'; }).reduce(function(s, a) { return s + Number(a.precio || 0); }, 0);
+
+  var gastosFijos = 0, gastosPorCotizar = 0, costoPersonaRate = 0;
+  gastosList.forEach(function(g) {
+    var tiene = g.costoUnitario != null && g.costoUnitario !== '';
+    if (g.tipo === 'fijo') { if (tiene) gastosFijos += Number(g.costoUnitario) * Number(g.cantidad || 1); else gastosPorCotizar++; }
+    else { if (tiene) costoPersonaRate += Number(g.costoUnitario); else gastosPorCotizar++; }
+  });
+
+  var costosTotales = gastosFijos + costoPersonaRate * totalAsistentes;
+  var gananciaHoy = cobrado - costosTotales;
+  var gananciaSiTodoCobra = (cobrado + porCobrar) - costosTotales;
+  var precioBase = Number(ev.precioBase || 0);
+  var margenPorPagada = precioBase - costoPersonaRate;
+  var pagadasNecesarias = margenPorPagada > 0 ? Math.max(0, Math.ceil((gastosFijos + costoPersonaRate * gratisCount) / margenPorPagada)) : null;
+  var faltanPagadas = pagadasNecesarias != null ? Math.max(0, pagadasNecesarias - payingList.length) : null;
+
+  return {
+    totalAsistentes: totalAsistentes, gratisCount: gratisCount, payingCount: payingList.length,
+    cobrado: cobrado, porCobrar: porCobrar, gastosFijos: gastosFijos, costoPersonaRate: costoPersonaRate,
+    gastosPorCotizar: gastosPorCotizar, costosTotales: costosTotales, gananciaHoy: gananciaHoy,
+    gananciaSiTodoCobra: gananciaSiTodoCobra, margenPorPagada: margenPorPagada,
+    pagadasNecesarias: pagadasNecesarias, faltanPagadas: faltanPagadas
+  };
+}
+function evtGastoTotal(g) { return Number(g.costoUnitario || 0) * Number(g.cantidad || 1); }
+
+var EVT_SIM = null;
+function evtSimInit(ev) {
+  var f = evtFinanzas(ev);
+  EVT_SIM = { pagadas: f.payingCount, gratis: f.gratisCount };
+}
+function evtSimStep(campo, delta) {
+  EVT_SIM[campo] = Math.max(0, EVT_SIM[campo] + delta);
+  evtRenderDetail(EVT_VIEW_ID);
+}
+function evtSimGanancia(ev, f) {
+  return (EVT_SIM.pagadas * Number(ev.precioBase || 0)) - (f.gastosFijos + f.costoPersonaRate * (EVT_SIM.pagadas + EVT_SIM.gratis));
+}
+
+function evtDineroBodyHtml(id, ev) {
+  var f = evtFinanzas(ev);
+  if (!EVT_SIM) evtSimInit(ev);
+  var simGanancia = evtSimGanancia(ev, f);
+  var cupoMax = ev.cupoMax || 1;
+
+  var html = '<div class="evt-grid">';
+  html += '<div class="evt-tile"><small>COBRADO</small><b>$' + f.cobrado.toFixed(0) + '</b><i>' + (f.porCobrar > 0 ? '+ $' + f.porCobrar.toFixed(0) + ' por cobrar' : 'Todo cobrado') + '</i></div>';
+  html += '<div class="evt-tile"><small>GASTOS</small><b>$' + f.costosTotales.toFixed(0) + '</b><i>' + (f.gastosPorCotizar > 0 ? '<span class="evt-tag">' + f.gastosPorCotizar + ' por cotizar</span>' : 'Todo cotizado') + '</i></div>';
+  html += '<div class="evt-tile"><small>GANANCIA HOY</small><b class="' + (f.gananciaHoy >= 0 ? 'evt-g' : 'evt-r') + '">' + (f.gananciaHoy >= 0 ? '+' : '-') + '$' + Math.abs(f.gananciaHoy).toFixed(0) + '</b><i>si cobras todo: ' + (f.gananciaSiTodoCobra >= 0 ? '+' : '-') + '$' + Math.abs(f.gananciaSiTodoCobra).toFixed(0) + '</i></div>';
+  html += '<div class="evt-tile"><small>PARA NO PERDER</small>' + (f.pagadasNecesarias == null ? '<b class="evt-r">—</b><i>el costo por persona supera el precio</i>' : '<b>' + f.pagadasNecesarias + ' pagadas</b><i>' + (f.faltanPagadas > 0 ? 'te falta' + (f.faltanPagadas === 1 ? ' 1' : 'n ' + f.faltanPagadas) : '¡ya las tienes!') + '</i>') + '</div>';
+  html += '</div>';
+
+  html += '<div class="evt-sec"><h3 style="font-size:0.95rem;">Precio base</h3><a onclick="evtAbrirForm(\'' + id + '\')">Editar</a></div>';
+  html += '<div class="evt-list"><div class="evt-li"><div style="flex:1;"><b style="display:block;font-weight:700;">Por entrada pagada</b></div><div style="font:400 1.1rem \'Archivo Black\',\'DM Sans\',sans-serif;color:var(--evt-navy);">$' + Number(ev.precioBase || 0).toFixed(2) + '</div></div></div>';
+
+  html += '<div class="evt-sim" style="margin-top:1rem;">';
+  html += '<small>SIMULADOR</small>';
+  html += '<div class="evt-sim-big ' + (simGanancia >= 0 ? 'evt-g' : 'evt-r') + '">' + (simGanancia >= 0 ? '+' : '-') + '$' + Math.abs(simGanancia).toFixed(0) + '</div>';
+  html += '<p>Con <b>' + EVT_SIM.pagadas + ' pagadas</b> y <b>' + EVT_SIM.gratis + ' gratis</b>, ' + (simGanancia >= 0 ? 'cubres todos los gastos y te queda ganancia.' : 'todavía no cubres los gastos.') + '</p>';
+  html += '<div class="evt-sim-row"><span>Pagadas · ' + EVT_SIM.pagadas + '</span><div class="evt-sim-stepper"><button type="button" onclick="evtSimStep(\'pagadas\',-1)">−</button><button type="button" onclick="evtSimStep(\'pagadas\',1)">+</button></div></div>';
+  html += '<div class="evt-sim-bar"><i style="width:' + Math.min(100, Math.round(EVT_SIM.pagadas / cupoMax * 100)) + '%"></i></div>';
+  html += '<div class="evt-sim-row"><span>Gratis o cortesía · ' + EVT_SIM.gratis + '</span><div class="evt-sim-stepper"><button type="button" onclick="evtSimStep(\'gratis\',-1)">−</button><button type="button" onclick="evtSimStep(\'gratis\',1)">+</button></div></div>';
+  html += '<div class="evt-sim-bar"><i style="width:' + Math.min(100, Math.round(EVT_SIM.gratis / cupoMax * 100)) + '%"></i></div>';
+  html += '</div>';
+
+  if (f.margenPorPagada <= 0) {
+    html += '<div class="evt-alerta">⚠ El costo por persona ($' + f.costoPersonaRate.toFixed(2) + ') es mayor o igual que el precio base. Ninguna cantidad de pagadas cubre los gastos así.</div>';
+  } else if (f.faltanPagadas > 0) {
+    html += '<div class="evt-alerta">Con las ' + f.gratisCount + ' gratis actuales, necesitas ' + f.pagadasNecesarias + ' pagadas para no perder — te falta' + (f.faltanPagadas === 1 ? 'n 1' : 'n ' + f.faltanPagadas) + '.</div>';
+  }
+
+  html += '<div class="evt-sec"><h3>Gastos</h3><a onclick="evtGastoAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
+  html += '<div class="evt-list">';
+  var gids = Object.keys(ev.gastos);
+  if (!gids.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Todavía no agregas gastos.</span></div>';
+  gids.forEach(function(gid) {
+    var g = ev.gastos[gid];
+    var tiene = g.costoUnitario != null && g.costoUnitario !== '';
+    html += '<div class="evt-li" onclick="evtGastoAbrirForm(\'' + id + '\',\'' + gid + '\')" style="cursor:pointer;">';
+    html += '<span class="evt-t"><b>' + escHtml(g.concepto) + '</b><i>' + (g.tipo === 'persona' ? 'Por persona' : 'Fijo') + (tiene ? ' · $' + Number(g.costoUnitario).toFixed(2) + ' × ' + (g.cantidad || 1) : '') + '</i></span>';
+    html += tiene ? '<b style="font:400 1rem \'Archivo Black\',\'DM Sans\',sans-serif;color:var(--evt-navy);">$' + evtGastoTotal(g).toFixed(0) + '</b>' : '<span class="evt-tag">Por cotizar</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  return html;
+}
+
+var EVT_GASTO_EVENT_ID = null, EVT_GASTO_EDIT_ID = null;
+function evtGastoAbrirForm(eventId, gastoId) {
+  EVT_GASTO_EVENT_ID = eventId; EVT_GASTO_EDIT_ID = gastoId;
+  var ev = EVENTOS[eventId];
+  var g = gastoId ? ev.gastos[gastoId] : null;
+  document.getElementById('evt-gasto-title').textContent = gastoId ? 'Editar gasto' : 'Agregar gasto';
+  document.getElementById('evt-in-gasto-concepto').value = g ? g.concepto || '' : '';
+  document.getElementById('evt-in-gasto-proveedor').value = g ? g.proveedor || '' : '';
+  document.getElementById('evt-in-gasto-tipo').value = g ? g.tipo || 'fijo' : 'fijo';
+  document.getElementById('evt-in-gasto-costo').value = (g && g.costoUnitario != null) ? g.costoUnitario : '';
+  document.getElementById('evt-in-gasto-cantidad').value = g ? g.cantidad || 1 : 1;
+  document.getElementById('evt-in-gasto-estado').value = g ? g.estado || 'porCotizar' : 'porCotizar';
+  document.getElementById('evt-gasto-del-row').style.display = gastoId ? '' : 'none';
+  document.getElementById('evt-gasto-modal').classList.add('open');
+}
+function evtGastoCerrarForm() { document.getElementById('evt-gasto-modal').classList.remove('open'); }
+function evtGastoGuardarForm() {
+  var concepto = document.getElementById('evt-in-gasto-concepto').value.trim();
+  if (!concepto) { alert('Ponle un nombre al gasto.'); return; }
+  var ev = EVENTOS[EVT_GASTO_EVENT_ID];
+  var id = EVT_GASTO_EDIT_ID || ('g' + Date.now().toString(36));
+  var costoVal = document.getElementById('evt-in-gasto-costo').value;
+  if (!ev.gastos) ev.gastos = {};
+  ev.gastos[id] = {
+    concepto: concepto,
+    proveedor: document.getElementById('evt-in-gasto-proveedor').value.trim(),
+    tipo: document.getElementById('evt-in-gasto-tipo').value,
+    costoUnitario: costoVal === '' ? null : parseFloat(costoVal),
+    cantidad: parseInt(document.getElementById('evt-in-gasto-cantidad').value, 10) || 1,
+    estado: document.getElementById('evt-in-gasto-estado').value
+  };
+  evtGuardarEvento(EVT_GASTO_EVENT_ID);
+  evtGastoCerrarForm();
+  EVT_SIM = null;
+  evtRenderDetail(EVT_GASTO_EVENT_ID);
+}
+function evtGastoEliminar() {
+  if (!EVT_GASTO_EDIT_ID) return;
+  var ev = EVENTOS[EVT_GASTO_EVENT_ID];
+  if (!confirm('¿Eliminar "' + ev.gastos[EVT_GASTO_EDIT_ID].concepto + '"?')) return;
+  delete ev.gastos[EVT_GASTO_EDIT_ID];
+  evtGuardarEvento(EVT_GASTO_EVENT_ID);
+  evtGastoCerrarForm();
+  EVT_SIM = null;
+  evtRenderDetail(EVT_GASTO_EVENT_ID);
+}
+
+function evtChkCounts(tareas) {
+  var ids = Object.keys(tareas), done = 0;
+  ids.forEach(function(tid) { if (tareas[tid].hecho) done++; });
+  return { done: done, total: ids.length };
+}
+function evtPendientesBodyHtml(id, ev) {
+  var c = evtChkCounts(ev.checklist);
+  var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+
+  var html = '<div style="display:flex;justify-content:flex-end;margin-bottom:0.3rem;"><a style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-blue);cursor:pointer;" onclick="evtChkAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
+  html += '<p style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.3rem 0 0.3rem;">' + c.done + ' / ' + c.total + ' tareas hechas</p>';
+  html += '<div class="evt-bar"><i style="width:' + pct + '%"></i></div>';
+
+  EVT_FASES.forEach(function(faseDef) {
+    var tids = Object.keys(ev.checklist).filter(function(tid) { return ev.checklist[tid].fase === faseDef.key; });
+    if (!tids.length) return;
+    var done = tids.filter(function(tid) { return ev.checklist[tid].hecho; }).length;
+    var fasePct = Math.round(done / tids.length * 100);
+    html += '<div class="evt-sec"><h3>' + escHtml(faseDef.label) + '</h3><a style="color:var(--evt-muted);cursor:default;">' + done + '/' + tids.length + '</a></div>';
+    html += '<div class="evt-bar"><i style="width:' + fasePct + '%"></i></div>';
+    html += '<div class="evt-list">';
+    tids.forEach(function(tid) {
+      var t = ev.checklist[tid];
+      html += '<div class="evt-li">';
+      html += '<button type="button" class="evt-chk' + (t.hecho ? ' on' : '') + '" title="Hecho" onclick="evtChkToggle(\'' + id + '\',\'' + tid + '\')">' + (t.hecho ? '✓' : '') + '</button>';
+      html += '<span class="evt-t" style="cursor:pointer;" onclick="evtChkAbrirForm(\'' + id + '\',\'' + tid + '\')"><b style="' + (t.hecho ? 'text-decoration:line-through;opacity:0.6;' : '') + '">' + escHtml(t.texto) + '</b><i>' + escHtml(t.fecha || '') + (t.responsable ? ' · ' + escHtml(t.responsable) : '') + '</i></span>';
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+
+  if (!Object.keys(ev.checklist).length) {
+    html += '<div class="evt-list"><div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Todavía no agregas tareas.</span></div></div>';
+  }
+
+  return html;
+}
+function evtChkToggle(id, tid) {
+  var t = EVENTOS[id].checklist[tid]; t.hecho = !t.hecho;
+  evtGuardarEvento(id); evtRenderDetail(id);
+}
+var EVT_CHK_EVENT_ID = null, EVT_CHK_EDIT_ID = null;
+function evtChkAbrirForm(eventId, tid) {
+  EVT_CHK_EVENT_ID = eventId; EVT_CHK_EDIT_ID = tid;
+  var ev = EVENTOS[eventId];
+  var t = tid ? ev.checklist[tid] : null;
+  document.getElementById('evt-chk-title').textContent = tid ? 'Editar tarea' : 'Agregar tarea';
+  document.getElementById('evt-in-chk-texto').value = t ? t.texto || '' : '';
+  var selFase = document.getElementById('evt-in-chk-fase');
+  selFase.innerHTML = EVT_FASES.map(function(f) { return '<option value="' + f.key + '">' + escHtml(f.label) + '</option>'; }).join('');
+  selFase.value = t ? t.fase || EVT_FASES[0].key : EVT_FASES[0].key;
+  document.getElementById('evt-in-chk-fecha').value = t ? t.fecha || '' : '';
+  document.getElementById('evt-in-chk-responsable').value = t ? t.responsable || 'Frida' : 'Frida';
+  document.getElementById('evt-chk-del-row').style.display = tid ? '' : 'none';
+  document.getElementById('evt-chk-modal').classList.add('open');
+}
+function evtChkCerrarForm() { document.getElementById('evt-chk-modal').classList.remove('open'); }
+function evtChkGuardarForm() {
+  var texto = document.getElementById('evt-in-chk-texto').value.trim();
+  if (!texto) { alert('Escribe la tarea.'); return; }
+  var ev = EVENTOS[EVT_CHK_EVENT_ID];
+  var tid = EVT_CHK_EDIT_ID || ('c' + Date.now().toString(36));
+  if (!ev.checklist) ev.checklist = {};
+  var prev = EVT_CHK_EDIT_ID ? ev.checklist[EVT_CHK_EDIT_ID] : null;
+  ev.checklist[tid] = {
+    texto: texto,
+    fase: document.getElementById('evt-in-chk-fase').value,
+    fecha: document.getElementById('evt-in-chk-fecha').value.trim(),
+    responsable: document.getElementById('evt-in-chk-responsable').value.trim(),
+    hecho: prev ? !!prev.hecho : false
+  };
+  evtGuardarEvento(EVT_CHK_EVENT_ID);
+  evtChkCerrarForm();
+  evtRenderDetail(EVT_CHK_EVENT_ID);
+}
+function evtChkEliminar() {
+  if (!EVT_CHK_EDIT_ID) return;
+  var ev = EVENTOS[EVT_CHK_EVENT_ID];
+  if (!confirm('¿Eliminar esta tarea?')) return;
+  delete ev.checklist[EVT_CHK_EDIT_ID];
+  evtGuardarEvento(EVT_CHK_EVENT_ID);
+  evtChkCerrarForm();
+  evtRenderDetail(EVT_CHK_EVENT_ID);
+}
+
+function evtEquipoCounts(equipo) {
+  var ids = Object.keys(equipo), done = 0;
+  ids.forEach(function(eid) { if (equipo[eid].llevado) done++; });
+  return { done: done, total: ids.length };
+}
+function evtEquipoBodyHtml(id, ev) {
+  var c = evtEquipoCounts(ev.equipo);
+  var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+
+  var html = '<div style="display:flex;justify-content:flex-end;margin-bottom:0.3rem;"><a style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-blue);cursor:pointer;" onclick="evtEquipoAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
+  html += '<p style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.3rem 0 0.3rem;">' + c.done + ' / ' + c.total + ' listo</p>';
+  html += '<div class="evt-bar"><i style="width:' + pct + '%"></i></div>';
+
+  html += '<div class="evt-list">';
+  var eids = Object.keys(ev.equipo);
+  if (!eids.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Todavía no agregas nada al equipo.</span></div>';
+  eids.forEach(function(eid) {
+    var e = ev.equipo[eid];
+    html += '<div class="evt-li">';
+    html += '<button type="button" class="evt-chk' + (e.llevado ? ' on' : '') + '" title="Llevado" onclick="evtEquipoToggle(\'' + id + '\',\'' + eid + '\')">' + (e.llevado ? '✓' : '') + '</button>';
+    html += '<span class="evt-t" style="cursor:pointer;" onclick="evtEquipoAbrirForm(\'' + id + '\',\'' + eid + '\')"><b style="' + (e.llevado ? 'text-decoration:line-through;opacity:0.6;' : '') + '">' + escHtml(e.nombre) + (e.cantidad > 1 ? ' × ' + e.cantidad : '') + '</b><i>' + escHtml(e.ubicacion || '') + '</i></span>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  return html;
+}
+function evtEquipoToggle(id, eid) {
+  var e = EVENTOS[id].equipo[eid]; e.llevado = !e.llevado;
+  evtGuardarEvento(id); evtRenderDetail(id);
+}
+var EVT_EQUIPO_EVENT_ID = null, EVT_EQUIPO_EDIT_ID = null;
+function evtEquipoAbrirForm(eventId, eid) {
+  EVT_EQUIPO_EVENT_ID = eventId; EVT_EQUIPO_EDIT_ID = eid;
+  var ev = EVENTOS[eventId];
+  var e = eid ? ev.equipo[eid] : null;
+  document.getElementById('evt-equipo-title').textContent = eid ? 'Editar' : 'Agregar al equipo';
+  document.getElementById('evt-in-equipo-nombre').value = e ? e.nombre || '' : '';
+  document.getElementById('evt-in-equipo-cantidad').value = e ? e.cantidad || 1 : 1;
+  document.getElementById('evt-in-equipo-ubicacion').value = e ? e.ubicacion || '' : '';
+  document.getElementById('evt-equipo-del-row').style.display = eid ? '' : 'none';
+  document.getElementById('evt-equipo-modal').classList.add('open');
+}
+function evtEquipoCerrarForm() { document.getElementById('evt-equipo-modal').classList.remove('open'); }
+function evtEquipoGuardarForm() {
+  var nombre = document.getElementById('evt-in-equipo-nombre').value.trim();
+  if (!nombre) { alert('Ponle un nombre.'); return; }
+  var ev = EVENTOS[EVT_EQUIPO_EVENT_ID];
+  var eid = EVT_EQUIPO_EDIT_ID || ('e' + Date.now().toString(36));
+  if (!ev.equipo) ev.equipo = {};
+  var prev = EVT_EQUIPO_EDIT_ID ? ev.equipo[EVT_EQUIPO_EDIT_ID] : null;
+  ev.equipo[eid] = {
+    nombre: nombre,
+    cantidad: parseInt(document.getElementById('evt-in-equipo-cantidad').value, 10) || 1,
+    ubicacion: document.getElementById('evt-in-equipo-ubicacion').value.trim(),
+    llevado: prev ? !!prev.llevado : false
+  };
+  evtGuardarEvento(EVT_EQUIPO_EVENT_ID);
+  evtEquipoCerrarForm();
+  evtRenderDetail(EVT_EQUIPO_EVENT_ID);
+}
+function evtEquipoEliminar() {
+  if (!EVT_EQUIPO_EDIT_ID) return;
+  var ev = EVENTOS[EVT_EQUIPO_EVENT_ID];
+  if (!confirm('¿Eliminar esto del equipo?')) return;
+  delete ev.equipo[EVT_EQUIPO_EDIT_ID];
+  evtGuardarEvento(EVT_EQUIPO_EVENT_ID);
+  evtEquipoCerrarForm();
+  evtRenderDetail(EVT_EQUIPO_EVENT_ID);
+}
+
+function evtPatroEstado(key) {
+  for (var i = 0; i < EVT_PATRO_ESTADOS.length; i++) if (EVT_PATRO_ESTADOS[i].key === key) return EVT_PATRO_ESTADOS[i];
+  return EVT_PATRO_ESTADOS[0];
+}
+function evtPatroAporteLabel(aporte) {
+  return aporte === 'dinero' ? 'Dinero' : aporte === 'descuento' ? 'Descuento' : 'Producto';
+}
+function evtPatroBodyHtml(id, ev) {
+  var html = '<div style="display:flex;justify-content:flex-end;margin-bottom:0.6rem;"><a style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-blue);cursor:pointer;" onclick="evtPatroAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
+
+  html += '<div class="evt-list">';
+  var pids = Object.keys(ev.patrocinadores);
+  if (!pids.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Todavía no agregas patrocinadores.</span></div>';
+  pids.forEach(function(pid) {
+    var p = ev.patrocinadores[pid];
+    var estado = evtPatroEstado(p.estado);
+    var sub = evtPatroAporteLabel(p.aporte) + (p.aporteDetalle ? ' · ' + escHtml(p.aporteDetalle) : '') + (p.fechaContacto ? ' · ' + escHtml(p.fechaContacto) : '');
+    html += '<div class="evt-li" onclick="evtPatroAbrirForm(\'' + id + '\',\'' + pid + '\')" style="cursor:pointer;">';
+    html += '<span class="evt-t"><b>' + escHtml(p.marca) + '</b><i>' + sub + '</i></span>';
+    html += '<span class="evt-st ' + estado.cls + '">' + escHtml(estado.label) + '</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+  html += '<p style="font:500 0.78rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin-top:0.8rem;">El aporte en dinero entra en Ingresos. El aporte en producto puede bajar un gasto.</p>';
+
+  return html;
+}
+var EVT_PATRO_EVENT_ID = null, EVT_PATRO_EDIT_ID = null;
+function evtPatroAbrirForm(eventId, pid) {
+  EVT_PATRO_EVENT_ID = eventId; EVT_PATRO_EDIT_ID = pid;
+  var ev = EVENTOS[eventId];
+  var p = pid ? ev.patrocinadores[pid] : null;
+  document.getElementById('evt-patro-title').textContent = pid ? 'Editar patrocinador' : 'Agregar patrocinador';
+  document.getElementById('evt-in-patro-marca').value = p ? p.marca || '' : '';
+  document.getElementById('evt-in-patro-contacto').value = p ? p.contacto || '' : '';
+  var selEstado = document.getElementById('evt-in-patro-estado');
+  selEstado.innerHTML = EVT_PATRO_ESTADOS.map(function(e) { return '<option value="' + e.key + '">' + escHtml(e.label) + '</option>'; }).join('');
+  selEstado.value = p ? p.estado || 'porContactar' : 'porContactar';
+  document.getElementById('evt-in-patro-aporte').value = p ? p.aporte || 'producto' : 'producto';
+  document.getElementById('evt-in-patro-aporte-detalle').value = p ? p.aporteDetalle || '' : '';
+  document.getElementById('evt-in-patro-ofrecido').value = p ? p.ofrecido || '' : '';
+  document.getElementById('evt-in-patro-fecha').value = p ? p.fechaContacto || '' : '';
+  document.getElementById('evt-patro-del-row').style.display = pid ? '' : 'none';
+  document.getElementById('evt-patro-modal').classList.add('open');
+}
+function evtPatroCerrarForm() { document.getElementById('evt-patro-modal').classList.remove('open'); }
+function evtPatroGuardarForm() {
+  var marca = document.getElementById('evt-in-patro-marca').value.trim();
+  if (!marca) { alert('Ponle el nombre de la marca.'); return; }
+  var ev = EVENTOS[EVT_PATRO_EVENT_ID];
+  var pid = EVT_PATRO_EDIT_ID || ('p' + Date.now().toString(36));
+  if (!ev.patrocinadores) ev.patrocinadores = {};
+  ev.patrocinadores[pid] = {
+    marca: marca,
+    contacto: document.getElementById('evt-in-patro-contacto').value.trim(),
+    estado: document.getElementById('evt-in-patro-estado').value,
+    aporte: document.getElementById('evt-in-patro-aporte').value,
+    aporteDetalle: document.getElementById('evt-in-patro-aporte-detalle').value.trim(),
+    ofrecido: document.getElementById('evt-in-patro-ofrecido').value.trim(),
+    fechaContacto: document.getElementById('evt-in-patro-fecha').value.trim()
+  };
+  evtGuardarEvento(EVT_PATRO_EVENT_ID);
+  evtPatroCerrarForm();
+  evtRenderDetail(EVT_PATRO_EVENT_ID);
+}
+function evtPatroEliminar() {
+  if (!EVT_PATRO_EDIT_ID) return;
+  var ev = EVENTOS[EVT_PATRO_EVENT_ID];
+  if (!confirm('¿Eliminar "' + ev.patrocinadores[EVT_PATRO_EDIT_ID].marca + '"?')) return;
+  delete ev.patrocinadores[EVT_PATRO_EDIT_ID];
+  evtGuardarEvento(EVT_PATRO_EVENT_ID);
+  evtPatroCerrarForm();
+  evtRenderDetail(EVT_PATRO_EVENT_ID);
+}
+
+function evtDuplicar(id) {
+  var orig = EVENTOS[id];
+  if (!orig) return;
+  if (!confirm('¿Duplicar "' + orig.nombre + '"? Se copia la información, sin las asistentes.')) return;
+  var newId = 'evt-' + Date.now().toString(36);
+  EVENTOS[newId] = {
+    nombre: orig.nombre, fecha: '', horaEncuentro: orig.horaEncuentro, horaCierre: orig.horaCierre,
+    lugar: orig.lugar, lugarMapaLink: orig.lugarMapaLink, descripcion: orig.descripcion,
+    cronograma: (orig.cronograma || []).map(function(c) { return Object.assign({}, c); }),
+    cupoMax: orig.cupoMax, precioBase: orig.precioBase, estado: 'Planeación',
+    asistentes: {}, listaEspera: {}
+  };
+  evtGuardarEvento(newId);
+  evtRender();
+}
+
+function evtAbrirForm(id) {
+  EVT_EDIT_ID = id;
+  var ev = id ? EVENTOS[id] : null;
+  document.getElementById('evt-form-title').textContent = id ? 'Editar evento' : 'Nuevo evento';
+  document.getElementById('evt-in-nombre').value = ev ? ev.nombre || '' : '';
+  document.getElementById('evt-in-fecha').value = ev ? ev.fecha || '' : '';
+  document.getElementById('evt-in-hora-encuentro').value = ev ? ev.horaEncuentro || '' : '';
+  document.getElementById('evt-in-hora-cierre').value = ev ? ev.horaCierre || '' : '';
+  document.getElementById('evt-in-lugar').value = ev ? ev.lugar || '' : '';
+  document.getElementById('evt-in-mapa').value = ev ? ev.lugarMapaLink || '' : '';
+  document.getElementById('evt-in-descripcion').value = ev ? ev.descripcion || '' : '';
+  document.getElementById('evt-in-cupo').value = ev ? ev.cupoMax || '' : '';
+  document.getElementById('evt-in-precio').value = ev ? ev.precioBase || '' : '';
+  document.getElementById('evt-in-estado').value = ev ? ev.estado || 'Planeación' : 'Planeación';
+  document.getElementById('evt-form-modal').classList.add('open');
+}
+function evtCerrarForm() {
+  document.getElementById('evt-form-modal').classList.remove('open');
+  EVT_EDIT_ID = null;
+}
+function evtGuardarForm() {
+  var nombre = document.getElementById('evt-in-nombre').value.trim();
+  if (!nombre) { alert('Ponle un nombre al evento.'); return; }
+  var id = EVT_EDIT_ID || ('evt-' + Date.now().toString(36));
+  var prev = EVENTOS[id] || {};
+  EVENTOS[id] = {
+    nombre: nombre,
+    fecha: document.getElementById('evt-in-fecha').value,
+    horaEncuentro: document.getElementById('evt-in-hora-encuentro').value,
+    horaCierre: document.getElementById('evt-in-hora-cierre').value,
+    lugar: document.getElementById('evt-in-lugar').value.trim(),
+    lugarMapaLink: document.getElementById('evt-in-mapa').value.trim(),
+    descripcion: document.getElementById('evt-in-descripcion').value.trim(),
+    cronograma: prev.cronograma || [],
+    cupoMax: parseInt(document.getElementById('evt-in-cupo').value, 10) || 0,
+    precioBase: parseFloat(document.getElementById('evt-in-precio').value) || 0,
+    estado: document.getElementById('evt-in-estado').value,
+    asistentes: prev.asistentes || {},
+    listaEspera: prev.listaEspera || {}
+  };
+  evtGuardarEvento(id);
+  evtCerrarForm();
+  EVT_VIEW_ID = id;
+  evtRender();
+}
 
 var DEFAULT_INVERSIONES = [
   { id:'i1', name:'📱 iPad', amount:80.50 },
