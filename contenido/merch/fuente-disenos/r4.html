@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts2.css">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{background:transparent;width:1000px}
+.w{position:relative;width:1000px;height:1100px;text-align:center;overflow:hidden}
+.a{position:absolute;left:0;right:0}
+.dm{font-family:'DM Sans';font-weight:800}
+.nw{white-space:nowrap}
+</style></head><body>
+<script>
+const C='#F5ECCB',B='#4A7BFF',B2='#1C55E5',N='#0D1B3E';
+const spark=(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 60 60" style="vertical-align:middle"><path d="M30 0 C33 22 38 27 60 30 C38 33 33 38 30 60 C27 38 22 33 0 30 C22 27 27 22 30 0Z" fill="${c}"/></svg>`;
+const D=[];
+// 1 PRETTY HEAVY - navy, stacked weight echo
+D.push(`<div class="w" style="color:${C}">
+<div class="a dm" style="top:120px;font-size:22px;letter-spacing:.5em;opacity:.85">${spark(B,18)}&nbsp; LIGHT HEART &nbsp;${spark(B,18)}&nbsp; HEAVY SETS &nbsp;${spark(B,18)}</div>
+<div class="a nw" style="top:470px;font:900 170px/1 Unb;letter-spacing:-.02em;color:${B2}">HEAVY</div>
+<div class="a nw" style="top:450px;font:900 170px/1 Unb;letter-spacing:-.02em;color:${B}">HEAVY</div>
+<div class="a nw" style="top:430px;font:900 170px/1 Unb;letter-spacing:-.02em">HEAVY</div>
+<div class="a nw" style="top:200px;font:400 250px/1 GV;color:${B};transform:rotate(-8deg);text-shadow:0 0 0 ${N},6px 6px 0 ${N}">Pretty</div>
+<div class="a dm" style="top:800px;font-size:26px;letter-spacing:.36em">AND PROUD OF IT</div>
+<div class="a" style="top:900px"><img src="fa-cream.png" style="width:50px"></div>
+</div>`);
+// 2 PRETTY HEAVY CLUB - cream, varsity
+D.push(`<div class="w" style="color:${N}">
+<div class="nw" style="position:absolute;left:0;top:0;width:1000px;height:700px;font:400 130px/1 Grad;color:${B2};-webkit-text-stroke:4px ${N};paint-order:stroke"><span style="position:absolute;left:500px;top:640px;transform-origin:0 0;transform:rotate(-30deg) translate(-50%,-470px)">P</span><span style="position:absolute;left:500px;top:640px;transform-origin:0 0;transform:rotate(-18deg) translate(-50%,-470px)">R</span><span style="position:absolute;left:500px;top:640px;transform-origin:0 0;transform:rotate(-6deg) translate(-50%,-470px)">E</span><span style="position:absolute;left:500px;top:640px;transform-origin:0 0;transform:rotate(6deg) translate(-50%,-470px)">T</span><span style="position:absolute;left:500px;top:640px;transform-origin:0 0;transform:rotate(18deg) translate(-50%,-470px)">T</span><span style="position:absolute;left:500px;top:640px;transform-origin:0 0;transform:rotate(30deg) translate(-50%,-470px)">Y</span></div>
+<div class="a nw" style="top:380px;font:400 200px/1 Grad;letter-spacing:.02em;color:${N};text-shadow:10px 10px 0 ${B2}">HEAVY</div>
+<div class="a nw" style="top:590px;font:400 170px/1 Pinyon;color:${B2};transform:rotate(-6deg)">Club</div>
+<div class="a" style="top:800px;display:flex;justify-content:center;align-items:center;gap:26px">
+<span style="display:block;width:120px;height:3px;background:${N}"></span>
+<span class="dm" style="font-size:26px;letter-spacing:.4em">MEMBERS ONLY</span>
+<span style="display:block;width:120px;height:3px;background:${N}"></span></div>
+<div class="a" style="top:880px"><img src="fa-navy.png" style="width:50px"></div>
+</div>`);
+// 3 SOFT HEART, HEAVY LIFTS - cream, editorial contrast
+D.push(`<div class="w" style="color:${N}">
+<div class="a nw" style="top:140px;font:900 italic 190px/1 Fr;letter-spacing:-.02em">Soft</div>
+<div class="a nw" style="top:320px;font:900 italic 190px/1 Fr;letter-spacing:-.02em;color:${B2}">heart,</div>
+<div class="a nw" style="top:540px;font:400 132px/1 Dela;letter-spacing:.01em">HEAVY</div>
+<div class="a nw" style="top:680px;font:400 132px/1 Dela;letter-spacing:.01em;color:${B2}">LIFTS</div>
+<div class="a dm" style="top:880px;font-size:24px;letter-spacing:.34em">KIND TO MYSELF ${spark(N,16)} HARD ON THE BAR</div>
+<div class="a" style="top:960px"><img src="wm-navy.png" style="width:150px"></div>
+</div>`);
+// 4 IN MY ATHLETE ERA - navy, retro
+const retro=`text-shadow:5px 5px 0 ${N},10px 10px 0 ${B},15px 15px 0 ${N},20px 20px 0 ${B2}`;
+D.push(`<div class="w" style="color:${C}">
+<div class="a nw" style="top:170px;font:900 70px/1 Unb;letter-spacing:.12em">IN MY</div>
+<div class="a nw" style="top:270px;font:400 230px/1 Shrik;transform:rotate(-6deg);${retro}">Athlete</div>
+<div class="a nw" style="top:540px;font:400 230px/1 Shrik;transform:rotate(-6deg);${retro}">Era</div>
+<svg class="a" style="top:830px;left:200px" width="600" height="40" viewBox="0 0 600 40"><rect y="2" width="600" height="8" rx="4" fill="${B2}"/><rect y="16" width="600" height="8" rx="4" fill="${B}"/><rect y="30" width="600" height="8" rx="4" fill="${C}"/></svg>
+<div class="a dm" style="top:900px;font-size:26px;letter-spacing:.4em">RUN · TRAIN · REPEAT</div>
+<div class="a" style="top:980px"><img src="wm-cream.png" style="width:150px"></div>
+</div>`);
+document.body.innerHTML=D.join('');
+</script></body></html>
