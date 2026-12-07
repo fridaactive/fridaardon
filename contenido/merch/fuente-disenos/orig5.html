@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts2.css">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{background:transparent;width:1000px}
+.w{position:relative;width:1000px;height:1100px;text-align:center;overflow:hidden}
+.a{position:absolute;left:0;right:0}
+.dm{font-family:'DM Sans';font-weight:800}
+.nw{white-space:nowrap}
+</style></head><body>
+<script>
+const C='#F5ECCB',B='#4A7BFF',B2='#1C55E5',N='#0D1B3E';
+const D=[];
+// A UNA REP MAS - tally marks
+function tally(x,c,n){let s='';for(let i=0;i<4;i++)s+=`<rect x="${x+i*34}" y="${8+(i%2)*4}" width="16" height="150" rx="8" fill="${c}" transform="rotate(${[-3,2,-1,3][i]} ${x+i*34+8} 85)"/>`;if(n)s+=`<rect x="${x-14}" y="76" width="150" height="16" rx="8" fill="${c}" transform="rotate(-24 ${x+60} 84)"/>`;return s}
+D.push(`<div class="w" style="color:${C}">
+<div class="a dm" style="top:60px;font-size:24px;letter-spacing:.34em;opacity:.85">CUANDO QUIERAS PARAR</div>
+<svg style="position:absolute;left:130px;top:150px" width="760" height="180" viewBox="0 0 760 180">${tally(20,C,1)}${tally(230,C,1)}${tally(440,C,1)}<rect x="660" y="10" width="16" height="150" rx="8" fill="${B}" transform="rotate(4 668 85)"/><text x="700" y="60" font-family="DM Sans" font-weight="800" font-size="40" fill="${B}">+1</text></svg>
+<div class="a nw" style="top:400px;font:400 168px/.95 'Archivo Black';letter-spacing:-.02em">UNA REP<br><span style="color:${B}">MÁS</span></div>
+<div class="a dm" style="top:770px;font-size:26px;letter-spacing:.24em;line-height:1.6">AHÍ EMPIEZA EL CAMBIO</div>
+<div class="a" style="top:880px"><img src="fa-cream.png" style="width:52px"></div>
+</div>`);
+// B PASO A PASO - running loop route
+D.push(`<div class="w" style="color:${N}">
+<svg style="position:absolute;left:0;top:40px" width="1000" height="760" viewBox="0 0 1000 760">
+<path d="M120 640 C60 520 140 420 260 440 C380 460 420 380 360 300 C300 220 360 90 520 100 C700 110 760 220 700 320 C640 420 760 470 860 430 C940 400 950 560 860 620 C760 690 600 640 520 680 C430 720 220 740 120 640 Z" fill="none" stroke="${B2}" stroke-width="10" stroke-dasharray="2 26" stroke-linecap="round"/>
+<circle cx="120" cy="640" r="20" fill="${N}"/><text x="70" y="700" font-family="DM Sans" font-weight="800" font-size="24" letter-spacing="3" fill="${N}">KM 0</text>
+<g transform="translate(846 380)"><rect x="0" y="0" width="5" height="60" fill="${N}"/><path d="M5 2 H48 L38 16 L48 30 H5 Z" fill="${B2}"/></g>
+</svg>
+<div class="a nw" style="top:300px;font:900 150px/.92 PF;letter-spacing:-.01em">Paso<br><span style="font:700 italic 150px PF;color:${B2}">a paso</span></div>
+<div class="a dm" style="top:820px;font-size:27px;letter-spacing:.16em;line-height:1.55">NO IMPORTA EL RITMO,<br>IMPORTA NO DETENERTE</div>
+<div class="a" style="top:960px"><img src="wm-navy.png" style="width:170px"></div>
+</div>`);
+// C LO ESTOY LOGRANDO - checklist + progress
+const chk=(t,c)=>`<div style="display:flex;align-items:center;gap:22px;margin:12px 0"><svg width="46" height="46" viewBox="0 0 46 46"><rect x="3" y="3" width="40" height="40" rx="6" fill="none" stroke="${C}" stroke-width="4"/><path d="M11 24 L20 33 L37 12" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dm" style="font-size:34px;letter-spacing:.08em">${t}</span></div>`;
+D.push(`<div class="w" style="color:${C}">
+<div style="position:absolute;left:230px;top:70px;text-align:left">${chk('ME PRESENTÉ',B)}${chk('DI LO MEJOR',B)}${chk('NO ME RENDÍ',B)}</div>
+<div class="a nw" style="top:330px;font:400 190px/1 Anton;transform:scaleY(1.22);transform-origin:top;letter-spacing:.005em">LO ESTOY<br>LOGRANDO</div>
+<div class="a" style="top:850px;display:flex;justify-content:center;gap:8px">${Array.from({length:12},(_,i)=>`<i style="display:block;width:52px;height:26px;border-radius:5px;${i<10?'background:'+B:'border:3px solid '+C}"></i>`).join('')}</div>
+<div class="a dm" style="top:900px;font-size:22px;letter-spacing:.34em;opacity:.85">EN PROCESO · FRIDAACTIVE</div>
+</div>`);
+// D FUERTE POR DENTRO - heartbeat
+D.push(`<div class="w" style="color:${N}">
+<div class="a nw" style="top:150px;font:400 250px/1 Anton;transform:scaleY(1.15);transform-origin:top">FUERTE</div>
+<svg style="position:absolute;left:0;top:450px" width="1000" height="200" viewBox="0 0 1000 200"><path d="M0 110 H330 L360 60 L395 170 L440 10 L480 190 L515 110 H1000" fill="none" stroke="${B2}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div class="a nw" style="top:600px;font:400 210px/1 MSD;color:${B2}">por dentro</div>
+<div class="a dm" style="top:860px;font-size:26px;letter-spacing:.3em">Y POR FUERA TAMBIÉN</div>
+<div class="a" style="top:950px"><img src="fa-navy.png" style="width:50px"></div>
+</div>`);
+// E SOY YO - mirror
+D.push(`<div class="w" style="color:${C}">
+<div class="a dm" style="top:120px;font-size:30px;letter-spacing:.34em">MI ÚNICA COMPETENCIA</div>
+<div class="a nw" style="top:190px;font:400 215px/1 'Archivo Black';letter-spacing:-.03em">SOY YO</div>
+<div class="a nw" style="top:410px;font:400 215px/1 'Archivo Black';letter-spacing:-.03em;transform:scaleY(-1);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.45),transparent 75%);color:${B}">SOY YO</div>
+<div class="a nw" style="top:700px;font:400 92px/1 Yellowtail;color:${B};transform:rotate(-5deg)">la de ayer</div>
+<div class="a dm" style="top:850px;font-size:24px;letter-spacing:.26em">CADA DÍA UN POCO MEJOR</div>
+<div class="a" style="top:930px"><img src="wm-cream.png" style="width:150px"></div>
+</div>`);
+document.body.innerHTML=D.join('');
+</script></body></html>

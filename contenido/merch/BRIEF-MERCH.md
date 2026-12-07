@@ -69,6 +69,17 @@ Este documento sirve de punto de partida para el chat dedicado a la merch de Fri
 - Ella aún no ha escogido una de las 5.
 - La propuesta 4 pone la marca en grande ("FRIDAACTIVE TRAINING"), así que no sigue la regla de que la frase es la protagonista. Hay que rehacerla con una frase al centro.
 
+## Segunda ronda: conceptos originales
+- Frida sintió que las 5 primeras propuestas copiaban demasiado sus referencias. **No hay que reproducir composiciones de las referencias**; solo se toma de ellas el espíritu: tipografía protagonista y detalles pequeños.
+- Los conceptos nuevos parten de la frase y del mundo del entrenamiento: conteo de repeticiones, ruta de corrida, lista de logros, latido y espejo.
+- `camiseta-conceptos-originales.png` reúne los 5 conceptos:
+  1. Una rep más.
+  2. Paso a paso.
+  3. Lo estoy logrando.
+  4. Fuerte por dentro.
+  5. Mi única competencia soy yo.
+- La fuente está en `fuente-disenos/orig5.html`. La hoja de presentación está en `fuente-disenos/sheet6.html`.
+
 ## Cómo preparar los archivos para imprimir
 - Exportar en PNG con fondo transparente, a 300 dpi, con unos 30×35 cm para la espalda y de 8 a 10 cm de ancho para el pecho. Por ejemplo, renderizar con `deviceScaleFactor` 4 o más.
 - Si el proveedor lo pide, entregar también PDF o SVG.
