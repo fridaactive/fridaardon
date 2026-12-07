@@ -546,6 +546,32 @@
   .evt-form-actions { display:flex; gap:0.6rem; margin-top:1rem; }
   .evt-form-actions button { flex:1; border:none; border-radius:12px; padding:0.75rem; font:800 0.82rem 'DM Sans',sans-serif; cursor:pointer; }
   .evt-save { background:var(--evt-blue); color:#fff; } .evt-cancel { background:#F4F7FF; color:var(--evt-muted); }
+
+  .evt-tabs { display:flex; gap:0.4rem; margin-bottom:1rem; }
+  .evt-tab { flex:1; border:1.5px solid var(--evt-line); background:#fff; color:var(--evt-muted); border-radius:12px; padding:0.6rem 0.5rem; font:800 0.78rem 'DM Sans',sans-serif; cursor:pointer; }
+  .evt-tab.active { background:var(--evt-navy); color:#fff; border-color:var(--evt-navy); }
+
+  .evt-cnt { display:flex; gap:0.5rem; margin-bottom:0.7rem; }
+  .evt-cnt div { flex:1; background:#fff; border-radius:16px; padding:0.6rem; text-align:center; border:1px solid var(--evt-line); }
+  .evt-cnt b { display:block; font:400 1.25rem 'Archivo Black','DM Sans',sans-serif; color:var(--evt-navy); }
+  .evt-cnt small { font:700 0.65rem 'DM Sans',sans-serif; color:var(--evt-muted); }
+
+  .evt-filters { display:flex; gap:0.4rem; margin-bottom:0.8rem; overflow-x:auto; }
+  .evt-filter { flex-shrink:0; border-radius:999px; padding:0.5rem 0.8rem; font:800 0.74rem 'DM Sans',sans-serif; background:#fff; border:1px solid var(--evt-line); color:var(--evt-navy); cursor:pointer; white-space:nowrap; }
+  .evt-filter.on { background:var(--evt-navy); color:#fff; border-color:var(--evt-navy); }
+
+  .evt-av { width:2.4rem; height:2.4rem; border-radius:50%; display:flex; align-items:center; justify-content:center; font:800 0.85rem 'DM Sans',sans-serif; background:var(--evt-blue-lt); color:var(--evt-blue); flex-shrink:0; }
+  .evt-li .evt-t { flex:1; min-width:0; }
+  .evt-li .evt-t b { font:700 0.9rem 'DM Sans',sans-serif; display:block; color:var(--evt-navy); }
+  .evt-li .evt-t i { font-style:normal; font:500 0.74rem 'DM Sans',sans-serif; color:var(--evt-muted); }
+  .evt-st { flex-shrink:0; border-radius:999px; padding:0.35rem 0.6rem; font:800 0.68rem 'DM Sans',sans-serif; border:none; cursor:pointer; }
+  .evt-st.ok { background:var(--evt-ok-lt); color:var(--evt-ok); }
+  .evt-st.pe { background:var(--evt-warn-lt); color:var(--evt-warn); }
+  .evt-st.fr { background:var(--evt-blue-lt); color:var(--evt-blue); }
+  .evt-st.bad { background:var(--evt-bad-lt); color:var(--evt-bad); }
+  .evt-li-edit { flex-shrink:0; background:none; border:none; font-size:0.85rem; cursor:pointer; opacity:0.6; padding:0.2rem; }
+  .evt-checkin { flex-shrink:0; width:1.6rem; height:1.6rem; border-radius:50%; border:2px solid var(--evt-line); background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .evt-checkin.on { background:var(--evt-ok); border-color:var(--evt-ok); color:#fff; }
   .content-week-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:1.1rem 0 0.5rem; }
   .content-card { display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--border-b,#ccdaf5); border-radius:14px; padding:0.9rem 1rem; margin-bottom:0.6rem; cursor:pointer; font-family:'DM Sans',sans-serif; }
   .content-card.next { border-color:var(--blue); box-shadow:0 0 0 3px #EBF0FF; }
@@ -1654,7 +1680,67 @@
 
     <div id="evt-detail-view" style="display:none;">
       <button type="button" class="evt-back" onclick="evtVerLista()">‹ Todos los eventos</button>
+      <div class="evt-tabs">
+        <button type="button" class="evt-tab" id="evt-tab-resumen" onclick="evtSwitchTab('resumen')">Resumen</button>
+        <button type="button" class="evt-tab" id="evt-tab-asistentes" onclick="evtSwitchTab('asistentes')">Asistentes</button>
+        <button type="button" class="evt-tab" id="evt-tab-cuentas" onclick="evtSwitchTab('cuentas')">Cuentas</button>
+      </div>
       <div id="evt-detail"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ASISTENTE (agregar / editar) -->
+<div class="evt-modal" id="evt-asist-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-asist-title">Agregar asistente</h3>
+    <div class="evt-form-row" id="evt-asist-clienta-row">
+      <label>¿Es una clienta tuya?</label>
+      <select id="evt-in-asist-clienta" onchange="evtAsistElegirClienta(this.value)">
+        <option value="">— Escribir datos a mano —</option>
+      </select>
+    </div>
+    <div class="evt-form-row"><label>Nombre</label><input id="evt-in-asist-nombre" type="text" placeholder="Ej: Andrea Martínez"></div>
+    <div class="evt-form-row"><label>WhatsApp o Instagram</label><input id="evt-in-asist-contacto" type="text" placeholder="Ej: +503 7000 0000"></div>
+    <div class="evt-form-row"><label>Tipo de entrada</label>
+      <select id="evt-in-asist-tipo" onchange="evtAsistTipoChange()">
+        <option value="pagada">Pagada</option>
+        <option value="clienta">Clienta FridaActive (gratis)</option>
+        <option value="descuento">Descuento</option>
+        <option value="cortesia">Cortesía o regalo</option>
+      </select>
+    </div>
+    <div class="evt-form-row" id="evt-asist-precio-row"><label>Precio aplicado ($)</label><input id="evt-in-asist-precio" type="number" min="0" step="0.01"></div>
+    <div class="evt-form-row" id="evt-asist-motivo-row" style="display:none;"><label>Motivo</label><input id="evt-in-asist-motivo" type="text" placeholder="Ej: invitada, prensa, patrocinador"></div>
+    <div class="evt-form-row" id="evt-asist-pago-row">
+      <label>Estado de pago</label>
+      <select id="evt-in-asist-estado">
+        <option value="pendiente">Pendiente</option>
+        <option value="pagado">Pagado</option>
+        <option value="reembolsado">Reembolsado</option>
+      </select>
+    </div>
+    <div class="evt-form-row" id="evt-asist-metodo-row">
+      <label>Método de pago</label>
+      <select id="evt-in-asist-metodo">
+        <option value="">—</option>
+        <option value="transferencia">Transferencia</option>
+        <option value="efectivo">Efectivo</option>
+        <option value="link">Link</option>
+      </select>
+    </div>
+    <div class="evt-form-row"><label>Talla de camiseta</label>
+      <select id="evt-in-asist-talla">
+        <option value="">—</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+      </select>
+    </div>
+    <div class="evt-form-row"><label>Notas</label><textarea id="evt-in-asist-notas" rows="2"></textarea></div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtAsistCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtAsistGuardarForm()">Guardar</button>
+    </div>
+    <div class="evt-form-actions" id="evt-asist-del-row" style="display:none;">
+      <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtAsistEliminar()">Eliminar de la lista</button>
     </div>
   </div>
 </div>
@@ -7766,7 +7852,13 @@ function evtCargar() {
 }
 function evtGuardarEvento(id) { fbSet('eventos/' + id, EVENTOS[id]); }
 function evtVerLista() { EVT_VIEW_ID = null; evtRender(); }
-function evtVerDetalle(id) { EVT_VIEW_ID = id; evtRender(); }
+function evtVerDetalle(id) {
+  EVT_VIEW_ID = id; EVT_TAB = 'resumen'; EVT_ASIST_FILTER = 'todas';
+  evtRender();
+  ['resumen', 'asistentes', 'cuentas'].forEach(function(t) {
+    var el = document.getElementById('evt-tab-' + t); if (el) el.classList.toggle('active', t === EVT_TAB);
+  });
+}
 function evtCupoOcupado(ev) { return Object.keys((ev && ev.asistentes) || {}).length; }
 
 function evtHoraLabel(hhmm) {
@@ -7805,13 +7897,35 @@ function evtRender() {
   el.innerHTML = html;
 }
 
+var EVT_TAB = 'resumen', EVT_ASIST_FILTER = 'todas';
+function evtSwitchTab(tab) {
+  EVT_TAB = tab;
+  ['resumen', 'asistentes', 'cuentas'].forEach(function(t) {
+    document.getElementById('evt-tab-' + t).classList.toggle('active', t === tab);
+  });
+  evtRenderDetail(EVT_VIEW_ID);
+}
+
 function evtRenderDetail(id) {
   document.getElementById('evt-list-view').style.display = 'none';
   document.getElementById('evt-detail-view').style.display = '';
   var ev = EVENTOS[id];
-  var ocupados = evtCupoOcupado(ev), cupoMax = ev.cupoMax || 1;
-  var pct = Math.max(0, Math.min(1, ocupados / cupoMax));
+  if (EVT_TAB === 'asistentes') evtRenderAsistentes(id, ev);
+  else if (EVT_TAB === 'cuentas') evtRenderCuentas(id, ev);
+  else evtRenderResumen(id, ev);
+}
+
+function evtRingHtml(ocupados, cupoMax) {
+  var pct = Math.max(0, Math.min(1, ocupados / (cupoMax || 1)));
   var circ = 2 * Math.PI * 17, offset = circ * (1 - pct);
+  return '<svg class="evt-ring" viewBox="0 0 42 42">'
+    + '<circle cx="21" cy="21" r="17" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="5"/>'
+    + '<circle cx="21" cy="21" r="17" fill="none" stroke="#F5ECCB" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '" transform="rotate(-90 21 21)"/>'
+    + '<text x="21" y="24" text-anchor="middle" font-family="Archivo Black" font-size="10" fill="#fff">' + ocupados + '</text></svg>';
+}
+
+function evtRenderResumen(id, ev) {
+  var ocupados = evtCupoOcupado(ev), cupoMax = ev.cupoMax || 1;
   var partes = String(ev.nombre || '').split(' ');
   var mitad = Math.ceil(partes.length / 2);
   var linea1 = partes.slice(0, mitad).join(' '), linea2 = partes.slice(mitad).join(' ');
@@ -7820,10 +7934,7 @@ function evtRenderDetail(id) {
   html += '<span class="evt-chip cream">' + escHtml((ev.estado || 'Planeación').toUpperCase()) + '</span>';
   html += '<h2>' + escHtml(linea1) + (linea2 ? '<br><span>' + escHtml(linea2) + '</span>' : '') + '</h2>';
   html += '<p>' + evtFechaLabel(ev) + (ev.lugar ? '<br>' + escHtml(ev.lugar) : '') + '</p>';
-  html += '<div class="evt-hrow"><svg class="evt-ring" viewBox="0 0 42 42">'
-    + '<circle cx="21" cy="21" r="17" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="5"/>'
-    + '<circle cx="21" cy="21" r="17" fill="none" stroke="#F5ECCB" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '" transform="rotate(-90 21 21)"/>'
-    + '<text x="21" y="24" text-anchor="middle" font-family="Archivo Black" font-size="10" fill="#fff">' + ocupados + '</text></svg>'
+  html += '<div class="evt-hrow">' + evtRingHtml(ocupados, cupoMax)
     + '<div><b>' + ocupados + ' / ' + cupoMax + '</b><small>CUPOS OCUPADOS</small></div></div>';
   html += '</div>';
 
@@ -7843,6 +7954,202 @@ function evtRenderDetail(id) {
   }
 
   document.getElementById('evt-detail').innerHTML = html;
+}
+
+// ── Asistentes ──
+// tipo: 'pagada' | 'clienta' | 'descuento' | 'cortesia'. Solo pagada/descuento
+// llevan estado de pago; clienta/cortesia siempre muestran su propio chip.
+function evtAsistIniciales(nombre) {
+  var p = String(nombre || '').trim().split(/\s+/);
+  return (p[0] ? p[0][0] : '') + (p[1] ? p[1][0] : '');
+}
+function evtAsistChip(a) {
+  if (a.tipo === 'clienta') return { cls: 'fr', txt: 'Gratis' };
+  if (a.tipo === 'cortesia') return { cls: 'fr', txt: 'Cortesía' };
+  if (a.estadoPago === 'pagado') return { cls: 'ok', txt: 'Pagado' };
+  if (a.estadoPago === 'reembolsado') return { cls: 'bad', txt: 'Reembolsado' };
+  return { cls: 'pe', txt: 'Pendiente' };
+}
+function evtAsistSubtxt(a) {
+  var partes = [];
+  if (a.tipo === 'clienta') partes.push('Clienta FridaActive');
+  else if (a.tipo === 'cortesia') partes.push('Cortesía' + (a.motivo ? ' · ' + a.motivo : ''));
+  else {
+    partes.push('$' + Number(a.precio || 0).toFixed(0) + (a.tipo === 'descuento' ? ' · Descuento' + (a.motivo ? ' ' + a.motivo : '') : ''));
+    if (a.metodoPago) partes.push(a.metodoPago.charAt(0).toUpperCase() + a.metodoPago.slice(1));
+  }
+  if (a.talla) partes.push('Talla ' + a.talla);
+  return partes.join(' · ');
+}
+function evtAsistCounts(ev) {
+  var list = Object.keys(ev.asistentes || {}).map(function(k) { return ev.asistentes[k]; });
+  var pagadas = 0, pendientes = 0, gratis = 0;
+  list.forEach(function(a) {
+    if (a.tipo === 'clienta' || a.tipo === 'cortesia') gratis++;
+    else if (a.estadoPago === 'pagado') pagadas++;
+    else if (a.estadoPago !== 'reembolsado') pendientes++;
+  });
+  return { total: list.length, pagadas: pagadas, pendientes: pendientes, gratis: gratis, libres: Math.max(0, (ev.cupoMax || 0) - list.length) };
+}
+
+function evtRenderAsistentes(id, ev) {
+  var cnt = evtAsistCounts(ev);
+  var html = '<div class="evt-top" style="margin-bottom:0.8rem;"><h2 style="font-size:1.05rem;">Asistentes</h2><button type="button" class="evt-btn" onclick="evtAsistAbrirForm(\'' + id + '\', null)">+ Agregar</button></div>';
+  html += '<div class="evt-cnt"><div><b>' + cnt.pagadas + '</b><small>PAGADAS</small></div><div><b>' + cnt.pendientes + '</b><small>PENDIENTES</small></div><div><b>' + cnt.gratis + '</b><small>GRATIS</small></div><div><b>' + cnt.libres + '</b><small>LIBRES</small></div></div>';
+
+  html += '<div class="evt-filters">';
+  [['todas', 'Todas'], ['pendientes', 'Pendientes'], ['pagadas', 'Pagadas'], ['gratis', 'Gratis']].forEach(function(f) {
+    html += '<button type="button" class="evt-filter' + (EVT_ASIST_FILTER === f[0] ? ' on' : '') + '" onclick="evtAsistFiltro(\'' + f[0] + '\')">' + f[1] + '</button>';
+  });
+  html += '</div>';
+
+  var asistIds = Object.keys(ev.asistentes || {});
+  var filtered = asistIds.filter(function(aid) {
+    var a = ev.asistentes[aid];
+    if (EVT_ASIST_FILTER === 'todas') return true;
+    if (EVT_ASIST_FILTER === 'gratis') return a.tipo === 'clienta' || a.tipo === 'cortesia';
+    if (EVT_ASIST_FILTER === 'pagadas') return a.tipo !== 'clienta' && a.tipo !== 'cortesia' && a.estadoPago === 'pagado';
+    if (EVT_ASIST_FILTER === 'pendientes') return a.tipo !== 'clienta' && a.tipo !== 'cortesia' && a.estadoPago !== 'pagado' && a.estadoPago !== 'reembolsado';
+    return true;
+  });
+  html += '<div class="evt-list">';
+  if (!filtered.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Nadie en este filtro todavía.</span></div>';
+  filtered.forEach(function(aid) {
+    var a = ev.asistentes[aid], chip = evtAsistChip(a);
+    var tappable = a.tipo !== 'clienta' && a.tipo !== 'cortesia';
+    html += '<div class="evt-li">';
+    html += '<span class="evt-av">' + escHtml(evtAsistIniciales(a.nombre).toUpperCase()) + '</span>';
+    html += '<span class="evt-t" onclick="evtAsistAbrirForm(\'' + id + '\',\'' + aid + '\')"><b>' + escHtml(a.nombre) + '</b><i>' + escHtml(evtAsistSubtxt(a)) + '</i></span>';
+    html += '<button type="button" class="evt-checkin' + (a.checkin ? ' on' : '') + '" title="Check-in" onclick="evtAsistToggleCheckin(\'' + id + '\',\'' + aid + '\')">' + (a.checkin ? '✓' : '') + '</button>';
+    html += '<button type="button" class="evt-st ' + chip.cls + '"' + (tappable ? ' onclick="evtAsistTogglePago(\'' + id + '\',\'' + aid + '\')"' : '') + '>' + chip.txt + '</button>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  var espera = Object.keys(ev.listaEspera || {});
+  html += '<div class="evt-sec"><h3>Lista de espera</h3><a onclick="evtEsperaAgregar(\'' + id + '\')">+ ' + espera.length + '</a></div>';
+  html += '<div class="evt-list">';
+  if (!espera.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Nadie en espera.</span></div>';
+  espera.forEach(function(eid) {
+    var e = ev.listaEspera[eid];
+    html += '<div class="evt-li"><span class="evt-av">' + escHtml(evtAsistIniciales(e.nombre).toUpperCase()) + '</span><span class="evt-t"><b>' + escHtml(e.nombre) + '</b><i>' + escHtml(e.contacto || '') + '</i></span>';
+    html += '<button type="button" class="evt-btn ghost" style="padding:0.35rem 0.6rem;font-size:0.68rem;" onclick="evtEsperaPasar(\'' + id + '\',\'' + eid + '\')">Pasar</button>';
+    html += '<button type="button" class="evt-li-edit" onclick="evtEsperaEliminar(\'' + id + '\',\'' + eid + '\')">✕</button></div>';
+  });
+  html += '</div>';
+  html += '<p style="font:500 0.78rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin-top:0.8rem;">Toca el estado para cambiarlo: Pendiente → Pagado. El día del evento, toca el circulito para el check-in.</p>';
+
+  document.getElementById('evt-detail').innerHTML = html;
+}
+function evtAsistFiltro(f) { EVT_ASIST_FILTER = f; evtRenderDetail(EVT_VIEW_ID); }
+function evtAsistToggleCheckin(id, aid) {
+  var a = EVENTOS[id].asistentes[aid]; a.checkin = !a.checkin;
+  evtGuardarEvento(id); evtRenderDetail(id);
+}
+function evtAsistTogglePago(id, aid) {
+  var a = EVENTOS[id].asistentes[aid];
+  a.estadoPago = a.estadoPago === 'pagado' ? 'pendiente' : 'pagado';
+  evtGuardarEvento(id); evtRenderDetail(id);
+}
+
+var EVT_ASIST_EVENT_ID = null, EVT_ASIST_EDIT_ID = null;
+function evtAsistAbrirForm(eventId, asistId) {
+  EVT_ASIST_EVENT_ID = eventId; EVT_ASIST_EDIT_ID = asistId;
+  var ev = EVENTOS[eventId];
+  var a = asistId ? ev.asistentes[asistId] : null;
+  document.getElementById('evt-asist-title').textContent = asistId ? 'Editar asistente' : 'Agregar asistente';
+  var selClienta = document.getElementById('evt-in-asist-clienta');
+  selClienta.innerHTML = '<option value="">— Escribir datos a mano —</option>' + Object.keys(CLIENTS || {}).sort(function(x, y) { return (CLIENTS[x].name || '').localeCompare(CLIENTS[y].name || ''); }).map(function(cid) { return '<option value="' + cid + '">' + escHtml(CLIENTS[cid].name || cid) + '</option>'; }).join('');
+  selClienta.value = '';
+  document.getElementById('evt-asist-clienta-row').style.display = asistId ? 'none' : '';
+  document.getElementById('evt-in-asist-nombre').value = a ? a.nombre || '' : '';
+  document.getElementById('evt-in-asist-contacto').value = a ? a.contacto || '' : '';
+  document.getElementById('evt-in-asist-tipo').value = a ? a.tipo || 'pagada' : 'pagada';
+  document.getElementById('evt-in-asist-precio').value = a ? (a.precio != null ? a.precio : '') : (ev.precioBase || '');
+  document.getElementById('evt-in-asist-motivo').value = a ? a.motivo || '' : '';
+  document.getElementById('evt-in-asist-estado').value = a ? a.estadoPago || 'pendiente' : 'pendiente';
+  document.getElementById('evt-in-asist-metodo').value = a ? a.metodoPago || '' : '';
+  document.getElementById('evt-in-asist-talla').value = a ? a.talla || '' : '';
+  document.getElementById('evt-in-asist-notas').value = a ? a.notas || '' : '';
+  document.getElementById('evt-asist-del-row').style.display = asistId ? '' : 'none';
+  evtAsistTipoChange();
+  document.getElementById('evt-asist-modal').classList.add('open');
+}
+function evtAsistElegirClienta(cid) {
+  if (!cid || !CLIENTS[cid]) return;
+  document.getElementById('evt-in-asist-nombre').value = CLIENTS[cid].name || '';
+  document.getElementById('evt-in-asist-tipo').value = 'clienta';
+  evtAsistTipoChange();
+}
+function evtAsistTipoChange() {
+  var tipo = document.getElementById('evt-in-asist-tipo').value;
+  var esGratis = tipo === 'clienta' || tipo === 'cortesia';
+  document.getElementById('evt-asist-precio-row').style.display = esGratis ? 'none' : '';
+  document.getElementById('evt-asist-pago-row').style.display = esGratis ? 'none' : '';
+  document.getElementById('evt-asist-metodo-row').style.display = esGratis ? 'none' : '';
+  document.getElementById('evt-asist-motivo-row').style.display = (tipo === 'descuento' || tipo === 'cortesia') ? '' : 'none';
+}
+function evtAsistCerrarForm() { document.getElementById('evt-asist-modal').classList.remove('open'); }
+function evtAsistGuardarForm() {
+  var nombre = document.getElementById('evt-in-asist-nombre').value.trim();
+  if (!nombre) { alert('Ponle un nombre a la asistente.'); return; }
+  var ev = EVENTOS[EVT_ASIST_EVENT_ID];
+  var id = EVT_ASIST_EDIT_ID || ('a' + Date.now().toString(36));
+  var tipo = document.getElementById('evt-in-asist-tipo').value;
+  var esGratis = tipo === 'clienta' || tipo === 'cortesia';
+  if (!ev.asistentes) ev.asistentes = {};
+  ev.asistentes[id] = {
+    nombre: nombre,
+    contacto: document.getElementById('evt-in-asist-contacto').value.trim(),
+    tipo: tipo,
+    precio: esGratis ? 0 : (parseFloat(document.getElementById('evt-in-asist-precio').value) || 0),
+    estadoPago: esGratis ? null : document.getElementById('evt-in-asist-estado').value,
+    metodoPago: esGratis ? '' : document.getElementById('evt-in-asist-metodo').value,
+    motivo: document.getElementById('evt-in-asist-motivo').value.trim(),
+    talla: document.getElementById('evt-in-asist-talla').value,
+    notas: document.getElementById('evt-in-asist-notas').value.trim(),
+    checkin: (ev.asistentes[id] && ev.asistentes[id].checkin) || false
+  };
+  evtGuardarEvento(EVT_ASIST_EVENT_ID);
+  evtAsistCerrarForm();
+  evtRenderDetail(EVT_ASIST_EVENT_ID);
+}
+function evtAsistEliminar() {
+  if (!EVT_ASIST_EDIT_ID) return;
+  var ev = EVENTOS[EVT_ASIST_EVENT_ID];
+  if (!confirm('¿Quitar a "' + ev.asistentes[EVT_ASIST_EDIT_ID].nombre + '" de la lista?')) return;
+  delete ev.asistentes[EVT_ASIST_EDIT_ID];
+  evtGuardarEvento(EVT_ASIST_EVENT_ID);
+  evtAsistCerrarForm();
+  evtRenderDetail(EVT_ASIST_EVENT_ID);
+}
+function evtEsperaAgregar(id) {
+  var nombre = prompt('Nombre de la persona en espera:');
+  if (!nombre || !nombre.trim()) return;
+  var contacto = prompt('WhatsApp o Instagram (opcional):') || '';
+  var ev = EVENTOS[id];
+  if (!ev.listaEspera) ev.listaEspera = {};
+  ev.listaEspera['w' + Date.now().toString(36)] = { nombre: nombre.trim(), contacto: contacto.trim() };
+  evtGuardarEvento(id);
+  evtRenderDetail(id);
+}
+function evtEsperaEliminar(id, eid) {
+  delete EVENTOS[id].listaEspera[eid];
+  evtGuardarEvento(id);
+  evtRenderDetail(id);
+}
+function evtEsperaPasar(id, eid) {
+  var ev = EVENTOS[id], e = ev.listaEspera[eid];
+  if (!e) return;
+  if (!ev.asistentes) ev.asistentes = {};
+  ev.asistentes['a' + Date.now().toString(36)] = { nombre: e.nombre, contacto: e.contacto || '', tipo: 'pagada', precio: ev.precioBase || 0, estadoPago: 'pendiente', metodoPago: '', motivo: '', talla: '', notas: '', checkin: false };
+  delete ev.listaEspera[eid];
+  evtGuardarEvento(id);
+  evtRenderDetail(id);
+}
+
+function evtRenderCuentas(id, ev) {
+  document.getElementById('evt-detail').innerHTML = '<div class="evt-empty">Próximamente: gastos, simulador de ganancia y punto de equilibrio.</div>';
 }
 
 function evtDuplicar(id) {
