@@ -1202,7 +1202,7 @@
         <div class="menu-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15.5" r="2.2"/></svg></div>
         <div class="menu-info">
           <div class="menu-title">Eventos</div>
-          <div class="menu-desc">Inscritas · Gastos · Cuentas</div>
+          <div class="menu-desc">Inscritas · Gastos · Presupuesto</div>
         </div>
         <div class="menu-arrow">›</div>
       </div>
@@ -1694,7 +1694,7 @@
       <div class="evt-tabs">
         <button type="button" class="evt-tab" id="evt-tab-resumen" onclick="evtSwitchTab('resumen')">Resumen</button>
         <button type="button" class="evt-tab" id="evt-tab-asistentes" onclick="evtSwitchTab('asistentes')">Inscritas</button>
-        <button type="button" class="evt-tab" id="evt-tab-cuentas" onclick="evtSwitchTab('cuentas')">Cuentas</button>
+        <button type="button" class="evt-tab" id="evt-tab-cuentas" onclick="evtSwitchTab('cuentas')">Presupuesto</button>
       </div>
       <div id="evt-detail"></div>
     </div>
@@ -8267,7 +8267,7 @@ function evtRenderCuentas(id, ev) {
   var simGanancia = evtSimGanancia(ev, f);
   var cupoMax = ev.cupoMax || 1;
 
-  var html = '<div class="evt-top" style="margin-bottom:0.8rem;"><h2 style="font-size:1.05rem;">Cuentas</h2></div>';
+  var html = '<div class="evt-top" style="margin-bottom:0.8rem;"><h2 style="font-size:1.05rem;">Presupuesto</h2></div>';
 
   html += '<div class="evt-sim">';
   html += '<small>SIMULADOR</small>';
