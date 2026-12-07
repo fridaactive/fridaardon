@@ -488,6 +488,64 @@
   .grab-vacio { text-align:center; padding:1rem; font-weight:700; color:var(--blue); }
     .grab-tip { font-size:0.7rem; color:var(--muted); margin-top:0.8rem; line-height:1.4; }
   .content-intro { font-size:0.75rem; color:var(--muted); margin-bottom:0.9rem; line-height:1.5; }
+
+  /* ══════════ EVENTOS (clases propias con el estilo del mockup, no el del resto del admin) ══════════ */
+  #eventos { --evt-navy:#0D1B3E; --evt-blue:#1C55E5; --evt-blue-lt:#EEF4FF; --evt-cream:#F5ECCB; --evt-bg:#F4F7FF; --evt-line:#E2E8F4; --evt-muted:#7a8499; --evt-ok:#1F9D6B; --evt-ok-lt:#E3F6EE; --evt-warn:#C98A12; --evt-warn-lt:#FFF4DC; --evt-bad:#E0565A; --evt-bad-lt:#FDECEC; background:var(--evt-bg); min-height:100vh; }
+  .evt-wrap { padding:1rem 1.25rem 5rem; max-width:900px; margin:0 auto; }
+  .evt-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; }
+  .evt-top h2 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.3rem; color:var(--evt-navy); margin:0; }
+  .evt-btn { background:var(--evt-blue); color:#fff; border:none; border-radius:999px; padding:0.55rem 0.9rem; font:800 0.78rem 'DM Sans',sans-serif; cursor:pointer; }
+  .evt-btn.navy { background:var(--evt-navy); }
+  .evt-btn.ghost { background:#fff; color:var(--evt-blue); border:1.5px solid var(--evt-line); }
+
+  .evt-card { background:#fff; border:1px solid var(--evt-line); border-radius:22px; padding:1rem 1.1rem; margin-bottom:0.8rem; cursor:pointer; }
+  .evt-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; }
+  .evt-card-nombre { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.05rem; color:var(--evt-navy); margin:0.3rem 0 0.15rem; }
+  .evt-card-sub { font-size:0.78rem; color:var(--evt-muted); font-weight:500; }
+  .evt-card-row { display:flex; justify-content:space-between; align-items:center; margin-top:0.7rem; }
+  .evt-card-cupo { font:400 0.95rem 'Archivo Black','DM Sans',sans-serif; color:var(--evt-navy); }
+  .evt-card-gan { font:400 0.95rem 'Archivo Black','DM Sans',sans-serif; }
+  .evt-card-dup { background:none; border:none; color:var(--evt-blue); font:700 0.72rem 'DM Sans',sans-serif; cursor:pointer; padding:0.2rem 0; }
+  .evt-empty { text-align:center; padding:2.5rem 1rem; color:var(--evt-muted); font-size:0.85rem; }
+
+  .evt-chip { display:inline-block; border-radius:999px; padding:0.3rem 0.7rem; font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.08em; }
+  .evt-chip.cream { background:var(--evt-cream); color:var(--evt-navy); }
+  .evt-back { background:none; border:none; color:var(--evt-blue); font:700 0.8rem 'DM Sans',sans-serif; cursor:pointer; padding:0 0 0.8rem; }
+
+  .evt-hero { margin-bottom:0.9rem; border-radius:28px; padding:1.4rem; color:#fff; background:radial-gradient(60% 70% at 85% 10%, rgba(120,190,240,0.35), transparent 70%), linear-gradient(160deg, #0F5E9C, #0B2C6B 70%, #081C4A); }
+  .evt-hero h2 { font:400 1.75rem/1.05 'Archivo Black','DM Sans',sans-serif; margin:0.75rem 0 0.5rem; text-transform:uppercase; }
+  .evt-hero h2 span { color:var(--evt-cream); }
+  .evt-hero p { font:500 0.88rem/1.45 'DM Sans',sans-serif; opacity:0.85; margin:0; }
+  .evt-hrow { display:flex; align-items:center; gap:1rem; margin-top:1rem; }
+  .evt-ring { width:5.25rem; height:5.25rem; flex-shrink:0; }
+  .evt-hrow b { font:400 1.5rem 'Archivo Black','DM Sans',sans-serif; display:block; }
+  .evt-hrow small { font:700 0.75rem 'DM Sans',sans-serif; opacity:0.8; letter-spacing:0.04em; }
+
+  .evt-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:0.5rem; }
+  .evt-tile { background:#fff; border-radius:22px; padding:1rem; border:1px solid var(--evt-line); }
+  .evt-tile small { font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.08em; color:var(--evt-muted); }
+  .evt-tile b { display:block; font:400 1.6rem 'Archivo Black','DM Sans',sans-serif; margin-top:0.4rem; color:var(--evt-navy); }
+  .evt-tile i { font-style:normal; font:700 0.72rem 'DM Sans',sans-serif; color:var(--evt-muted); }
+  .evt-g { color:var(--evt-ok); } .evt-r { color:var(--evt-bad); }
+  .evt-tag { font:700 0.68rem 'DM Sans',sans-serif; color:var(--evt-warn); background:var(--evt-warn-lt); border-radius:8px; padding:0.2rem 0.45rem; }
+
+  .evt-sec { margin:1.25rem 0 0.5rem; display:flex; justify-content:space-between; align-items:baseline; }
+  .evt-sec h3 { font:400 1.05rem 'Archivo Black','DM Sans',sans-serif; color:var(--evt-navy); margin:0; }
+  .evt-sec a { font:700 0.78rem 'DM Sans',sans-serif; color:var(--evt-blue); cursor:pointer; }
+  .evt-list { background:#fff; border-radius:22px; border:1px solid var(--evt-line); overflow:hidden; }
+  .evt-li { display:flex; align-items:center; gap:0.75rem; padding:0.8rem 1rem; border-bottom:1px solid var(--evt-line); }
+  .evt-li:last-child { border-bottom:none; }
+
+  .evt-modal { display:none; position:fixed; inset:0; background:rgba(13,27,62,0.45); z-index:9999; align-items:flex-end; justify-content:center; }
+  .evt-modal.open { display:flex; }
+  .evt-modal-card { background:#fff; border-radius:24px 24px 0 0; padding:1.4rem 1.25rem 2rem; width:100%; max-width:480px; max-height:92vh; overflow-y:auto; box-sizing:border-box; }
+  .evt-modal-card h3 { font:400 1.15rem 'Archivo Black','DM Sans',sans-serif; color:var(--evt-navy); margin:0 0 1rem; }
+  .evt-form-row { margin-bottom:0.75rem; }
+  .evt-form-row label { display:block; font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.06em; text-transform:uppercase; color:var(--evt-muted); margin-bottom:0.35rem; }
+  .evt-form-row input, .evt-form-row select, .evt-form-row textarea { width:100%; box-sizing:border-box; border:1.5px solid var(--evt-line); border-radius:12px; padding:0.65rem 0.75rem; font:0.85rem 'DM Sans',sans-serif; background:#fff; color:var(--evt-navy); }
+  .evt-form-actions { display:flex; gap:0.6rem; margin-top:1rem; }
+  .evt-form-actions button { flex:1; border:none; border-radius:12px; padding:0.75rem; font:800 0.82rem 'DM Sans',sans-serif; cursor:pointer; }
+  .evt-save { background:var(--evt-blue); color:#fff; } .evt-cancel { background:#F4F7FF; color:var(--evt-muted); }
   .content-week-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:1.1rem 0 0.5rem; }
   .content-card { display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--border-b,#ccdaf5); border-radius:14px; padding:0.9rem 1rem; margin-bottom:0.6rem; cursor:pointer; font-family:'DM Sans',sans-serif; }
   .content-card.next { border-color:var(--blue); box-shadow:0 0 0 3px #EBF0FF; }
@@ -583,6 +641,8 @@
   #finanzas.active { display:block; }
   #portal-content { display:none; }
   #portal-content.active { display:block; }
+  #eventos { display:none; }
+  #eventos.active { display:block; }
 
   .fin-body { font-family:'DM Sans',sans-serif; background:#fff; color:var(--text); min-height:100vh; }
   .fin-topbar { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.25rem; border-bottom:1px solid var(--border); background:#fff; position:sticky; top:0; z-index:100; }
@@ -1100,6 +1160,17 @@
       </div>
     </div>
 
+    <div class="menu-card" onclick="showScreen('eventos')">
+      <div class="menu-card-header">
+        <div class="menu-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15.5" r="2.2"/></svg></div>
+        <div class="menu-info">
+          <div class="menu-title">Eventos</div>
+          <div class="menu-desc">Asistentes · Gastos · Cuentas</div>
+        </div>
+        <div class="menu-arrow">›</div>
+      </div>
+    </div>
+
     <button id="btn-quick-quote" style="width:100%;margin-top:0.5rem;background:linear-gradient(135deg,#1C55E5,#0F3FA8);color:#fff;border:none;border-radius:16px;padding:1.1rem 1.25rem;font-size:0.95rem;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;gap:0.75rem;text-align:left;">
       <span style="flex-shrink:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3" rx="1"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></span>
       <div>
@@ -1561,6 +1632,54 @@
       <div class="cal-grid-wrap" id="cal-grid-wrap">
         <div class="cal-grid" id="cal-grid"></div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EVENTOS ══════════ -->
+<div id="eventos">
+  <div class="sub-hero">
+    <div class="back-row">
+      <button class="back-btn" onclick="showScreen('dashboard')">← Volver</button>
+      <div class="sub-brand">fridaactive</div>
+    </div>
+    <div class="sub-title">Eventos</div>
+  </div>
+
+  <div class="evt-wrap">
+    <div id="evt-list-view">
+      <div class="evt-top"><h2>Tus eventos</h2><button type="button" class="evt-btn" onclick="evtAbrirForm(null)">+ Nuevo</button></div>
+      <div id="evt-list"></div>
+    </div>
+
+    <div id="evt-detail-view" style="display:none;">
+      <button type="button" class="evt-back" onclick="evtVerLista()">‹ Todos los eventos</button>
+      <div id="evt-detail"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EVENTO (crear / editar información general) -->
+<div class="evt-modal" id="evt-form-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-form-title">Nuevo evento</h3>
+    <div class="evt-form-row"><label>Nombre</label><input id="evt-in-nombre" type="text" placeholder="Ej: Active Christmas Morning"></div>
+    <div class="evt-form-row"><label>Fecha</label><input id="evt-in-fecha" type="date"></div>
+    <div class="evt-form-row"><label>Hora de encuentro</label><input id="evt-in-hora-encuentro" type="time"></div>
+    <div class="evt-form-row"><label>Hora de cierre (opcional)</label><input id="evt-in-hora-cierre" type="time"></div>
+    <div class="evt-form-row"><label>Lugar</label><input id="evt-in-lugar" type="text" placeholder="Ej: Presidente Plaza, frente al Sheraton"></div>
+    <div class="evt-form-row"><label>Link del mapa (opcional)</label><input id="evt-in-mapa" type="text" placeholder="https://maps.google.com/..."></div>
+    <div class="evt-form-row"><label>Descripción / enfoque</label><textarea id="evt-in-descripcion" rows="2" placeholder="Ej: Fuerza funcional + 3 km"></textarea></div>
+    <div class="evt-form-row"><label>Cupo máximo</label><input id="evt-in-cupo" type="number" min="1" placeholder="20"></div>
+    <div class="evt-form-row"><label>Precio base ($)</label><input id="evt-in-precio" type="number" min="0" step="0.01" placeholder="25"></div>
+    <div class="evt-form-row"><label>Estado</label>
+      <select id="evt-in-estado">
+        <option>Planeación</option><option>En venta</option><option>Lleno</option><option>Realizado</option><option>Cerrado</option>
+      </select>
+    </div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtGuardarForm()">Guardar</button>
     </div>
   </div>
 </div>
@@ -6357,7 +6476,7 @@ function showScreen(name) {
   var templateModal = document.getElementById('template-modal');
   if (templateModal) templateModal.style.display = 'none';
 
-  var screens = ['login','dashboard','clientes','planificacion','finanzas','rutina-editor','portal-content'];
+  var screens = ['login','dashboard','clientes','planificacion','finanzas','rutina-editor','portal-content','eventos'];
   screens.forEach(function(s) {
     var el = document.getElementById(s);
     if (el) el.classList.remove('active');
@@ -6370,6 +6489,7 @@ function showScreen(name) {
   currentScreen = name;
   if (name === 'clientes') updateClientBadges();
   if (name === 'portal-content') renderPortalContentScreen();
+  if (name === 'eventos') evtCargar();
   if (name === 'dashboard') { try { renderChatsInbox(); renderLeadsSection(); } catch (e) {} }
   if (name === 'planificacion') {
     // Plan de contenido (videos de Instagram): se dibuja en el calendario y en la pestaña Contenido
@@ -7601,6 +7721,191 @@ var DEFAULT_AHORROS = [
   { id:'a5', name:'👓 Anteojos', saved:0 },
   { id:'a6', name:'📦 Mudanza futura', saved:0 },
 ];
+
+// ══════════ EVENTOS (un evento especial al mes: clases, retos...) ══════════
+// Cada evento vive en Firebase bajo eventos/{id}:
+// { nombre, fecha, horaEncuentro, horaCierre, lugar, lugarMapaLink, descripcion,
+//   cronograma:[{hora,texto}], cupoMax, precioBase, estado,
+//   asistentes:{id:{...}}, listaEspera:{id:{...}} }
+var EVENTOS = {}, EVENTOS_LOADED = false, EVT_VIEW_ID = null, EVT_EDIT_ID = null;
+var EVT_ESTADOS = ['Planeación', 'En venta', 'Lleno', 'Realizado', 'Cerrado'];
+var DEFAULT_EVENTOS = {
+  'evt-dic-2026': {
+    nombre: 'Active Christmas Morning (Run & Strength)',
+    fecha: '2026-12-19',
+    horaEncuentro: '06:45',
+    horaCierre: '',
+    lugar: 'Entrada de Presidente Plaza, frente al Sheraton, San Salvador',
+    lugarMapaLink: '',
+    descripcion: 'Functional strength + 3 km, a tu ritmo.',
+    cronograma: [
+      { hora: '6:45', texto: 'Nos encontramos' },
+      { hora: '7:00', texto: 'Functional strength (30 min)' },
+      { hora: '7:30', texto: 'Corremos 3 km, recorrido juntas, a tu ritmo' }
+    ],
+    cupoMax: 20,
+    precioBase: 25,
+    estado: 'En venta',
+    asistentes: {},
+    listaEspera: {}
+  }
+};
+
+function evtCargar() {
+  if (EVENTOS_LOADED) { evtRender(); return; }
+  fbGet('eventos', function(data) {
+    if (data && Object.keys(data).length > 0) {
+      EVENTOS = data;
+    } else {
+      EVENTOS = JSON.parse(JSON.stringify(DEFAULT_EVENTOS));
+      fbSet('eventos', EVENTOS);
+    }
+    EVENTOS_LOADED = true;
+    evtRender();
+  });
+}
+function evtGuardarEvento(id) { fbSet('eventos/' + id, EVENTOS[id]); }
+function evtVerLista() { EVT_VIEW_ID = null; evtRender(); }
+function evtVerDetalle(id) { EVT_VIEW_ID = id; evtRender(); }
+function evtCupoOcupado(ev) { return Object.keys((ev && ev.asistentes) || {}).length; }
+
+function evtHoraLabel(hhmm) {
+  var p = String(hhmm).split(':'); var h = parseInt(p[0], 10); if (isNaN(h)) return '';
+  var m = p[1] || '00', ampm = h >= 12 ? 'p. m.' : 'a. m.', h12 = h % 12 || 12;
+  return h12 + ':' + m + ' ' + ampm;
+}
+function evtFechaLabel(ev) {
+  if (!ev.fecha) return 'Sin fecha';
+  var d = new Date(ev.fecha + 'T00:00:00');
+  var DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var txt = DIAS[d.getDay()] + ' ' + d.getDate() + ' ' + MESES[d.getMonth()];
+  var horaTxt = evtHoraLabel(ev.horaEncuentro);
+  if (horaTxt) txt += ' · ' + horaTxt;
+  return txt;
+}
+
+function evtRender() {
+  if (EVT_VIEW_ID && EVENTOS[EVT_VIEW_ID]) { evtRenderDetail(EVT_VIEW_ID); return; }
+  document.getElementById('evt-list-view').style.display = '';
+  document.getElementById('evt-detail-view').style.display = 'none';
+  var ids = Object.keys(EVENTOS).sort(function(a, b) { return (EVENTOS[a].fecha || '') < (EVENTOS[b].fecha || '') ? 1 : -1; });
+  var el = document.getElementById('evt-list');
+  if (!ids.length) { el.innerHTML = '<div class="evt-empty">Todavía no tienes eventos. Toca "+ Nuevo" para crear el primero.</div>'; return; }
+  var html = '';
+  ids.forEach(function(id) {
+    var ev = EVENTOS[id], ocupados = evtCupoOcupado(ev);
+    html += '<div class="evt-card" onclick="evtVerDetalle(\'' + id + '\')">';
+    html += '<div class="evt-card-top"><span class="evt-chip cream">' + escHtml((ev.estado || 'Planeación').toUpperCase()) + '</span></div>';
+    html += '<div class="evt-card-nombre">' + escHtml(ev.nombre || 'Sin nombre') + '</div>';
+    html += '<div class="evt-card-sub">' + evtFechaLabel(ev) + '</div>';
+    html += '<div class="evt-card-row"><span class="evt-card-cupo">' + ocupados + ' / ' + (ev.cupoMax || 0) + ' cupos</span>';
+    html += '<button type="button" class="evt-card-dup" onclick="event.stopPropagation();evtDuplicar(\'' + id + '\')">⧉ Duplicar</button></div>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+function evtRenderDetail(id) {
+  document.getElementById('evt-list-view').style.display = 'none';
+  document.getElementById('evt-detail-view').style.display = '';
+  var ev = EVENTOS[id];
+  var ocupados = evtCupoOcupado(ev), cupoMax = ev.cupoMax || 1;
+  var pct = Math.max(0, Math.min(1, ocupados / cupoMax));
+  var circ = 2 * Math.PI * 17, offset = circ * (1 - pct);
+  var partes = String(ev.nombre || '').split(' ');
+  var mitad = Math.ceil(partes.length / 2);
+  var linea1 = partes.slice(0, mitad).join(' '), linea2 = partes.slice(mitad).join(' ');
+
+  var html = '<div class="evt-hero">';
+  html += '<span class="evt-chip cream">' + escHtml((ev.estado || 'Planeación').toUpperCase()) + '</span>';
+  html += '<h2>' + escHtml(linea1) + (linea2 ? '<br><span>' + escHtml(linea2) + '</span>' : '') + '</h2>';
+  html += '<p>' + evtFechaLabel(ev) + (ev.lugar ? '<br>' + escHtml(ev.lugar) : '') + '</p>';
+  html += '<div class="evt-hrow"><svg class="evt-ring" viewBox="0 0 42 42">'
+    + '<circle cx="21" cy="21" r="17" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="5"/>'
+    + '<circle cx="21" cy="21" r="17" fill="none" stroke="#F5ECCB" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '" transform="rotate(-90 21 21)"/>'
+    + '<text x="21" y="24" text-anchor="middle" font-family="Archivo Black" font-size="10" fill="#fff">' + ocupados + '</text></svg>'
+    + '<div><b>' + ocupados + ' / ' + cupoMax + '</b><small>CUPOS OCUPADOS</small></div></div>';
+  html += '</div>';
+
+  html += '<div class="evt-sec"><h3>Información general</h3><a onclick="evtAbrirForm(\'' + id + '\')">Editar</a></div>';
+  html += '<div class="evt-list">';
+  html += '<div class="evt-li"><div style="flex:1;"><b style="display:block;font-weight:700;">Precio base</b><small style="color:var(--evt-muted);">Por entrada pagada</small></div><div style="font:400 1.1rem \'Archivo Black\',\'DM Sans\',sans-serif;color:var(--evt-navy);">$' + Number(ev.precioBase || 0).toFixed(2) + '</div></div>';
+  if (ev.descripcion) html += '<div class="evt-li"><div>' + escHtml(ev.descripcion) + '</div></div>';
+  if (ev.lugarMapaLink) html += '<div class="evt-li"><a href="' + escHtml(ev.lugarMapaLink) + '" target="_blank" rel="noopener" style="color:var(--evt-blue);font-weight:700;text-decoration:none;">📍 Ver mapa del lugar</a></div>';
+  html += '</div>';
+
+  if (ev.cronograma && ev.cronograma.length) {
+    html += '<div class="evt-sec"><h3>Cronograma</h3></div><div class="evt-list">';
+    ev.cronograma.forEach(function(c) {
+      html += '<div class="evt-li"><b style="min-width:3.5rem;flex-shrink:0;">' + escHtml(c.hora) + '</b><span>' + escHtml(c.texto) + '</span></div>';
+    });
+    html += '</div>';
+  }
+
+  document.getElementById('evt-detail').innerHTML = html;
+}
+
+function evtDuplicar(id) {
+  var orig = EVENTOS[id];
+  if (!orig) return;
+  if (!confirm('¿Duplicar "' + orig.nombre + '"? Se copia la información, sin las asistentes.')) return;
+  var newId = 'evt-' + Date.now().toString(36);
+  EVENTOS[newId] = {
+    nombre: orig.nombre, fecha: '', horaEncuentro: orig.horaEncuentro, horaCierre: orig.horaCierre,
+    lugar: orig.lugar, lugarMapaLink: orig.lugarMapaLink, descripcion: orig.descripcion,
+    cronograma: (orig.cronograma || []).map(function(c) { return Object.assign({}, c); }),
+    cupoMax: orig.cupoMax, precioBase: orig.precioBase, estado: 'Planeación',
+    asistentes: {}, listaEspera: {}
+  };
+  evtGuardarEvento(newId);
+  evtRender();
+}
+
+function evtAbrirForm(id) {
+  EVT_EDIT_ID = id;
+  var ev = id ? EVENTOS[id] : null;
+  document.getElementById('evt-form-title').textContent = id ? 'Editar evento' : 'Nuevo evento';
+  document.getElementById('evt-in-nombre').value = ev ? ev.nombre || '' : '';
+  document.getElementById('evt-in-fecha').value = ev ? ev.fecha || '' : '';
+  document.getElementById('evt-in-hora-encuentro').value = ev ? ev.horaEncuentro || '' : '';
+  document.getElementById('evt-in-hora-cierre').value = ev ? ev.horaCierre || '' : '';
+  document.getElementById('evt-in-lugar').value = ev ? ev.lugar || '' : '';
+  document.getElementById('evt-in-mapa').value = ev ? ev.lugarMapaLink || '' : '';
+  document.getElementById('evt-in-descripcion').value = ev ? ev.descripcion || '' : '';
+  document.getElementById('evt-in-cupo').value = ev ? ev.cupoMax || '' : '';
+  document.getElementById('evt-in-precio').value = ev ? ev.precioBase || '' : '';
+  document.getElementById('evt-in-estado').value = ev ? ev.estado || 'Planeación' : 'Planeación';
+  document.getElementById('evt-form-modal').classList.add('open');
+}
+function evtCerrarForm() {
+  document.getElementById('evt-form-modal').classList.remove('open');
+  EVT_EDIT_ID = null;
+}
+function evtGuardarForm() {
+  var nombre = document.getElementById('evt-in-nombre').value.trim();
+  if (!nombre) { alert('Ponle un nombre al evento.'); return; }
+  var id = EVT_EDIT_ID || ('evt-' + Date.now().toString(36));
+  var prev = EVENTOS[id] || {};
+  EVENTOS[id] = {
+    nombre: nombre,
+    fecha: document.getElementById('evt-in-fecha').value,
+    horaEncuentro: document.getElementById('evt-in-hora-encuentro').value,
+    horaCierre: document.getElementById('evt-in-hora-cierre').value,
+    lugar: document.getElementById('evt-in-lugar').value.trim(),
+    lugarMapaLink: document.getElementById('evt-in-mapa').value.trim(),
+    descripcion: document.getElementById('evt-in-descripcion').value.trim(),
+    cronograma: prev.cronograma || [],
+    cupoMax: parseInt(document.getElementById('evt-in-cupo').value, 10) || 0,
+    precioBase: parseFloat(document.getElementById('evt-in-precio').value) || 0,
+    estado: document.getElementById('evt-in-estado').value,
+    asistentes: prev.asistentes || {},
+    listaEspera: prev.listaEspera || {}
+  };
+  evtGuardarEvento(id);
+  evtCerrarForm();
+  EVT_VIEW_ID = id;
+  evtRender();
+}
 
 var DEFAULT_INVERSIONES = [
   { id:'i1', name:'📱 iPad', amount:80.50 },
