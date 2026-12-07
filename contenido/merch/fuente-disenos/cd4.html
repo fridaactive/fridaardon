@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts2.css">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{background:transparent;width:1000px}
+.w{position:relative;width:1000px;height:1100px;text-align:center;overflow:hidden}
+.a{position:absolute;left:0;right:0}
+.dm{font-family:'DM Sans';font-weight:800}
+.nw{white-space:nowrap}
+</style></head><body>
+<script>
+const C='#F5ECCB',B='#4A7BFF',B2='#1C55E5',N='#0D1B3E';
+const D=[];
+// 1 PROGRESO EN SILENCIO - crema, quiet luxury
+D.push(`<div class="w" style="color:${N}">
+<div class="a dm" style="top:110px;font-size:22px;letter-spacing:.5em;opacity:.7">— SIN RUIDO —</div>
+<div class="a nw" style="top:200px;font:900 175px/1 PF;letter-spacing:-.01em">Progreso</div>
+<div class="a nw" style="top:375px;font:700 italic 145px/1 PF;color:${B2}">en silencio.</div>
+<svg class="a" style="top:600px;left:440px" width="120" height="20" viewBox="0 0 120 20"><line x1="0" y1="10" x2="120" y2="10" stroke="${N}" stroke-width="3"/></svg>
+<div class="a dm" style="top:660px;font-size:30px;letter-spacing:.34em">RESULTADOS A LA VISTA</div>
+<div class="a" style="top:800px"><img src="wm-navy.png" style="width:170px"></div>
+</div>`);
+// 2 LEVANTO LO QUE ANTES ME PESABA - navy, gym rat
+const plate=(x,r,t)=>`<circle cx="${x}" cy="110" r="${r}" fill="none" stroke="${B}" stroke-width="10"/><circle cx="${x}" cy="110" r="14" fill="${B}"/><text x="${x}" y="260" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="30" letter-spacing="2" fill="${C}">${t}</text>`;
+D.push(`<div class="w" style="color:${C}">
+<div class="a dm" style="top:50px;font-size:24px;letter-spacing:.4em;opacity:.85">FUERZA QUE SE CONSTRUYE</div>
+<div class="a nw" style="top:110px;font:400 205px/.9 Anton;transform:scaleY(1.1);transform-origin:top">LEVANTO</div>
+<div class="a nw" style="top:315px;font:400 132px/.95 Anton;letter-spacing:.02em;color:${B}">LO QUE ANTES</div>
+<div class="a nw" style="top:445px;font:400 205px/.9 Anton;transform:scaleY(1.1);transform-origin:top">ME PESABA</div>
+<svg class="a" style="top:690px;left:150px" width="700" height="290" viewBox="0 0 700 290">
+<line x1="20" y1="110" x2="680" y2="110" stroke="${C}" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+${plate(110,92,'20 KG')}${plate(310,74,'15 KG')}${plate(480,56,'10 KG')}${plate(615,38,'5 KG')}
+</svg>
+<div class="a" style="top:1010px"><img src="fa-cream.png" style="width:48px"></div>
+</div>`);
+// 3 HECHA A PULSO - navy, technical vertical
+let dots='';for(let r=0;r<16;r++)for(let c=0;c<6;c++){const rad=2+c*1.6;dots+=`<circle cx="${20+c*44}" cy="${20+r*60}" r="${rad}" fill="${B}"/>`}
+D.push(`<div class="w" style="color:${C}">
+<svg style="position:absolute;left:90px;top:80px" width="300" height="960" viewBox="0 0 300 960" ><g transform="translate(300 0) scale(-1 1)">${dots}</g></svg>
+<svg style="position:absolute;right:90px;top:80px" width="300" height="960" viewBox="0 0 300 960">${dots}</svg>
+<div class="nw" style="position:absolute;left:500px;top:550px;transform:translate(-50%,-50%) rotate(-90deg);font:400 150px/1 Anton;letter-spacing:.03em">HECHA A <span style="color:${B}">PULSO</span></div>
+<div class="dm nw" style="position:absolute;left:610px;top:550px;transform:translate(-50%,-50%) rotate(-90deg);font-size:22px;letter-spacing:.42em;opacity:.85">NADA ME LO REGALARON</div>
+<div class="a" style="top:1030px"><img src="fa-cream.png" style="width:42px"></div>
+</div>`);
+// 4 CLUB DE LAS QUE VUELVEN - crema, retro editorial
+D.push(`<div class="w" style="color:${N}">
+<svg class="a" style="top:70px;left:100px" width="800" height="300" viewBox="0 0 800 300">
+<defs><path id="arc" d="M70 290 A350 350 0 0 1 730 290"/></defs>
+<text font-family="Archivo Black" font-size="62" letter-spacing="6" fill="${B2}"><textPath href="#arc" startOffset="50%" text-anchor="middle">CLUB DE LAS QUE</textPath></text>
+</svg>
+<div class="a nw" style="top:330px;font:400 178px/1 'Archivo Black';letter-spacing:-.02em">VUELVEN</div>
+<div class="a nw" style="top:560px;font:700 italic 66px/1.25 PF;color:${B2}">después de cada pausa,<br>después de cada caída.</div>
+<svg class="a" style="top:770px;left:470px" width="60" height="60" viewBox="0 0 60 60"><path d="M30 0 C33 22 38 27 60 30 C38 33 33 38 30 60 C27 38 22 33 0 30 C22 27 27 22 30 0Z" fill="${N}"/></svg>
+<div class="a dm" style="top:860px;font-size:24px;letter-spacing:.36em">SIEMPRE SE PUEDE VOLVER</div>
+<div class="a" style="top:940px"><img src="wm-navy.png" style="width:160px"></div>
+</div>`);
+document.body.innerHTML=D.join('');
+</script></body></html>
