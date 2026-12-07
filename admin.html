@@ -572,6 +572,17 @@
   .evt-li-edit { flex-shrink:0; background:none; border:none; font-size:0.85rem; cursor:pointer; opacity:0.6; padding:0.2rem; }
   .evt-checkin { flex-shrink:0; width:1.6rem; height:1.6rem; border-radius:50%; border:2px solid var(--evt-line); background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
   .evt-checkin.on { background:var(--evt-ok); border-color:var(--evt-ok); color:#fff; }
+
+  .evt-sim { margin-bottom:1rem; background:var(--evt-navy); color:#fff; border-radius:22px; padding:1.1rem; }
+  .evt-sim small { font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.08em; color:var(--evt-cream); }
+  .evt-sim-big { font:400 2.1rem 'Archivo Black','DM Sans',sans-serif; margin:0.4rem 0 0.25rem; }
+  .evt-sim p { font:500 0.8rem/1.45 'DM Sans',sans-serif; opacity:0.85; margin:0 0 0.7rem; }
+  .evt-sim-row { display:flex; justify-content:space-between; align-items:center; font:700 0.8rem 'DM Sans',sans-serif; margin-top:0.6rem; }
+  .evt-sim-stepper { display:flex; gap:0.35rem; }
+  .evt-sim-stepper button { width:1.8rem; height:1.8rem; border-radius:8px; border:none; background:rgba(255,255,255,0.15); color:#fff; font:700 1rem 'DM Sans',sans-serif; cursor:pointer; }
+  .evt-sim-bar { height:0.5rem; border-radius:9px; background:rgba(255,255,255,0.2); margin:0.4rem 0 0; overflow:hidden; }
+  .evt-sim-bar i { display:block; height:100%; background:var(--evt-cream); border-radius:9px; }
+  .evt-alerta { background:var(--evt-warn-lt); color:var(--evt-warn); border-radius:14px; padding:0.75rem 0.9rem; font:700 0.8rem/1.4 'DM Sans',sans-serif; margin-bottom:1rem; }
   .content-week-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:1.1rem 0 0.5rem; }
   .content-card { display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--border-b,#ccdaf5); border-radius:14px; padding:0.9rem 1rem; margin-bottom:0.6rem; cursor:pointer; font-family:'DM Sans',sans-serif; }
   .content-card.next { border-color:var(--blue); box-shadow:0 0 0 3px #EBF0FF; }
@@ -1741,6 +1752,37 @@
     </div>
     <div class="evt-form-actions" id="evt-asist-del-row" style="display:none;">
       <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtAsistEliminar()">Eliminar de la lista</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GASTO (agregar / editar) -->
+<div class="evt-modal" id="evt-gasto-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-gasto-title">Agregar gasto</h3>
+    <div class="evt-form-row"><label>Concepto</label><input id="evt-in-gasto-concepto" type="text" placeholder="Ej: Camisetas"></div>
+    <div class="evt-form-row"><label>Proveedor (opcional)</label><input id="evt-in-gasto-proveedor" type="text"></div>
+    <div class="evt-form-row"><label>Tipo</label>
+      <select id="evt-in-gasto-tipo">
+        <option value="fijo">Fijo (se paga igual vengan 5 o 20)</option>
+        <option value="persona">Por persona (aplica a cada asistente)</option>
+      </select>
+    </div>
+    <div class="evt-form-row"><label>Costo unitario ($, déjalo vacío si todavía no lo sabes)</label><input id="evt-in-gasto-costo" type="number" min="0" step="0.01" placeholder="Por cotizar"></div>
+    <div class="evt-form-row"><label>Cantidad</label><input id="evt-in-gasto-cantidad" type="number" min="1" placeholder="1"></div>
+    <div class="evt-form-row"><label>Estado</label>
+      <select id="evt-in-gasto-estado">
+        <option value="porCotizar">Por cotizar</option>
+        <option value="cotizado">Cotizado</option>
+        <option value="pagado">Pagado</option>
+      </select>
+    </div>
+    <div class="evt-form-actions">
+      <button type="button" class="evt-cancel" onclick="evtGastoCerrarForm()">Cancelar</button>
+      <button type="button" class="evt-save" onclick="evtGastoGuardarForm()">Guardar</button>
+    </div>
+    <div class="evt-form-actions" id="evt-gasto-del-row" style="display:none;">
+      <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtGastoEliminar()">Eliminar gasto</button>
     </div>
   </div>
 </div>
@@ -7833,7 +7875,15 @@ var DEFAULT_EVENTOS = {
     precioBase: 25,
     estado: 'En venta',
     asistentes: {},
-    listaEspera: {}
+    listaEspera: {},
+    gastos: {
+      g1: { concepto: 'Camisetas', proveedor: '', tipo: 'persona', costoUnitario: null, cantidad: 20, estado: 'porCotizar' },
+      g2: { concepto: 'Bebidas', proveedor: '', tipo: 'persona', costoUnitario: null, cantidad: 20, estado: 'porCotizar' },
+      g3: { concepto: 'Snacks saludables', proveedor: '', tipo: 'persona', costoUnitario: null, cantidad: 20, estado: 'porCotizar' },
+      g4: { concepto: 'Sticker FridaActive para el espejo', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' },
+      g5: { concepto: 'Impresión', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' },
+      g6: { concepto: 'Transporte del equipo', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' }
+    }
   }
 };
 
@@ -7853,7 +7903,7 @@ function evtCargar() {
 function evtGuardarEvento(id) { fbSet('eventos/' + id, EVENTOS[id]); }
 function evtVerLista() { EVT_VIEW_ID = null; evtRender(); }
 function evtVerDetalle(id) {
-  EVT_VIEW_ID = id; EVT_TAB = 'resumen'; EVT_ASIST_FILTER = 'todas';
+  EVT_VIEW_ID = id; EVT_TAB = 'resumen'; EVT_ASIST_FILTER = 'todas'; EVT_SIM = null;
   evtRender();
   ['resumen', 'asistentes', 'cuentas'].forEach(function(t) {
     var el = document.getElementById('evt-tab-' + t); if (el) el.classList.toggle('active', t === EVT_TAB);
@@ -7937,6 +7987,17 @@ function evtRenderResumen(id, ev) {
   html += '<div class="evt-hrow">' + evtRingHtml(ocupados, cupoMax)
     + '<div><b>' + ocupados + ' / ' + cupoMax + '</b><small>CUPOS OCUPADOS</small></div></div>';
   html += '</div>';
+
+  var f = evtFinanzas(ev);
+  html += '<div class="evt-grid">';
+  html += '<div class="evt-tile"><small>COBRADO</small><b>$' + f.cobrado.toFixed(0) + '</b><i>' + (f.porCobrar > 0 ? '+ $' + f.porCobrar.toFixed(0) + ' por cobrar' : 'Todo cobrado') + '</i></div>';
+  html += '<div class="evt-tile"><small>GASTOS</small><b>$' + f.costosTotales.toFixed(0) + '</b><i>' + (f.gastosPorCotizar > 0 ? '<span class="evt-tag">' + f.gastosPorCotizar + ' por cotizar</span>' : 'Todo cotizado') + '</i></div>';
+  html += '<div class="evt-tile"><small>GANANCIA HOY</small><b class="' + (f.gananciaHoy >= 0 ? 'evt-g' : 'evt-r') + '">' + (f.gananciaHoy >= 0 ? '+' : '-') + '$' + Math.abs(f.gananciaHoy).toFixed(0) + '</b><i>si cobras todo: ' + (f.gananciaSiTodoCobra >= 0 ? '+' : '-') + '$' + Math.abs(f.gananciaSiTodoCobra).toFixed(0) + '</i></div>';
+  html += '<div class="evt-tile"><small>PARA NO PERDER</small>' + (f.pagadasNecesarias == null ? '<b class="evt-r">—</b><i>el costo por persona supera el precio</i>' : '<b>' + f.pagadasNecesarias + ' pagadas</b><i>' + (f.faltanPagadas > 0 ? 'te falta' + (f.faltanPagadas === 1 ? ' 1' : 'n ' + f.faltanPagadas) : '¡ya las tienes!') + '</i>') + '</div>';
+  html += '</div>';
+  if (f.margenPorPagada <= 0) {
+    html += '<div class="evt-alerta">⚠ El costo por persona ($' + f.costoPersonaRate.toFixed(2) + ') es mayor o igual que el precio base ($' + Number(ev.precioBase || 0).toFixed(2) + '). Ninguna cantidad de pagadas cubre los gastos así.</div>';
+  }
 
   html += '<div class="evt-sec"><h3>Información general</h3><a onclick="evtAbrirForm(\'' + id + '\')">Editar</a></div>';
   html += '<div class="evt-list">';
@@ -8148,8 +8209,144 @@ function evtEsperaPasar(id, eid) {
   evtRenderDetail(id);
 }
 
+// ── Finanzas del evento ──
+// costoPersonaRate aplica a TODAS las asistentes (también las gratis,
+// porque todas reciben camiseta y kit) — por eso se multiplica por el
+// total de asistentes, no solo por las pagadas.
+function evtFinanzas(ev) {
+  var asistList = Object.keys(ev.asistentes || {}).map(function(k) { return ev.asistentes[k]; });
+  var gastosList = Object.keys(ev.gastos || {}).map(function(k) { return ev.gastos[k]; });
+  var totalAsistentes = asistList.length;
+  var payingList = asistList.filter(function(a) { return a.tipo === 'pagada' || a.tipo === 'descuento'; });
+  var gratisCount = totalAsistentes - payingList.length;
+  var cobrado = payingList.filter(function(a) { return a.estadoPago === 'pagado'; }).reduce(function(s, a) { return s + Number(a.precio || 0); }, 0);
+  var porCobrar = payingList.filter(function(a) { return a.estadoPago !== 'pagado' && a.estadoPago !== 'reembolsado'; }).reduce(function(s, a) { return s + Number(a.precio || 0); }, 0);
+
+  var gastosFijos = 0, gastosPorCotizar = 0, costoPersonaRate = 0;
+  gastosList.forEach(function(g) {
+    var tiene = g.costoUnitario != null && g.costoUnitario !== '';
+    if (g.tipo === 'fijo') { if (tiene) gastosFijos += Number(g.costoUnitario) * Number(g.cantidad || 1); else gastosPorCotizar++; }
+    else { if (tiene) costoPersonaRate += Number(g.costoUnitario); else gastosPorCotizar++; }
+  });
+
+  var costosTotales = gastosFijos + costoPersonaRate * totalAsistentes;
+  var gananciaHoy = cobrado - costosTotales;
+  var gananciaSiTodoCobra = (cobrado + porCobrar) - costosTotales;
+  var precioBase = Number(ev.precioBase || 0);
+  var margenPorPagada = precioBase - costoPersonaRate;
+  var pagadasNecesarias = margenPorPagada > 0 ? Math.max(0, Math.ceil((gastosFijos + costoPersonaRate * gratisCount) / margenPorPagada)) : null;
+  var faltanPagadas = pagadasNecesarias != null ? Math.max(0, pagadasNecesarias - payingList.length) : null;
+
+  return {
+    totalAsistentes: totalAsistentes, gratisCount: gratisCount, payingCount: payingList.length,
+    cobrado: cobrado, porCobrar: porCobrar, gastosFijos: gastosFijos, costoPersonaRate: costoPersonaRate,
+    gastosPorCotizar: gastosPorCotizar, costosTotales: costosTotales, gananciaHoy: gananciaHoy,
+    gananciaSiTodoCobra: gananciaSiTodoCobra, margenPorPagada: margenPorPagada,
+    pagadasNecesarias: pagadasNecesarias, faltanPagadas: faltanPagadas
+  };
+}
+function evtGastoTotal(g) { return Number(g.costoUnitario || 0) * Number(g.cantidad || 1); }
+
+var EVT_SIM = null;
+function evtSimInit(ev) {
+  var f = evtFinanzas(ev);
+  EVT_SIM = { pagadas: f.payingCount, gratis: f.gratisCount };
+}
+function evtSimStep(campo, delta) {
+  EVT_SIM[campo] = Math.max(0, EVT_SIM[campo] + delta);
+  evtRenderDetail(EVT_VIEW_ID);
+}
+function evtSimGanancia(ev, f) {
+  return (EVT_SIM.pagadas * Number(ev.precioBase || 0)) - (f.gastosFijos + f.costoPersonaRate * (EVT_SIM.pagadas + EVT_SIM.gratis));
+}
+
 function evtRenderCuentas(id, ev) {
-  document.getElementById('evt-detail').innerHTML = '<div class="evt-empty">Próximamente: gastos, simulador de ganancia y punto de equilibrio.</div>';
+  if (!ev.gastos) ev.gastos = {};
+  var f = evtFinanzas(ev);
+  if (!EVT_SIM) evtSimInit(ev);
+  var simGanancia = evtSimGanancia(ev, f);
+  var cupoMax = ev.cupoMax || 1;
+
+  var html = '<div class="evt-top" style="margin-bottom:0.8rem;"><h2 style="font-size:1.05rem;">Cuentas</h2></div>';
+
+  html += '<div class="evt-sim">';
+  html += '<small>SIMULADOR</small>';
+  html += '<div class="evt-sim-big ' + (simGanancia >= 0 ? 'evt-g' : 'evt-r') + '">' + (simGanancia >= 0 ? '+' : '-') + '$' + Math.abs(simGanancia).toFixed(0) + '</div>';
+  html += '<p>Con <b>' + EVT_SIM.pagadas + ' pagadas</b> y <b>' + EVT_SIM.gratis + ' gratis</b>, ' + (simGanancia >= 0 ? 'cubres todos los gastos y te queda ganancia.' : 'todavía no cubres los gastos.') + '</p>';
+  html += '<div class="evt-sim-row"><span>Pagadas · ' + EVT_SIM.pagadas + '</span><div class="evt-sim-stepper"><button type="button" onclick="evtSimStep(\'pagadas\',-1)">−</button><button type="button" onclick="evtSimStep(\'pagadas\',1)">+</button></div></div>';
+  html += '<div class="evt-sim-bar"><i style="width:' + Math.min(100, Math.round(EVT_SIM.pagadas / cupoMax * 100)) + '%"></i></div>';
+  html += '<div class="evt-sim-row"><span>Gratis o cortesía · ' + EVT_SIM.gratis + '</span><div class="evt-sim-stepper"><button type="button" onclick="evtSimStep(\'gratis\',-1)">−</button><button type="button" onclick="evtSimStep(\'gratis\',1)">+</button></div></div>';
+  html += '<div class="evt-sim-bar"><i style="width:' + Math.min(100, Math.round(EVT_SIM.gratis / cupoMax * 100)) + '%"></i></div>';
+  html += '</div>';
+
+  if (f.margenPorPagada <= 0) {
+    html += '<div class="evt-alerta">⚠ El costo por persona ($' + f.costoPersonaRate.toFixed(2) + ') es mayor o igual que el precio base. Ninguna cantidad de pagadas cubre los gastos así.</div>';
+  } else if (f.faltanPagadas > 0) {
+    html += '<div class="evt-alerta">Con las ' + f.gratisCount + ' gratis actuales, necesitas ' + f.pagadasNecesarias + ' pagadas para no perder — te falta' + (f.faltanPagadas === 1 ? 'n 1' : 'n ' + f.faltanPagadas) + '.</div>';
+  }
+
+  html += '<div class="evt-sec"><h3>Gastos</h3><a onclick="evtGastoAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
+  html += '<div class="evt-list">';
+  var gids = Object.keys(ev.gastos);
+  if (!gids.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Todavía no agregas gastos.</span></div>';
+  gids.forEach(function(gid) {
+    var g = ev.gastos[gid];
+    var tiene = g.costoUnitario != null && g.costoUnitario !== '';
+    html += '<div class="evt-li" onclick="evtGastoAbrirForm(\'' + id + '\',\'' + gid + '\')" style="cursor:pointer;">';
+    html += '<span class="evt-t"><b>' + escHtml(g.concepto) + '</b><i>' + (g.tipo === 'persona' ? 'Por persona' : 'Fijo') + (tiene ? ' · $' + Number(g.costoUnitario).toFixed(2) + ' × ' + (g.cantidad || 1) : '') + '</i></span>';
+    html += tiene ? '<b style="font:400 1rem \'Archivo Black\',\'DM Sans\',sans-serif;color:var(--evt-navy);">$' + evtGastoTotal(g).toFixed(0) + '</b>' : '<span class="evt-tag">Por cotizar</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  document.getElementById('evt-detail').innerHTML = html;
+}
+
+var EVT_GASTO_EVENT_ID = null, EVT_GASTO_EDIT_ID = null;
+function evtGastoAbrirForm(eventId, gastoId) {
+  EVT_GASTO_EVENT_ID = eventId; EVT_GASTO_EDIT_ID = gastoId;
+  var ev = EVENTOS[eventId];
+  var g = gastoId ? ev.gastos[gastoId] : null;
+  document.getElementById('evt-gasto-title').textContent = gastoId ? 'Editar gasto' : 'Agregar gasto';
+  document.getElementById('evt-in-gasto-concepto').value = g ? g.concepto || '' : '';
+  document.getElementById('evt-in-gasto-proveedor').value = g ? g.proveedor || '' : '';
+  document.getElementById('evt-in-gasto-tipo').value = g ? g.tipo || 'fijo' : 'fijo';
+  document.getElementById('evt-in-gasto-costo').value = (g && g.costoUnitario != null) ? g.costoUnitario : '';
+  document.getElementById('evt-in-gasto-cantidad').value = g ? g.cantidad || 1 : 1;
+  document.getElementById('evt-in-gasto-estado').value = g ? g.estado || 'porCotizar' : 'porCotizar';
+  document.getElementById('evt-gasto-del-row').style.display = gastoId ? '' : 'none';
+  document.getElementById('evt-gasto-modal').classList.add('open');
+}
+function evtGastoCerrarForm() { document.getElementById('evt-gasto-modal').classList.remove('open'); }
+function evtGastoGuardarForm() {
+  var concepto = document.getElementById('evt-in-gasto-concepto').value.trim();
+  if (!concepto) { alert('Ponle un nombre al gasto.'); return; }
+  var ev = EVENTOS[EVT_GASTO_EVENT_ID];
+  var id = EVT_GASTO_EDIT_ID || ('g' + Date.now().toString(36));
+  var costoVal = document.getElementById('evt-in-gasto-costo').value;
+  if (!ev.gastos) ev.gastos = {};
+  ev.gastos[id] = {
+    concepto: concepto,
+    proveedor: document.getElementById('evt-in-gasto-proveedor').value.trim(),
+    tipo: document.getElementById('evt-in-gasto-tipo').value,
+    costoUnitario: costoVal === '' ? null : parseFloat(costoVal),
+    cantidad: parseInt(document.getElementById('evt-in-gasto-cantidad').value, 10) || 1,
+    estado: document.getElementById('evt-in-gasto-estado').value
+  };
+  evtGuardarEvento(EVT_GASTO_EVENT_ID);
+  evtGastoCerrarForm();
+  EVT_SIM = null;
+  evtRenderDetail(EVT_GASTO_EVENT_ID);
+}
+function evtGastoEliminar() {
+  if (!EVT_GASTO_EDIT_ID) return;
+  var ev = EVENTOS[EVT_GASTO_EVENT_ID];
+  if (!confirm('¿Eliminar "' + ev.gastos[EVT_GASTO_EDIT_ID].concepto + '"?')) return;
+  delete ev.gastos[EVT_GASTO_EDIT_ID];
+  evtGuardarEvento(EVT_GASTO_EVENT_ID);
+  evtGastoCerrarForm();
+  EVT_SIM = null;
+  evtRenderDetail(EVT_GASTO_EVENT_ID);
 }
 
 function evtDuplicar(id) {
