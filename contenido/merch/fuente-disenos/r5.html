@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts2.css">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{background:transparent;width:1000px}
+.w{position:relative;width:1000px;height:1100px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:110px}
+.dm{font-family:'DM Sans';font-weight:800}
+.nw{white-space:nowrap}
+.lk{position:relative;text-align:center}
+.row{display:flex;align-items:center;justify-content:space-between}
+</style></head><body>
+<script>
+const C='#F5ECCB',B='#4A7BFF',B2='#1C55E5',N='#0D1B3E';
+const sp=(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 60 60"><path d="M30 0 C33 22 38 27 60 30 C38 33 33 38 30 60 C27 38 22 33 0 30 C22 27 27 22 30 0Z" fill="${c}"/></svg>`;
+const bars=(c,w,h)=>{let s='',x=0;const p=[3,1,2,1,4,1,1,2,3,1,2,2,1,3,1,1,4,2,1,1,3,1,2,1,1,3];for(let i=0;x<w;i++){const k=p[i%p.length]*2.2;if(i%2==0)s+=`<rect x="${x}" y="0" width="${k}" height="${h}" fill="${c}"/>`;x+=k+2.2}return `<svg width="${w}" height="${h}">${s}</svg>`};
+const D=[];
+
+// 1 PRETTY HEAVY - compact lockup, navy
+D.push(`<div class="w" style="color:${C}"><div class="lk" style="width:760px">
+<div class="row dm" style="font-size:19px;letter-spacing:.32em;border-bottom:3px solid ${C};padding-bottom:12px">
+<span>SOFT HEART</span>${sp(B,22)}<span>HEAVY LIFTS</span></div>
+<div style="position:relative;height:330px">
+<div class="nw" style="position:absolute;left:0;right:0;top:118px;font:900 172px/1 Unb;letter-spacing:-.05em;text-align:center">HEAVY</div>
+<div class="nw" style="position:absolute;left:0;right:0;top:-6px;font:400 230px/1 GV;color:${B};transform:rotate(-7deg);-webkit-text-stroke:14px ${N};paint-order:stroke fill;text-align:center">Pretty</div>
+</div>
+<div class="row dm" style="border-top:3px solid ${C};padding-top:14px;font-size:19px;letter-spacing:.24em">
+<span>SV · 503</span><span>${bars(C,230,34)}</span><span>FRIDAACTIVE</span></div>
+<div class="nw" style="margin-top:20px;font:700 italic 44px/1 Fr;color:${B}">and proud of it.</div>
+</div></div>`);
+
+// 2 SOFT HEART HEAVY LIFTS - ring badge, cream
+const ring='HEAVY LIFTS ✦ KIND TO MYSELF ✦ HEAVY LIFTS ✦ HARD ON THE BAR ✦';
+D.push(`<div class="w" style="color:${N};padding-top:80px"><div class="lk" style="width:800px;height:800px">
+<svg width="800" height="800" viewBox="0 0 800 800" style="position:absolute;inset:0">
+<circle cx="400" cy="400" r="384" fill="none" stroke="${N}" stroke-width="4"/>
+<circle cx="400" cy="400" r="300" fill="none" stroke="${N}" stroke-width="4"/>
+<defs><path id="rg" d="M400 400 m-342 0 a342 342 0 1 1 684 0 a342 342 0 1 1 -684 0"/></defs>
+<text font-family="DM Sans" font-weight="800" font-size="36" fill="${B2}" textLength="2140" lengthAdjust="spacing"><textPath href="#rg">${ring.replace(/✦/g,'·')}</textPath></text>
+</svg>
+<div style="position:absolute;left:0;right:0;top:250px;text-align:center">
+<div class="nw" style="font:900 italic 150px/.82 Fr;letter-spacing:-.03em">Soft</div>
+<div class="nw" style="font:900 italic 150px/.82 Fr;letter-spacing:-.03em;color:${B2};margin-left:30px">heart,</div>
+<div class="nw dm" style="margin-top:26px;font-size:21px;letter-spacing:.4em;display:flex;justify-content:center;align-items:center;gap:14px">${sp(N,18)} STRONG BODY ${sp(N,18)}</div>
+</div>
+</div>
+<div style="position:absolute;left:0;right:0;top:920px;text-align:center"><img src="wm-navy.png" style="width:150px"></div>
+</div>`);
+
+// 3 IN MY ATHLETE ERA - stripes through, navy
+const st=`<div style="position:absolute;left:-40px;right:-40px;top:150px;height:210px;display:flex;flex-direction:column;gap:14px">${[B2,B,C].map(c=>`<i style="display:block;height:20px;background:${c};border-radius:10px"></i>`).join('')}</div>`;
+const retro=`text-shadow:4px 4px 0 ${N},8px 8px 0 ${B2},12px 12px 0 ${N}`;
+D.push(`<div class="w" style="color:${C};padding-top:150px"><div class="lk" style="width:760px">
+<div style="position:absolute;left:-20px;right:-20px;top:160px;display:flex;flex-direction:column;gap:12px">${[B2,B,C].map(c=>`<i style="display:block;height:18px;background:${c};border-radius:9px"></i>`).join('')}</div>
+<div class="nw" style="display:inline-block;position:relative;z-index:2;font:900 34px/1 Unb;letter-spacing:.14em;background:${C};color:${N};padding:12px 26px 12px 32px;border-radius:40px;transform:rotate(-6deg);margin-bottom:-26px">IN MY</div>
+<div class="nw" style="position:relative;font:400 200px/.9 Shrik;transform:rotate(-6deg);${retro}">Athlete</div>
+<div class="nw" style="position:relative;font:400 200px/.8 Shrik;transform:rotate(-6deg) translateX(120px);margin-top:-30px;${retro}">Era</div>
+
+<div class="row dm" style="margin-top:50px;font-size:18px;letter-spacing:.3em;opacity:.9"><span>${sp(B,18)}</span><span>RUN · TRAIN · REPEAT</span><span>${sp(B,18)}</span></div>
+<img src="wm-cream.png" style="width:140px;margin-top:26px">
+</div></div>`);
+
+// 4 PRETTY HEAVY - justified editorial block, cream
+D.push(`<div class="w" style="color:${N};padding-top:120px"><div class="lk" style="width:720px">
+<div class="row dm" style="font-size:18px;letter-spacing:.3em;padding-bottom:10px"><span>VOL. 01</span><span>${sp(B2,18)}</span><span>MEMBERS ONLY</span></div>
+<div style="border-top:6px solid ${N};border-bottom:2px solid ${N};padding:10px 0 6px">
+<div class="nw" style="font:400 214px/.86 Anton;letter-spacing:.012em;transform:scaleY(1.12);transform-origin:top;margin-bottom:24px">PRETTY</div></div>
+<div style="position:relative;border-bottom:2px solid ${N};padding:6px 0 0">
+<div class="nw" style="font:400 214px/.86 Anton;letter-spacing:.0em;color:${B2};text-align:left;transform:scaleY(1.12);transform-origin:top;margin-bottom:24px">HEAVY</div>
+<div class="nw" style="position:absolute;right:-10px;bottom:20px;font:400 140px/1 GV;color:${N};transform:rotate(-8deg);-webkit-text-stroke:12px ${C};paint-order:stroke fill">Club</div>
+</div>
+<div class="row dm" style="font-size:17px;letter-spacing:.22em;padding-top:14px;border-bottom:6px solid ${N};padding-bottom:12px"><span>STRENGTH</span><span>·</span><span>GRACE</span><span>·</span><span>GRIT</span></div>
+<div class="row" style="margin-top:18px"><img src="fa-navy.png" style="width:44px"><span>${bars(N,240,40)}</span></div>
+</div></div>`);
+document.body.innerHTML=D.join('');
+</script></body></html>

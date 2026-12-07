@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts2.css"><style>
+*{margin:0;box-sizing:border-box}body{width:1600px;background:#EEF1F7;font-family:'DM Sans';color:#0D1B3E;padding:50px 60px}
+h1{font:400 46px 'Archivo Black'}.sub{font:500 22px 'DM Sans';opacity:.7;margin:6px 0 30px}
+.opt{background:#fff;border-radius:28px;padding:30px;margin-bottom:30px}
+.hd{display:flex;align-items:baseline;gap:18px;margin-bottom:18px}.n{font:400 56px 'Archivo Black';color:#1C55E5;line-height:1}.hd b{font:800 30px 'DM Sans'}.hd span{font:500 20px 'DM Sans';opacity:.7}
+.row{display:flex;gap:30px;align-items:flex-start}.cap{font:700 17px 'DM Sans';letter-spacing:.18em;opacity:.55;text-align:center;margin-top:8px}
+.pv{width:440px;height:484px;border-radius:18px;background:#0D1B3E center/contain no-repeat}
+.sh{position:relative;width:470px;height:522px}.sh svg{position:absolute;inset:0;width:100%;height:100%}.sh img{position:absolute}
+</style></head><body><h1>Camiseta Staff · FridaActive</h1><div class="sub">Tu diseño "Cool Girls Active Club" en azul oscuro, con STAFF para identificar al equipo.</div><div id="r"></div>
+<script>
+const N='#0D1B3E';
+const P='M195 30 L130 46 L38 96 L4 222 L86 248 L114 176 L114 578 Q270 592 426 578 L426 176 L454 248 L536 222 L502 96 L410 46 L345 30 C318 44 222 44 195 30 Z';
+const PF='M195 30 L130 46 L38 96 L4 222 L86 248 L114 176 L114 578 Q270 592 426 578 L426 176 L454 248 L536 222 L502 96 L410 46 L345 30 C330 80 210 80 195 30 Z';
+const tee=(p,neck)=>`<svg viewBox="0 0 540 600"><path d="${p}" fill="${N}" stroke="rgba(0,0,0,.25)" stroke-width="2"/><path d="${neck}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="11"/></svg>`;
+const O=[['A','Letras en azul claro','s1.png'],['B','Letras en crema','s2.png']];
+document.getElementById('r').innerHTML=O.map(o=>`<div class="opt"><div class="hd"><div class="n">${o[0]}</div><b>${o[1]}</b><span>cursiva coral · camiseta azul oscuro</span></div><div class="row">
+<div><div class="pv" style="background-image:url(${o[2]})"></div><div class="cap">ESTAMPADO ESPALDA</div></div>
+<div><div class="sh">${tee(P,'M195 30 C222 44 318 44 345 30')}<img src="${o[2]}" style="left:50%;transform:translateX(-50%);top:70px;width:265px"></div><div class="cap">ESPALDA</div></div>
+<div><div class="sh">${tee(PF,'M195 30 C210 80 330 80 345 30')}<img src="s3.png" style="left:268px;top:118px;width:80px"></div><div class="cap">FRENTE · PECHO IZQUIERDO</div></div>
+</div></div>`).join('');
+</script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts2.css">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{background:transparent;width:1000px}
+.w{position:relative;width:1000px;height:1100px;overflow:hidden}
+.g{position:absolute;inset:0;-webkit-mask-image:url(grunge.png);-webkit-mask-size:1000px 1100px}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<script>
+const C='#F5ECCB',B='#4A7BFF',B2='#1C55E5',N='#0D1B3E',R='#E8473F',WH='#FFFFFF';
+const cv=document.createElement('canvas').getContext('2d');
+const CAP=0.80; // Anton cap height ratio
+// a block line: text fitted to width w, cap height h, arch 'up'|'down'|0, centered at cx; top y
+function line(t,{w,h,y,arch=0,amt=.16,col,cx=500,ls=6}){
+  cv.font='100px Anton';const chars=[...t];
+  const ws=chars.map(c=>cv.measureText(c).width);const tot=ws.reduce((a,b)=>a+b,0)+ls*(chars.length-1)*(1);
+  const k=(w-ls*(chars.length-1))/ (tot-ls*(chars.length-1)); const fs=100*k;
+  let x=cx-w/2,out='';
+  chars.forEach((c,i)=>{const cw=ws[i]*k;const tc=(x+cw/2-(cx-w/2))/w;const bump=1+amt*Math.sin(Math.PI*tc);
+    const hh=arch?h*bump:h;const sy=hh/(fs*CAP);
+    const base=arch==='down'?y+hh:y+h; // up: baseline fixed, top rises; down: top fixed, bottom drops
+    const yy=arch==='up'?y+h:base;
+    out+=`<text transform="translate(${x.toFixed(1)} ${yy.toFixed(1)}) scale(1 ${sy.toFixed(3)})" font-family="Anton" font-size="${fs.toFixed(1)}" fill="${col}">${c}</text>`;
+    x+=cw+ls;});
+  return out;
+}
+function design(o){
+  let s='';const top=o.top||250;
+  let y=top;
+  o.lines.forEach((L,i)=>{s+=line(L.t,{...L,y,col:L.col||o.ink});y+=L.h+(L.arch==='down'?L.h*(L.amt||.16):0)+(L.gap??16);});
+  const end=y;
+  const sc=o.script;
+  const scr=`<text x="${sc.x||500}" y="${sc.y}" text-anchor="middle" font-family="${sc.f||'Yellowtail'}" font-size="${sc.s}" fill="${sc.col||R}" stroke="${o.bg}" stroke-width="${sc.k??8}" paint-order="stroke" transform="rotate(${sc.r??-9} ${sc.x||500} ${sc.y})">${sc.t}</text>`;
+  const oy=end+34;
+  const ov=o.oval?`<ellipse cx="500" cy="${oy}" rx="${o.oval.length*7.2+34}" ry="22" fill="none" stroke="${o.ov||R}" stroke-width="2.5"/><text x="500" y="${oy+7}" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="19" letter-spacing="2" fill="${o.ov||R}">${o.oval}</text>`:'';
+  const tag=`<text x="500" y="${oy+86}" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="31" letter-spacing="1" fill="${o.tagcol||o.ink}">${o.tag}</text>`;
+  const brand=`<image href="wm-${o.wm}.png" x="${500-95}" y="${top-112}" width="190" height="32"/>`;
+  return `<div class="w"><div class="g"><svg width="1000" height="1100">${brand}${s}${scr}${ov}${tag}</svg></div></div>`;
+}
+const D=[
+ // 1 Pretty Heavy Club - cream tee
+ {bg:C,ink:B2,wm:'blue',lines:[{t:'PRETTY',w:640,h:215,arch:'up'},{t:'HEAVY',w:560,h:215,arch:'down'}],
+  script:{t:'Club',s:290,y:575,x:520,k:10},oval:'SAN SALVADOR · SV',tag:'SOFT HEART, HEAVY LIFTS'},
+ // 2 Soft heart but heavy lifts - white tee
+ {bg:WH,ink:B2,wm:'blue',top:230,lines:[{t:'SOFT HEART',w:700,h:190,arch:'up',amt:.12},{t:'HEAVY LIFTS',w:700,h:190,arch:'down',amt:.12}],
+  script:{t:'but',s:290,y:490,x:480,r:-12,k:10},oval:'KIND TO MYSELF',tag:'HARD ON THE BAR'},
+ // 3 In my Athlete era - navy tee
+ {bg:N,ink:C,wm:'cream',top:260,lines:[{t:'ATHLETE',w:700,h:230,arch:'up',amt:.12},{t:'ERA',w:330,h:230,arch:'down',amt:.1}],
+  script:{t:'In my',s:200,y:300,x:320,r:-12,k:10},oval:'RUN · TRAIN · REPEAT',tag:'BUILT FOR EVERY FINISH LINE',tagcol:B},
+ // 4 Pretty Heavy Club - electric blue tee
+ {bg:B2,ink:C,wm:'cream',ov:C,lines:[{t:'PRETTY',w:640,h:215,arch:'up'},{t:'HEAVY',w:560,h:215,arch:'down'}],
+  script:{t:'Club',s:290,y:575,x:520,k:10,col:R},oval:'SAN SALVADOR · SV',tag:'SOFT HEART, HEAVY LIFTS'},
+];
+document.fonts.load('100px Anton').then(()=>document.fonts.load('100px Yellowtail')).then(()=>{document.body.innerHTML=D.map(design).join('');document.body.dataset.ok=1});
+</script></body></html>
