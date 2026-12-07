@@ -157,3 +157,43 @@ Cada cosa lleva: cantidad, dónde está y llevado sí/no.
   - Los datos se guardan en Firebase/Firestore, como el resto del portal.
 - **Uso desde el celular:** Frida usa el admin sobre todo desde su iPhone, así que la lista de asistentes y las checklists deben ser cómodas en el celular.
 - **Moneda:** USD.
+
+## Diseño (cómo le gusta a Frida)
+**Referencia visual:** `contenido/eventos/mockup-eventos.html` y su render `mockup-eventos.png`. Son 3 pantallas de celular:
+1. **Resumen.** Tarjeta hero azul degradada con anillo de cupos, 4 tiles de cuentas y pendientes.
+2. **Asistentes.** Contadores, filtros tipo píldora, lista con avatar de iniciales y chip de estado.
+3. **Cuentas.** Simulador en tarjeta navy, gastos y "Qué llevar" con barra de progreso.
+
+Sigue ese mockup tal cual en estilo. Los números del mockup son de ejemplo.
+
+**Colores:**
+- Navy `#0D1B3E`.
+- Azul `#1C55E5`, con su versión clara `#EEF4FF`.
+- Crema `#F5ECCB`.
+- Fondo `#F4F7FF`.
+- Líneas `#E2E8F4`.
+- Gris `#7a8499`.
+- Estados:
+  - Pagado: verde `#1F9D6B` sobre `#E3F6EE`.
+  - Pendiente: ámbar `#C98A12` sobre `#FFF4DC`.
+  - Gratis o cortesía: azul sobre azul claro.
+  - Pérdida: rojo `#E0565A`.
+
+**Tipografía:**
+- **Archivo Black** para títulos y números grandes, como el dinero y los cupos.
+- **DM Sans** 500/700/800 para todo lo demás.
+- Las etiquetas pequeñas van en mayúsculas, con letter-spacing de .12em.
+
+**Formas:**
+- Tarjetas blancas con radio de 22 a 28 px y borde de 1 px `#E2E8F4`, sin sombras pesadas.
+- Botones en píldora.
+- La tarjeta hero del evento usa el degradado azul de sus artes: `#0F5E9C → #0B2C6B → #081C4A`, con brillo radial arriba a la derecha y el título en crema.
+
+**Reglas:**
+- Pensado primero para iPhone (390 px). En desktop, las tarjetas se acomodan en 2 o 3 columnas.
+- Sin emojis en la interfaz. Los íconos son SVG de línea, simples.
+- Números grandes y claros: Frida quiere ver de un vistazo si gana o pierde.
+- La ganancia va en verde y la pérdida en rojo.
+- Lo que está "por cotizar" lleva una etiqueta ámbar.
+- Un toque en el chip de estado de una asistente lo cambia: Pendiente → Pagado.
+- Antes de enseñarle algo, hay que hacer un render en tamaño de celular y revisar que nada se corte ni se encime.

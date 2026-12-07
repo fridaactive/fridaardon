@@ -1,0 +1,121 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eventos · Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1B3E;--blue:#1C55E5;--blue-lt:#EEF4FF;--cream:#F5ECCB;--bg:#F4F7FF;--line:#E2E8F4;--muted:#7a8499;--ok:#1F9D6B;--ok-lt:#E3F6EE;--warn:#C98A12;--warn-lt:#FFF4DC;--bad:#E0565A;--bad-lt:#FDECEC}
+*{box-sizing:border-box;margin:0}
+body{background:#DDE4F2;font-family:'DM Sans',sans-serif;color:var(--navy);padding:40px;display:flex;gap:40px;align-items:flex-start;width:max-content}
+.ph{width:390px;min-height:844px;background:var(--bg);border-radius:44px;overflow:hidden;box-shadow:0 20px 50px rgba(13,27,62,.18);padding:0 0 30px}
+.cap{font:800 13px 'DM Sans';letter-spacing:.2em;color:var(--muted);text-align:center;margin-top:14px}
+.top{padding:54px 20px 10px;display:flex;justify-content:space-between;align-items:center}
+.top h1{font:400 26px 'Archivo Black'}
+.btn{background:var(--blue);color:#fff;border-radius:999px;padding:10px 16px;font:800 14px 'DM Sans'}
+.hero{margin:6px 16px 0;border-radius:28px;padding:22px;color:#fff;background:radial-gradient(60% 70% at 85% 10%,rgba(120,190,240,.35),transparent 70%),linear-gradient(160deg,#0F5E9C,#0B2C6B 70%,#081C4A)}
+.chip{display:inline-block;border-radius:999px;padding:5px 11px;font:800 11px 'DM Sans';letter-spacing:.12em}
+.hero .chip{background:var(--cream);color:var(--navy)}
+.hero h2{font:400 28px/1 'Archivo Black';margin:12px 0 8px}
+.hero h2 span{color:var(--cream)}
+.hero p{font:500 14px/1.45 'DM Sans';opacity:.85}
+.hrow{display:flex;align-items:center;gap:16px;margin-top:16px}
+.ring{width:84px;height:84px;flex:none}
+.hrow b{font:400 24px 'Archivo Black';display:block}
+.hrow small{font:700 12px 'DM Sans';opacity:.8;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 16px 0}
+.tile{background:#fff;border-radius:22px;padding:16px;border:1px solid var(--line)}
+.tile small{font:800 11px 'DM Sans';letter-spacing:.12em;color:var(--muted)}
+.tile b{display:block;font:400 26px 'Archivo Black';margin-top:6px}
+.tile i{font-style:normal;font:700 12px 'DM Sans';color:var(--muted)}
+.g{color:var(--ok)}.r{color:var(--bad)}
+.sec{margin:20px 16px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sec h3{font:400 18px 'Archivo Black'}
+.sec a{font:700 13px 'DM Sans';color:var(--blue)}
+.card{background:#fff;border-radius:22px;margin:0 16px;border:1px solid var(--line);overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 14px 'DM Sans';background:var(--blue-lt);color:var(--blue);flex:none}
+.li .t{flex:1}.li .t b{font:700 15px 'DM Sans';display:block}.li .t i{font-style:normal;font:500 12px 'DM Sans';color:var(--muted)}
+.st{border-radius:999px;padding:6px 10px;font:800 11px 'DM Sans'}
+.st.ok{background:var(--ok-lt);color:var(--ok)}.st.pe{background:var(--warn-lt);color:var(--warn)}.st.fr{background:var(--blue-lt);color:var(--blue)}
+.tabs{display:flex;gap:8px;margin:4px 16px 12px;overflow:hidden}
+.tabs span{border-radius:999px;padding:8px 13px;font:800 13px 'DM Sans';background:#fff;border:1px solid var(--line);white-space:nowrap}
+.tabs span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cnt{display:flex;gap:8px;margin:0 16px 12px}
+.cnt div{flex:1;background:#fff;border-radius:16px;padding:10px;text-align:center;border:1px solid var(--line)}
+.cnt b{display:block;font:400 20px 'Archivo Black'}.cnt small{font:700 11px 'DM Sans';color:var(--muted)}
+.chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.chk.on{background:var(--blue);border-color:var(--blue)}
+.bar{height:10px;border-radius:99px;background:var(--line);margin:0 16px 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.ph-t{display:flex;justify-content:space-between;margin:0 16px 6px;font:700 13px 'DM Sans';color:var(--muted)}
+.sim{margin:0 16px;background:var(--navy);color:#fff;border-radius:22px;padding:18px}
+.sim small{font:800 11px 'DM Sans';letter-spacing:.12em;color:var(--cream)}
+.sim .big{font:400 34px 'Archivo Black';margin:6px 0 4px}
+.sim p{font:500 13px/1.45 'DM Sans';opacity:.85}
+.sl{margin-top:12px;font:700 13px 'DM Sans'}.sl .tr{height:8px;border-radius:9px;background:rgba(255,255,255,.2);margin:6px 0 10px;position:relative}.sl .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--cream);border-radius:9px}
+.tag{font:700 11px 'DM Sans';color:var(--warn);background:var(--warn-lt);border-radius:8px;padding:3px 7px}
+</style></head><body>
+
+<div><div class="ph">
+<div class="top"><h1>Eventos</h1><span class="btn">+ Nuevo</span></div>
+<div class="hero">
+ <span class="chip">EN VENTA · DIC</span>
+ <h2>Active Christmas<br><span>Morning</span></h2>
+ <p>Sáb 19 dic · 6:45 a.m.<br>Presidente Plaza, frente al Sheraton</p>
+ <div class="hrow">
+  <svg class="ring" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="5"/><circle cx="21" cy="21" r="17" fill="none" stroke="#F5ECCB" stroke-width="5" stroke-linecap="round" stroke-dasharray="64 107" transform="rotate(-90 21 21)"/><text x="21" y="24" text-anchor="middle" font-family="Archivo Black" font-size="10" fill="#fff">12</text></svg>
+  <div><b>12 / 20</b><small>CUPOS OCUPADOS</small><br><small>8 pagadas · 2 pendientes · 2 gratis</small></div>
+ </div>
+</div>
+<div class="grid">
+ <div class="tile"><small>COBRADO</small><b>$200</b><i>+ $50 por cobrar</i></div>
+ <div class="tile"><small>GASTOS</small><b>$172</b><i><span class="tag">2 por cotizar</span></i></div>
+ <div class="tile"><small>GANANCIA HOY</small><b class="g">+$28</b><i>si cobras todo: +$78</i></div>
+ <div class="tile"><small>PARA NO PERDER</small><b>9 pagadas</b><i>te falta 1</i></div>
+</div>
+<div class="sec"><h3>Pendientes</h3><a>Ver todo</a></div>
+<div class="card">
+ <div class="li"><span class="chk on"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><div class="t"><b>Mandar a hacer camisetas</b><i>3 semanas antes · tallas de la lista</i></div></div>
+ <div class="li"><span class="chk"></span><div class="t"><b>Sticker para el espejo</b><i>1 semana antes</i></div></div>
+ <div class="li"><span class="chk"></span><div class="t"><b>Confirmar Con Huevos</b><i>Patrocinador · contactada</i></div></div>
+</div>
+</div><div class="cap">1 · RESUMEN DEL EVENTO</div></div>
+
+<div><div class="ph">
+<div class="top"><h1>Asistentes</h1><span class="btn">+ Agregar</span></div>
+<div class="cnt"><div><b>8</b><small>Pagadas</small></div><div><b>2</b><small>Pendientes</small></div><div><b>2</b><small>Gratis</small></div><div><b>8</b><small>Libres</small></div></div>
+<div class="tabs"><span class="on">Todas</span><span>Pendientes</span><span>Pagadas</span><span>Gratis</span></div>
+<div class="card">
+ <div class="li"><span class="av">AM</span><div class="t"><b>Andrea M.</b><i>$25 · Transferencia · Talla M</i></div><span class="st ok">Pagado</span></div>
+ <div class="li"><span class="av">DR</span><div class="t"><b>Daniela R.</b><i>Clienta FridaActive · Talla S</i></div><span class="st fr">Gratis</span></div>
+ <div class="li"><span class="av">KS</span><div class="t"><b>Karla S.</b><i>$20 · Descuento 20% · Talla L</i></div><span class="st pe">Pendiente</span></div>
+ <div class="li"><span class="av">MJ</span><div class="t"><b>María José</b><i>$25 · Efectivo · Talla M</i></div><span class="st ok">Pagado</span></div>
+ <div class="li"><span class="av">SR</span><div class="t"><b>Sara P.</b><i>Cortesía · invitada · Talla S</i></div><span class="st fr">Cortesía</span></div>
+</div>
+<div class="sec"><h3>Lista de espera</h3><a>0</a></div>
+<p style="margin:0 16px;font:500 13px 'DM Sans';color:var(--muted)">Toca el estado para cambiarlo: Pendiente → Pagado. El día del evento aparece el check-in.</p>
+</div><div class="cap">2 · ASISTENTES Y PAGOS</div></div>
+
+<div><div class="ph">
+<div class="top"><h1>Cuentas</h1><span class="btn" style="background:var(--navy)">Simular</span></div>
+<div class="sim">
+ <small>SIMULADOR</small>
+ <div class="big">+$78</div>
+ <p>Con <b>10 pagadas</b> y <b>4 gratis</b>, cubres todos los gastos y te queda ganancia.</p>
+ <div class="sl">Pagadas · 10<div class="tr"><i style="width:50%"></i></div>Gratis o cortesía · 4<div class="tr"><i style="width:20%"></i></div></div>
+</div>
+<div class="sec"><h3>Gastos</h3><a>+ Agregar</a></div>
+<div class="card">
+ <div class="li"><div class="t"><b>Camisetas</b><i>Por persona · $6 × 14</i></div><b style="font:400 16px 'Archivo Black'">$84</b></div>
+ <div class="li"><div class="t"><b>Bebidas y snacks</b><i>Por persona · $3 × 14</i></div><b style="font:400 16px 'Archivo Black'">$42</b></div>
+ <div class="li"><div class="t"><b>Sticker del espejo</b><i>Fijo</i></div><span class="tag">Por cotizar</span></div>
+ <div class="li"><div class="t"><b>Transporte del equipo</b><i>Fijo</i></div><b style="font:400 16px 'Archivo Black'">$15</b></div>
+</div>
+<div class="sec"><h3>Qué llevar</h3><a>6 / 9</a></div>
+<div class="bar"><i style="width:66%"></i></div>
+<div class="card">
+ <div class="li"><span class="chk on"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><div class="t"><b>Mats × 20</b><i>Bodega</i></div></div>
+ <div class="li"><span class="chk"></span><div class="t"><b>Espejo con sticker</b><i>En casa</i></div></div>
+ <div class="li"><span class="chk"></span><div class="t"><b>Micrófono y bocina</b><i>Cargar la noche anterior</i></div></div>
+</div>
+</div><div class="cap">3 · CUENTAS, GASTOS Y QUÉ LLEVAR</div></div>
+
+</body></html>
