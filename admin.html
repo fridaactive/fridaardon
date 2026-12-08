@@ -583,6 +583,20 @@
   .evt-bar i { display:block; height:100%; background:var(--evt-blue); border-radius:99px; }
   .evt-chk { flex-shrink:0; width:1.6rem; height:1.6rem; border-radius:50%; border:2px solid var(--evt-line); background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
   .evt-chk.on { background:var(--evt-ok); border-color:var(--evt-ok); color:#fff; }
+
+  .evt-cal-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem; }
+  .evt-cal-nav { background:#fff; border:1px solid var(--evt-line); color:var(--evt-navy); width:1.9rem; height:1.9rem; border-radius:50%; font:800 0.95rem 'DM Sans',sans-serif; cursor:pointer; }
+  .evt-cal-mes { font:400 1rem 'Archivo Black','DM Sans',sans-serif; color:var(--evt-navy); text-transform:capitalize; }
+  .evt-cal-dow { display:grid; grid-template-columns:repeat(7,1fr); gap:0.25rem; margin-bottom:0.3rem; }
+  .evt-cal-dow span { text-align:center; font:800 0.65rem 'DM Sans',sans-serif; color:var(--evt-muted); }
+  .evt-cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:0.25rem; }
+  .evt-cal-day { position:relative; aspect-ratio:1; border-radius:12px; border:1px solid var(--evt-line); background:#fff; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; font:700 0.78rem 'DM Sans',sans-serif; color:var(--evt-navy); padding:0; }
+  .evt-cal-day.vacio { visibility:hidden; cursor:default; }
+  .evt-cal-day.evento { border-color:var(--evt-cream); background:var(--evt-cream); }
+  .evt-cal-day.pasado { opacity:0.45; }
+  .evt-cal-day.hoy { box-shadow:0 0 0 2px var(--evt-blue); }
+  .evt-cal-dot { width:0.4rem; height:0.4rem; border-radius:50%; margin-top:0.2rem; background:var(--evt-warn); }
+  .evt-cal-dot.ok { background:var(--evt-ok); }
   .evt-sim small { font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.08em; color:var(--evt-cream); }
   .evt-sim-big { font:400 2.1rem 'Archivo Black','DM Sans',sans-serif; margin:0.4rem 0 0.25rem; }
   .evt-sim p { font:500 0.8rem/1.45 'DM Sans',sans-serif; opacity:0.85; margin:0 0 0.7rem; }
@@ -1854,10 +1868,7 @@
   <div class="evt-modal-card">
     <h3 id="evt-chk-title">Agregar tarea</h3>
     <div class="evt-form-row"><label>Tarea</label><textarea id="evt-in-chk-texto" rows="2" placeholder="Ej: Mandar a hacer las camisetas"></textarea></div>
-    <div class="evt-form-row"><label>Fase</label>
-      <select id="evt-in-chk-fase"></select>
-    </div>
-    <div class="evt-form-row"><label>Fecha límite</label><input id="evt-in-chk-fecha" type="text" placeholder="Ej: 12 dic"></div>
+    <div class="evt-form-row"><label>Día</label><input id="evt-in-chk-fecha" type="date"></div>
     <div class="evt-form-row"><label>Responsable</label><input id="evt-in-chk-responsable" type="text" placeholder="Ej: Frida"></div>
     <div class="evt-form-actions">
       <button type="button" class="evt-cancel" onclick="evtChkCerrarForm()">Cancelar</button>
@@ -1865,6 +1876,17 @@
     </div>
     <div class="evt-form-actions" id="evt-chk-del-row" style="display:none;">
       <button type="button" style="background:var(--evt-bad-lt);color:var(--evt-bad);" onclick="evtChkEliminar()">Eliminar tarea</button>
+    </div>
+  </div>
+</div>
+
+<div class="evt-modal" id="evt-chk-day-modal">
+  <div class="evt-modal-card">
+    <h3 id="evt-chk-day-title">Día</h3>
+    <div class="evt-list" id="evt-chk-day-list"></div>
+    <button type="button" class="evt-btn" style="width:100%;margin-top:0.8rem;" onclick="evtChkDayAgregar()">+ Agregar tarea</button>
+    <div class="evt-form-actions" style="margin-top:0.8rem;">
+      <button type="button" class="evt-cancel" onclick="evtChkDayCerrar()">Cerrar</button>
     </div>
   </div>
 </div>
@@ -8126,14 +8148,15 @@ var DEFAULT_EVENTOS = {
       g6: { concepto: 'Transporte del equipo', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' }
     },
     checklist: {
-      c1: { texto: 'Mandar a hacer las camisetas, con las tallas tomadas de la lista de inscritas', fase: '3semanas', fecha: '28 nov', responsable: 'Frida', hecho: false },
-      c2: { texto: 'Mandar a hacer el sticker FridaActive para el espejo', fase: '3semanas', fecha: '28 nov', responsable: 'Frida', hecho: false },
-      c3: { texto: 'Confirmar patrocinadores (ya se escribió a Electrolit y Con Huevos)', fase: '1semana', fecha: '12 dic', responsable: 'Frida', hecho: false },
-      c4: { texto: 'Publicar historias y post, y mostrar la imagen en la TV', fase: '1semana', fecha: '12 dic', responsable: 'Frida', hecho: false },
-      c5: { texto: 'Recordatorio a las inscritas 1 día antes', fase: 'diaAnterior', fecha: '18 dic', responsable: 'Frida', hecho: false },
-      c6: { texto: 'Tomar fotos y video del evento', fase: 'diaEvento', fecha: '19 dic', responsable: 'Frida', hecho: false },
-      c7: { texto: 'Agradecer a los patrocinadores', fase: 'despues', fecha: '20 dic', responsable: 'Frida', hecho: false },
-      c8: { texto: 'Anotar ingresos y gastos reales', fase: 'despues', fecha: '20 dic', responsable: 'Frida', hecho: false }
+      c1: { texto: 'Mandar a hacer las camisetas, con las tallas tomadas de la lista de inscritas', fecha: '2026-12-09', responsable: 'Frida', hecho: false },
+      c2: { texto: 'Mandar a hacer el sticker FridaActive para el espejo', fecha: '2026-12-09', responsable: 'Frida', hecho: false },
+      c3: { texto: 'Confirmar patrocinadores (ya se escribió a Electrolit y Con Huevos)', fecha: '2026-12-10', responsable: 'Frida', hecho: false },
+      c4: { texto: 'Publicar historias y post, y mostrar la imagen en la TV', fecha: '2026-12-15', responsable: 'Frida', hecho: false },
+      c5: { texto: 'Recoger los paquetes de agua y las perlitas', fecha: '2026-12-17', responsable: 'Frida', hecho: false },
+      c6: { texto: 'Recordatorio a las inscritas 1 día antes', fecha: '2026-12-18', responsable: 'Frida', hecho: false },
+      c7: { texto: 'Tomar fotos y video del evento', fecha: '2026-12-19', responsable: 'Frida', hecho: false },
+      c8: { texto: 'Agradecer a los patrocinadores', fecha: '2026-12-20', responsable: 'Frida', hecho: false },
+      c9: { texto: 'Anotar ingresos y gastos reales', fecha: '2026-12-20', responsable: 'Frida', hecho: false }
     },
     equipo: {
       e1: { nombre: 'Mats', cantidad: 20, ubicacion: 'Bodega', llevado: false },
@@ -8158,13 +8181,8 @@ var EVT_PATRO_ESTADOS = [
   { key: 'confirmada', label: 'Confirmada', cls: 'ok' },
   { key: 'rechazo', label: 'Rechazó', cls: 'bad' }
 ];
-var EVT_FASES = [
-  { key: '3semanas', label: '3 semanas antes' },
-  { key: '1semana', label: '1 semana antes' },
-  { key: 'diaAnterior', label: 'Día anterior' },
-  { key: 'diaEvento', label: 'Día del evento' },
-  { key: 'despues', label: 'Después' }
-];
+var EVT_DIAS_SEMANA = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+var EVT_MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 function evtCargar() {
   if (EVENTOS_LOADED) { evtRender(); return; }
@@ -8183,6 +8201,7 @@ function evtGuardarEvento(id) { fbSet('eventos/' + id, EVENTOS[id]); }
 function evtVerLista() { EVT_VIEW_ID = null; evtRender(); }
 function evtVerDetalle(id) {
   EVT_VIEW_ID = id; EVT_ASIST_FILTER = 'todas'; EVT_SIM = null;
+  EVT_CAL_YEAR = null; EVT_CAL_MONTH = null; EVT_CHK_DAY_ID = null;
   EVT_OPEN = evtAccLoadOpen(id);
   evtRender();
 }
@@ -8305,16 +8324,13 @@ function evtDineroSub(ev) {
 function evtPendientesSub(ev) {
   var c = evtChkCounts(ev.checklist);
   if (!c.total) return 'Todavía no agregas tareas';
-  var proximo = null;
-  EVT_FASES.forEach(function(faseDef) {
-    if (proximo) return;
-    Object.keys(ev.checklist).forEach(function(tid) {
-      if (proximo) return;
-      var t = ev.checklist[tid];
-      if (t.fase === faseDef.key && !t.hecho) proximo = t;
-    });
-  });
+  var proximo = evtChkProximo(ev);
   return c.done + ' de ' + c.total + ' hechos' + (proximo ? ' · próximo: ' + escHtml(evtTruncar(proximo.texto, 22)) : ' · ¡todo listo!');
+}
+function evtChkProximo(ev) {
+  var pendientes = Object.keys(ev.checklist).map(function(tid) { return ev.checklist[tid]; }).filter(function(t) { return !t.hecho; });
+  pendientes.sort(function(a, b) { return (a.fecha || '').localeCompare(b.fecha || ''); });
+  return pendientes[0] || null;
 }
 function evtEquipoSub(ev) {
   var c = evtEquipoCounts(ev.equipo);
@@ -8700,75 +8716,99 @@ function evtChkCounts(tareas) {
   ids.forEach(function(tid) { if (tareas[tid].hecho) done++; });
   return { done: done, total: ids.length };
 }
+var EVT_CAL_YEAR = null, EVT_CAL_MONTH = null;
+function evtCalInit(ev) {
+  if (EVT_CAL_YEAR != null) return;
+  var base = ev.fecha ? new Date(ev.fecha + 'T00:00:00') : new Date();
+  EVT_CAL_YEAR = base.getFullYear(); EVT_CAL_MONTH = base.getMonth();
+}
+function evtCalIso(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+function evtChkTareasDeDia(ev, iso) {
+  return Object.keys(ev.checklist).filter(function(tid) { return ev.checklist[tid].fecha === iso; });
+}
+function evtCalMesCambiar(id, delta) {
+  EVT_CAL_MONTH += delta;
+  if (EVT_CAL_MONTH < 0) { EVT_CAL_MONTH = 11; EVT_CAL_YEAR--; }
+  else if (EVT_CAL_MONTH > 11) { EVT_CAL_MONTH = 0; EVT_CAL_YEAR++; }
+  evtRenderDetail(id);
+}
 function evtPendientesBodyHtml(id, ev) {
+  evtCalInit(ev);
   var c = evtChkCounts(ev.checklist);
   var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+  var y = EVT_CAL_YEAR, m = EVT_CAL_MONTH;
+  var hoyIso = evtCalIso(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+  var eventoIso = ev.fecha || '';
 
   var html = '<div style="display:flex;justify-content:flex-end;margin-bottom:0.3rem;"><a style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-blue);cursor:pointer;" onclick="evtChkAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
   html += '<p style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.3rem 0 0.3rem;">' + c.done + ' / ' + c.total + ' tareas hechas</p>';
   html += '<div class="evt-bar"><i style="width:' + pct + '%"></i></div>';
 
-  EVT_FASES.forEach(function(faseDef) {
-    var tids = Object.keys(ev.checklist).filter(function(tid) { return ev.checklist[tid].fase === faseDef.key; });
-    if (!tids.length) return;
-    var done = tids.filter(function(tid) { return ev.checklist[tid].hecho; }).length;
-    var fasePct = Math.round(done / tids.length * 100);
-    html += '<div class="evt-sec"><h3>' + escHtml(faseDef.label) + '</h3><a style="color:var(--evt-muted);cursor:default;">' + done + '/' + tids.length + '</a></div>';
-    html += '<div class="evt-bar"><i style="width:' + fasePct + '%"></i></div>';
-    html += '<div class="evt-list">';
-    tids.forEach(function(tid) {
-      var t = ev.checklist[tid];
-      html += '<div class="evt-li">';
-      html += '<button type="button" class="evt-chk' + (t.hecho ? ' on' : '') + '" title="Hecho" onclick="evtChkToggle(\'' + id + '\',\'' + tid + '\')">' + (t.hecho ? '✓' : '') + '</button>';
-      html += '<span class="evt-t" style="cursor:pointer;" onclick="evtChkAbrirForm(\'' + id + '\',\'' + tid + '\')"><b style="' + (t.hecho ? 'text-decoration:line-through;opacity:0.6;' : '') + '">' + escHtml(t.texto) + '</b><i>' + escHtml(t.fecha || '') + (t.responsable ? ' · ' + escHtml(t.responsable) : '') + '</i></span>';
-      html += '</div>';
-    });
-    html += '</div>';
-  });
+  html += '<div class="evt-cal-top"><button type="button" class="evt-cal-nav" onclick="evtCalMesCambiar(\'' + id + '\',-1)">‹</button><span class="evt-cal-mes">' + EVT_MESES[m] + ' ' + y + '</span><button type="button" class="evt-cal-nav" onclick="evtCalMesCambiar(\'' + id + '\',1)">›</button></div>';
+  html += '<div class="evt-cal-dow">' + EVT_DIAS_SEMANA.map(function(d) { return '<span>' + d + '</span>'; }).join('') + '</div>';
 
-  if (!Object.keys(ev.checklist).length) {
-    html += '<div class="evt-list"><div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Todavía no agregas tareas.</span></div></div>';
+  var primerDia = new Date(y, m, 1).getDay(); // 0=domingo
+  var offset = (primerDia + 6) % 7; // convertir a que la semana empiece lunes
+  var diasDelMes = new Date(y, m + 1, 0).getDate();
+
+  html += '<div class="evt-cal-grid">';
+  for (var i = 0; i < offset; i++) html += '<div class="evt-cal-day vacio"></div>';
+  for (var d = 1; d <= diasDelMes; d++) {
+    var iso = evtCalIso(y, m, d);
+    var tids = evtChkTareasDeDia(ev, iso);
+    var done = tids.filter(function(tid) { return ev.checklist[tid].hecho; }).length;
+    var cls = 'evt-cal-day';
+    if (iso === eventoIso) cls += ' evento';
+    if (iso < hoyIso) cls += ' pasado';
+    if (iso === hoyIso) cls += ' hoy';
+    html += '<button type="button" class="' + cls + '" onclick="evtChkDayAbrir(\'' + id + '\',\'' + iso + '\')">' + d;
+    if (tids.length) html += '<span class="evt-cal-dot' + (done === tids.length ? ' ok' : '') + '"></span>';
+    html += '</button>';
   }
+  html += '</div>';
 
   return html;
 }
 function evtChkToggle(id, tid) {
   var t = EVENTOS[id].checklist[tid]; t.hecho = !t.hecho;
-  evtGuardarEvento(id); evtRenderDetail(id);
+  evtGuardarEvento(id); evtRenderDetail(id); evtChkDayRefrescar();
 }
-var EVT_CHK_EVENT_ID = null, EVT_CHK_EDIT_ID = null;
+var EVT_CHK_EVENT_ID = null, EVT_CHK_EDIT_ID = null, EVT_CHK_DAY_ID = null;
 function evtChkAbrirForm(eventId, tid) {
   EVT_CHK_EVENT_ID = eventId; EVT_CHK_EDIT_ID = tid;
   var ev = EVENTOS[eventId];
   var t = tid ? ev.checklist[tid] : null;
   document.getElementById('evt-chk-title').textContent = tid ? 'Editar tarea' : 'Agregar tarea';
   document.getElementById('evt-in-chk-texto').value = t ? t.texto || '' : '';
-  var selFase = document.getElementById('evt-in-chk-fase');
-  selFase.innerHTML = EVT_FASES.map(function(f) { return '<option value="' + f.key + '">' + escHtml(f.label) + '</option>'; }).join('');
-  selFase.value = t ? t.fase || EVT_FASES[0].key : EVT_FASES[0].key;
-  document.getElementById('evt-in-chk-fecha').value = t ? t.fecha || '' : '';
+  document.getElementById('evt-in-chk-fecha').value = t ? t.fecha || '' : (EVT_CHK_DAY_ID || evtCalIso(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
   document.getElementById('evt-in-chk-responsable').value = t ? t.responsable || 'Frida' : 'Frida';
   document.getElementById('evt-chk-del-row').style.display = tid ? '' : 'none';
+  document.getElementById('evt-chk-day-modal').classList.remove('open');
   document.getElementById('evt-chk-modal').classList.add('open');
 }
-function evtChkCerrarForm() { document.getElementById('evt-chk-modal').classList.remove('open'); }
+function evtChkCerrarForm() {
+  document.getElementById('evt-chk-modal').classList.remove('open');
+  if (EVT_CHK_DAY_ID) evtChkDayAbrir(EVT_CHK_EVENT_ID, EVT_CHK_DAY_ID);
+}
 function evtChkGuardarForm() {
   var texto = document.getElementById('evt-in-chk-texto').value.trim();
+  var fecha = document.getElementById('evt-in-chk-fecha').value;
   if (!texto) { alert('Escribe la tarea.'); return; }
+  if (!fecha) { alert('Elige el día.'); return; }
   var ev = EVENTOS[EVT_CHK_EVENT_ID];
   var tid = EVT_CHK_EDIT_ID || ('c' + Date.now().toString(36));
   if (!ev.checklist) ev.checklist = {};
   var prev = EVT_CHK_EDIT_ID ? ev.checklist[EVT_CHK_EDIT_ID] : null;
   ev.checklist[tid] = {
     texto: texto,
-    fase: document.getElementById('evt-in-chk-fase').value,
-    fecha: document.getElementById('evt-in-chk-fecha').value.trim(),
+    fecha: fecha,
     responsable: document.getElementById('evt-in-chk-responsable').value.trim(),
     hecho: prev ? !!prev.hecho : false
   };
   evtGuardarEvento(EVT_CHK_EVENT_ID);
-  evtChkCerrarForm();
+  document.getElementById('evt-chk-modal').classList.remove('open');
   evtRenderDetail(EVT_CHK_EVENT_ID);
+  evtChkDayAbrir(EVT_CHK_EVENT_ID, EVT_CHK_DAY_ID || fecha);
 }
 function evtChkEliminar() {
   if (!EVT_CHK_EDIT_ID) return;
@@ -8776,8 +8816,42 @@ function evtChkEliminar() {
   if (!confirm('¿Eliminar esta tarea?')) return;
   delete ev.checklist[EVT_CHK_EDIT_ID];
   evtGuardarEvento(EVT_CHK_EVENT_ID);
-  evtChkCerrarForm();
+  document.getElementById('evt-chk-modal').classList.remove('open');
   evtRenderDetail(EVT_CHK_EVENT_ID);
+  if (EVT_CHK_DAY_ID) evtChkDayAbrir(EVT_CHK_EVENT_ID, EVT_CHK_DAY_ID);
+}
+function evtChkDayAbrir(eventId, iso) {
+  EVT_CHK_EVENT_ID = eventId; EVT_CHK_DAY_ID = iso;
+  var d = new Date(iso + 'T00:00:00');
+  var DIAS_LARGOS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  document.getElementById('evt-chk-day-title').textContent = DIAS_LARGOS[d.getDay()] + ' ' + d.getDate() + ' de ' + EVT_MESES[d.getMonth()];
+  evtChkDayRender();
+  document.getElementById('evt-chk-day-modal').classList.add('open');
+}
+function evtChkDayRender() {
+  var ev = EVENTOS[EVT_CHK_EVENT_ID];
+  var tids = evtChkTareasDeDia(ev, EVT_CHK_DAY_ID);
+  var html = '';
+  if (!tids.length) html = '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Todavía no hay tareas para este día.</span></div>';
+  tids.forEach(function(tid) {
+    var t = ev.checklist[tid];
+    html += '<div class="evt-li">';
+    html += '<button type="button" class="evt-chk' + (t.hecho ? ' on' : '') + '" title="Hecho" onclick="evtChkToggle(\'' + EVT_CHK_EVENT_ID + '\',\'' + tid + '\')">' + (t.hecho ? '✓' : '') + '</button>';
+    html += '<span class="evt-t" style="cursor:pointer;" onclick="evtChkAbrirForm(\'' + EVT_CHK_EVENT_ID + '\',\'' + tid + '\')"><b style="' + (t.hecho ? 'text-decoration:line-through;opacity:0.6;' : '') + '">' + escHtml(t.texto) + '</b>' + (t.responsable ? '<i>' + escHtml(t.responsable) + '</i>' : '') + '</span>';
+    html += '</div>';
+  });
+  document.getElementById('evt-chk-day-list').innerHTML = html;
+}
+function evtChkDayRefrescar() {
+  var modal = document.getElementById('evt-chk-day-modal');
+  if (modal.classList.contains('open')) evtChkDayRender();
+}
+function evtChkDayCerrar() {
+  document.getElementById('evt-chk-day-modal').classList.remove('open');
+  EVT_CHK_DAY_ID = null;
+}
+function evtChkDayAgregar() {
+  evtChkAbrirForm(EVT_CHK_EVENT_ID, null);
 }
 
 function evtEquipoCounts(equipo) {
