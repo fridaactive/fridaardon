@@ -597,6 +597,17 @@
   .evt-cal-day.hoy { box-shadow:0 0 0 2px var(--evt-blue); }
   .evt-cal-dot { width:0.4rem; height:0.4rem; border-radius:50%; margin-top:0.2rem; background:var(--evt-warn); }
   .evt-cal-dot.ok { background:var(--evt-ok); }
+
+  .evt-cal-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -1.25rem; padding:0 1.25rem; }
+  .evt-cal-dow.grande, .evt-cal-grid.grande { grid-template-columns:repeat(7, 5.9rem); width:max-content; }
+  .evt-cal-day.grande { aspect-ratio:auto; min-height:5.4rem; min-width:0; border-radius:10px; align-items:stretch; justify-content:flex-start; padding:0.3rem 0.3rem; gap:0.15rem; }
+  .evt-cal-day.grande .evt-cal-dnum { align-self:flex-start; font:800 0.8rem 'DM Sans',sans-serif; }
+  .evt-cal-tarea { display:flex; align-items:center; gap:0.25rem; width:100%; min-width:0; font:600 0.66rem 'DM Sans',sans-serif; color:var(--evt-navy); text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; background:var(--evt-blue-lt); border-radius:5px; padding:0.15rem 0.3rem; cursor:pointer; box-sizing:border-box; }
+  .evt-cal-tarea span:last-child { overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .evt-cal-tarea.on { text-decoration:line-through; opacity:0.6; background:var(--evt-ok-lt); }
+  .evt-cal-chk { width:0.55rem; height:0.55rem; border-radius:50%; border:1.5px solid var(--evt-blue); flex-shrink:0; }
+  .evt-cal-tarea.on .evt-cal-chk { background:var(--evt-ok); border-color:var(--evt-ok); }
+  .evt-cal-mas { font:700 0.64rem 'DM Sans',sans-serif; color:var(--evt-muted); }
   .evt-sim small { font:800 0.68rem 'DM Sans',sans-serif; letter-spacing:0.08em; color:var(--evt-cream); }
   .evt-sim-big { font:400 2.1rem 'Archivo Black','DM Sans',sans-serif; margin:0.4rem 0 0.25rem; }
   .evt-sim p { font:500 0.8rem/1.45 'DM Sans',sans-serif; opacity:0.85; margin:0 0 0.7rem; }
@@ -1774,6 +1785,11 @@
     <div id="evt-detail-view" style="display:none;">
       <button type="button" class="evt-back" onclick="evtVerLista()">‹ Todos los eventos</button>
       <div id="evt-detail"></div>
+    </div>
+
+    <div id="evt-pendientes-view" style="display:none;">
+      <button type="button" class="evt-back" onclick="evtPendientesVolver()">‹ Volver</button>
+      <div id="evt-pendientes-full"></div>
     </div>
   </div>
 </div>
@@ -8284,16 +8300,16 @@ function evtRenderDetail(id) {
   var secciones = [
     { key: 'inscritas', label: 'Inscritas', sub: evtInscritasSub(ev), body: evtAsistBodyHtml },
     { key: 'dinero', label: 'Dinero', sub: evtDineroSub(ev), body: evtDineroBodyHtml },
-    { key: 'pendientes', label: 'Pendientes', sub: evtPendientesSub(ev), body: evtPendientesBodyHtml },
+    { key: 'pendientes', label: 'Pendientes', sub: evtPendientesSub(ev), nav: 'evtPendientesVerGrande(\'' + id + '\')' },
     { key: 'equipo', label: 'Qué llevar', sub: evtEquipoSub(ev), body: evtEquipoBodyHtml },
     { key: 'patrocinadores', label: 'Patrocinadores', sub: evtPatroSub(ev), body: evtPatroBodyHtml },
     { key: 'info', label: 'Info y cronograma', sub: evtInfoSub(ev), body: evtInfoBodyHtml }
   ];
 
   secciones.forEach(function(s) {
-    var abierto = !!EVT_OPEN[s.key];
+    var abierto = !s.nav && !!EVT_OPEN[s.key];
     html += '<div class="evt-acc' + (abierto ? ' open' : '') + '">';
-    html += '<div class="evt-acc-hd" onclick="evtAccToggle(\'' + id + '\',\'' + s.key + '\')">' + evtIcHtml(s.key)
+    html += '<div class="evt-acc-hd" onclick="' + (s.nav || ('evtAccToggle(\'' + id + '\',\'' + s.key + '\')')) + '">' + evtIcHtml(s.key)
       + '<span class="evt-t"><b>' + escHtml(s.label) + '</b><i>' + s.sub + '</i></span>'
       + '<span class="evt-acc-ar">›</span></div>';
     if (abierto) html += '<div class="evt-acc-body">' + s.body(id, ev) + '</div>';
@@ -8730,48 +8746,66 @@ function evtCalMesCambiar(id, delta) {
   EVT_CAL_MONTH += delta;
   if (EVT_CAL_MONTH < 0) { EVT_CAL_MONTH = 11; EVT_CAL_YEAR--; }
   else if (EVT_CAL_MONTH > 11) { EVT_CAL_MONTH = 0; EVT_CAL_YEAR++; }
-  evtRenderDetail(id);
+  evtPendientesRenderGrande(id);
 }
-function evtPendientesBodyHtml(id, ev) {
+function evtPendientesVerGrande(id) {
+  document.getElementById('evt-detail-view').style.display = 'none';
+  document.getElementById('evt-pendientes-view').style.display = '';
+  evtPendientesRenderGrande(id);
+}
+function evtPendientesVolver() {
+  document.getElementById('evt-pendientes-view').style.display = 'none';
+  document.getElementById('evt-detail-view').style.display = '';
+  evtRenderDetail(EVT_VIEW_ID);
+}
+function evtPendientesRenderGrande(id) {
+  var ev = EVENTOS[id];
   evtCalInit(ev);
   var c = evtChkCounts(ev.checklist);
   var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
   var y = EVT_CAL_YEAR, m = EVT_CAL_MONTH;
   var hoyIso = evtCalIso(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
   var eventoIso = ev.fecha || '';
+  var MAX_MINI = 3;
 
-  var html = '<div style="display:flex;justify-content:flex-end;margin-bottom:0.3rem;"><a style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-blue);cursor:pointer;" onclick="evtChkAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
+  var html = '<div class="evt-top" style="margin-bottom:0.6rem;"><h2 style="font-size:1.05rem;">Pendientes</h2><a style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-blue);cursor:pointer;" onclick="EVT_CHK_DAY_ID=\'' + hoyIso + '\';evtChkAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
   html += '<p style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.3rem 0 0.3rem;">' + c.done + ' / ' + c.total + ' tareas hechas</p>';
   html += '<div class="evt-bar"><i style="width:' + pct + '%"></i></div>';
 
   html += '<div class="evt-cal-top"><button type="button" class="evt-cal-nav" onclick="evtCalMesCambiar(\'' + id + '\',-1)">‹</button><span class="evt-cal-mes">' + EVT_MESES[m] + ' ' + y + '</span><button type="button" class="evt-cal-nav" onclick="evtCalMesCambiar(\'' + id + '\',1)">›</button></div>';
-  html += '<div class="evt-cal-dow">' + EVT_DIAS_SEMANA.map(function(d) { return '<span>' + d + '</span>'; }).join('') + '</div>';
+  html += '<p style="font:600 0.72rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.2rem 0 0.5rem;">Desliza hacia los lados para ver toda la semana →</p>';
 
   var primerDia = new Date(y, m, 1).getDay(); // 0=domingo
   var offset = (primerDia + 6) % 7; // convertir a que la semana empiece lunes
   var diasDelMes = new Date(y, m + 1, 0).getDate();
 
-  html += '<div class="evt-cal-grid">';
-  for (var i = 0; i < offset; i++) html += '<div class="evt-cal-day vacio"></div>';
+  html += '<div class="evt-cal-scroll"><div>';
+  html += '<div class="evt-cal-dow grande">' + EVT_DIAS_SEMANA.map(function(d) { return '<span>' + d + '</span>'; }).join('') + '</div>';
+  html += '<div class="evt-cal-grid grande">';
+  for (var i = 0; i < offset; i++) html += '<div class="evt-cal-day grande vacio"></div>';
   for (var d = 1; d <= diasDelMes; d++) {
     var iso = evtCalIso(y, m, d);
     var tids = evtChkTareasDeDia(ev, iso);
-    var done = tids.filter(function(tid) { return ev.checklist[tid].hecho; }).length;
-    var cls = 'evt-cal-day';
+    var cls = 'evt-cal-day grande';
     if (iso === eventoIso) cls += ' evento';
     if (iso < hoyIso) cls += ' pasado';
     if (iso === hoyIso) cls += ' hoy';
-    html += '<button type="button" class="' + cls + '" onclick="evtChkDayAbrir(\'' + id + '\',\'' + iso + '\')">' + d;
-    if (tids.length) html += '<span class="evt-cal-dot' + (done === tids.length ? ' ok' : '') + '"></span>';
-    html += '</button>';
+    html += '<div class="' + cls + '" onclick="evtChkDayAbrir(\'' + id + '\',\'' + iso + '\')">';
+    html += '<span class="evt-cal-dnum">' + d + '</span>';
+    tids.slice(0, MAX_MINI).forEach(function(tid) {
+      var t = ev.checklist[tid];
+      html += '<div class="evt-cal-tarea' + (t.hecho ? ' on' : '') + '" onclick="event.stopPropagation();evtChkToggle(\'' + id + '\',\'' + tid + '\')"><span class="evt-cal-chk"></span><span>' + escHtml(evtTruncar(t.texto, 20)) + '</span></div>';
+    });
+    if (tids.length > MAX_MINI) html += '<div class="evt-cal-mas">+' + (tids.length - MAX_MINI) + ' más</div>';
+    html += '</div>';
   }
-  html += '</div>';
+  html += '</div></div></div>';
 
-  return html;
+  document.getElementById('evt-pendientes-full').innerHTML = html;
 }
 function evtChkToggle(id, tid) {
   var t = EVENTOS[id].checklist[tid]; t.hecho = !t.hecho;
-  evtGuardarEvento(id); evtRenderDetail(id); evtChkDayRefrescar();
+  evtGuardarEvento(id); evtPendientesRenderGrande(id); evtChkDayRefrescar();
 }
 var EVT_CHK_EVENT_ID = null, EVT_CHK_EDIT_ID = null, EVT_CHK_DAY_ID = null;
 function evtChkAbrirForm(eventId, tid) {
@@ -8807,7 +8841,7 @@ function evtChkGuardarForm() {
   };
   evtGuardarEvento(EVT_CHK_EVENT_ID);
   document.getElementById('evt-chk-modal').classList.remove('open');
-  evtRenderDetail(EVT_CHK_EVENT_ID);
+  evtPendientesRenderGrande(EVT_CHK_EVENT_ID);
   evtChkDayAbrir(EVT_CHK_EVENT_ID, EVT_CHK_DAY_ID || fecha);
 }
 function evtChkEliminar() {
@@ -8817,7 +8851,7 @@ function evtChkEliminar() {
   delete ev.checklist[EVT_CHK_EDIT_ID];
   evtGuardarEvento(EVT_CHK_EVENT_ID);
   document.getElementById('evt-chk-modal').classList.remove('open');
-  evtRenderDetail(EVT_CHK_EVENT_ID);
+  evtPendientesRenderGrande(EVT_CHK_EVENT_ID);
   if (EVT_CHK_DAY_ID) evtChkDayAbrir(EVT_CHK_EVENT_ID, EVT_CHK_DAY_ID);
 }
 function evtChkDayAbrir(eventId, iso) {
