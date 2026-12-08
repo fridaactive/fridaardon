@@ -115,6 +115,7 @@
   .menu-wrap { padding:1.5rem 1.25rem; max-width:720px; margin:0 auto; }
 
   .menu-card {
+    position:relative;
     background:#fff;
     border:1.5px solid var(--border);
     border-radius:18px;
@@ -125,6 +126,7 @@
     -webkit-tap-highlight-color:transparent;
     touch-action:manipulation;
   }
+  .menu-card:before { content:''; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--c, var(--blue)); }
 
   .menu-card:active { border-color:var(--blue); box-shadow:0 4px 20px rgba(28,85,229,0.12); }
 
@@ -140,12 +142,10 @@
     border-radius:14px;
     display:flex; align-items:center; justify-content:center;
     flex-shrink:0;
+    background:var(--c, var(--blue-lt));
+    color:#fff;
   }
-  .menu-icon svg { width:1.4rem; height:1.4rem; stroke-width:1.8; }
-
-  .menu-icon.blue { background:var(--blue-lt); color:var(--blue); }
-  .menu-icon.cream { background:var(--grad); color:#9A7700; }
-  .menu-icon.green { background:#F0FFF0; color:#2a7a2a; }
+  .menu-icon svg { width:1.4rem; height:1.4rem; stroke-width:1.8; stroke:#fff; }
 
   .menu-info { flex:1; }
   .menu-title { font-size:1rem; font-weight:700; color:var(--text); margin-bottom:0.2rem; }
@@ -938,11 +938,8 @@
   @media (hover:hover) { body.admin-v2 .menu-card:hover { transform:translateY(-2px); box-shadow:0 8px 0 var(--line); border-color:#C9D7F7; } }
   body.admin-v2 .menu-title { text-transform:uppercase; font-size:1.02rem; letter-spacing:0.01em; }
   body.admin-v2 .menu-desc { font-weight:400; }
-  body.admin-v2 .menu-icon { border-radius:16px; }
-  body.admin-v2 .menu-icon.blue { background:var(--blue); color:#fff; box-shadow:0 3px 0 var(--relief); }
-  body.admin-v2 .menu-icon.cream { background:var(--cream); color:#0D1B3E; box-shadow:0 3px 0 #C9B57A; }
-  body.admin-v2 .menu-icon.green { background:#0D1B3E; color:var(--cream); box-shadow:0 3px 0 #000; }
-  body.admin-v2 .menu-arrow { color:var(--blue); font-weight:700; }
+  body.admin-v2 .menu-icon { border-radius:16px; background:var(--c, var(--blue)); color:#fff; box-shadow:0 3px 0 color-mix(in srgb, var(--c, var(--blue)) 100%, black 35%); }
+  body.admin-v2 .menu-arrow { color:var(--c, var(--blue)); font-weight:700; }
   body.admin-v2 #btn-quick-quote { border-radius:24px !important; box-shadow:0 6px 0 var(--relief); font-family:'Archivo Black','DM Sans',sans-serif !important; text-transform:uppercase; letter-spacing:0.01em; animation:adUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both; }
   body.admin-v2 #btn-quick-quote:active { transform:translateY(5px); box-shadow:0 1px 0 var(--relief); }
 
@@ -1268,9 +1265,9 @@
 
   <div class="menu-wrap">
 
-    <div class="menu-card" onclick="showScreen('clientes')">
+    <div class="menu-card" style="--c:var(--c-ins);--cl:var(--c-ins-lt);" onclick="showScreen('clientes')">
       <div class="menu-card-header">
-        <div class="menu-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M20.5 20c0-2.6-1.7-4.6-3.8-5.1"/></svg></div>
+        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M20.5 20c0-2.6-1.7-4.6-3.8-5.1"/></svg></div>
         <div class="menu-info">
           <div class="menu-title">Mis Clientes</div>
           <div class="menu-desc">Presenciales · Online · Rutinas</div>
@@ -1279,9 +1276,9 @@
       </div>
     </div>
 
-    <div class="menu-card" onclick="showScreen('planificacion')">
+    <div class="menu-card" style="--c:var(--c-pat);--cl:var(--c-pat-lt);" onclick="showScreen('planificacion')">
       <div class="menu-card-header">
-        <div class="menu-icon cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h1M12 14h1M16 14h1M8 17.5h1M12 17.5h1"/></svg></div>
+        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h1M12 14h1M16 14h1M8 17.5h1M12 17.5h1"/></svg></div>
         <div class="menu-info">
           <div class="menu-title">Planificación Semanal</div>
           <div class="menu-desc">Calendario Lun–Dom · 5 am – 7 pm</div>
@@ -1290,9 +1287,9 @@
       </div>
     </div>
 
-    <div class="menu-card" onclick="showScreen('finanzas')">
+    <div class="menu-card" style="--c:var(--c-din);--cl:var(--c-din-lt);" onclick="showScreen('finanzas')">
       <div class="menu-card-header">
-        <div class="menu-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h12a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M3.5 8.5V7A2.5 2.5 0 0 1 6 4.5h9"/><circle cx="16.5" cy="13" r="1.4"/></svg></div>
+        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h12a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M3.5 8.5V7A2.5 2.5 0 0 1 6 4.5h9"/><circle cx="16.5" cy="13" r="1.4"/></svg></div>
         <div class="menu-info">
           <div class="menu-title">Mis Finanzas</div>
           <div class="menu-desc">Ingresos · Gastos · Metas · Ahorros</div>
@@ -1301,9 +1298,9 @@
       </div>
     </div>
 
-    <div class="menu-card" onclick="planesAbrir()">
+    <div class="menu-card" style="--c:var(--c-pen);--cl:var(--c-pen-lt);" onclick="planesAbrir()">
       <div class="menu-card-header">
-        <div class="menu-icon cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9 15l2 2 4-4"/></svg></div>
+        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9 15l2 2 4-4"/></svg></div>
         <div class="menu-info">
           <div class="menu-title">Planes por renovar</div>
           <div class="menu-desc">Rutina y alimentación · reporte de la semana 4</div>
@@ -1313,9 +1310,9 @@
       </div>
     </div>
 
-    <div class="menu-card" onclick="showScreen('portal-content')">
+    <div class="menu-card" style="--c:var(--c-lle);--cl:var(--c-lle-lt);" onclick="showScreen('portal-content')">
       <div class="menu-card-header">
-        <div class="menu-icon cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="4" rx="1"/><rect x="4.5" y="13" width="15" height="7" rx="1.5"/><path d="M12 9v11"/><path d="M12 9c-1-2.2-2.6-3.5-4-3.5S6 6.5 6.3 8 8.5 9 12 9Z"/><path d="M12 9c1-2.2 2.6-3.5 4-3.5S18 6.5 17.7 8 15.5 9 12 9Z"/></svg></div>
+        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="4" rx="1"/><rect x="4.5" y="13" width="15" height="7" rx="1.5"/><path d="M12 9v11"/><path d="M12 9c-1-2.2-2.6-3.5-4-3.5S6 6.5 6.3 8 8.5 9 12 9Z"/><path d="M12 9c1-2.2 2.6-3.5 4-3.5S18 6.5 17.7 8 15.5 9 12 9Z"/></svg></div>
         <div class="menu-info">
           <div class="menu-title">Portal de Clientes</div>
           <div class="menu-desc">Mensajes · Solicitudes · Beneficios · Anuncios</div>
@@ -1325,9 +1322,9 @@
       </div>
     </div>
 
-    <div class="menu-card" onclick="showScreen('eventos')">
+    <div class="menu-card" style="--c:var(--c-inf);--cl:var(--c-inf-lt);" onclick="showScreen('eventos')">
       <div class="menu-card-header">
-        <div class="menu-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15.5" r="2.2"/></svg></div>
+        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15.5" r="2.2"/></svg></div>
         <div class="menu-info">
           <div class="menu-title">Eventos</div>
           <div class="menu-desc">Inscritas · Gastos · Presupuesto</div>
