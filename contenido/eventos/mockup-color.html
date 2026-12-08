@@ -1,0 +1,197 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eventos con color</title>
+<style>
+@font-face{font-family:'Archivo Black';src:url(../merch/fuentes/ArchivoBlack.ttf)}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(../merch/fuentes/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(../merch/fuentes/dm-sans-latin-700-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:800;src:url(../merch/fuentes/dm-sans-latin-800-normal.woff2)}
+:root{
+  --navy:#0D1B3E;--blue:#1C55E5;--blue-lt:#EAF1FF;--cream:#F5ECCB;--cream-dk:#E9D9A0;--bg:#F4F7FF;--line:#E2E8F4;--muted:#6B7590;
+  /* un color por sección */
+  --c-ins:#1C55E5;--c-ins-lt:#EAF1FF;
+  --c-din:#1F9D6B;--c-din-lt:#E3F6EE;
+  --c-pen:#E59A12;--c-pen-lt:#FFF3D9;
+  --c-lle:#F0645A;--c-lle-lt:#FFE9E6;
+  --c-pat:#7A5AF0;--c-pat-lt:#F0EBFF;
+  --c-inf:#0D1B3E;--c-inf-lt:#F5ECCB;
+  --bad:#E0565A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#DCE3F1;font-family:'DM Sans',sans-serif;color:var(--navy);padding:40px;width:max-content}
+.wrap{display:flex;gap:36px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center}
+.cap{font:800 13px 'DM Sans';letter-spacing:.18em;color:#5b6684;margin-top:16px;text-transform:uppercase}
+.ph{width:390px;min-height:900px;background:var(--bg);border-radius:44px;overflow:hidden;box-shadow:0 24px 60px rgba(13,27,62,.2);padding-bottom:28px;position:relative}
+/* barra superior */
+.bar{background:linear-gradient(135deg,#1C55E5,#0D2C8F 80%);padding:50px 20px 22px;color:#fff;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.bar:after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.08)}
+.bar .back{display:inline-block;background:var(--cream);color:var(--navy);font:800 13px 'DM Sans';padding:7px 14px;border-radius:999px;box-shadow:0 3px 0 var(--cream-dk)}
+.bar h1{font:400 26px 'Archivo Black';margin-top:14px;letter-spacing:.02em}
+/* hero */
+.hero{margin:-6px 16px 0;position:relative;z-index:2;border-radius:28px;padding:20px;color:#fff;
+  background:radial-gradient(70% 80% at 90% 0%,rgba(110,170,255,.45),transparent 70%),linear-gradient(160deg,#16306E,#0D1B3E 75%);box-shadow:0 14px 30px rgba(13,27,62,.28)}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font:800 11px 'DM Sans';letter-spacing:.12em}
+.tag.live{background:#2BD38F;color:#053B26}
+.tag.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#053B26}
+.hero h2{font:400 23px/1.05 'Archivo Black';margin:12px 0 4px;text-transform:uppercase}
+.hero h2 span{color:var(--cream)}
+.hero p{font:500 13px 'DM Sans';opacity:.8}
+.hrow{display:flex;align-items:center;gap:14px;margin-top:16px}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+.hs{background:rgba(255,255,255,.1);border-radius:14px;padding:9px 11px}
+.hs small{display:block;font:800 10px 'DM Sans';letter-spacing:.12em;opacity:.7}
+.hs b{font:400 18px 'Archivo Black'}
+.hs b.g{color:#5CF0B0}.hs b.c{color:var(--cream)}
+/* filas acordeón */
+.acc{margin:12px 16px 0;background:#fff;border-radius:22px;box-shadow:0 2px 0 var(--line),0 8px 18px rgba(13,27,62,.05);overflow:hidden;position:relative}
+.acc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.ah{display:flex;align-items:center;gap:13px;padding:14px 16px 14px 20px}
+.ic{width:44px;height:44px;border-radius:14px;background:var(--c);display:grid;place-items:center;flex:none;box-shadow:0 4px 10px -2px var(--c)}
+.ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.at{flex:1;min-width:0}
+.at b{display:block;font:400 15px 'Archivo Black';letter-spacing:.01em}
+.at i{font-style:normal;font:700 12.5px 'DM Sans';color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:2px}
+.at i em{font-style:normal;color:var(--c)}
+.mini{height:6px;border-radius:9px;background:var(--cl);margin-top:7px;overflow:hidden}
+.mini span{display:block;height:100%;background:var(--c);border-radius:9px}
+.pill{font:800 12px 'DM Sans';background:var(--cl);color:var(--c);padding:6px 10px;border-radius:999px;flex:none}
+.chev{width:28px;height:28px;border-radius:50%;background:var(--cl);display:grid;place-items:center;flex:none}
+.chev svg{width:14px;height:14px;stroke:var(--c);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.open .ah{background:var(--cl)}
+.open .chev{background:#fff;transform:rotate(90deg)}
+.ab{padding:14px 16px 16px 20px}
+.ins{--c:var(--c-ins);--cl:var(--c-ins-lt)}.din{--c:var(--c-din);--cl:var(--c-din-lt)}.pen{--c:var(--c-pen);--cl:var(--c-pen-lt)}
+.lle{--c:var(--c-lle);--cl:var(--c-lle-lt)}.pat{--c:var(--c-pat);--cl:var(--c-pat-lt)}.inf{--c:var(--c-inf);--cl:var(--c-inf-lt)}
+.pen .pill,.inf .pill{color:var(--navy)}
+/* contenido */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.st{border-radius:16px;padding:10px 4px;text-align:center}
+.st b{display:block;font:400 22px 'Archivo Black'}
+.st small{font:800 9.5px 'DM Sans';letter-spacing:.08em}
+.st.ok{background:var(--c-din-lt);color:#137A52}.st.wa{background:var(--c-pen-lt);color:#9A6308}.st.fr{background:var(--cream);color:#7A6420}.st.li{background:var(--c-ins-lt);color:var(--blue)}
+.filt{display:flex;gap:6px;margin:12px 0}
+.f{font:800 12px 'DM Sans';padding:7px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--muted)}
+.f.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.f.ok{border-color:#BDE8D5;color:#137A52}.f.wa{border-color:#F5DCA8;color:#9A6308}
+.person{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 13px 'DM Sans';flex:none}
+.person div{flex:1}.person b{font:800 14px 'DM Sans';display:block}.person i{font-style:normal;font:500 12px 'DM Sans';color:var(--muted)}
+.st-pill{font:800 11px 'DM Sans';padding:5px 10px;border-radius:999px}
+.p-ok{background:var(--c-din-lt);color:#137A52}.p-wa{background:var(--c-pen-lt);color:#9A6308}.p-fr{background:var(--cream);color:#7A6420}
+.btn{display:block;text-align:center;font:800 14px 'DM Sans';padding:12px;border-radius:16px;margin-top:12px}
+.btn.pri{background:var(--c);color:#fff;box-shadow:0 4px 0 rgba(13,27,62,.18)}
+.btn.sec{background:var(--cl);color:var(--c)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.k{border-radius:18px;padding:13px}
+.k small{font:800 10px 'DM Sans';letter-spacing:.12em;display:block;opacity:.85}
+.k b{font:400 24px 'Archivo Black';display:block;margin:3px 0 1px}
+.k i{font-style:normal;font:700 11.5px 'DM Sans';opacity:.85}
+.k.cob{background:var(--c-din);color:#fff}
+.k.gas{background:var(--c-pen-lt);color:#7A4E05}
+.k.gan{background:var(--navy);color:#fff}.k.gan b{color:#5CF0B0}
+.k.be{background:var(--cream);color:var(--navy)}
+.meter{margin-top:12px;background:var(--bg);border-radius:16px;padding:12px}
+.meter small{font:800 11px 'DM Sans';color:var(--muted);letter-spacing:.06em}
+.track{height:12px;border-radius:9px;background:#E3E8F3;position:relative;margin:8px 0 4px;overflow:visible}
+.track span{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--c-din),#2BD38F)}
+.track em{position:absolute;top:-5px;width:3px;height:22px;background:var(--navy);border-radius:2px}
+.meter p{font:700 12px 'DM Sans';color:var(--muted);display:flex;justify-content:space-between}
+.phase{display:flex;gap:11px;padding-top:10px}
+.dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 11px 'DM Sans'}
+.dot.done{background:var(--c-din);color:#fff}.dot.now{background:var(--c-pen);color:#fff;box-shadow:0 0 0 5px var(--c-pen-lt)}.dot.next{background:#E3E8F3;color:var(--muted)}
+.phase .bd{flex:1;border-left:2px dashed var(--line);margin-left:-24px;padding-left:24px;padding-bottom:6px}
+.phase h4{font:400 14px 'Archivo Black';display:flex;justify-content:space-between;align-items:center}
+.phase h4 span{font:800 11px 'DM Sans';padding:3px 8px;border-radius:999px}
+.task{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-top:7px}
+.task .cb{width:20px;height:20px;border-radius:7px;border:2px solid #C6CEDF;flex:none;margin-top:1px;display:grid;place-items:center}
+.task.done{background:var(--c-din-lt);border-color:transparent}
+.task.done .cb{background:var(--c-din);border-color:var(--c-din)}
+.task.done b{text-decoration:line-through;opacity:.55}
+.task b{font:700 13px/1.3 'DM Sans';display:block}
+.task i{font-style:normal;font:800 11px 'DM Sans';color:var(--muted)}
+.task i.late{color:var(--bad)}
+.fab{position:absolute;right:18px;bottom:22px;width:58px;height:58px;border-radius:20px;background:var(--blue);display:grid;place-items:center;box-shadow:0 10px 20px rgba(28,85,229,.4)}
+.fab svg{width:26px;height:26px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round}
+.note{margin:18px 16px 0;font:700 12px/1.4 'DM Sans';color:var(--muted);text-align:center}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-ins" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.8"/></symbol>
+<symbol id="i-din" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.7"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9l2 2 4-4M8 15h8"/></symbol>
+<symbol id="i-lle" viewBox="0 0 24 24"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></symbol>
+<symbol id="i-pat" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+<symbol id="i-inf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</defs></svg>
+<div class="wrap">
+
+<!-- 1. Todo cerrado -->
+<div class="col"><div class="ph">
+  <div class="bar"><span class="back">← Eventos</span><h1>EVENTOS</h1></div>
+  <div class="hero">
+    <span class="tag live">EN VENTA</span>
+    <h2>Active Christmas<br><span>Morning</span></h2>
+    <p>Sáb 19 dic · 6:45 a. m. · Presidente Plaza</p>
+    <div class="hrow">
+      <svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle cx="43" cy="43" r="36" fill="none" stroke="#F5ECCB" stroke-width="10" stroke-linecap="round" stroke-dasharray="135.7 226.2" transform="rotate(-90 43 43)"/><text x="43" y="46" text-anchor="middle" fill="#fff" font-family="Archivo Black" font-size="20">12</text><text x="43" y="61" text-anchor="middle" fill="#fff" opacity=".7" font-family="DM Sans" font-weight="800" font-size="9.5">DE 20</text></svg>
+      <div class="hstats">
+        <div class="hs"><small>COBRADO</small><b>$200</b></div>
+        <div class="hs"><small>GANANCIA</small><b class="g">+$28</b></div>
+        <div class="hs"><small>FALTAN</small><b class="c">7 días</b></div>
+        <div class="hs"><small>POR COBRAR</small><b>$50</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="acc ins"><div class="ah"><div class="ic"><svg><use href="#i-ins"/></svg></div><div class="at"><b>Inscritas</b><i>12 de 20 · <em>2 pendientes de pago</em></i><div class="mini"><span style="width:60%"></span></div></div><div class="chev"><svg><use href="#chev"/></svg></div></div></div>
+  <div class="acc din"><div class="ah"><div class="ic"><svg><use href="#i-din"/></svg></div><div class="at"><b>Dinero</b><i>Cobrado $200 · Gastos $172 · <em>+$28</em></i></div><span class="pill">+$28</span><div class="chev"><svg><use href="#chev"/></svg></div></div></div>
+  <div class="acc pen"><div class="ah"><div class="ic"><svg><use href="#i-pen"/></svg></div><div class="at"><b>Pendientes</b><i>4 de 8 · próximo: sticker del espejo</i><div class="mini"><span style="width:50%"></span></div></div><div class="chev"><svg><use href="#chev"/></svg></div></div></div>
+  <div class="acc lle"><div class="ah"><div class="ic"><svg><use href="#i-lle"/></svg></div><div class="at"><b>Qué llevar</b><i>6 de 9 listos · faltan bocina y micrófono</i><div class="mini"><span style="width:66%"></span></div></div><div class="chev"><svg><use href="#chev"/></svg></div></div></div>
+  <div class="acc pat"><div class="ah"><div class="ic"><svg><use href="#i-pat"/></svg></div><div class="at"><b>Patrocinadores</b><i><em>Electrolit confirmado</em> · Con Huevos</i></div><span class="pill">1 de 2</span><div class="chev"><svg><use href="#chev"/></svg></div></div></div>
+  <div class="acc inf"><div class="ah"><div class="ic"><svg><use href="#i-inf"/></svg></div><div class="at"><b>Info y cronograma</b><i>6:45 llegada · 7:00 strength · 7:30 run</i></div><div class="chev"><svg><use href="#chev"/></svg></div></div></div>
+</div><div class="cap">1 · Todo cerrado</div></div>
+
+<!-- 2. Inscritas abierta -->
+<div class="col"><div class="ph">
+  <div class="bar"><span class="back">← Eventos</span><h1>EVENTOS</h1></div>
+  <div class="acc ins open" style="margin-top:16px"><div class="ah"><div class="ic"><svg><use href="#i-ins"/></svg></div><div class="at"><b>Inscritas</b><i>12 de 20 · <em>2 pendientes de pago</em></i></div><div class="chev"><svg><use href="#chev"/></svg></div></div>
+   <div class="ab">
+    <div class="stats"><div class="st ok"><b>8</b><small>PAGADAS</small></div><div class="st wa"><b>2</b><small>PENDIENTES</small></div><div class="st fr"><b>2</b><small>GRATIS</small></div><div class="st li"><b>8</b><small>LIBRES</small></div></div>
+    <div class="filt"><span class="f on">Todas</span><span class="f wa">Pendientes</span><span class="f ok">Pagadas</span><span class="f">Gratis</span></div>
+    <div class="person"><span class="av" style="background:#EAF1FF;color:#1C55E5">DR</span><div><b>Daniela R.</b><i>Transferencia · talla M</i></div><span class="st-pill p-ok">Pagada</span></div>
+    <div class="person"><span class="av" style="background:#FFE9E6;color:#C8433A">AM</span><div><b>Andrea M.</b><i>Efectivo · talla S</i></div><span class="st-pill p-wa">Pendiente</span></div>
+    <div class="person"><span class="av" style="background:#F0EBFF;color:#6142D6">SL</span><div><b>Sofía L.</b><i>Clienta FridaActive · talla M</i></div><span class="st-pill p-fr">Gratis</span></div>
+    <div class="person"><span class="av" style="background:#E3F6EE;color:#137A52">GP</span><div><b>Gabriela P.</b><i>Transferencia · talla L</i></div><span class="st-pill p-ok">Pagada</span></div>
+    <div class="btn pri">+ Agregar inscrita</div>
+   </div></div>
+  <div class="acc din"><div class="ah"><div class="ic"><svg><use href="#i-din"/></svg></div><div class="at"><b>Dinero</b><i>Cobrado $200 · Gastos $172 · <em>+$28</em></i></div><span class="pill">+$28</span><div class="chev"><svg><use href="#chev"/></svg></div></div></div>
+  <div class="acc pen"><div class="ah"><div class="ic"><svg><use href="#i-pen"/></svg></div><div class="at"><b>Pendientes</b><i>4 de 8 · próximo: sticker del espejo</i><div class="mini"><span style="width:50%"></span></div></div><div class="chev"><svg><use href="#chev"/></svg></div></div></div>
+  <div class="fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+</div><div class="cap">2 · Inscritas abierta</div></div>
+
+<!-- 3. Dinero + Pendientes -->
+<div class="col"><div class="ph">
+  <div class="bar"><span class="back">← Eventos</span><h1>EVENTOS</h1></div>
+  <div class="acc din open" style="margin-top:16px"><div class="ah"><div class="ic"><svg><use href="#i-din"/></svg></div><div class="at"><b>Dinero</b><i>Cobrado $200 · Gastos $172</i></div><span class="pill" style="background:#fff">+$28</span><div class="chev"><svg><use href="#chev"/></svg></div></div>
+   <div class="ab">
+    <div class="kpis">
+      <div class="k cob"><small>COBRADO</small><b>$200</b><i>8 pagadas · faltan $50</i></div>
+      <div class="k gas"><small>GASTOS</small><b>$172</b><i>2 por cotizar</i></div>
+      <div class="k gan"><small>GANANCIA HOY</small><b>+$28</b><i>si cobras todo: +$78</i></div>
+      <div class="k be"><small>PARA NO PERDER</small><b>7 pagadas</b><i>ya las pasaste</i></div>
+    </div>
+    <div class="meter"><small>CAMINO A GANANCIA</small><div class="track"><span style="width:62%"></span><em style="left:54%"></em></div><p><span>0</span><span>punto de equilibrio: 7</span><span>13</span></p></div>
+   </div></div>
+  <div class="acc pen open"><div class="ah"><div class="ic"><svg><use href="#i-pen"/></svg></div><div class="at"><b>Pendientes</b><i>4 de 8 hechos</i><div class="mini" style="background:#fff"><span style="width:50%"></span></div></div><div class="chev"><svg><use href="#chev"/></svg></div></div>
+   <div class="ab">
+    <div class="phase"><span class="dot done">✓</span><div class="bd"><h4>3 semanas antes <span class="p-ok">2/2</span></h4>
+      <div class="task done"><span class="cb"></span><div><b>Mandar a hacer las camisetas</b><i>28 nov</i></div></div></div></div>
+    <div class="phase"><span class="dot now">2</span><div class="bd"><h4>1 semana antes <span class="p-wa">1/3</span></h4>
+      <div class="task"><span class="cb"></span><div><b>Sticker FridaActive para el espejo</b><i class="late">Vencido · 5 dic</i></div></div>
+      <div class="task"><span class="cb"></span><div><b>Logo de Electrolit en las artes</b><i>12 dic</i></div></div></div></div>
+    <div class="phase"><span class="dot next">3</span><div class="bd" style="border:0"><h4>Día del evento <span style="background:#EEF1F7;color:#6B7590">0/2</span></h4></div></div>
+   </div></div>
+</div><div class="cap">3 · Dinero y pendientes</div></div>
+
+</div>
+<p class="note" style="margin-top:26px;font-size:14px">Cada sección tiene su color: Inscritas azul · Dinero verde · Pendientes amarillo · Qué llevar coral · Patrocinadores morado · Info navy/crema</p>
+</body></html>
