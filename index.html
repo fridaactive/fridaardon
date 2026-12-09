@@ -2992,7 +2992,7 @@ function renderInicioTab() {
     h += '<button type="button" class="in-hero" data-portada="' + jsAttrEscape(rtPortadaDia(sug.day) || '') + '" onclick="goToRutinaDay(' + sug.index + ')">'
       + '<svg class="fa-sticker fa-sticker-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 5.6 2.4 8 8 9-5.6 1-7.4 3.4-8 9-.6-5.6-2.4-8-8-9 5.6-1 7.4-3.4 8-9z"/></svg><span class="in-hero-tag">HOY · DÍA ' + (sug.index + 1) + '</span>'
       + '<span class="in-hero-bottom"><span><span class="in-hero-title">' + escapeHtml(sug.day.name || ('Día ' + (sug.index + 1))) + '</span>'
-      + '<span class="in-hero-meta">' + nEx + ' ejercicio' + (nEx !== 1 ? 's' : '') + ' · ' + blocks.length + ' bloque' + (blocks.length !== 1 ? 's' : '') + '</span></span>'
+      + '<span class="in-hero-meta">' + nEx + ' ejercicio' + (nEx !== 1 ? 's' : '') + ' · ' + rtBloquesTxt(blocks) + '</span></span>'
       + '<span class="in-hero-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></span>'
       + '</button>';
   } else {
@@ -5292,7 +5292,7 @@ function openExSession(dayId, exId) {
   // botón para entrenar desde aquí en el modo entreno (que registra todo).
   document.getElementById('exs-sets').innerHTML = '';
   document.getElementById('exs-sets').style.display = 'none';
-  var nb = 0, nBloque = 0; (day.blocks || []).forEach(function(b) { if (b.exercises && b.exercises.length) { nb++; if (b === block) nBloque = nb; } });
+  var nBloque = rttNumBloque(day, block);
   var rondas = (block.exercises || []).reduce(function(m, e) { return Math.max(m, exsSeriesCount(e)); }, 1);
   document.getElementById('exs-blk-pill').textContent = '';
   document.getElementById('exs-chips-new').innerHTML = '<span class="rtt-chip">' + escapeHtml(rttBlockTxt(nBloque, block)) + '</span><span class="rtt-chip rtt-chip-cream">' + rondas + ' rondas</span>';
@@ -5413,17 +5413,23 @@ function rttSteps(day) {
   (day.blocks || []).forEach(function(b) {
     var exs = (b.exercises || []).filter(function(e) { return e && e.name; });
     if (!exs.length) return;
-    nb++;
+    if (!rttEsCal(b)) nb++;
     var rondas = exs.reduce(function(m, e) { return Math.max(m, exsSeriesCount(e)); }, 1);
     for (var r = 0; r < rondas; r++) {
       var enRonda = exs.filter(function(e) { return exsSeriesCount(e) > r; });
-      enRonda.forEach(function(e, i) { out.push({ block: b, nb: nb, ex: e, r: r, rondas: rondas, i: i, n: enRonda.length }); });
+      enRonda.forEach(function(e, i) { out.push({ block: b, nb: rttEsCal(b) ? 0 : nb, ex: e, r: r, rondas: rondas, i: i, n: enRonda.length }); });
     }
   });
   return out;
 }
 function rttBlockLabel(b) { var l = String(b.name || '').split('·')[0].replace(/\(?\s*\d+\s*rondas?\s*\)?/ig, '').replace(/^\s*bloque\s*\d*\s*[-:]?\s*/i, '').trim(); return l; }
-function rttBlockTxt(n, b) { var l = rttBlockLabel(b); return 'Bloque ' + n + (l ? ' · ' + l : ''); }
+// El calentamiento no cuenta como bloque: se llama "Calentamiento" y los
+// demás se numeran desde 1 (Bloque 1, Bloque 2…).
+// "2 bloques" (sin contar el calentamiento), o "calentamiento + 2 bloques".
+function rtBloquesTxt(bl) { var n = (bl || []).filter(function(x) { return !rttEsCal(x); }).length, c = (bl || []).length - n; return (c ? 'calentamiento + ' : '') + n + ' bloque' + (n !== 1 ? 's' : ''); }
+function rttEsCal(b) { return /calentamiento/i.test(String((b && b.name) || '')); }
+function rttNumBloque(day, block) { var n = 0, out = 0; ((day && day.blocks) || []).forEach(function(b) { if (b.exercises && b.exercises.length && !rttEsCal(b)) { n++; if (b === block) out = n; } }); return out; }
+function rttBlockTxt(n, b) { if (rttEsCal(b)) return 'Calentamiento'; var l = rttBlockLabel(b); return 'Bloque ' + n + (l ? ' · ' + l : ''); }
 function startGuidedWorkout(dayId) {
   if (PLAN_LOCKED) { alert('Tu programa caducó. Adquirí un nuevo plan para seguir registrando tus sesiones.'); return; }
   var day = currentRutinaData.days.find(function(d) { return d.id === dayId; });
@@ -5436,7 +5442,7 @@ function startGuidedWorkout(dayId) {
   document.getElementById('rtt-start-title').innerHTML = escapeHtml(partes[0].trim()) + (partes[1] ? '<br><span class="fa-marker">' + escapeHtml(partes.slice(1).join('·').trim()) + '</span>' : '');
   var nEx = 0, blocks = (day.blocks || []).filter(function(b) { return b.exercises && b.exercises.length; });
   blocks.forEach(function(b) { nEx += b.exercises.length; });
-  document.getElementById('rtt-start-meta').textContent = nEx + ' ejercicios · ' + blocks.length + ' bloques' + (RTT.meta ? ' · meta ' + RTT.meta + ' min' : '');
+  document.getElementById('rtt-start-meta').textContent = nEx + ' ejercicios · ' + rtBloquesTxt(blocks) + (RTT.meta ? ' · meta ' + RTT.meta + ' min' : '');
   document.getElementById('rtt-go-sub').textContent = nEx + ' ejercicios' + (RTT.meta ? ' · ' + RTT.meta + ' min' : '');
   // Foto de arriba: la imagen del primer video de ese día (si no hay, la de Frida).
   var heroEl = document.getElementById('rtt-start-hero'), thumb = rtPortadaDia(day);
@@ -5451,7 +5457,7 @@ function startGuidedWorkout(dayId) {
         + '<span class="rt-ex-thumb">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>'
         + '<span class="rtt-sbx-t"><b>' + escapeHtml(e.name) + '</b><small>' + escapeHtml(exDosisTxt(b, e)) + '</small></span></button><div class="rtt-sbx-video"></div></div>';
     }).join('');
-    return '<div class="rtt-sb" style="animation-delay:' + (0.12 + i * 0.08).toFixed(2) + 's"><button type="button" class="rtt-sb-head" onclick="this.parentNode.classList.toggle(\'open\')"><span class="rtt-sb-n">' + String(i + 1).padStart(2, '0') + '</span><span class="rtt-sb-t"><b>' + escapeHtml(rttBlockTxt(i + 1, b)) + '</b><small>' + b.exercises.map(function(e) { return escapeHtml(e.name); }).join(' · ') + '</small></span><span class="rtt-sb-r">' + rondas + ' rondas</span><span class="rtt-sb-chev">▾</span></button><div class="rtt-sb-list">' + lista + '</div></div>';
+    return '<div class="rtt-sb" style="animation-delay:' + (0.12 + i * 0.08).toFixed(2) + 's"><button type="button" class="rtt-sb-head" onclick="this.parentNode.classList.toggle(\'open\')"><span class="rtt-sb-n">' + (rttEsCal(b) ? '🔥' : String(rttNumBloque(day, b)).padStart(2, '0')) + '</span><span class="rtt-sb-t"><b>' + escapeHtml(rttBlockTxt(rttNumBloque(day, b), b)) + '</b><small>' + b.exercises.map(function(e) { return escapeHtml(e.name); }).join(' · ') + '</small></span><span class="rtt-sb-r">' + rondas + ' rondas</span><span class="rtt-sb-chev">▾</span></button><div class="rtt-sb-list">' + lista + '</div></div>';
   }).join('');
   rttShow('start');
   document.getElementById('rt-train-modal').style.display = 'flex';
@@ -5771,7 +5777,7 @@ function rttAdvance() {
   if (!next) { rttFinish(); return; }
   var finBloque = next.block !== st.block, finRonda = !finBloque && next.r !== st.r;
   var sec = (finBloque || finRonda) ? (parseInt(st.block.descansoRonda, 10) || st.block.restSecs || 40) : (st.block.restSecs || 40);
-  var titulo = finBloque ? '¡Bloque ' + st.nb + ' listo!' : finRonda ? '¡Ronda ' + (st.r + 1) + '/' + st.rondas + ' lista!' : 'Descansa';
+  var titulo = finBloque ? (st.nb ? '¡Bloque ' + st.nb + ' listo!' : '¡Calentamiento listo!') : finRonda ? '¡Ronda ' + (st.r + 1) + '/' + st.rondas + ' lista!' : 'Descansa';
   RTT.s++;
   rttPaint();
   if (sec > 0) rttRest(sec, titulo, next);
@@ -5782,7 +5788,7 @@ function rttRest(sec, titulo, next) {
   document.getElementById('rtt-rest-conf').innerHTML = titulo === 'Descansa' ? '' : rttConfeti(22);
   var thumb = (function() { var b = findExerciseBankItem(next.ex.name); return b && b.video ? getYouTubeThumbnailUrl(b.video) : null; })();
   document.getElementById('rtt-rest-next').innerHTML = '<span class="rtt-next-thumb">' + (thumb ? '<img src="' + jsAttrEscape(thumb) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>'
-    + '<span class="rtt-next-t"><small>Sigue · Bloque ' + next.nb + ' · ronda ' + (next.r + 1) + '/' + next.rondas + '</small><b>' + escapeHtml(next.ex.name) + '</b><small>' + escapeHtml(exDosisTxt(next.block, next.ex)) + '</small></span>';
+    + '<span class="rtt-next-t"><small>Sigue · ' + (next.nb ? 'Bloque ' + next.nb : 'Calentamiento') + ' · ronda ' + (next.r + 1) + '/' + next.rondas + '</small><b>' + escapeHtml(next.ex.name) + '</b><small>' + escapeHtml(exDosisTxt(next.block, next.ex)) + '</small></span>';
   rttRpePintar(document.getElementById('rtt-rpe'), RTT.rpeEx);
   document.getElementById('rtt-rest').hidden = false;
   rttPaintRest();
@@ -5985,7 +5991,7 @@ function rtDayHeroHtml(day) {
   var h = '<button type="button" class="in-hero" onclick="startGuidedWorkout(\'' + jsAttrEscape(day.id) + '\')"' + (PLAN_LOCKED ? ' disabled' : '') + '>';
   h += '<span class="in-hero-tag">▶ MODO ENTRENO</span>';
   h += '<svg class="fa-sticker fa-sticker-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
-  h += '<span class="in-hero-bottom"><span><span class="in-hero-title">' + escapeHtml(day.name) + '</span><span class="in-hero-meta">' + exCount + ' ejercicio' + (exCount !== 1 ? 's' : '') + ' · ' + blocks.length + ' bloque' + (blocks.length !== 1 ? 's' : '') + '</span></span>';
+  h += '<span class="in-hero-bottom"><span><span class="in-hero-title">' + escapeHtml(day.name) + '</span><span class="in-hero-meta">' + exCount + ' ejercicio' + (exCount !== 1 ? 's' : '') + ' · ' + rtBloquesTxt(blocks) + '</span></span>';
   h += '<span class="in-hero-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></span>';
   h += '</button>';
   return h;
@@ -6159,7 +6165,7 @@ function renderRutinaTab() {
     var nEx = bl.reduce(function(a, b) { return a + b.exercises.length; }, 0);
     html += '<button type="button" class="rt-day rt-day-btn" onclick="startGuidedWorkout(\'' + jsAttrEscape(day.id) + '\')"' + (PLAN_LOCKED ? ' disabled' : '') + ' style="animation-delay:' + (0.05 + i * 0.06).toFixed(2) + 's">';
     html += '<span class="rt-day-summary"><span class="rt-day-num">' + String(i + 1).padStart(2, '0') + '</span>';
-    html += '<span class="rt-day-info"><span class="rt-day-title">' + escapeHtml(day.name) + '</span><span class="rt-day-meta">' + nEx + ' ejercicios · ' + bl.length + ' bloque' + (bl.length !== 1 ? 's' : '') + '</span></span>';
+    html += '<span class="rt-day-info"><span class="rt-day-title">' + escapeHtml(day.name) + '</span><span class="rt-day-meta">' + nEx + ' ejercicios · ' + rtBloquesTxt(bl) + '</span></span>';
     html += '<span class="rt-day-go"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></span></button>';
   });
 
