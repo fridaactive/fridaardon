@@ -8418,7 +8418,7 @@ function evtPendientesSub(ev) {
   return c.done + ' de ' + c.total + ' hechos' + (proximo ? ' · <em>próximo: ' + escHtml(evtTruncar(proximo.texto, 22)) + '</em>' : ' · ¡todo listo!');
 }
 function evtChkProximo(ev) {
-  var pendientes = Object.keys(ev.checklist).map(function(tid) { return ev.checklist[tid]; }).filter(function(t) { return !t.hecho && t.fecha; });
+  var pendientes = Object.keys(ev.checklist).map(function(tid) { return ev.checklist[tid]; }).filter(function(t) { return !t.hecho && evtChkEsFechaIso(t.fecha); });
   pendientes.sort(function(a, b) { return a.fecha.localeCompare(b.fecha); });
   return pendientes[0] || null;
 }
@@ -8860,20 +8860,6 @@ function evtPendientesRenderGrande(id) {
   html += '<p style="font:700 0.78rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.3rem 0 0.3rem;">' + c.done + ' / ' + c.total + ' tareas hechas</p>';
   html += '<div class="evt-bar"><i style="width:' + pct + '%"></i></div>';
 
-  var sinFecha = Object.keys(ev.checklist).filter(function(tid) { return !ev.checklist[tid].fecha; });
-  html += '<div class="evt-sec"><h3 style="font-size:0.95rem;">Lista de pendientes</h3><a onclick="EVT_CHK_DAY_ID=null;evtChkAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
-  html += '<p style="font:600 0.72rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.2rem 0 0.5rem;">Sin fecha todavía. Edítala para ponerle un día y que aparezca en el calendario.</p>';
-  html += '<div class="evt-list" style="margin-bottom:1rem;">';
-  if (!sinFecha.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Nada en la lista por ahora.</span></div>';
-  sinFecha.forEach(function(tid) {
-    var t = ev.checklist[tid];
-    html += '<div class="evt-li">';
-    html += '<button type="button" class="evt-chk' + (t.hecho ? ' on' : '') + '" title="Hecho" onclick="evtChkToggle(\'' + id + '\',\'' + tid + '\')">' + (t.hecho ? '✓' : '') + '</button>';
-    html += '<span class="evt-t" style="cursor:pointer;" onclick="EVT_CHK_DAY_ID=null;evtChkAbrirForm(\'' + id + '\',\'' + tid + '\')"><b style="' + (t.hecho ? 'text-decoration:line-through;opacity:0.6;' : '') + '">' + escHtml(t.texto) + '</b>' + (t.responsable ? '<i>' + escHtml(t.responsable) + '</i>' : '') + '</span>';
-    html += '</div>';
-  });
-  html += '</div>';
-
   html += '<div class="evt-cal-top"><button type="button" class="evt-cal-nav" onclick="evtCalMesCambiar(\'' + id + '\',-1)">‹</button><span class="evt-cal-mes">' + EVT_MESES[m] + ' ' + y + '</span><button type="button" class="evt-cal-nav" onclick="evtCalMesCambiar(\'' + id + '\',1)">›</button></div>';
   html += '<p style="font:600 0.72rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.2rem 0 0.5rem;">Desliza hacia los lados para ver toda la semana →</p>';
 
@@ -8903,8 +8889,24 @@ function evtPendientesRenderGrande(id) {
   }
   html += '</div></div></div>';
 
+  var sinFecha = Object.keys(ev.checklist).filter(function(tid) { return !evtChkEsFechaIso(ev.checklist[tid].fecha); });
+  html += '<div class="evt-sec" style="margin-top:1.25rem;"><h3 style="font-size:0.95rem;">Lista de pendientes</h3><a onclick="EVT_CHK_DAY_ID=null;evtChkAbrirForm(\'' + id + '\', null)">+ Agregar</a></div>';
+  html += '<p style="font:600 0.72rem \'DM Sans\',sans-serif;color:var(--evt-muted);margin:-0.2rem 0 0.5rem;">Sin fecha todavía. Edítala para ponerle un día y que aparezca en el calendario.</p>';
+  html += '<div class="evt-list">';
+  if (!sinFecha.length) html += '<div class="evt-li"><span style="color:var(--evt-muted);font-size:0.82rem;">Nada en la lista por ahora.</span></div>';
+  sinFecha.forEach(function(tid) {
+    var t = ev.checklist[tid];
+    var nota = t.fecha ? 'Antes: ' + escHtml(t.fecha) : '';
+    html += '<div class="evt-li">';
+    html += '<button type="button" class="evt-chk' + (t.hecho ? ' on' : '') + '" title="Hecho" onclick="evtChkToggle(\'' + id + '\',\'' + tid + '\')">' + (t.hecho ? '✓' : '') + '</button>';
+    html += '<span class="evt-t" style="cursor:pointer;" onclick="EVT_CHK_DAY_ID=null;evtChkAbrirForm(\'' + id + '\',\'' + tid + '\')"><b style="' + (t.hecho ? 'text-decoration:line-through;opacity:0.6;' : '') + '">' + escHtml(t.texto) + '</b><i>' + (t.responsable ? escHtml(t.responsable) + (nota ? ' · ' : '') : '') + nota + '</i></span>';
+    html += '</div>';
+  });
+  html += '</div>';
+
   document.getElementById('evt-pendientes-full').innerHTML = html;
 }
+function evtChkEsFechaIso(fecha) { return /^\d{4}-\d{2}-\d{2}$/.test(fecha || ''); }
 function evtChkToggle(id, tid) {
   var t = EVENTOS[id].checklist[tid]; t.hecho = !t.hecho;
   evtGuardarEvento(id); evtPendientesRenderGrande(id); evtChkDayRefrescar();
