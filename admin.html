@@ -3807,6 +3807,38 @@ function renderAdminClientProfile(clientId, uid, portal) {
   html += '<div class="pf-bio">' + bioHtml + '</div>';
   html += '</div>'; // pf-hero
 
+  // ── Estado de "Perfil y ficha completos" (lo que pide el Premio del mes) ──
+  // Mismo cálculo que premioRequisitos()/perfilOk en index.html: para que
+  // cuente, basta con que exista portal.ficha (ya haya guardado el
+  // formulario alguna vez, aunque sea con campos vacíos) — no hace falta
+  // que los 9 campos estén llenos. El desglose de abajo es solo para que
+  // Frida vea qué le falta si quiere animarla a completarla más.
+  var fichaObj = portal.ficha || null;
+  var fp2 = (fichaObj && fichaObj.personal) || {}, fs2 = (fichaObj && fichaObj.salud) || {}, fe2 = (fichaObj && fichaObj.entreno) || {};
+  var fichaItems = [
+    ['Edad', !!fp2.edad], ['Cumpleaños', !!fp2.cumple], ['Teléfono', !!fp2.telefono], ['Ocupación', !!fp2.ocupacion],
+    ['Patologías (o "ninguna")', !!(fs2.patologias && fs2.patologias.trim())], ['Lesiones (o "ninguna")', !!(fs2.lesiones && fs2.lesiones.trim())],
+    ['Días que piensa entrenar', !!(fe2.dias && fe2.dias.length)], ['Objetivo', !!fe2.objetivo], ['Nivel', !!fe2.nivel]
+  ];
+  var fichaDone = fichaItems.filter(function(x) { return x[1]; }).length;
+  var fotoOk = !!perfil.fotoPerfil, bioOk = !!(perfil.bio && String(perfil.bio).trim()), fichaGuardada = !!fichaObj;
+  var premioPerfilOk = fotoOk && bioOk && fichaGuardada;
+  html += '<div class="card">';
+  html += '<div class="card-label">📋 Perfil y ficha completos (Premio del mes)</div>';
+  html += '<div style="font-size:0.85rem;font-weight:700;color:' + (premioPerfilOk ? '#2a7a2a' : 'var(--coral)') + ';margin-bottom:0.5rem;">' + (premioPerfilOk ? '✓ Cumple el requisito' : '✗ Todavía no cumple') + '</div>';
+  html += '<div style="font-size:0.78rem;color:var(--muted);line-height:1.7;">';
+  html += (fotoOk ? '✓' : '✗') + ' Foto de perfil<br>';
+  var bioPreview = String(perfil.bio || ''); if (bioPreview.length > 40) bioPreview = bioPreview.slice(0, 39) + '…';
+  html += (bioOk ? '✓' : '✗') + ' "Sobre ti" (' + (bioOk ? 'escribió: "' + escapeHtmlAdmin(bioPreview) + '"' : 'vacío') + ')<br>';
+  html += (fichaGuardada ? '✓' : '✗') + ' Ficha guardada' + (fichaGuardada ? ' (' + fichaDone + ' de ' + fichaItems.length + ' campos llenos)' : ' — nunca le dio Guardar en el formulario de la ficha');
+  html += '</div>';
+  if (fichaGuardada && fichaDone < fichaItems.length) {
+    html += '<details style="margin-top:0.5rem;"><summary style="font-size:0.72rem;color:var(--blue);cursor:pointer;">Ver detalle de la ficha</summary><div style="font-size:0.74rem;color:var(--muted);line-height:1.8;margin-top:0.4rem;">';
+    fichaItems.forEach(function(it) { html += (it[1] ? '✓' : '✗') + ' ' + it[0] + '<br>'; });
+    html += '</div></details>';
+  }
+  html += '</div>';
+
   // ── Chat ──
   html += '<div class="card" style="' + (needsReply ? 'background:var(--blue-lt);border-color:#C9D9F5;' : '') + '">';
   html += '<div class="card-label">' + (needsReply ? '🔴 Esperando tu respuesta' : '💬 Chat') + '</div>';
