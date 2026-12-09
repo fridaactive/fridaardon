@@ -56,6 +56,42 @@
    "ref": "https://www.youtube.com/watch?v=RDKH2bhrdJk"
   },
   {
+   "id": "bear-to-pike",
+   "nombre": "Bear to pike",
+   "grupo": "Movilidad",
+   "ref": "https://www.youtube.com/results?search_query=Bear%20to%20pike%20t%C3%A9cnica"
+  },
+  {
+   "id": "circulos-de-cadera-en-cuadrupedia",
+   "nombre": "Círculos de cadera en cuadrupedia",
+   "grupo": "Movilidad",
+   "ref": "https://www.youtube.com/results?search_query=C%C3%ADrculos%20de%20cadera%20en%20cuadrupedia%20t%C3%A9cnica"
+  },
+  {
+   "id": "circulos-de-rodillas-acostada",
+   "nombre": "Círculos de rodillas acostada",
+   "grupo": "Movilidad",
+   "ref": "https://www.youtube.com/results?search_query=C%C3%ADrculos%20de%20rodillas%20acostada%20t%C3%A9cnica"
+  },
+  {
+   "id": "del-nino-a-la-cobra",
+   "nombre": "Del niño a la cobra",
+   "grupo": "Movilidad",
+   "ref": "https://www.youtube.com/results?search_query=Del%20ni%C3%B1o%20a%20la%20cobra%20t%C3%A9cnica"
+  },
+  {
+   "id": "limpiaparabrisas-acostada",
+   "nombre": "Limpiaparabrisas acostada",
+   "grupo": "Movilidad",
+   "ref": "https://www.youtube.com/results?search_query=Limpiaparabrisas%20acostada%20t%C3%A9cnica"
+  },
+  {
+   "id": "plank-to-squat",
+   "nombre": "Plank to squat",
+   "grupo": "Movilidad",
+   "ref": "https://www.youtube.com/results?search_query=Plank%20to%20squat%20t%C3%A9cnica"
+  },
+  {
    "id": "equilibrio-en-un-pie",
    "nombre": "Equilibrio en un pie",
    "grupo": "Fuerza y peso corporal",
@@ -230,34 +266,64 @@
    "ref": "https://www.youtube.com/results?search_query=copa%20de%20triceps%20con%20mancuerna%20t%C3%A9cnica"
   },
   {
-   "id": "remo-a-una-mano-con-apoyo-en-el-muslo",
-   "nombre": "Remo a una mano con apoyo en el muslo",
-   "grupo": "Fuerza y peso corporal",
-   "ref": "https://www.youtube.com/results?search_query=remo%20a%20una%20mano%20con%20mancuerna%20apoyo%20en%20la%20pierna"
-  },
-  {
    "id": "press-de-pecho-en-el-piso-con-mancuernas",
    "nombre": "Press de pecho en el piso con mancuernas",
    "grupo": "Fuerza y peso corporal",
    "ref": "https://www.youtube.com/results?search_query=floor%20press%20mancuernas%20tecnica"
   },
   {
-   "id": "puente-de-gluteo-sin-peso",
-   "nombre": "Puente de glúteo sin peso",
+   "id": "abduccion-acostada-de-lado-con-banda",
+   "nombre": "Abducción acostada de lado con banda",
    "grupo": "Fuerza y peso corporal",
-   "ref": "https://www.youtube.com/results?search_query=puente%20de%20gluteo%20tecnica"
+   "ref": "https://www.youtube.com/results?search_query=Abducci%C3%B3n%20acostada%20de%20lado%20con%20banda%20t%C3%A9cnica"
   },
   {
-   "id": "zancada-hacia-atras-alterna",
-   "nombre": "Zancada hacia atrás alterna",
+   "id": "curl-de-biceps-con-press-de-hombro",
+   "nombre": "Curl de bíceps con press de hombro",
    "grupo": "Fuerza y peso corporal",
-   "ref": "https://www.youtube.com/results?search_query=zancada%20hacia%20atras%20alterna%20tecnica"
+   "ref": "https://www.youtube.com/results?search_query=Curl%20de%20b%C3%ADceps%20con%20press%20de%20hombro%20t%C3%A9cnica"
   },
   {
-   "id": "flexiones-con-rodillas-apoyadas",
-   "nombre": "Flexiones con rodillas apoyadas",
+   "id": "peso-muerto-sumo-con-kettlebell",
+   "nombre": "Peso muerto sumo con kettlebell",
    "grupo": "Fuerza y peso corporal",
-   "ref": "https://www.youtube.com/results?search_query=flexiones%20con%20rodillas%20apoyadas%20tecnica"
+   "ref": "https://www.youtube.com/results?search_query=Peso%20muerto%20sumo%20con%20kettlebell%20t%C3%A9cnica"
+  },
+  {
+   "id": "plancha-alta",
+   "nombre": "Plancha alta",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=Plancha%20alta%20t%C3%A9cnica"
+  },
+  {
+   "id": "plancha-inversa",
+   "nombre": "Plancha inversa",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=Plancha%20inversa%20t%C3%A9cnica"
+  },
+  {
+   "id": "sentadilla-sumo-al-sillon-con-mancuerna",
+   "nombre": "Sentadilla sumo al sillón con mancuerna",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=Sentadilla%20sumo%20al%20sill%C3%B3n%20con%20mancuerna%20t%C3%A9cnica"
+  },
+  {
+   "id": "superman-alterno",
+   "nombre": "Superman alterno",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=Superman%20alterno%20t%C3%A9cnica"
+  },
+  {
+   "id": "toques-de-talon-alternos",
+   "nombre": "Toques de talón alternos",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=Toques%20de%20tal%C3%B3n%20alternos%20t%C3%A9cnica"
+  },
+  {
+   "id": "zancada-hacia-atras-con-apoyo-en-silla",
+   "nombre": "Zancada hacia atrás con apoyo en silla",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=Zancada%20hacia%20atr%C3%A1s%20con%20apoyo%20en%20silla%20t%C3%A9cnica"
   },
   {
    "id": "hip-thrust-con-mancuerna",
