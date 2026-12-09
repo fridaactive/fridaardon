@@ -5,11 +5,13 @@
   "Entrenas 3 días por semana, con un día de descanso entre cada uno (por ejemplo lunes, miércoles y viernes).",
   "Cada día tiene un calentamiento (2 rondas) y 2 bloques de 3 ejercicios que repites 4 veces.",
   "Descansa 45 segundos entre ejercicios y 90 segundos al terminar cada ronda.",
-  "Press de hombro: hazlo sentada, usa una silla de comedor firme y ancha, con los pies bien apoyados en el piso y la espalda recta sin recostarte.",
-  "Hip thrust: apoya la parte alta de la espalda (justo bajo los omóplatos) en el borde de un sillón o un banco firme pegado a la pared, para que no se mueva. La mancuerna va sobre tu cadera.",
-  "Mountain climbers: hazlos lentos y controlados, llevando cada rodilla al pecho sin brincar.",
+  "Sentadilla sumo al sillón: baja hasta tocar suavemente el borde del sillón (o de un banco firme) y sube apretando glúteos.",
+  "Peso muerto sumo: si no tienes kettlebell, usa una mancuerna agarrada de un extremo con las dos manos.",
+  "Remo al mentón: sube los codos solo hasta la altura de los hombros, no más arriba.",
+  "Plancha inversa: hazla con las rodillas dobladas (como una mesa) y sube la cadera hasta quedar recta.",
+  "Zancada hacia atrás: ponte de lado a una silla y apóyate con una mano. Haz todas las repeticiones con la misma pierna y luego cambia.",
   "Las libras son una guía: si te sale muy fácil y marcas 😌 o 🙂, sube un poquito; si te cuesta mucho, baja.",
-  "Cuando diga c/lado, haz las repeticiones o el tiempo de cada lado.",
+  "Cuando diga c/lado o c/pierna, haz las repeticiones o el tiempo de cada lado.",
   "Si sientes dolor (no es lo mismo que cansancio), para ese ejercicio y escríbeme.",
   "Si tienes iPhone, sube el volumen para escuchar los sonidos del modo entreno."
  ],
@@ -31,16 +33,16 @@
        "segundos": "40"
       },
       {
-       "name": "Movilidad de cadera 90/90",
+       "name": "Círculos de cadera en cuadrupedia",
        "series": "2",
-       "tipo": "tiempo",
-       "segundos": "40"
+       "tipo": "reps",
+       "reps": "8 c/lado"
       },
       {
-       "name": "Caminata lateral con banda",
+       "name": "Bird dog",
        "series": "2",
-       "reps": "10 pasos c/lado",
-       "tipo": "reps"
+       "tipo": "reps",
+       "reps": "8 c/lado"
       }
      ]
     },
@@ -52,18 +54,18 @@
      "descansoRonda": 90,
      "exercises": [
       {
-       "name": "Sentadilla goblet con mancuerna",
+       "name": "Sentadilla sumo al sillón con mancuerna",
        "series": "4",
        "reps": "12",
        "tipo": "reps",
        "carga": "10"
       },
       {
-       "name": "Remo a una mano con apoyo en el muslo",
+       "name": "Curl de bíceps con press de hombro",
        "series": "4",
-       "reps": "12 c/lado",
+       "reps": "12",
        "tipo": "reps",
-       "carga": "10"
+       "carga": "5"
       },
       {
        "name": "Dead bug",
@@ -75,6 +77,155 @@
     },
     {
      "name": "Bloque 2 · 4 rondas",
+     "mode": "reps",
+     "workSecs": 40,
+     "restSecs": 45,
+     "descansoRonda": 90,
+     "exercises": [
+      {
+       "name": "Remo inclinado con mancuernas",
+       "series": "4",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "10"
+      },
+      {
+       "name": "Abducción acostada de lado con banda",
+       "series": "4",
+       "reps": "15 c/lado",
+       "tipo": "reps"
+      },
+      {
+       "name": "Superman alterno",
+       "series": "4",
+       "reps": "10 c/lado",
+       "tipo": "reps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Día 2 · Full body",
+   "blocks": [
+    {
+     "name": "Calentamiento · 2 rondas",
+     "mode": "tiempo",
+     "workSecs": 40,
+     "restSecs": 15,
+     "descansoRonda": 20,
+     "exercises": [
+      {
+       "name": "Del niño a la cobra",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "8"
+      },
+      {
+       "name": "Rotación torácica en cuadrupedia",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "8 c/lado"
+      },
+      {
+       "name": "Bear to pike",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "8"
+      }
+     ]
+    },
+    {
+     "name": "Bloque 1 · 4 rondas",
+     "mode": "reps",
+     "workSecs": 40,
+     "restSecs": 45,
+     "descansoRonda": 90,
+     "exercises": [
+      {
+       "name": "Peso muerto sumo con kettlebell",
+       "series": "4",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "15"
+      },
+      {
+       "name": "Remo al mentón con mancuernas",
+       "series": "4",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "5"
+      },
+      {
+       "name": "Toques de talón alternos",
+       "series": "4",
+       "reps": "10 c/lado",
+       "tipo": "reps"
+      }
+     ]
+    },
+    {
+     "name": "Bloque 2 · 4 rondas",
+     "mode": "reps",
+     "workSecs": 40,
+     "restSecs": 45,
+     "descansoRonda": 90,
+     "exercises": [
+      {
+       "name": "Sentadilla isométrica en pared",
+       "series": "4",
+       "tipo": "tiempo",
+       "segundos": "30"
+      },
+      {
+       "name": "Copa de tríceps con mancuerna",
+       "series": "4",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "10"
+      },
+      {
+       "name": "Plancha inversa",
+       "series": "4",
+       "tipo": "tiempo",
+       "segundos": "20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Día 3 · Full body",
+   "blocks": [
+    {
+     "name": "Calentamiento · 2 rondas",
+     "mode": "tiempo",
+     "workSecs": 40,
+     "restSecs": 15,
+     "descansoRonda": 20,
+     "exercises": [
+      {
+       "name": "Círculos de rodillas acostada",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "8 c/sentido"
+      },
+      {
+       "name": "Limpiaparabrisas acostada",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "8 c/lado"
+      },
+      {
+       "name": "Plank to squat",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "6-8"
+      }
+     ]
+    },
+    {
+     "name": "Bloque 1 · 4 rondas",
      "mode": "reps",
      "workSecs": 40,
      "restSecs": 45,
@@ -95,58 +246,25 @@
        "carga": "10"
       },
       {
-       "name": "Plancha baja",
+       "name": "Abducción en cuadrupedia con banda",
        "series": "4",
-       "tipo": "tiempo",
-       "segundos": "25"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Día 2 · Full body",
-   "blocks": [
-    {
-     "name": "Calentamiento · 2 rondas",
-     "mode": "tiempo",
-     "workSecs": 40,
-     "restSecs": 15,
-     "descansoRonda": 20,
-     "exercises": [
-      {
-       "name": "Círculos de brazos",
-       "series": "2",
-       "tipo": "tiempo",
-       "segundos": "40"
-      },
-      {
-       "name": "Rotación torácica en cuadrupedia",
-       "series": "2",
-       "tipo": "tiempo",
-       "segundos": "40"
-      },
-      {
-       "name": "Aperturas con banda",
-       "series": "2",
-       "reps": "12",
+       "reps": "12 c/pierna",
        "tipo": "reps"
       }
      ]
     },
     {
-     "name": "Bloque 1 · 4 rondas",
+     "name": "Bloque 2 · 4 rondas",
      "mode": "reps",
      "workSecs": 40,
      "restSecs": 45,
      "descansoRonda": 90,
      "exercises": [
       {
-       "name": "Peso muerto rumano con mancuernas",
+       "name": "Zancada hacia atrás con apoyo en silla",
        "series": "4",
-       "reps": "12",
-       "tipo": "reps",
-       "carga": "10"
+       "reps": "10 c/pierna",
+       "tipo": "reps"
       },
       {
        "name": "Remo sentada con banda",
@@ -155,128 +273,10 @@
        "tipo": "reps"
       },
       {
-       "name": "Bird dog",
-       "series": "4",
-       "reps": "10 c/lado",
-       "tipo": "reps"
-      }
-     ]
-    },
-    {
-     "name": "Bloque 2 · 4 rondas",
-     "mode": "reps",
-     "workSecs": 40,
-     "restSecs": 45,
-     "descansoRonda": 90,
-     "exercises": [
-      {
-       "name": "Sentadilla sumo con mancuerna",
-       "series": "4",
-       "reps": "12",
-       "tipo": "reps",
-       "carga": "10"
-      },
-      {
-       "name": "Press de hombro con mancuernas",
-       "series": "4",
-       "reps": "10",
-       "tipo": "reps",
-       "carga": "5"
-      },
-      {
-       "name": "Plancha lateral",
+       "name": "Plancha alta",
        "series": "4",
        "tipo": "tiempo",
-       "segundos": "20",
-       "lado": true
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Día 3 · Full body",
-   "blocks": [
-    {
-     "name": "Calentamiento · 2 rondas",
-     "mode": "tiempo",
-     "workSecs": 40,
-     "restSecs": 15,
-     "descansoRonda": 20,
-     "exercises": [
-      {
-       "name": "Movilidad de dedos y tobillo",
-       "series": "2",
-       "tipo": "tiempo",
-       "segundos": "40"
-      },
-      {
-       "name": "Círculos de cadera",
-       "series": "2",
-       "tipo": "tiempo",
-       "segundos": "40"
-      },
-      {
-       "name": "Puente de glúteo sin peso",
-       "series": "2",
-       "reps": "15",
-       "tipo": "reps"
-      }
-     ]
-    },
-    {
-     "name": "Bloque 1 · 4 rondas",
-     "mode": "reps",
-     "workSecs": 40,
-     "restSecs": 45,
-     "descansoRonda": 90,
-     "exercises": [
-      {
-       "name": "Hip thrust con mancuerna",
-       "series": "4",
-       "reps": "12",
-       "tipo": "reps",
-       "carga": "15"
-      },
-      {
-       "name": "Remo inclinado con mancuernas",
-       "series": "4",
-       "reps": "12",
-       "tipo": "reps",
-       "carga": "10"
-      },
-      {
-       "name": "Mountain climbers",
-       "series": "4",
-       "tipo": "tiempo",
-       "segundos": "20"
-      }
-     ]
-    },
-    {
-     "name": "Bloque 2 · 4 rondas",
-     "mode": "reps",
-     "workSecs": 40,
-     "restSecs": 45,
-     "descansoRonda": 90,
-     "exercises": [
-      {
-       "name": "Zancada hacia atrás alterna",
-       "series": "4",
-       "reps": "10 c/pierna",
-       "tipo": "reps"
-      },
-      {
-       "name": "Flexiones con rodillas apoyadas",
-       "series": "4",
-       "reps": "8-10",
-       "tipo": "reps"
-      },
-      {
-       "name": "Plancha alta con toques de hombro",
-       "series": "4",
-       "reps": "8 c/lado",
-       "tipo": "reps"
+       "segundos": "25"
       }
      ]
     }
