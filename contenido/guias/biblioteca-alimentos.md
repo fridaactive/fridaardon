@@ -19,7 +19,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | ⭐ **Claras de huevo Eggcelent** pasteurizadas (botella 908 g = 28 claras) | ½ taza (132 ml = 4 claras) | ≈ 68 | ≈ 14.5 | ≈ 1 | 0 | ✅ equivalencias de la etiqueta (1 taza = 8 claras, ⅛ taza = 1 clara) · calorías 🔎 de clara estándar · **solo en Super Selectos** · ideal para guías bajas en calorías · dura 30 días refrigerada y 10 días abierta |
 | Tilapia (filete, a la plancha) | 150 g | 190 | 39 | 0 | 4 | 🔎 · barata y rendidora |
 | Pechuga de pollo sin piel (cocida) | 100 g | 165 | 31 | 0 | 3.6 | 🔎 · PriceSmart más barata |
-| Carne molida de res 90/10 (cocida) | 100 g | 210 | 26 | 0 | 11 | 🔎 |
+| Carne molida de res 90/10 (cocida) | 100 g | 210 | 26 | 0 | 11 | 🔎 · en Super Selectos se llama **"carne molida magra de dieta"** (en carnicerías: "súper especial"; la "especial" normal trae más grasa) |
 | Bistec de res magro (cocido) | 100 g | 185 | 28 | 0 | 8 | 🔎 |
 | **Posta de res** (bistec de posta, a la plancha) | 120 g cocido (≈ 150 g crudo) | 200 | 34 | 0 | 6 | 🔎 · corte magro y económico; también: lomo de aguja o solomo (más grasa) · lomito es el más magro pero caro |
 | **Posta negra** o **lomito de aguja** (para bistec) | 120 g cocido | ≈ 200 | ≈ 33 | 0 | ≈ 7 | 🔎 · en la lista del súper: "Carne: posta negra o lomito de aguja" (que escoja una) |
@@ -63,6 +63,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | **Pan de hamburguesa Bimbo con ajonjolí, tamaño chica** (bolsa 450 g, 8 piezas) | 1 pan (≈ 56 g) | ≈ 150 | 5 | 27 | 2.5 | 🧮 falta tabla · Super Selectos $2.15 · el "CH chica" es el tamaño para la hamburguesa fit |
 | ⭐ **Pan árabe Joseph Gyro Jumbo** (bolsa 300 g, 5 unidades; 0 % grasa, sin manteca ni aceite) | 1 pan (60 g) | 160 | 6 | 30 | 1.5 | ✅ etiqueta: ½ pan (30 g) = 80 kcal, 3 g proteína, 15 g carbohidratos, <1 g grasa, 1 g fibra · Super Selectos · **base para pizza fit** |
 | Tortilla de maíz | 1 mediana | 70 | 2 | 14 | 1 | 🔎 |
+| **Tortilla salvadoreña** (de tortillería, gruesa) | 1 tortilla (≈ 50 g) | ≈ 110 | 3 | 23 | 1 | 🧮 · más grande que una tortilla normal: contarla así |
 | ⭐ **Tortillas de maíz Milpa Real** (bolsa 288 g, 24 unidades, tamaño taco) | 1 tortilla (12 g) | 31 | 0.7 | 6 | 0.2 | ✅ etiqueta del frente (31 kcal, sodio 18 mg) · Maxi Despensa · **ideales para tacos: 4 tacos ≈ 125 cal** |
 | Tortillas de maíz Milpa Real (bolsa 310 g, 14 unidades, tamaño normal) | 1 tortilla (≈ 22 g) | ≈ 57 | 1.2 | 11 | 0.6 | ✅ etiqueta del frente (porción de 22 g) · más grande que la de 24 unidades |
 | **Tostadas Milpa Real Onduladas** (bolsa 360 g, 30 piezas, tamaño tortilla) | 1 tostada (12 g) | ≈ 58 | 1 | 7 | 3 | 🧮 falta tabla nutricional · Maxi Despensa y Super Selectos · 2 tostadas ≈ 1 rebanada de masa madre |
