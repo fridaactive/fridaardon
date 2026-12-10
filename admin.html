@@ -5451,7 +5451,7 @@ function shareQQPlan(i) {
   var p = PLANES_IMGS[i];
   var src = 'planes/' + p.file + '?v=' + PLANES_VERSION;
   fetch(src).then(function(r) { return r.blob(); }).then(function(blob) {
-    var file = new File([blob], p.file, { type: 'image/png' });
+    var file = new File([blob], p.file.split('/').pop().split('?')[0], { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       return navigator.share({ files: [file] });
     }
