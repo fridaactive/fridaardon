@@ -19,7 +19,7 @@ Si falta la etiqueta, se calcula igual y se marca 🧮; cuando Frida mande foto,
 | ⭐ **Claras de huevo Eggcelent** pasteurizadas (botella 908 g = 28 claras) | ½ taza (132 ml = 4 claras) | ≈ 68 | ≈ 14.5 | ≈ 1 | 0 | ✅ equivalencias de la etiqueta (1 taza = 8 claras, ⅛ taza = 1 clara) · calorías 🔎 de clara estándar · **solo en Super Selectos** · ideal para guías bajas en calorías · dura 30 días refrigerada y 10 días abierta |
 | Tilapia (filete, a la plancha) | 150 g | 190 | 39 | 0 | 4 | 🔎 · barata y rendidora |
 | Pechuga de pollo sin piel (cocida) | 100 g | 165 | 31 | 0 | 3.6 | 🔎 · PriceSmart más barata |
-| Carne molida de res 90/10 (cocida) | 100 g | 210 | 26 | 0 | 11 | 🔎 · en Super Selectos se llama **"carne molida magra de dieta"** (en carnicerías: "súper especial"; la "especial" normal trae más grasa) |
+| Carne molida de res 90/10 (cocida) | 100 g | 210 | 26 | 0 | 11 | 🔎 · pedir **"carne molida magra para dieta"** (Super Selectos): es la más magra · la "especial" y la "súper especial" traen bastante grasa |
 | Bistec de res magro (cocido) | 100 g | 185 | 28 | 0 | 8 | 🔎 |
 | **Posta de res** (bistec de posta, a la plancha) | 120 g cocido (≈ 150 g crudo) | 200 | 34 | 0 | 6 | 🔎 · corte magro y económico; también: lomo de aguja o solomo (más grasa) · lomito es el más magro pero caro |
 | **Posta negra** o **lomito de aguja** (para bistec) | 120 g cocido | ≈ 200 | ≈ 33 | 0 | ≈ 7 | 🔎 · en la lista del súper: "Carne: posta negra o lomito de aguja" (que escoja una) |
