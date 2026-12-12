@@ -2968,8 +2968,49 @@ function acpRepetirCuestionario() {
   }).catch(function(e) { alert('No se pudo: ' + (e && e.message ? e.message : 'error')); });
 }
 
+// Rutina actual + cómo le fue: ejercicios por día con lo que pide la rutina y
+// lo que hizo (libras, reps, esfuerzo), entrenos y comentarios de las últimas
+// 5 semanas. Así Claude tiene todo con un solo "Copiar datos para Claude".
+function rutinaTextoHistorial(clientId, portal) {
+  var rt = null; try { rt = JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId] || null; } catch (e) {}
+  if (!(rt && rt.days && rt.days.length) && typeof DEFAULT_RUTINAS !== 'undefined') rt = DEFAULT_RUTINAS[clientId] || rt;
+  var hoy = new Date(), desde = new Date(hoy); desde.setDate(desde.getDate() - 35);
+  var iso = function(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }, di = iso(desde);
+  var logs = Object.keys(portal.entrenoLogs || {}).map(function(k) { return portal.entrenoLogs[k]; }).filter(function(l) { return l && l.fecha && l.fecha >= di; }).sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); });
+  var dias = Object.keys(portal.diasEntrenados || {}).filter(function(k) { return portal.diasEntrenados[k] && k >= di; }).length;
+  var RPE = { 2: 'muy fácil', 4: 'fácil', 6: 'retador', 8: 'muy difícil', 10: 'al límite' };
+  var L = [];
+  if (!(rt && rt.days && rt.days.length)) { L.push('', 'RUTINA ACTUAL: no está cargada en este dispositivo (abre su pestaña Rutina y vuelve a copiar).'); }
+  else {
+    L.push('', 'RUTINA ACTUAL (lo que pide → lo que hizo en las últimas 5 semanas)');
+    if (rt.metaMin) L.push('Meta de tiempo: ' + rt.metaMin + ' min');
+    rt.days.forEach(function(d) {
+      L.push('', d.name || 'Día');
+      (d.blocks || []).forEach(function(b) {
+        L.push('  ' + (b.name || 'Bloque'));
+        (b.exercises || []).forEach(function(e) {
+          var pide = (e.series ? e.series + '×' : '') + (e.reps || (e.segundos ? e.segundos + ' s' : '')) + (e.carga ? ' · ' + e.carga + ' lbs' : '');
+          var recs = logs.filter(function(l) { return l.ejercicios && e.id && l.ejercicios[e.id]; }).map(function(l) { return l.ejercicios[e.id]; });
+          var hizo = '';
+          if (recs.length) {
+            var u = recs[recs.length - 1], pr = recs[0];
+            hizo = ' → lo hizo ' + recs.length + (recs.length === 1 ? ' vez' : ' veces') + '; última: ' + (u.carga ? u.carga + ' lbs' : 'sin peso') + (u.reps ? ', reps ' + String(u.reps).split('·').filter(Boolean).join('-') : u.segundos ? ', ' + String(u.segundos).split('·').filter(Boolean).join('-') + ' s' : '')
+              + (pr !== u && pr.carga && pr.carga !== u.carga ? ' (empezó con ' + pr.carga + ' lbs)' : '') + (u.rpe ? '; esfuerzo: ' + (RPE[u.rpe] || u.rpe + '/10') : '');
+          } else if (logs.length) hizo = ' → no lo registró';
+          L.push('   - ' + e.name + ' (' + pide + ')' + hizo);
+        });
+      });
+    });
+  }
+  L.push('', 'CONSTANCIA (últimas 5 semanas): ' + dias + ' días entrenados · ' + logs.length + ' entrenos guiados' + (function(n) { return n ? ' · terminó antes ' + n + (n === 1 ? ' vez' : ' veces') : ''; })(logs.filter(function(l) { return l.terminadoAntes; }).length));
+  var mins = logs.filter(function(l) { return l.duracionSeg; }).map(function(l) { return Math.round(l.duracionSeg / 60); });
+  if (mins.length) L.push('Duración promedio: ' + Math.round(mins.reduce(function(a, b) { return a + b; }, 0) / mins.length) + ' min');
+  var coms = logs.filter(function(l) { return l.comentario; });
+  if (coms.length) { L.push('', 'SUS COMENTARIOS'); coms.forEach(function(l) { L.push('- ' + l.fecha + ' (' + (l.dayName || '') + '): ' + l.comentario); }); }
+  return L.join('\n');
+}
 function rutinaCopiarDatos() {
-  var c = CLIENTS[acpState.clientId] || {}, txt = rutinaTextoParaClaude(c, acpState.portal || {});
+  var c = CLIENTS[acpState.clientId] || {}, txt = rutinaTextoParaClaude(c, acpState.portal || {}) + '\n' + rutinaTextoHistorial(acpState.clientId, acpState.portal || {});
   var ok = function() { alert('✓ Datos copiados. Pégalos en el chat con Claude.'); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function() { prompt('Copia este texto:', txt); });
   else prompt('Copia este texto:', txt);
@@ -2984,8 +3025,9 @@ function acpRutinaTraer(clientId) {
   withAdminAuth(function() {
     fbGet('rutinas/' + clientId, function(data) {
       if (!(data && data.days && data.days.length)) return;
-      try { var st = JSON.parse(localStorage.getItem('fa_rutinas') || '{}'); st[clientId] = data; localStorage.setItem('fa_rutinas', JSON.stringify(st)); } catch (e) {}
-      if (acpState.clientId === clientId && acpState.tab === 'rutina') acpRenderShell();
+      var antes = null;
+      try { var st = JSON.parse(localStorage.getItem('fa_rutinas') || '{}'); antes = JSON.stringify(st[clientId] || null); st[clientId] = data; localStorage.setItem('fa_rutinas', JSON.stringify(st)); } catch (e) {}
+      if (antes !== JSON.stringify(data) && acpState.clientId === clientId && acpState.tab === 'rutina') acpRenderShell();
     });
   });
 }
@@ -3004,7 +3046,7 @@ function renderAcpRutinaHtml(clientId, c) {
     var rd = null; try { rd = JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId] || null; } catch (e) {}
     if (!(rd && rd.days && rd.days.length) && typeof DEFAULT_RUTINAS !== 'undefined' && DEFAULT_RUTINAS[clientId]) rd = DEFAULT_RUTINAS[clientId];
     var rdays = (rd && rd.days) || [];
-    if (!rdays.length) acpRutinaTraer(clientId);
+    acpRutinaTraer(clientId); // se trae fresca de Firebase (para "Copiar datos para Claude")
     if (rdays.length) {
       html += '<div class="acp-rt-days">';
       rdays.forEach(function(d, i) {
