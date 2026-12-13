@@ -92,6 +92,24 @@
    "ref": "https://www.youtube.com/results?search_query=Plank%20to%20squat%20t%C3%A9cnica"
   },
   {
+   "id": "inchworm",
+   "nombre": "Inchworm",
+   "grupo": "Movilidad",
+   "ref": "https://www.youtube.com/results?search_query=Inchworm%20t%C3%A9cnica"
+  },
+  {
+   "id": "thread-the-needle-activo",
+   "nombre": "Thread the needle activo",
+   "grupo": "Movilidad",
+   "ref": "https://www.youtube.com/results?search_query=Thread%20the%20needle%20activo%20t%C3%A9cnica"
+  },
+  {
+   "id": "angeles-en-el-piso",
+   "nombre": "Ángeles en el piso",
+   "grupo": "Movilidad",
+   "ref": "https://www.youtube.com/results?search_query=%C3%81ngeles%20en%20el%20piso%20t%C3%A9cnica"
+  },
+  {
    "id": "equilibrio-en-un-pie",
    "nombre": "Equilibrio en un pie",
    "grupo": "Fuerza y peso corporal",
@@ -324,6 +342,30 @@
    "nombre": "Zancada hacia atrás con apoyo en silla",
    "grupo": "Fuerza y peso corporal",
    "ref": "https://www.youtube.com/results?search_query=Zancada%20hacia%20atr%C3%A1s%20con%20apoyo%20en%20silla%20t%C3%A9cnica"
+  },
+  {
+   "id": "abduccion-acostada-de-lado",
+   "nombre": "Abducción acostada de lado",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=Abducci%C3%B3n%20acostada%20de%20lado%20t%C3%A9cnica"
+  },
+  {
+   "id": "crunch-con-rodillas-dobladas",
+   "nombre": "Crunch con rodillas dobladas",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=Crunch%20con%20rodillas%20dobladas%20t%C3%A9cnica"
+  },
+  {
+   "id": "elevacion-de-piernas-con-rodillas-dobladas",
+   "nombre": "Elevación de piernas con rodillas dobladas",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=Elevaci%C3%B3n%20de%20piernas%20con%20rodillas%20dobladas%20t%C3%A9cnica"
+  },
+  {
+   "id": "reverse-lunges-con-apoyo-en-silla",
+   "nombre": "Reverse lunges con apoyo en silla",
+   "grupo": "Fuerza y peso corporal",
+   "ref": "https://www.youtube.com/results?search_query=Reverse%20lunges%20con%20apoyo%20en%20silla%20t%C3%A9cnica"
   },
   {
    "id": "hip-thrust-con-mancuerna",

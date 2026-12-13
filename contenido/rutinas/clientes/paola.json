@@ -1,0 +1,303 @@
+{
+ "metaMin": 40,
+ "mensajeInicial": "¡Hola, Pau! 💙 Este mes hicimos tu rutina más corta (unos 40 minutos) para que te quede fácil cumplirla. Mantuvimos varios ejercicios que ya conoces para que mejores en ellos y agregamos otros nuevos. Lo más importante: hacer tus 3 días y tomarte tu tiempo en cada repetición. ¡Vamos con todo!",
+ "aclaraciones": [
+  "Entrenas 3 días por semana. Si un día no puedes, no pasa nada: hazlo al día siguiente. Lo importante es completar tus 3.",
+  "Cada día tiene un calentamiento (2 rondas) y 2 bloques de 3 ejercicios que repites 3 veces.",
+  "En cada serie verás un reloj de ejecución: tómate por lo menos 45 segundos, bajando en 3 segundos y subiendo en 1. Si terminas antes, ve más lento.",
+  "Descansa 45 segundos entre ejercicios y 90 segundos al terminar cada ronda.",
+  "Este mes sube el peso en el puente de glúteo (10–15 lbs). Si no tienes, pon tus dos mancuernas juntas sobre la cadera.",
+  "Para el remo sentada necesitas una banda elástica. Mientras la consigues, hazlo con tus mancuernas inclinada hacia adelante.",
+  "Reverse lunges: ponte de lado a una silla y apóyate con una mano. Haz todas las repeticiones con la misma pierna y luego cambia.",
+  "Las libras son una guía: si te sale muy fácil y marcas 😌 o 🙂, sube un poquito; si te cuesta mucho, baja.",
+  "Cuando diga c/lado o c/pierna, haz las repeticiones o el tiempo de cada lado.",
+  "Si sientes dolor (no es lo mismo que cansancio), para ese ejercicio y escríbeme.",
+  "Si tienes iPhone, sube el volumen para escuchar los sonidos del modo entreno."
+ ],
+ "days": [
+  {
+   "name": "Día 1 · Full body",
+   "blocks": [
+    {
+     "name": "Calentamiento · 2 rondas",
+     "mode": "tiempo",
+     "workSecs": 40,
+     "restSecs": 15,
+     "descansoRonda": 20,
+     "exercises": [
+      {
+       "name": "Del niño a la cobra",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "8"
+      },
+      {
+       "name": "Limpiaparabrisas acostada",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "8 c/lado"
+      },
+      {
+       "name": "Mountain climbers",
+       "series": "2",
+       "tipo": "tiempo",
+       "segundos": "20",
+       "nota": "A tu ritmo y controlados, sin brincar."
+      }
+     ]
+    },
+    {
+     "name": "Bloque 1 · 3 rondas",
+     "mode": "reps",
+     "workSecs": 40,
+     "restSecs": 45,
+     "descansoRonda": 90,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1",
+     "exercises": [
+      {
+       "name": "Sentadilla sumo con mancuerna",
+       "series": "3",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "5"
+      },
+      {
+       "name": "Press de hombro con mancuernas",
+       "series": "3",
+       "reps": "10",
+       "tipo": "reps",
+       "carga": "5"
+      },
+      {
+       "name": "Dead bug",
+       "series": "3",
+       "reps": "8 c/lado",
+       "tipo": "reps"
+      }
+     ]
+    },
+    {
+     "name": "Bloque 2 · 3 rondas",
+     "mode": "reps",
+     "workSecs": 40,
+     "restSecs": 45,
+     "descansoRonda": 90,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1",
+     "exercises": [
+      {
+       "name": "Puente de glúteo con mancuerna",
+       "series": "3",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "10-15",
+       "nota": "⬆️ ¡Este mes sube el peso! Usa 10–15 lbs. Si no tienes, pon tus dos mancuernas juntas sobre la cadera."
+      },
+      {
+       "name": "Elevaciones laterales con mancuernas",
+       "series": "3",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "5"
+      },
+      {
+       "name": "Plancha alta",
+       "series": "3",
+       "tipo": "tiempo",
+       "segundos": "20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Día 2 · Full body",
+   "blocks": [
+    {
+     "name": "Calentamiento · 2 rondas",
+     "mode": "tiempo",
+     "workSecs": 40,
+     "restSecs": 15,
+     "descansoRonda": 20,
+     "exercises": [
+      {
+       "name": "Círculos de rodillas acostada",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "8 c/sentido"
+      },
+      {
+       "name": "Ángeles en el piso",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "10"
+      },
+      {
+       "name": "Plank to squat",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "6"
+      }
+     ]
+    },
+    {
+     "name": "Bloque 1 · 3 rondas",
+     "mode": "reps",
+     "workSecs": 40,
+     "restSecs": 45,
+     "descansoRonda": 90,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1",
+     "exercises": [
+      {
+       "name": "Peso muerto con mancuerna",
+       "series": "3",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "5"
+      },
+      {
+       "name": "Remo al mentón con mancuernas",
+       "series": "3",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "5",
+       "nota": "Sube los codos solo hasta la altura de los hombros."
+      },
+      {
+       "name": "Heels slides",
+       "series": "3",
+       "reps": "6 c/lado",
+       "tipo": "reps"
+      }
+     ]
+    },
+    {
+     "name": "Bloque 2 · 3 rondas",
+     "mode": "reps",
+     "workSecs": 40,
+     "restSecs": 45,
+     "descansoRonda": 90,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1",
+     "exercises": [
+      {
+       "name": "Reverse lunges con apoyo en silla",
+       "series": "3",
+       "reps": "8 c/pierna",
+       "tipo": "reps",
+       "nota": "Apóyate en la silla y haz todas con la misma pierna antes de cambiar."
+      },
+      {
+       "name": "Press de pecho en el piso con mancuernas",
+       "series": "3",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "5"
+      },
+      {
+       "name": "Bicicleta",
+       "series": "3",
+       "reps": "8 c/lado",
+       "tipo": "reps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Día 3 · Full body",
+   "blocks": [
+    {
+     "name": "Calentamiento · 2 rondas",
+     "mode": "tiempo",
+     "workSecs": 40,
+     "restSecs": 15,
+     "descansoRonda": 20,
+     "exercises": [
+      {
+       "name": "Rotación torácica en cuadrupedia",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "6 c/lado"
+      },
+      {
+       "name": "Thread the needle activo",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "6 c/lado",
+       "nota": "Pasa el brazo por debajo sin apoyar el hombro en el piso."
+      },
+      {
+       "name": "Inchworm",
+       "series": "2",
+       "tipo": "reps",
+       "reps": "5"
+      }
+     ]
+    },
+    {
+     "name": "Bloque 1 · 3 rondas",
+     "mode": "reps",
+     "workSecs": 40,
+     "restSecs": 45,
+     "descansoRonda": 90,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1",
+     "exercises": [
+      {
+       "name": "Sentadilla isométrica en pared",
+       "series": "3",
+       "tipo": "tiempo",
+       "segundos": "30"
+      },
+      {
+       "name": "Remo sentada con banda",
+       "series": "3",
+       "reps": "12",
+       "tipo": "reps",
+       "nota": "Necesitas una banda elástica. Mientras la consigues, haz remo con mancuernas inclinada hacia adelante."
+      },
+      {
+       "name": "Crunch con rodillas dobladas",
+       "series": "3",
+       "reps": "12",
+       "tipo": "reps"
+      }
+     ]
+    },
+    {
+     "name": "Bloque 2 · 3 rondas",
+     "mode": "reps",
+     "workSecs": 40,
+     "restSecs": 45,
+     "descansoRonda": 90,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1",
+     "exercises": [
+      {
+       "name": "Abducción acostada de lado",
+       "series": "3",
+       "reps": "15 c/lado",
+       "tipo": "reps"
+      },
+      {
+       "name": "Copa de tríceps con mancuerna",
+       "series": "3",
+       "reps": "12",
+       "tipo": "reps",
+       "carga": "5-10"
+      },
+      {
+       "name": "Elevación de piernas con rodillas dobladas",
+       "series": "3",
+       "reps": "10",
+       "tipo": "reps"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
