@@ -1864,6 +1864,7 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-cal-g span.hoy{box-shadow:0 0 0 2px #1C55E5}
 .al-cal-g span.fut{opacity:.35}
 .al-cal-n{font-size:.68rem;opacity:.65;margin-top:.6rem}
+.al-pos-foto{background:#fff center/contain no-repeat!important}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -5004,12 +5005,12 @@ function alVistaHtml(g) {
     h += '<div class="guia-hero"><span class="fa-tag">PARA TUS ANTOJOS</span><h2>Postres <span>con proteína</span></h2><p>Ricos, fáciles y te ayudan con tu meta. Disfrútalos sin culpa.</p></div>'
       + '<div class="al-pos-nota faUp"><span>🕐</span><div><b>No hay día ni hora para tu postre</b>Cómelo cuando se te antoje algo dulce. Para eso es este menú: para cuando te ataquen las ganas de algo rico.</div></div><div class="al-pos-grid">';
     alPostresDe(g).forEach(function(ps, i) {
-      h += '<div class="al-pos faUp" style="animation-delay:' + (i * 60) + 'ms" onclick="alIr(\'postre:' + i + '\')" role="button" tabindex="0"><div class="al-pos-img c' + (i % 4) + '">' + (ps.icono || '🍫') + alLikeBtn(ps.nombre) + '</div><b>' + escapeHtml(ps.nombre || '') + '</b>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' prot</span>' : '') + '</div>';
+      h += '<div class="al-pos faUp" style="animation-delay:' + (i * 60) + 'ms" onclick="alIr(\'postre:' + i + '\')" role="button" tabindex="0"><div class="al-pos-img c' + (i % 4) + (alUrl(ps.foto) ? ' al-pos-foto" style="background-image:url(\'' + alUrl(ps.foto) + '\')">' : '">' + (ps.icono || '🍫')) + alLikeBtn(ps.nombre) + '</div><b>' + escapeHtml(ps.nombre || '') + '</b>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' prot</span>' : '') + '</div>';
     });
     h += '</div>';
   } else {
     var i = +v.split(':')[1], ps = alPostresDe(g)[i] || {};
-    h += '<div class="al-rec-img c' + (i % 4) + ' faUp">' + (ps.icono || '🍫') + '</div><div class="al-rec-h"><h2>' + escapeHtml(ps.nombre || '') + '</h2>' + alLikeBtn(ps.nombre) + '</div>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' de proteína aprox.</span>' : '');
+    h += alUrl(ps.foto) ? '<div class="al-rec-img al-pos-foto faUp" style="background-image:url(\'' + alUrl(ps.foto) + '\')"></div>' : '<div class="al-rec-img c' + (i % 4) + ' faUp">' + (ps.icono || '🍫') + '</div>'; h += '<div class="al-rec-h"><h2>' + escapeHtml(ps.nombre || '') + '</h2>' + alLikeBtn(ps.nombre) + '</div>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' de proteína aprox.</span>' : '');
     h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(ps.ingredientes || []);
     h += '<div class="guia-sec">Cómo se hace</div><div class="al-rec-p faUp">' + alTxt(ps.pasos || '') + '</div>';
   }
