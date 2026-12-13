@@ -1854,6 +1854,16 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-paso-e{font-size:1.5rem;flex-shrink:0}
 .al-paso .al-li-n b{display:block;font-size:.9rem}.al-paso .al-li-n small{display:block;font-size:.76rem;opacity:.75;line-height:1.4;margin-top:.15rem}
 .al-tip{background:#F5ECCB;color:#0B1B3F;border-radius:16px;padding:.7rem .85rem;margin-bottom:.5rem;font-size:.8rem;line-height:1.4;box-shadow:0 3px 0 #D9C98E}
+.al-cal{margin-top:1.2rem;background:#fff;color:#0B1B3F;border-radius:22px;padding:1rem;border:3px solid #1C55E5;box-shadow:0 5px 0 #0F3FA8}
+.al-cal-h{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}.al-cal-h b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:.9rem}.al-cal-h span{font-size:.72rem;font-weight:800;color:#1C55E5;white-space:nowrap}
+.al-cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin-top:.7rem;text-align:center}
+.al-cal-g i{font-style:normal;font-size:.6rem;font-weight:800;opacity:.5}
+.al-cal-g span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:.72rem;font-weight:700;background:#EEF3FF}
+.al-cal-g span:empty{background:none}
+.al-cal-g span.ok{background:#1C55E5;font-size:.85rem}
+.al-cal-g span.hoy{box-shadow:0 0 0 2px #1C55E5}
+.al-cal-g span.fut{opacity:.35}
+.al-cal-n{font-size:.68rem;opacity:.65;margin-top:.6rem}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -3251,22 +3261,39 @@ function alAguaKey() { return alComiKey().replace('fa_comi_', 'fa_agua_'); }
 function alAguaChecks() { try { return JSON.parse(localStorage.getItem(alAguaKey()) || '{}'); } catch (e) { return {}; } }
 function alAguaCfg() {
   var g = (alData() || {}).guia || {}, a = (g.agua && typeof g.agua === 'object') ? g.agua : {};
-  return { meta: a.meta || '3 litros', bloques: (a.bloques && a.bloques.length) ? a.bloques : AL_AGUA_BLOQUES.map(function(t) { return { t: t, c: '1 litro' }; }) };
+  return { meta: a.meta || '3 litros', bloques: (a.bloques && a.bloques.length) ? a.bloques : AL_AGUA_BLOQUES.map(function(t) { return { t: t, c: '4 vasos (1 litro)' }; }), calendario: !!(a.calendario || g.modo === 'habitos') };
 }
 function alAguaToggle(i) {
   var a = alAguaChecks(); if (a[i]) delete a[i]; else { a[i] = 1; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} }
   try { localStorage.setItem(alAguaKey(), JSON.stringify(a)); } catch (e) {}
   var el = document.getElementById('al-agua-bl'); if (el) el.outerHTML = alAguaBloquesHtml();
+  var ca = document.getElementById('al-agua-cal'); if (ca) ca.outerHTML = alAguaCalHtml();
+}
+// 📅 Calendario del mes: días en que cumplió todos sus horarios de agua (se lee de su celular).
+function alAguaDiaOk(d, total) {
+  try { var a = JSON.parse(localStorage.getItem('fa_agua_' + (AL_PREVIEW ? 'vista-previa' : currentUid) + '_' + localKey(d)) || '{}'); return Object.keys(a).length >= total; } catch (e) { return false; }
+}
+function alAguaCalHtml() {
+  var cfg = alAguaCfg(), hoy = new Date(), y = hoy.getFullYear(), m = hoy.getMonth(), dias = new Date(y, m + 1, 0).getDate();
+  var meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var ini = (new Date(y, m, 1).getDay() + 6) % 7, ok = 0, celdas = '';
+  for (var i = 0; i < ini; i++) celdas += '<span></span>';
+  for (var d = 1; d <= dias; d++) {
+    var f = new Date(y, m, d), logro = f <= hoy && alAguaDiaOk(f, cfg.bloques.length); if (logro) ok++;
+    celdas += '<span class="' + (logro ? 'ok' : '') + (d === hoy.getDate() ? ' hoy' : '') + (f > hoy ? ' fut' : '') + '">' + (logro ? '💧' : d) + '</span>';
+  }
+  return '<div id="al-agua-cal" class="al-cal faUp"><div class="al-cal-h"><b>Tu mes de agua · ' + meses[m] + '</b><span>' + ok + (ok === 1 ? ' día logrado' : ' días logrados') + '</span></div>'
+    + '<div class="al-cal-g"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i>' + celdas + '</div><div class="al-cal-n">Cada día que completes todos tus horarios se pinta con una gotita 💧</div></div>';
 }
 function alAguaBloquesHtml() {
   var cfg = alAguaCfg(), a = alAguaChecks(), n = cfg.bloques.filter(function(x, i) { return a[i]; }).length;
-  return '<div id="al-agua-bl"><div class="al-agua-n">' + (n ? '💧 Llevas ' + n + ' de ' + cfg.bloques.length + ' horarios' : 'Toca cada horario cuando termines tu agua') + '</div>'
-    + cfg.bloques.map(function(b, i) { return '<button type="button" class="al-agua-it' + (a[i] ? ' ok' : '') + '" onclick="alAguaToggle(' + i + ')"><i>' + (a[i] ? '✓' : '💧') + '</i><span><b>' + escapeHtml(b.t) + '</b><small>' + escapeHtml(b.c) + ' de agua</small></span></button>'; }).join('') + '</div>';
+  return '<div id="al-agua-bl"><div class="al-agua-n">' + (n ? '💧 Llevas ' + n + ' de ' + cfg.bloques.length + ' horarios' : 'Toca cada horario cuando termines tus vasos') + '</div>'
+    + cfg.bloques.map(function(b, i) { return '<button type="button" class="al-agua-it' + (a[i] ? ' ok' : '') + '" onclick="alAguaToggle(' + i + ')"><i>' + (a[i] ? '✓' : '💧') + '</i><span><b>' + escapeHtml(b.t) + '</b><small>' + escapeHtml(b.c) + '</small></span></button>'; }).join('') + '</div>';
 }
 function alAguaHtml() {
   var cfg = alAguaCfg();
-  return '<div class="guia-hero"><span class="fa-tag">TU AGUA</span><h2>Por lo menos <span>' + escapeHtml(cfg.meta) + ' al día</span></h2><p>Ve tomando durante el día, poquito a poco. Así te queda fácil: un poco en cada horario.</p></div>'
-    + alAguaBloquesHtml() + '<div class="al-hint" style="margin-top:.9rem">Marcarlo es opcional: si no lo usas, no pasa nada. Se reinicia cada día.</div>';
+  return '<div class="guia-hero"><span class="fa-tag">TU AGUA</span><h2>Por lo menos <span>' + escapeHtml(cfg.meta) + ' al día</span></h2><p>Ve tomando durante el día, poquito a poco. 1 vaso es de unos 250 ml: 4 vasos son 1 litro.</p></div>'
+    + alAguaBloquesHtml() + '<div class="al-hint" style="margin-top:.9rem">Márcalo cada vez que cumplas tus vasos. Se reinicia cada día.</div>' + (cfg.calendario ? alAguaCalHtml() : '');
 }
 // Portada: 2 tarjetas, 💧 Tu agua (abre los horarios) y 🥤 Bebidas sugeridas (abre la lista).
 function alParaHoyHtml(g) {
