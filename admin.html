@@ -474,6 +474,8 @@
   .grab-row.ok .grab-name { color:var(--muted); text-decoration:line-through; }
   .grab-ref { flex-shrink:0; font-size:0.72rem; font-weight:800; color:#fff; background:#E5383B; border-radius:999px; padding:0.32rem 0.7rem; text-decoration:none; box-shadow:0 2px 0 #9E1F22; }
   .grab-sub { font-size:0.7rem; color:var(--muted); margin-bottom:0.4rem; }
+  .grab-copiar { display:block; width:100%; margin:0.3rem 0 0.5rem; border:none; border-radius:14px; padding:0.65rem 0.8rem; background:#0D1B3E; color:#F5ECCB; font:800 0.8rem 'DM Sans',sans-serif; cursor:pointer; box-shadow:0 4px 0 #0F3FA8; text-align:left; }
+  .grab-copiar span { display:block; font-weight:600; font-size:0.68rem; color:rgba(245,236,203,0.7); margin-top:0.1rem; }
   .grab-grupo span { font-family:'DM Sans',sans-serif; color:var(--muted); font-size:0.7rem; }
   .grab-edit { flex-shrink:0; background:none; border:none; font-size:0.95rem; cursor:pointer; padding:0.2rem; opacity:0.75; }
   .grab-add { width:100%; margin:0.6rem 0 0.2rem; background:#fff; border:1.5px dashed var(--blue); color:var(--blue); border-radius:12px; padding:0.6rem; font:800 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
@@ -7659,12 +7661,26 @@ function grabGuardarCambio(id, datos) {
   localStorage.setItem('fa_content_edits', JSON.stringify(CONTENT_EDITS));
   withAdminAuth(function() { fbSet('contentEdits/_ejercicios/' + id, datos); });
 }
+// Grabados que todavía no tienen video en el banco: los que hay que subir
+// a YouTube (y para los que Frida necesita voz en off y descripción).
+function grabPorSubir() {
+  return grabItems().filter(function(it) { if (!grabHecho(it.id)) return false; var b = bancoBuscar(it.nombre); return !(b && EXERCISE_BANK[b] && EXERCISE_BANK[b].video); });
+}
+function grabCopiar(btn) {
+  var l = grabPorSubir(), MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var t = 'VIDEOS GRABADOS PARA SUBIR (voz en off y descripción para YouTube)\n' + l.map(function(it) {
+    var v = CONTENT_STATUS['ej-' + it.id], f = typeof v === 'number' ? new Date(v) : null;
+    return '- ' + it.nombre + ' (' + it.grupo + ')' + (f ? ' · grabado el ' + f.getDate() + ' ' + MC[f.getMonth()] : '');
+  }).join('\n');
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function() { btn.firstChild.textContent = '✓ Copiado, pégalo en el chat con Claude '; }, function() { prompt('Copia esta lista:', t); });
+}
 function grabHecho(id) { return !!(CONTENT_STATUS && CONTENT_STATUS['ej-' + id]); }
 function grabToggle(id) {
   var v = !grabHecho(id);
-  if (v) CONTENT_STATUS['ej-' + id] = true; else delete CONTENT_STATUS['ej-' + id];
+  // Se guarda la fecha en que lo marcó (antes era solo true).
+  if (v) CONTENT_STATUS['ej-' + id] = Date.now(); else delete CONTENT_STATUS['ej-' + id];
   localStorage.setItem('fa_content_status', JSON.stringify(CONTENT_STATUS));
-  withAdminAuth(function() { fbSet('contentStatus/ej-' + id, v ? true : null); });
+  withAdminAuth(function() { fbSet('contentStatus/ej-' + id, v ? CONTENT_STATUS['ej-' + id] : null); });
   grabRender();
 }
 function grabEditar(id) { GRAB_EDIT = id; GRAB_ADD = false; grabRender(); var i = document.getElementById('grab-in-nombre'); if (i) i.focus(); }
@@ -7717,6 +7733,8 @@ function grabRender() {
     + '<span class="grab-tag">🎥 Ejercicios por grabar</span><span class="grab-count"><b>' + pend.length + '</b> pendientes</span><span class="grab-chev">' + (GRAB_OPEN ? '▴' : '▾') + '</span></button>'
     + '<div class="grab-bar"><i style="width:' + Math.round(hechos.length / total * 100) + '%"></i></div>'
     + '<div class="grab-sub">' + hechos.length + ' de ' + items.length + ' grabados</div>';
+  var porSubir = grabPorSubir();
+  if (porSubir.length) h += '<button type="button" class="grab-copiar" onclick="grabCopiar(this)">📋 Copiar grabados para Claude <span>' + porSubir.length + ' sin video en tu banco</span></button>';
   if (GRAB_OPEN) {
     h += GRAB_ADD ? grabFormHtml(null) : '<button type="button" class="grab-add" onclick="GRAB_ADD=true;GRAB_EDIT=null;grabRender()">+ Agregar ejercicio</button>';
     var n = 0;
