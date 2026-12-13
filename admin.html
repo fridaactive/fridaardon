@@ -3173,6 +3173,7 @@ function rutinasAutoSync() {
             if (actual && (parseInt(actual.versionClaude, 10) || 0) >= item.version) return;
             fetch('contenido/rutinas/' + item.archivo + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.text(); }).then(function(txt) {
               var res = rutinaDesdeTexto(txt);
+              rutinaConservarIds(res.rutina, actual);
               res.rutina.versionClaude = item.version;
               saveRutinaData(id, res.rutina);
               bancoAgregar(rutinaNombres(res.rutina));
@@ -3219,6 +3220,22 @@ function premioAutoSync(pr) {
 function premioAutoSyncDesdeRepo() {
   if (PREMIO_AUTO_HECHO || !window.fetch) return;
   fetch('contenido/rutinas/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) { if (man && man.premio) premioAutoSync(man.premio); }).catch(function() {});
+}
+// Al actualizar una rutina, los días y ejercicios que siguen igual conservan
+// su id: así no se pierde el historial (libras, reps, caritas) ni el reporte.
+function rutinaConservarIds(nueva, vieja) {
+  if (!nueva || !vieja || !vieja.days) return;
+  var norm = function(t) { return rutinaNombreNorm(t); };
+  nueva.days.forEach(function(d, di) {
+    var vd = vieja.days[di]; if (!vd) return;
+    if (vd.id) d.id = vd.id;
+    var viejos = [];
+    (vd.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) { if (e && e.id) viejos.push(e); }); });
+    (d.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) {
+      var i = viejos.findIndex(function(v) { return norm(v.name) === norm(e.name); });
+      if (i >= 0) { e.id = viejos[i].id; viejos.splice(i, 1); }
+    }); });
+  });
 }
 function rutinaAvisoAuto(nombre, actualizada) {
   var el = document.createElement('div');
