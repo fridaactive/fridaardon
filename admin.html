@@ -484,6 +484,24 @@
   .grab-save { background:var(--blue); color:#fff; box-shadow:0 3px 0 #0F3FA8; } .grab-cancel { background:#fff; color:var(--muted); } .grab-del { background:#FDECEC; color:#C62828; margin-right:auto; }
   .grab-orig { font-size:0.7rem; color:var(--muted); line-height:1.4; }
   .grab-row.editing { display:block; border-top:none; padding:0; }
+  .gv-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-bottom:1rem; }
+  .gv-stat { border:none; border-radius:18px; padding:0.8rem 0.4rem 0.7rem; text-align:center; cursor:pointer; font-family:'DM Sans',sans-serif; }
+  .gv-stat b { display:block; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:1.7rem; line-height:1.1; }
+  .gv-stat span { font-size:0.7rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; }
+  .gv-stat.azul { background:#EAF0FF; color:#1C55E5; box-shadow:0 4px 0 #C9D7FF; }
+  .gv-stat.ambar { background:#FFF4DA; color:#8A6100; box-shadow:0 4px 0 #F3DFAA; }
+  .gv-stat.verde { background:#E3F7EC; color:#1F8A52; box-shadow:0 4px 0 #BFE9D1; }
+  .gv-card { background:#fff; border:1.5px solid var(--border); border-radius:20px; padding:0.9rem 1rem 0.8rem; margin-bottom:1rem; scroll-margin-top:1rem; }
+  .gv-card.azul { border-top:5px solid #1C55E5; } .gv-card.ambar { border-top:5px solid #E8A317; background:#FFFDF6; } .gv-card.verde { border-top:5px solid #34C77B; }
+  .gv-head { display:flex; align-items:center; gap:0.65rem; margin-bottom:0.6rem; width:100%; background:none; border:none; padding:0; text-align:left; font-family:'DM Sans',sans-serif; }
+  .gv-toggle { cursor:pointer; margin-bottom:0; }
+  .gv-card.verde .gv-toggle + * { margin-top:0.6rem; }
+  .gv-ico { font-size:1.4rem; }
+  .gv-head b { display:block; font-family:'Archivo Black',sans-serif; font-weight:400; text-transform:uppercase; font-size:0.95rem; color:var(--text); }
+  .gv-head small { font-size:0.7rem; color:var(--muted); }
+  .gv-head div { flex:1; }
+  .gv-chev { color:var(--muted); font-size:1rem; }
+  .gv-vacio { font-size:0.78rem; color:var(--muted); text-align:center; padding:0.8rem 0; }
   .grab-tabs { display:flex; gap:0.35rem; margin:0.4rem 0 0.7rem; }
   .grab-tabs button { flex:1; border:1px solid var(--border); background:#fff; border-radius:12px; padding:0.5rem 0.3rem; font:800 0.72rem 'DM Sans',sans-serif; color:var(--muted); cursor:pointer; }
   .grab-tabs button span { display:inline-block; min-width:1.2rem; background:#EEF1F7; color:var(--text); border-radius:999px; padding:0 0.35rem; margin-left:0.15rem; }
@@ -7744,41 +7762,40 @@ function grabFilaHtml(it, n) {
     + ((est === 'grab' || d.s) ? '<button type="button" class="grab-undo" onclick="grabRegresar(\'' + id + '\')" title="Regresar a la etapa anterior">↩</button>' : '')
     + '</div>';
 }
-var GRAB_TAB = 'pend';
+var GRAB_SUB_OPEN = false;
+function grabIr(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function grabRender() {
   var el = document.getElementById('grab-card'); if (!el) return;
   var items = grabItems(), por = { pend: [], grab: [], sub: [] };
   items.forEach(function(it) { por[grabEstado(it)].push(it); });
   por.grab.sort(function(a, b) { return (grabDato(b.id).g || 0) - (grabDato(a.id).g || 0); });
   por.sub.sort(function(a, b) { return (grabDato(b.id).s || 0) - (grabDato(a.id).s || 0); });
-  var total = items.length || 1;
-  var h = '<div class="grab-card"><button type="button" class="grab-hdr" onclick="GRAB_OPEN=!GRAB_OPEN;grabRender()">'
-    + '<span class="grab-tag">🎥 Ejercicios por grabar</span><span class="grab-count"><b>' + por.pend.length + '</b> por grabar · <b>' + por.grab.length + '</b> por subir</span><span class="grab-chev">' + (GRAB_OPEN ? '▴' : '▾') + '</span></button>'
-    + '<div class="grab-bar"><i class="gb-s" style="width:' + (por.sub.length / total * 100) + '%"></i><i class="gb-g" style="width:' + (por.grab.length / total * 100) + '%"></i></div>'
-    + '<div class="grab-sub">' + por.sub.length + ' subidos · ' + por.grab.length + ' grabados por subir · ' + por.pend.length + ' por grabar</div>';
-  if (GRAB_OPEN) {
-    h += '<div class="grab-tabs">' + [['pend', '📝 Por grabar'], ['grab', '🎬 Grabados'], ['sub', '✅ Subidos']].map(function(t) { return '<button type="button" class="' + (GRAB_TAB === t[0] ? 'on' : '') + '" onclick="GRAB_TAB=\'' + t[0] + '\';grabRender()">' + t[1] + ' <span>' + por[t[0]].length + '</span></button>'; }).join('') + '</div>';
-    var lista = por[GRAB_TAB];
-    if (GRAB_TAB === 'pend') {
-      h += GRAB_ADD ? grabFormHtml(null) : '<button type="button" class="grab-add" onclick="GRAB_ADD=true;GRAB_EDIT=null;grabRender()">+ Agregar ejercicio</button>';
-      var n = 0;
-      GRAB_GRUPOS.forEach(function(g) {
-        var del = lista.filter(function(it) { return it.grupo === g; });
-        if (!del.length) return;
-        h += '<div class="grab-grupo">' + escHtml(g) + ' <span>' + del.length + '</span></div>';
-        del.forEach(function(it) { n++; h += grabFilaHtml(it, n); });
-      });
-      var otros = lista.filter(function(it) { return GRAB_GRUPOS.indexOf(it.grupo) === -1; });
-      if (otros.length) { h += '<div class="grab-grupo">Otros</div>'; otros.forEach(function(it) { n++; h += grabFilaHtml(it, n); }); }
-      if (!lista.length) h += '<div class="grab-vacio">🎉 ¡No te falta ninguno por grabar!</div>';
-      h += '<div class="grab-tip">Toca el cuadrito cuando lo grabes y pasa a "Grabados" con la fecha. ✏️ para cambiar el nombre o eliminarlo.</div>';
-    } else {
-      lista.forEach(function(it) { h += grabFilaHtml(it, 0); });
-      if (!lista.length) h += '<div class="grab-vacio">' + (GRAB_TAB === 'grab' ? 'No tienes videos grabados pendientes de subir.' : 'Todavía no hay videos subidos.') + '</div>';
-      h += '<div class="grab-tip">' + (GRAB_TAB === 'grab' ? 'Cuando lo subas a YouTube y pegues el link en tu Banco de ejercicios (con el mismo nombre), pasa solo a "Subidos". También puedes tocar "⬆️ Ya lo subí".' : 'Los que ya tienen video en tu banco salen aquí solos. ↩ regresa uno a "Grabados".') + '</div>';
-    }
-  }
-  el.innerHTML = h + '</div>';
+  // 1. Contadores
+  var h = '<div class="gv-stats">'
+    + '<button type="button" class="gv-stat azul" onclick="grabIr(\'gv-pend\')"><b>' + por.pend.length + '</b><span>Por grabar</span></button>'
+    + '<button type="button" class="gv-stat ambar" onclick="grabIr(\'gv-grab\')"><b>' + por.grab.length + '</b><span>Por subir</span></button>'
+    + '<button type="button" class="gv-stat verde" onclick="grabIr(\'gv-sub\')"><b>' + por.sub.length + '</b><span>Subidos</span></button></div>';
+  // 2. Grabados · por subir
+  h += '<section class="gv-card ambar" id="gv-grab"><div class="gv-head"><span class="gv-ico">🎬</span><div><b>Grabados · por subir</b><small>Súbelos a YouTube y pega el link en tu Banco de ejercicios</small></div></div>';
+  h += por.grab.length ? por.grab.map(function(it) { return grabFilaHtml(it, 0); }).join('') : '<div class="gv-vacio">No tienes videos pendientes de subir 🙌</div>';
+  h += '</section>';
+  // 3. Por grabar
+  h += '<section class="gv-card azul" id="gv-pend"><div class="gv-head"><span class="gv-ico">📝</span><div><b>Por grabar</b><small>Toca el cuadrito cuando lo grabes</small></div></div>';
+  h += GRAB_ADD ? grabFormHtml(null) : '<button type="button" class="grab-add" onclick="GRAB_ADD=true;GRAB_EDIT=null;grabRender()">+ Agregar ejercicio</button>';
+  var n = 0;
+  GRAB_GRUPOS.concat(['Otros']).forEach(function(g) {
+    var del = por.pend.filter(function(it) { return g === 'Otros' ? GRAB_GRUPOS.indexOf(it.grupo) === -1 : it.grupo === g; });
+    if (!del.length) return;
+    h += '<div class="grab-grupo">' + escHtml(g) + ' <span>' + del.length + '</span></div>';
+    del.forEach(function(it) { n++; h += grabFilaHtml(it, n); });
+  });
+  if (!por.pend.length) h += '<div class="gv-vacio">🎉 ¡No te falta ninguno por grabar!</div>';
+  h += '</section>';
+  // 4. Subidos (cerrada)
+  h += '<section class="gv-card verde" id="gv-sub"><button type="button" class="gv-head gv-toggle" onclick="GRAB_SUB_OPEN=!GRAB_SUB_OPEN;grabRender()"><span class="gv-ico">✅</span><div><b>Subidos</b><small>' + por.sub.length + ' videos ya en tu banco</small></div><span class="gv-chev">' + (GRAB_SUB_OPEN ? '▴' : '▾') + '</span></button>';
+  if (GRAB_SUB_OPEN) h += por.sub.length ? por.sub.map(function(it) { return grabFilaHtml(it, 0); }).join('') : '<div class="gv-vacio">Todavía no hay videos subidos.</div>';
+  h += '</section>';
+  el.innerHTML = h;
 }
 
 function renderContentList() {
