@@ -4,6 +4,7 @@
  "aclaraciones": [
   "Entrenas 3 días por semana, con un día de descanso entre cada uno (por ejemplo lunes, miércoles y viernes).",
   "Cada día tiene un calentamiento (2 rondas) y 2 bloques de 3 ejercicios que repites 4 veces.",
+  "En cada serie verás un reloj de ejecución: tómate por lo menos 45 segundos, bajando en 3 segundos y subiendo en 1. Si terminas antes, ve más lento.",
   "Descansa 45 segundos entre ejercicios y 90 segundos al terminar cada ronda.",
   "Sentadilla sumo al sillón: baja hasta tocar suavemente el borde del sillón (o de un banco firme) y sube apretando glúteos.",
   "Peso muerto sumo: si no tienes kettlebell, usa una mancuerna agarrada de un extremo con las dos manos.",
@@ -73,7 +74,9 @@
        "reps": "10 c/lado",
        "tipo": "reps"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 2 · 4 rondas",
@@ -101,7 +104,9 @@
        "reps": "10 c/lado",
        "tipo": "reps"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     }
    ]
   },
@@ -162,7 +167,9 @@
        "reps": "10 c/lado",
        "tipo": "reps"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 2 · 4 rondas",
@@ -190,7 +197,9 @@
        "tipo": "tiempo",
        "segundos": "20"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     }
    ]
   },
@@ -251,7 +260,9 @@
        "reps": "12 c/pierna",
        "tipo": "reps"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 2 · 4 rondas",
@@ -278,7 +289,9 @@
        "tipo": "tiempo",
        "segundos": "25"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     }
    ]
   }
