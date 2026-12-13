@@ -474,8 +474,6 @@
   .grab-row.ok .grab-name { color:var(--muted); text-decoration:line-through; }
   .grab-ref { flex-shrink:0; font-size:0.72rem; font-weight:800; color:#fff; background:#E5383B; border-radius:999px; padding:0.32rem 0.7rem; text-decoration:none; box-shadow:0 2px 0 #9E1F22; }
   .grab-sub { font-size:0.7rem; color:var(--muted); margin-bottom:0.4rem; }
-  .grab-copiar { display:block; width:100%; margin:0.3rem 0 0.5rem; border:none; border-radius:14px; padding:0.65rem 0.8rem; background:#0D1B3E; color:#F5ECCB; font:800 0.8rem 'DM Sans',sans-serif; cursor:pointer; box-shadow:0 4px 0 #0F3FA8; text-align:left; }
-  .grab-copiar span { display:block; font-weight:600; font-size:0.68rem; color:rgba(245,236,203,0.7); margin-top:0.1rem; }
   .grab-grupo span { font-family:'DM Sans',sans-serif; color:var(--muted); font-size:0.7rem; }
   .grab-edit { flex-shrink:0; background:none; border:none; font-size:0.95rem; cursor:pointer; padding:0.2rem; opacity:0.75; }
   .grab-add { width:100%; margin:0.6rem 0 0.2rem; background:#fff; border:1.5px dashed var(--blue); color:var(--blue); border-radius:12px; padding:0.6rem; font:800 0.8rem 'DM Sans',sans-serif; cursor:pointer; }
@@ -486,6 +484,21 @@
   .grab-save { background:var(--blue); color:#fff; box-shadow:0 3px 0 #0F3FA8; } .grab-cancel { background:#fff; color:var(--muted); } .grab-del { background:#FDECEC; color:#C62828; margin-right:auto; }
   .grab-orig { font-size:0.7rem; color:var(--muted); line-height:1.4; }
   .grab-row.editing { display:block; border-top:none; padding:0; }
+  .grab-tabs { display:flex; gap:0.35rem; margin:0.4rem 0 0.7rem; }
+  .grab-tabs button { flex:1; border:1px solid var(--border); background:#fff; border-radius:12px; padding:0.5rem 0.3rem; font:800 0.72rem 'DM Sans',sans-serif; color:var(--muted); cursor:pointer; }
+  .grab-tabs button span { display:inline-block; min-width:1.2rem; background:#EEF1F7; color:var(--text); border-radius:999px; padding:0 0.35rem; margin-left:0.15rem; }
+  .grab-tabs button.on { background:var(--blue); color:#fff; border-color:var(--blue); box-shadow:0 3px 0 #0F3FA8; }
+  .grab-tabs button.on span { background:rgba(255,255,255,0.25); color:#fff; }
+  .grab-bar i.gb-s { background:#34C77B; } .grab-bar i.gb-g { background:#E8A317; }
+  .grab-bar { display:flex; }
+  .grab-row.gr { background:#FFFBF0; }
+  .grab-row.ok .grab-name { text-decoration:none !important; opacity:1 !important; color:var(--text); }
+  .grab-row.ok { background:#F3FBF6; }
+  .grab-row.ok .grab-est { color:#1F8A52; font-weight:800; }
+  .grab-est { width:1.6rem; text-align:center; flex-shrink:0; }
+  .grab-name small { display:block; font-size:0.68rem; color:var(--muted); font-weight:600; margin-top:0.1rem; }
+  .grab-subir { border:none; background:var(--blue); color:#fff; border-radius:10px; padding:0.4rem 0.6rem; font:800 0.7rem 'DM Sans',sans-serif; cursor:pointer; white-space:nowrap; box-shadow:0 3px 0 #0F3FA8; }
+  .grab-undo { border:1px solid var(--border); background:#fff; color:var(--muted); border-radius:10px; padding:0.35rem 0.5rem; font-size:0.8rem; cursor:pointer; }
   .grab-hechos-hdr { display:flex; justify-content:space-between; width:100%; margin-top:1rem; background:#F4F7FF; border:none; border-radius:12px; padding:0.6rem 0.8rem; font:800 0.78rem 'DM Sans',sans-serif; color:var(--text); cursor:pointer; }
   .grab-vacio { text-align:center; padding:1rem; font-weight:700; color:var(--blue); }
     .grab-tip { font-size:0.7rem; color:var(--muted); margin-top:0.8rem; line-height:1.4; }
@@ -7661,28 +7674,26 @@ function grabGuardarCambio(id, datos) {
   localStorage.setItem('fa_content_edits', JSON.stringify(CONTENT_EDITS));
   withAdminAuth(function() { fbSet('contentEdits/_ejercicios/' + id, datos); });
 }
-// Grabados que todavía no tienen video en el banco: los que hay que subir
-// a YouTube (y para los que Frida necesita voz en off y descripción).
-function grabPorSubir() {
-  return grabItems().filter(function(it) { if (!grabHecho(it.id)) return false; var b = bancoBuscar(it.nombre); return !(b && EXERCISE_BANK[b] && EXERCISE_BANK[b].video); });
-}
-function grabCopiar(btn) {
-  var l = grabPorSubir(), MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-  var t = 'VIDEOS GRABADOS PARA SUBIR (voz en off y descripción para YouTube)\n' + l.map(function(it) {
-    var v = CONTENT_STATUS['ej-' + it.id], f = typeof v === 'number' ? new Date(v) : null;
-    return '- ' + it.nombre + ' (' + it.grupo + ')' + (f ? ' · grabado el ' + f.getDate() + ' ' + MC[f.getMonth()] : '');
-  }).join('\n');
-  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function() { btn.firstChild.textContent = '✓ Copiado, pégalo en el chat con Claude '; }, function() { prompt('Copia esta lista:', t); });
-}
-function grabHecho(id) { return !!(CONTENT_STATUS && CONTENT_STATUS['ej-' + id]); }
-function grabToggle(id) {
-  var v = !grabHecho(id);
-  // Se guarda la fecha en que lo marcó (antes era solo true).
-  if (v) CONTENT_STATUS['ej-' + id] = Date.now(); else delete CONTENT_STATUS['ej-' + id];
+// Etapas de cada video: Por grabar → Grabado → Subido.
+// contentStatus/ej-<id> = { g: fecha de grabado, s: fecha de subido }
+// (los viejos guardaban true o un número = solo grabado). Si el banco ya
+// tiene video con ese nombre, cuenta como subido aunque no se haya marcado.
+var MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function grabDato(id) { var v = CONTENT_STATUS && CONTENT_STATUS['ej-' + id]; if (!v) return {}; if (typeof v === 'object') return v; return { g: v }; }
+function grabConVideo(it) { var b = bancoBuscar(it.nombre); return !!(b && EXERCISE_BANK[b] && EXERCISE_BANK[b].video); }
+function grabEstado(it) { var d = grabDato(it.id); if (d.s || grabConVideo(it)) return 'sub'; if (d.g) return 'grab'; return 'pend'; }
+function grabHecho(id) { var it = grabItems().find(function(x) { return x.id === id; }); return it ? grabEstado(it) !== 'pend' : !!grabDato(id).g; }
+function grabFechaTxt(v) { if (typeof v !== 'number') return ''; var f = new Date(v); return f.getDate() + ' ' + MESES_C[f.getMonth()]; }
+function grabGuardar(id, d) {
+  var val = (d.g || d.s) ? d : null;
+  if (val) CONTENT_STATUS['ej-' + id] = val; else delete CONTENT_STATUS['ej-' + id];
   localStorage.setItem('fa_content_status', JSON.stringify(CONTENT_STATUS));
-  withAdminAuth(function() { fbSet('contentStatus/ej-' + id, v ? CONTENT_STATUS['ej-' + id] : null); });
+  withAdminAuth(function() { fbSet('contentStatus/ej-' + id, val); });
   grabRender();
 }
+function grabToggle(id) { var d = grabDato(id); grabGuardar(id, d.g ? {} : { g: Date.now() }); }
+function grabSubido(id) { var d = grabDato(id); grabGuardar(id, { g: d.g || Date.now(), s: Date.now() }); }
+function grabRegresar(id) { var d = grabDato(id); grabGuardar(id, d.s ? { g: d.g || Date.now() } : {}); }
 function grabEditar(id) { GRAB_EDIT = id; GRAB_ADD = false; grabRender(); var i = document.getElementById('grab-in-nombre'); if (i) i.focus(); }
 function grabGuardarEdicion(id) {
   var nombre = (document.getElementById('grab-in-nombre').value || '').trim(); if (!nombre) return;
@@ -7719,39 +7730,53 @@ function grabFormHtml(it) {
 }
 function grabFilaHtml(it, n) {
   if (GRAB_EDIT === it.id) return '<div class="grab-row editing">' + grabFormHtml(it) + '</div>';
-  var ok = grabHecho(it.id);
-  return '<div class="grab-row' + (ok ? ' ok' : '') + '"><button type="button" class="grab-check" onclick="grabToggle(\'' + it.id + '\')" aria-label="Marcar ' + escHtml(it.nombre) + '">' + (ok ? '✓' : '') + '</button>'
-    + (n ? '<span class="grab-n">' + n + '</span>' : '') + '<span class="grab-name" onclick="grabToggle(\'' + it.id + '\')">' + escHtml(it.nombre) + '</span>'
-    + '<a class="grab-ref" href="' + escHtml(it.ref) + '" target="_blank" rel="noopener">▶ Ver</a>'
-    + '<button type="button" class="grab-edit" onclick="grabEditar(\'' + it.id + '\')" aria-label="Editar">✏️</button></div>';
+  var est = grabEstado(it), d = grabDato(it.id), id = it.id;
+  if (est === 'pend') {
+    return '<div class="grab-row"><button type="button" class="grab-check" onclick="grabToggle(\'' + id + '\')" aria-label="Marcar ' + escHtml(it.nombre) + ' como grabado"></button>'
+      + (n ? '<span class="grab-n">' + n + '</span>' : '') + '<span class="grab-name" onclick="grabToggle(\'' + id + '\')">' + escHtml(it.nombre) + '</span>'
+      + '<a class="grab-ref" href="' + escHtml(it.ref) + '" target="_blank" rel="noopener">▶ Ver</a>'
+      + '<button type="button" class="grab-edit" onclick="grabEditar(\'' + id + '\')" aria-label="Editar">✏️</button></div>';
+  }
+  var fecha = est === 'grab' ? (grabFechaTxt(d.g) ? '🎬 Grabado el ' + grabFechaTxt(d.g) : '🎬 Grabado') : (grabFechaTxt(d.s) ? '✅ Subido el ' + grabFechaTxt(d.s) : '✅ Ya tiene video en tu banco');
+  return '<div class="grab-row ' + (est === 'grab' ? 'gr' : 'ok') + '"><span class="grab-est">' + (est === 'grab' ? '🎬' : '✓') + '</span>'
+    + '<span class="grab-name">' + escHtml(it.nombre) + '<small>' + fecha + (est === 'sub' && grabFechaTxt(d.g) ? ' · grabado el ' + grabFechaTxt(d.g) : '') + '</small></span>'
+    + (est === 'grab' ? '<button type="button" class="grab-subir" onclick="grabSubido(\'' + id + '\')">⬆️ Ya lo subí</button>' : '')
+    + ((est === 'grab' || d.s) ? '<button type="button" class="grab-undo" onclick="grabRegresar(\'' + id + '\')" title="Regresar a la etapa anterior">↩</button>' : '')
+    + '</div>';
 }
+var GRAB_TAB = 'pend';
 function grabRender() {
   var el = document.getElementById('grab-card'); if (!el) return;
-  var items = grabItems(), pend = items.filter(function(it) { return !grabHecho(it.id); }), hechos = items.filter(function(it) { return grabHecho(it.id); });
+  var items = grabItems(), por = { pend: [], grab: [], sub: [] };
+  items.forEach(function(it) { por[grabEstado(it)].push(it); });
+  por.grab.sort(function(a, b) { return (grabDato(b.id).g || 0) - (grabDato(a.id).g || 0); });
+  por.sub.sort(function(a, b) { return (grabDato(b.id).s || 0) - (grabDato(a.id).s || 0); });
   var total = items.length || 1;
   var h = '<div class="grab-card"><button type="button" class="grab-hdr" onclick="GRAB_OPEN=!GRAB_OPEN;grabRender()">'
-    + '<span class="grab-tag">🎥 Ejercicios por grabar</span><span class="grab-count"><b>' + pend.length + '</b> pendientes</span><span class="grab-chev">' + (GRAB_OPEN ? '▴' : '▾') + '</span></button>'
-    + '<div class="grab-bar"><i style="width:' + Math.round(hechos.length / total * 100) + '%"></i></div>'
-    + '<div class="grab-sub">' + hechos.length + ' de ' + items.length + ' grabados</div>';
-  var porSubir = grabPorSubir();
-  if (porSubir.length) h += '<button type="button" class="grab-copiar" onclick="grabCopiar(this)">📋 Copiar grabados para Claude <span>' + porSubir.length + ' sin video en tu banco</span></button>';
+    + '<span class="grab-tag">🎥 Ejercicios por grabar</span><span class="grab-count"><b>' + por.pend.length + '</b> por grabar · <b>' + por.grab.length + '</b> por subir</span><span class="grab-chev">' + (GRAB_OPEN ? '▴' : '▾') + '</span></button>'
+    + '<div class="grab-bar"><i class="gb-s" style="width:' + (por.sub.length / total * 100) + '%"></i><i class="gb-g" style="width:' + (por.grab.length / total * 100) + '%"></i></div>'
+    + '<div class="grab-sub">' + por.sub.length + ' subidos · ' + por.grab.length + ' grabados por subir · ' + por.pend.length + ' por grabar</div>';
   if (GRAB_OPEN) {
-    h += GRAB_ADD ? grabFormHtml(null) : '<button type="button" class="grab-add" onclick="GRAB_ADD=true;GRAB_EDIT=null;grabRender()">+ Agregar ejercicio</button>';
-    var n = 0;
-    GRAB_GRUPOS.forEach(function(g) {
-      var del = pend.filter(function(it) { return it.grupo === g; });
-      if (!del.length) return;
-      h += '<div class="grab-grupo">' + escHtml(g) + ' <span>' + del.length + '</span></div>';
-      del.forEach(function(it) { n++; h += grabFilaHtml(it, n); });
-    });
-    var otros = pend.filter(function(it) { return GRAB_GRUPOS.indexOf(it.grupo) === -1; });
-    if (otros.length) { h += '<div class="grab-grupo">Otros</div>'; otros.forEach(function(it) { n++; h += grabFilaHtml(it, n); }); }
-    if (!pend.length) h += '<div class="grab-vacio">🎉 ¡No te falta ninguno!</div>';
-    if (hechos.length) {
-      h += '<button type="button" class="grab-hechos-hdr" onclick="GRAB_HECHOS_OPEN=!GRAB_HECHOS_OPEN;grabRender()">✓ Ya grabados (' + hechos.length + ') <span>' + (GRAB_HECHOS_OPEN ? '▴' : '▾') + '</span></button>';
-      if (GRAB_HECHOS_OPEN) hechos.forEach(function(it) { h += grabFilaHtml(it, 0); });
+    h += '<div class="grab-tabs">' + [['pend', '📝 Por grabar'], ['grab', '🎬 Grabados'], ['sub', '✅ Subidos']].map(function(t) { return '<button type="button" class="' + (GRAB_TAB === t[0] ? 'on' : '') + '" onclick="GRAB_TAB=\'' + t[0] + '\';grabRender()">' + t[1] + ' <span>' + por[t[0]].length + '</span></button>'; }).join('') + '</div>';
+    var lista = por[GRAB_TAB];
+    if (GRAB_TAB === 'pend') {
+      h += GRAB_ADD ? grabFormHtml(null) : '<button type="button" class="grab-add" onclick="GRAB_ADD=true;GRAB_EDIT=null;grabRender()">+ Agregar ejercicio</button>';
+      var n = 0;
+      GRAB_GRUPOS.forEach(function(g) {
+        var del = lista.filter(function(it) { return it.grupo === g; });
+        if (!del.length) return;
+        h += '<div class="grab-grupo">' + escHtml(g) + ' <span>' + del.length + '</span></div>';
+        del.forEach(function(it) { n++; h += grabFilaHtml(it, n); });
+      });
+      var otros = lista.filter(function(it) { return GRAB_GRUPOS.indexOf(it.grupo) === -1; });
+      if (otros.length) { h += '<div class="grab-grupo">Otros</div>'; otros.forEach(function(it) { n++; h += grabFilaHtml(it, n); }); }
+      if (!lista.length) h += '<div class="grab-vacio">🎉 ¡No te falta ninguno por grabar!</div>';
+      h += '<div class="grab-tip">Toca el cuadrito cuando lo grabes y pasa a "Grabados" con la fecha. ✏️ para cambiar el nombre o eliminarlo.</div>';
+    } else {
+      lista.forEach(function(it) { h += grabFilaHtml(it, 0); });
+      if (!lista.length) h += '<div class="grab-vacio">' + (GRAB_TAB === 'grab' ? 'No tienes videos grabados pendientes de subir.' : 'Todavía no hay videos subidos.') + '</div>';
+      h += '<div class="grab-tip">' + (GRAB_TAB === 'grab' ? 'Cuando lo subas a YouTube y pegues el link en tu Banco de ejercicios (con el mismo nombre), pasa solo a "Subidos". También puedes tocar "⬆️ Ya lo subí".' : 'Los que ya tienen video en tu banco salen aquí solos. ↩ regresa uno a "Grabados".') + '</div>';
     }
-    h += '<div class="grab-tip">Toca el cuadrito cuando lo grabes y se pasa a "Ya grabados". ✏️ para cambiar el nombre o eliminarlo. Al subir tu video al banco, usa el mismo nombre que tiene en la rutina.</div>';
   }
   el.innerHTML = h + '</div>';
 }
