@@ -361,6 +361,18 @@
   .rtt-exn { margin-left:auto; align-self:center; font-size:0.7rem; font-weight:800; color:var(--muted); letter-spacing:0.04em; }
   .rtt-novideo { aspect-ratio:16/9; border-radius:18px; background:var(--surface); border:1px dashed var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; color:var(--muted); font-size:0.75rem; font-weight:700; margin-bottom:0.7rem; }
   .rtt-novideo svg { width:28px; height:28px; }
+  .rtt-ejec { max-width:22rem; margin:-0.35rem auto 0.7rem; background:rgba(245,236,203,0.08); border:1px solid rgba(245,236,203,0.25); border-radius:14px; padding:0.4rem 0.8rem 0.45rem; text-align:center; }
+  .rtt-ejec-row { display:flex; align-items:baseline; justify-content:center; gap:0.4rem; color:var(--cream); }
+  .rtt-ejec-row b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.15rem; font-variant-numeric:tabular-nums; }
+  .rtt-ejec-ico { font-size:1rem; } .rtt-ejec-l { font-size:0.72rem; color:rgba(255,255,255,0.7); }
+  .rtt-ejec-bar { height:5px; border-radius:5px; background:rgba(255,255,255,0.12); overflow:hidden; margin-top:0.25rem; }
+  .rtt-ejec-bar i { display:block; height:100%; width:0; background:var(--cream); border-radius:6px; transition:width 1s linear; }
+  .rtt-ejec-tempo { font-size:0.68rem; color:rgba(255,255,255,0.75); margin-top:0.25rem; font-weight:700; }
+  .rtt-ejec.listo { background:rgba(52,199,123,0.14); border-color:rgba(52,199,123,0.5); }
+  .rtt-ejec.listo .rtt-ejec-row { color:#7BE0A9; } .rtt-ejec.listo .rtt-ejec-bar i { background:#34C77B; }
+  .rtt-rapido { max-width:22rem; background:rgba(232,163,23,0.15); border:1px solid rgba(232,163,23,0.5); color:#FFE3A6; border-radius:14px; padding:0.55rem 0.8rem; font-size:0.8rem; line-height:1.4; animation:faUp .35s ease; }
+  .rtt-rapido b { color:#FFD27A; }
+  .rttz-ejec { position:absolute; left:50%; transform:translateX(-50%); top:4.6rem; z-index:3; background:rgba(7,11,26,0.7); color:var(--cream); border-radius:999px; padding:0.3rem 0.8rem; font:700 0.85rem 'DM Sans',sans-serif; white-space:nowrap; }
   .rtt-target { text-align:center; font-family:'Archivo Black','DM Sans',sans-serif; font-size:1.25rem; color:var(--cream); margin:0.2rem 0 0.8rem; text-transform:uppercase; }
   .rtt-timer { display:flex; flex-direction:column; align-items:center; margin-bottom:0.8rem; }
   .rtt-timer[hidden] { display:none; }
@@ -2647,6 +2659,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="exs-ex-title" id="rtt-ex-title"></div>
     <div class="rtt-stage"><div id="rtt-video"></div><div class="rtt-strip" id="rtt-strip"></div></div>
     <div class="rtt-target" id="rtt-target"></div>
+    <div class="rtt-ejec" id="rtt-ejec" hidden><div class="rtt-ejec-row"><span class="rtt-ejec-ico">⏱</span><b id="rtt-ejec-t">0:45</b><span class="rtt-ejec-l" id="rtt-ejec-l">de ejecución</span></div><div class="rtt-ejec-bar"><i id="rtt-ejec-bar"></i></div><div class="rtt-ejec-tempo" id="rtt-ejec-tempo"></div></div>
     <div class="rtt-timer" id="rtt-timer" hidden>
       <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="rtt-timer-ring" cx="32" cy="32" r="27"/></svg><div class="rtt-timer-t" id="rtt-timer-t">0:40</div></div>
       <div class="rtt-timer-lado" id="rtt-timer-lado"></div>
@@ -2664,6 +2677,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <svg class="fa-sticker rtt-rest-spark1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
       <svg class="fa-sticker rtt-rest-spark2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
       <h3 id="rtt-rest-h">Descansa</h3>
+      <div class="rtt-rapido" id="rtt-rapido" hidden>🐢 <b>¡Fuiste muy rápido!</b> En la siguiente ronda baja más lento y siente el músculo.</div>
       <div class="rtt-rpe-wrap" id="rtt-rpe" hidden></div>
       <div class="ring">
         <svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="rtt-rest-ring" cx="32" cy="32" r="27"/></svg>
@@ -5489,6 +5503,17 @@ function rttConfeti(n) {
 function rttElapsed() { return RTT && RTT.startTs ? Math.floor((Date.now() - RTT.startTs) / 1000) : 0; }
 function rttClock() { var s = rttElapsed(); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
 var RTT_EXRING = 2 * Math.PI * 15;
+function rttPaintEjec() {
+  if (!RTT || !RTT.ejec) return;
+  var falta = Math.max(0, RTT.ejec - (RTT.exSec || 0));
+  var t = Math.floor(falta / 60) + ':' + String(falta % 60).padStart(2, '0');
+  var el = document.getElementById('rtt-ejec-t'); if (el) el.textContent = falta ? t : '¡Listo!';
+  var l = document.getElementById('rtt-ejec-l'); if (l) l.textContent = falta ? 'de ejecución' : 'tiempo cumplido';
+  var bar = document.getElementById('rtt-ejec-bar'); if (bar) bar.style.width = Math.min(100, (RTT.exSec || 0) / RTT.ejec * 100) + '%';
+  document.getElementById('rtt-ejec').classList.toggle('listo', !falta);
+  var z = document.getElementById('rttz-ejec'); if (z) z.textContent = falta ? '⏱ ' + t + ' de ejecución' : '✓ Tiempo cumplido';
+  if (!falta && !RTT.ejecSonó) { RTT.ejecSonó = true; try { rttSonido('tFin'); } catch (e) {} }
+}
 function rttPaintExClock() {
   var sec = RTT.exSec || 0, t = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
   var el = document.getElementById('rtt-ex-t'); if (el) el.textContent = t;
@@ -5497,7 +5522,7 @@ function rttPaintExClock() {
 }
 function rttPaintClock() {
   if (!RTT) return;
-  if (RTT.startTs && !RTT.finished && document.getElementById('rtt-rest').hidden) { RTT.exSec = (RTT.exSec || 0) + 1; rttPaintExClock(); }
+  if (RTT.startTs && !RTT.finished && document.getElementById('rtt-rest').hidden) { RTT.exSec = (RTT.exSec || 0) + 1; rttPaintExClock(); rttPaintEjec(); }
   document.getElementById('rtt-clock').textContent = rttClock();
   document.getElementById('rtt-clock-meta').textContent = RTT.meta ? 'de ' + RTT.meta + ' min' : '';
   document.getElementById('rtt-clock-box').classList.toggle('over', !!RTT.meta && rttElapsed() > RTT.meta * 60);
@@ -5530,6 +5555,14 @@ function rttPaint() {
     document.getElementById('rtt-reps').textContent = RTT.repsVal;
     document.getElementById('rtt-carga').textContent = RTT.cargaVal;
   }
+  // Tiempo de ejecución (lo pone Frida por bloque o por ejercicio): cuenta
+  // hacia atrás mientras hace sus reps, con el ritmo sugerido.
+  RTT.ejec = esTiempo ? 0 : (parseInt(ex.ejecucion || block.ejecucion, 10) || 0);
+  RTT.ejecSonó = false;
+  var ej = document.getElementById('rtt-ejec');
+  ej.hidden = !RTT.ejec; ej.classList.remove('listo');
+  document.getElementById('rtt-ejec-tempo').textContent = RTT.ejec ? (ex.tempo || block.tempo || 'Baja en 3 · sube en 1') : '';
+  rttPaintEjec();
   rttPaintMainBtn();
   var lastTxt = exLastTxt(RTT.dayId, ex.id);
   document.getElementById('rtt-last').style.display = lastTxt ? '' : 'none';
@@ -5696,7 +5729,7 @@ function rttZoom(poster) {
     + '<div class="rttz-top"><b>' + escapeHtml(st.ex.name) + '</b><span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(st.block, st.ex)) + '</span></div>'
     + '<div class="rttz-frame" id="rttz-frame"><img src="' + jsAttrEscape(poster.querySelector('img') ? poster.querySelector('img').src : '') + '" alt=""></div>'
     + (tiempo ? '<div class="rttz-timer" id="rttz-t"></div>' : '')
-    + '<div class="rttz-ex">⏱ <b id="rttz-ex"></b></div>'
+    + '<div class="rttz-ex">⏱ <b id="rttz-ex"></b></div>' + (RTT.ejec ? '<div class="rttz-ejec" id="rttz-ejec"></div>' : '')
     + '<div class="rttz-bottom"><button type="button" class="rttz-min" onclick="rttZoomCerrar()">‹ Volver</button>'
     + '<button type="button" class="rtt-main-btn rttz-go" onclick="rttZoomListo()">' + (tiempo ? '⏸ Pausar' : '✓ Siguiente ejercicio') + '</button></div>';
   document.getElementById('rt-train-modal').appendChild(z);
@@ -5765,6 +5798,8 @@ function rttWriteSeries(st, val) {
 }
 function rttDoneSet() {
   var st = RTT.steps[RTT.s], tiempo = exTipo(st.block, st.ex) === 'tiempo';
+  // ¿Terminó sus reps en mucho menos del tiempo de ejecución? Se le avisa en el descanso.
+  RTT.rapido = !tiempo && RTT.ejec && (RTT.exSec || 0) < RTT.ejec * 0.6;
   rttWriteSeries(st, tiempo ? RTT.timerTotal : RTT.repsVal);
   if (!tiempo && RTT.cargaVal) { var key = rtPendingKey(RTT.dayId, st.ex.id); RT_PENDING[key].carga = RTT.cargaVal; }
   rttAdvance();
@@ -5790,6 +5825,7 @@ function rttRest(sec, titulo, next) {
   document.getElementById('rtt-rest-next').innerHTML = '<span class="rtt-next-thumb">' + (thumb ? '<img src="' + jsAttrEscape(thumb) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>'
     + '<span class="rtt-next-t"><small>Sigue · ' + (next.nb ? 'Bloque ' + next.nb : 'Calentamiento') + ' · ronda ' + (next.r + 1) + '/' + next.rondas + '</small><b>' + escapeHtml(next.ex.name) + '</b><small>' + escapeHtml(exDosisTxt(next.block, next.ex)) + '</small></span>';
   rttRpePintar(document.getElementById('rtt-rpe'), RTT.rpeEx);
+  document.getElementById('rtt-rapido').hidden = !RTT.rapido; RTT.rapido = false;
   document.getElementById('rtt-rest').hidden = false;
   rttPaintRest();
   rttSonido('dStart');

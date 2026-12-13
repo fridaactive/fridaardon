@@ -3092,12 +3092,14 @@ function rutinaDesdeTexto(raw) {
   var out = { days: r.days.map(function(d, di) {
     return { id: 'day-' + Date.now() + '-' + di, name: str(d.name) || ('Día ' + (di + 1)), materiales: Array.isArray(d.materiales) ? d.materiales.map(str).filter(Boolean) : null, blocks: (d.blocks || []).map(function(b, bi) {
       var mode = b.mode === 'tiempo' ? 'tiempo' : 'reps';
-      return { id: 'blk-' + Date.now() + '-' + di + '-' + bi, name: str(b.name) || 'Bloque', mode: mode, workSecs: parseInt(b.workSecs) || 40, restSecs: parseInt(b.restSecs) || 40, descansoRonda: parseInt(b.descansoRonda) || null,
+      return { id: 'blk-' + Date.now() + '-' + di + '-' + bi, name: str(b.name) || 'Bloque', mode: mode, workSecs: parseInt(b.workSecs) || 40, restSecs: parseInt(b.restSecs) || 40, descansoRonda: parseInt(b.descansoRonda) || null, ejecucion: parseInt(b.ejecucion) || null, tempo: str(b.tempo) || null,
         exercises: (b.exercises || []).filter(function(e) { return e && str(e.name); }).map(function(e) {
           n++;
           var tipo = (e.tipo === 'tiempo' || e.tipo === 'reps') ? e.tipo : mode;
           var ex = { id: 'ex-' + Date.now() + '-' + uid5(), name: str(e.name), series: str(e.series), reps: str(e.reps), carga: str(e.carga).replace(/\s*lbs?$/i, ''), rpe: str(e.rpe), tipo: tipo, segundos: str(e.segundos) };
           if (e.lado) ex.lado = true;
+          if (parseInt(e.ejecucion)) ex.ejecucion = parseInt(e.ejecucion);
+          if (str(e.tempo)) ex.tempo = str(e.tempo);
           return ex;
         }) };
     }) };
@@ -11377,6 +11379,15 @@ function renderRutinaEditor() {
     html += '<input class="fin-form-input rutina-rest-input" data-blockid="'+block.id+'" type="number" value="'+restSecs+'" style="width:4.5rem;text-align:center;padding:0.3rem;">';
     html += '<div style="font-size:0.6rem;color:var(--muted);">seg</div>';
     html += '</div>';
+    // Tiempo de ejecución y ritmo (para los ejercicios de repeticiones):
+    // la clienta ve una cuenta regresiva y, si termina muy rápido, un aviso.
+    html += '<div style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;background:#fffaf0;border-bottom:1px solid var(--border);flex-wrap:wrap;">';
+    html += '<div style="font-size:0.62rem;color:var(--muted);font-weight:700;">⏳ Ejecución por serie:</div>';
+    html += '<input class="fin-form-input rutina-ejec-input" data-blockid="'+block.id+'" type="number" min="0" placeholder="—" value="'+(block.ejecucion||'')+'" style="width:4.5rem;text-align:center;padding:0.3rem;">';
+    html += '<div style="font-size:0.6rem;color:var(--muted);">seg</div>';
+    html += '<div style="font-size:0.62rem;color:var(--muted);font-weight:700;margin-left:0.4rem;">Ritmo:</div>';
+    html += '<input class="fin-form-input rutina-tempo-input" data-blockid="'+block.id+'" type="text" placeholder="Baja en 3 · sube en 1" value="'+escHtml(block.tempo||'')+'" style="flex:1;min-width:9rem;padding:0.3rem 0.5rem;font-size:0.72rem;">';
+    html += '</div>';
 
     // Column headers — solo cuando todo el bloque es de reps; si hay ejercicios
     // de tiempo mezclados, cada fila trae su propio campo con su propia etiqueta.
@@ -11566,6 +11577,18 @@ function renderRutinaEditor() {
           renderRutinaEditor();
         }
       }
+    });
+  });
+
+  // Event: tiempo de ejecución y ritmo del bloque
+  contentEl.querySelectorAll('.rutina-ejec-input, .rutina-tempo-input').forEach(function(input) {
+    input.addEventListener('blur', function() {
+      var blockId = this.getAttribute('data-blockid');
+      var block = rutinaData.days[rutinaCurrentDay].blocks.find(function(b){ return b.id === blockId; });
+      if (!block) return;
+      if (this.classList.contains('rutina-ejec-input')) { var v = parseInt(this.value); block.ejecucion = isNaN(v) || v <= 0 ? null : v; }
+      else block.tempo = this.value.trim() || null;
+      saveRutinaData(rutinaClientId, rutinaData);
     });
   });
 
