@@ -1839,6 +1839,11 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-agua-it.ok{border-color:#1C55E5;box-shadow:0 4px 0 #0F3FA8}.al-agua-it.ok i{background:#1C55E5;color:#fff}
 .al-beb-n{width:2.1rem;flex-shrink:0;text-align:center;font-family:'Archivo Black','DM Sans',sans-serif;font-size:2.3rem;line-height:1;color:#F5ECCB;text-shadow:3px 3px 0 #1C55E5;transform:rotate(-4deg);margin-right:-.15rem}
 .al-beb-tag{display:inline-block;font-style:normal;font-size:.6rem;font-weight:800;background:rgba(245,236,203,.15);color:#F5ECCB;border-radius:100px;padding:.1rem .5rem;margin:.2rem 0 .1rem}
+.al-paso-list{background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:.2rem .9rem;margin-top:1rem}
+.al-paso{display:flex;align-items:center;gap:.7rem;padding:.8rem 0;border-top:1px solid rgba(255,255,255,.1)}.al-paso:first-child{border-top:0}
+.al-paso-e{font-size:1.5rem;flex-shrink:0}
+.al-paso .al-li-n b{display:block;font-size:.9rem}.al-paso .al-li-n small{display:block;font-size:.76rem;opacity:.75;line-height:1.4;margin-top:.15rem}
+.al-tip{background:#F5ECCB;color:#0B1B3F;border-radius:16px;padding:.7rem .85rem;margin-bottom:.5rem;font-size:.8rem;line-height:1.4;box-shadow:0 3px 0 #D9C98E}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -3173,8 +3178,32 @@ function renderBienestarTab() {
   h += '<div class="bw-card faUp"' + (accion ? ' onclick="' + accion + '" role="button" tabindex="0"' : '') + '>' + top
     + '<b>' + titulo + '</b><p>' + texto + '</p>' + (boton ? '<span class="bw-card-btn">' + boton + ' →</span>' : '') + '</div>';
   if (eleg && d.guia) h += '<div class="bw-atajos">' + alAtajosHtml(d.guia) + '</div>';
-  if (eleg && d.guia && d.guia.menus && d.guia.menus.length && !alHoy(d.guia).menu.libre) h = alPortadaHtml(d.guia);
+  if (eleg && d.guia && d.guia.modo === 'habitos') h = alHabitosPortadaHtml(d.guia);
+  else if (eleg && d.guia && d.guia.menus && d.guia.menus.length && !alHoy(d.guia).menu.libre) h = alPortadaHtml(d.guia);
   el.innerHTML = h;
+}
+
+// Guía de hábitos (modo: 'habitos'): sin menús. Tips para la ansiedad, snacks, postres, bebidas y agua.
+// La guía trae `ansiedad` [{icono, titulo, texto}], `snacks` [{icono, nombre, detalle}], `tips`, y opcional `agua` {meta, bloques}.
+function alHabitosPortadaHtml(g) {
+  var h = '<div class="bw-hero"><span class="fa-tag">BIENESTAR</span><h2>La comida es <span>tu aliada</span></h2></div>';
+  h += '<div class="bw-pa faUp"><div class="bw-pa-k">Tu guía de hábitos</div><div class="bw-pa-t">Cuando llega el antojo</div><div class="bw-pa-s">' + alTxt(g.objetivo || 'Pasos sencillos para cuando la ansiedad o el estrés te piden comer.') + '</div>'
+    + '<button type="button" class="bw-pa-go" onclick="alIr(\'ansiedad\')">Ver mis pasos →</button></div>';
+  var sinPostres = Array.isArray(g.postres) && !g.postres.length;
+  h += '<div class="bw-tiles"><button type="button" class="bw-tile sup faUp' + (sinPostres ? ' full' : '') + '" onclick="alIr(\'snacks\')"><b>Snacks</b><small>' + ((g.snacks || []).length || '') + ' ideas para entre comidas</small><span class="bw-tile-ill">🍎</span></button>';
+  if (!sinPostres) h += '<button type="button" class="bw-tile pos faUp" onclick="alIr(\'postres\')"><b>Postres</b><small>con proteína</small><span class="bw-tile-ill">🍫</span></button>';
+  return h + '</div>' + alParaHoyHtml(g);
+}
+function alAnsiedadHtml(g) {
+  var pasos = g.ansiedad || [];
+  var h = '<div class="guia-hero"><span class="fa-tag">PARA TI</span><h2>Cuando llega <span>el antojo</span></h2><p>Le pasa a todo el mundo. Estos pasos te ayudan a escuchar a tu cuerpo, sin culpa.</p></div>';
+  if (pasos.length) h += '<div class="al-paso-list faUp">' + pasos.map(function(p, i) { return '<div class="al-paso"><span class="al-beb-n">' + (i + 1) + '</span><span class="al-paso-e">' + (p.icono || '💙') + '</span><span class="al-li-n"><b>' + alTxt(p.titulo || '') + '</b><small>' + alTxt(p.texto || '') + '</small></span></div>'; }).join('') + '</div>';
+  if (g.tips && g.tips.length) h += '<div class="guia-sec">Para que no llegue con tanta fuerza</div><div class="al-tips faUp">' + g.tips.map(function(t) { return '<div class="al-tip">💡 ' + alTxt(t) + '</div>'; }).join('') + '</div>';
+  return h;
+}
+function alSnacksHtml(g) {
+  var h = '<div class="guia-hero"><span class="fa-tag">TUS SNACKS</span><h2>Para entre <span>comidas</span></h2><p>Con proteína para que te llenen más. Sírvelo en un plato y disfrútalo sentada.</p></div>';
+  return h + '<div class="al-beb-list faUp">' + (g.snacks || []).map(function(x) { return '<div class="al-beb-it"><span class="al-beb-ft">' + (x.icono || '🍎') + '</span><span class="al-li-n"><b>' + alTxt(x.nombre || '') + '</b><small>' + alTxt(x.detalle || '') + '</small></span></div>'; }).join('') + '</div>';
 }
 
 // Portada de Bienestar: tarjeta crema (anillo + burbujas de comidas + "ahora toca") y accesos.
@@ -3209,25 +3238,30 @@ function alPortadaHtml(g) {
 var AL_AGUA_BLOQUES = ['7 – 11 am', '11 am – 3 pm', '3 – 7 pm'];
 function alAguaKey() { return alComiKey().replace('fa_comi_', 'fa_agua_'); }
 function alAguaChecks() { try { return JSON.parse(localStorage.getItem(alAguaKey()) || '{}'); } catch (e) { return {}; } }
+function alAguaCfg() {
+  var g = (alData() || {}).guia || {}, a = (g.agua && typeof g.agua === 'object') ? g.agua : {};
+  return { meta: a.meta || '3 litros', bloques: (a.bloques && a.bloques.length) ? a.bloques : AL_AGUA_BLOQUES.map(function(t) { return { t: t, c: '1 litro' }; }) };
+}
 function alAguaToggle(i) {
   var a = alAguaChecks(); if (a[i]) delete a[i]; else { a[i] = 1; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} }
   try { localStorage.setItem(alAguaKey(), JSON.stringify(a)); } catch (e) {}
   var el = document.getElementById('al-agua-bl'); if (el) el.outerHTML = alAguaBloquesHtml();
 }
 function alAguaBloquesHtml() {
-  var a = alAguaChecks(), n = AL_AGUA_BLOQUES.filter(function(x, i) { return a[i]; }).length;
-  return '<div id="al-agua-bl"><div class="al-agua-n">' + (n ? '💧 Llevas ' + n + ' de 3 litros' : 'Toca cada horario cuando termines tu litro') + '</div>'
-    + AL_AGUA_BLOQUES.map(function(t, i) { return '<button type="button" class="al-agua-it' + (a[i] ? ' ok' : '') + '" onclick="alAguaToggle(' + i + ')"><i>' + (a[i] ? '✓' : '💧') + '</i><span><b>' + t + '</b><small>1 litro de agua</small></span></button>'; }).join('') + '</div>';
+  var cfg = alAguaCfg(), a = alAguaChecks(), n = cfg.bloques.filter(function(x, i) { return a[i]; }).length;
+  return '<div id="al-agua-bl"><div class="al-agua-n">' + (n ? '💧 Llevas ' + n + ' de ' + cfg.bloques.length + ' horarios' : 'Toca cada horario cuando termines tu agua') + '</div>'
+    + cfg.bloques.map(function(b, i) { return '<button type="button" class="al-agua-it' + (a[i] ? ' ok' : '') + '" onclick="alAguaToggle(' + i + ')"><i>' + (a[i] ? '✓' : '💧') + '</i><span><b>' + escapeHtml(b.t) + '</b><small>' + escapeHtml(b.c) + ' de agua</small></span></button>'; }).join('') + '</div>';
 }
 function alAguaHtml() {
-  return '<div class="guia-hero"><span class="fa-tag">TU AGUA</span><h2>Por lo menos <span>3 litros al día</span></h2><p>Ve tomando durante el día, poquito a poco. Así te queda fácil: 1 litro en cada horario.</p></div>'
+  var cfg = alAguaCfg();
+  return '<div class="guia-hero"><span class="fa-tag">TU AGUA</span><h2>Por lo menos <span>' + escapeHtml(cfg.meta) + ' al día</span></h2><p>Ve tomando durante el día, poquito a poco. Así te queda fácil: un poco en cada horario.</p></div>'
     + alAguaBloquesHtml() + '<div class="al-hint" style="margin-top:.9rem">Marcarlo es opcional: si no lo usas, no pasa nada. Se reinicia cada día.</div>';
 }
 // Portada: 2 tarjetas, 💧 Tu agua (abre los horarios) y 🥤 Bebidas sugeridas (abre la lista).
 function alParaHoyHtml(g) {
-  var a = alAguaChecks(), n = AL_AGUA_BLOQUES.filter(function(x, i) { return a[i]; }).length;
+  var cfg = alAguaCfg(), a = alAguaChecks(), n = cfg.bloques.filter(function(x, i) { return a[i]; }).length;
   return '<div class="bw-sec">Bebidas sugeridas</div><div class="bw-beb2">'
-    + '<button type="button" class="bw-b2 agua faUp" onclick="alIr(\'agua\')"><span class="bw-b2-e">💧</span><b>Tu agua</b><small>' + (n ? n + ' de 3 litros hoy' : 'Por lo menos 3 litros al día') + '</small><span class="bw-b2-go">Ver horarios ›</span></button>'
+    + '<button type="button" class="bw-b2 agua faUp" onclick="alIr(\'agua\')"><span class="bw-b2-e">💧</span><b>Tu agua</b><small>' + (n ? n + ' de ' + cfg.bloques.length + ' horarios hoy' : 'Por lo menos ' + escapeHtml(cfg.meta) + ' al día') + '</small><span class="bw-b2-go">Ver horarios ›</span></button>'
     + '<button type="button" class="bw-b2 beb faUp" onclick="alIr(\'bebidas\')"><span class="bw-b2-e">🥤</span><b>Bebidas</b><small>Con sabor y sin azúcar</small><span class="bw-b2-go">Ver todas ›</span></button></div>';
 }
 function alCarrDots(el) {
@@ -4761,6 +4795,7 @@ function openGuiaAlimentacion() {
     document.body.appendChild(m);
   }
   if (AL_VISTA) return alPintar(m, alVistaHtml(g));
+  if (g.modo === 'habitos') return alPintar(m, '<div class="guia-top"><button type="button" class="guia-back" onclick="alCerrarGuia()">←</button><span>Mi guía de hábitos</span></div><div class="guia-body">' + alHabitosPortadaHtml(g) + '</div>');
   var h = '<div class="guia-top"><button type="button" class="guia-back" onclick="alCerrarGuia()">←</button><span>Mi guía de alimentación</span></div><div class="guia-body">';
   h += '<div class="guia-hero"><span class="fa-tag">TU GUÍA</span><h2>La comida es <span>tu aliada</span></h2>' + (g.objetivo ? '<p>' + escapeHtml(g.objetivo) + '</p>' : '') + (g.actualizada ? '<small>Actualizada: ' + escapeHtml(g.actualizada) + '</small>' : '') + '</div>';
   if (g.alerta) h += '<div class="guia-alerta">💙 ' + escapeHtml(g.alerta) + '</div>';
@@ -4902,9 +4937,9 @@ function alAtajosHtml(g) {
   return h + '</div>';
 }
 function alVistaHtml(g) {
-  var v = AL_VISTA, back = 'alIr(' + (v.indexOf('postre:') === 0 ? '\'postres\'' : '') + ')';
+  var v = AL_VISTA, back = v.indexOf('postre:') === 0 ? 'alIr(\'postres\')' : (g.modo === 'habitos' ? 'alCerrarGuia()' : 'alIr()');
   if (v.indexOf('comida:') === 0) return alComidaHtml(g, +v.split(':')[1]);
-  var titulo = v === 'super' ? 'Mi súper' : v === 'bebidas' ? 'Bebidas' : v === 'agua' ? 'Tu agua' : 'Postres con proteína';
+  var titulo = v === 'super' ? 'Mi súper' : v === 'bebidas' ? 'Bebidas' : v === 'agua' ? 'Tu agua' : v === 'ansiedad' ? 'Cuando llega el antojo' : v === 'snacks' ? 'Snacks' : 'Postres con proteína';
   var h = '<div class="guia-top"><button type="button" class="guia-back" onclick="' + back + '">←</button><span>' + titulo + '</span></div><div class="guia-body">';
   if (v === 'super') {
     var sp = g.super || {}, sc = alSuperCuenta(g);
@@ -4921,6 +4956,10 @@ function alVistaHtml(g) {
     h += '<button type="button" class="guia-reset" onclick="alResetSuper()">Desmarcar todo para la próxima compra</button>';
   } else if (v === 'agua') {
     h += alAguaHtml();
+  } else if (v === 'ansiedad') {
+    h += alAnsiedadHtml(g);
+  } else if (v === 'snacks') {
+    h += alSnacksHtml(g);
   } else if (v === 'bebidas') {
     h += alBebidasHtml(g);
   } else if (v === 'postres') {
