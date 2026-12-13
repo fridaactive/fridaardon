@@ -361,6 +361,16 @@
   .rtt-exn { margin-left:auto; align-self:center; font-size:0.7rem; font-weight:800; color:var(--muted); letter-spacing:0.04em; }
   .rtt-novideo { aspect-ratio:16/9; border-radius:18px; background:var(--surface); border:1px dashed var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; color:var(--muted); font-size:0.75rem; font-weight:700; margin-bottom:0.7rem; }
   .rtt-novideo svg { width:28px; height:28px; }
+  .rtt-nota { position:relative; max-width:24rem; margin:0.1rem auto 0.75rem; background:var(--cream); color:#0D1B3E; border-radius:18px; padding:0.6rem 0.85rem 0.6rem 2.5rem; font-size:0.82rem; line-height:1.4; font-weight:600; box-shadow:0 4px 0 #C9B57A, 0 10px 24px rgba(0,0,0,0.3); transform-origin:50% 100%; }
+  .rtt-nota::before { content:'💡'; position:absolute; left:0.75rem; top:0.55rem; font-size:1.1rem; }
+  .rtt-nota::after { content:''; position:absolute; bottom:-8px; left:50%; margin-left:-9px; border:9px solid transparent; border-bottom:0; border-top-color:var(--cream); filter:drop-shadow(0 4px 0 #C9B57A); }
+  .rtt-nota b { display:block; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:#1C55E5; margin-bottom:0.1rem; }
+  .rtt-nota.pop { animation:notaPop .7s cubic-bezier(.2,1.6,.4,1) both, notaLatido 2.4s ease-in-out 1s 2; }
+  .rtt-nota.mini { font-size:0.72rem; padding:0.35rem 0.75rem 0.35rem 2.2rem; opacity:0.92; }
+  .rtt-nota.mini b { display:none; } .rtt-nota.mini::before { top:0.3rem; font-size:0.95rem; }
+  @keyframes notaPop { 0% { opacity:0; transform:translateY(10px) scale(0.6); } 100% { opacity:1; transform:none; } }
+  @keyframes notaLatido { 0%,100% { transform:none; } 50% { transform:scale(1.04); } }
+  .rtt-sbx-nota { display:block; margin-top:0.2rem; font-size:0.7rem; color:var(--cream); font-weight:700; }
   .rtt-ejec { max-width:22rem; margin:-0.35rem auto 0.7rem; background:rgba(245,236,203,0.08); border:1px solid rgba(245,236,203,0.25); border-radius:14px; padding:0.4rem 0.8rem 0.45rem; text-align:center; }
   .rtt-ejec-row { display:flex; align-items:baseline; justify-content:center; gap:0.4rem; color:var(--cream); }
   .rtt-ejec-row b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.15rem; font-variant-numeric:tabular-nums; }
@@ -2662,6 +2672,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="rtt-progress"><i id="rtt-bar" style="width:0%"></i></div>
     <div class="rtt-chips"><span class="rtt-chip" id="rtt-blk"></span><span class="rtt-chip rtt-chip-cream" id="rtt-ronda"></span><span class="rtt-exn" id="rtt-exn"></span></div>
     <div class="exs-ex-title" id="rtt-ex-title"></div>
+    <div class="rtt-nota" id="rtt-nota" hidden></div>
     <div class="rtt-stage"><div id="rtt-video"></div><div class="rtt-strip" id="rtt-strip"></div></div>
     <div class="rtt-target" id="rtt-target"></div>
     <div class="rtt-ejec" id="rtt-ejec" hidden><div class="rtt-ejec-row"><span class="rtt-ejec-ico">⏱</span><b id="rtt-ejec-t">0:45</b><span class="rtt-ejec-l" id="rtt-ejec-l">de ejecución</span></div><div class="rtt-ejec-bar"><i id="rtt-ejec-bar"></i></div><div class="rtt-ejec-tempo" id="rtt-ejec-tempo"></div></div>
@@ -5508,7 +5519,7 @@ function startGuidedWorkout(dayId) {
       var bi = findExerciseBankItem(e.name), v = bi && bi.video, th = v ? getYouTubeThumbnailUrl(v) : null;
       return '<div class="rtt-sbx" data-v="' + (v ? jsAttrEscape(v) : '') + '"><button type="button" class="rtt-sbx-row" onclick="rttVerEjercicio(this)">'
         + '<span class="rt-ex-thumb">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>'
-        + '<span class="rtt-sbx-t"><b>' + escapeHtml(e.name) + '</b><small>' + escapeHtml(exDosisTxt(b, e)) + '</small></span></button><div class="rtt-sbx-video"></div></div>';
+        + '<span class="rtt-sbx-t"><b>' + escapeHtml(e.name) + '</b><small>' + escapeHtml(exDosisTxt(b, e)) + '</small>' + (e.nota ? '<span class="rtt-sbx-nota">💡 ' + escapeHtml(e.nota) + '</span>' : '') + '</span></button><div class="rtt-sbx-video"></div></div>';
     }).join('');
     return '<div class="rtt-sb" style="animation-delay:' + (0.12 + i * 0.08).toFixed(2) + 's"><button type="button" class="rtt-sb-head" onclick="this.parentNode.classList.toggle(\'open\')"><span class="rtt-sb-n">' + (rttEsCal(b) ? '🔥' : String(rttNumBloque(day, b)).padStart(2, '0')) + '</span><span class="rtt-sb-t"><b>' + escapeHtml(rttBlockTxt(rttNumBloque(day, b), b)) + '</b><small>' + b.exercises.map(function(e) { return escapeHtml(e.name); }).join(' · ') + '</small></span><span class="rtt-sb-r">' + rondas + ' rondas</span><span class="rtt-sb-chev">▾</span></button><div class="rtt-sb-list">' + lista + '</div></div>';
   }).join('');
@@ -5594,6 +5605,14 @@ function rttPaint() {
     document.getElementById('rtt-reps').textContent = RTT.repsVal;
     document.getElementById('rtt-carga').textContent = RTT.cargaVal;
   }
+  // Nota de Frida en burbuja: grande y animada en la primera ronda del
+  // ejercicio; en las siguientes, chiquita como recordatorio.
+  var nota = document.getElementById('rtt-nota');
+  if (ex.nota) {
+    var primera = !RTT.steps.slice(0, RTT.s).some(function(x) { return x.ex === ex; });
+    nota.hidden = false; nota.className = 'rtt-nota' + (primera ? ' pop' : ' mini');
+    nota.innerHTML = '<b>Nota importante</b>' + escapeHtml(ex.nota);
+  } else { nota.hidden = true; nota.innerHTML = ''; }
   // Tiempo de ejecución (lo pone Frida por bloque o por ejercicio): cuenta
   // hacia atrás mientras hace sus reps, con el ritmo sugerido.
   RTT.ejec = esTiempo ? 0 : (parseInt(ex.ejecucion || block.ejecucion, 10) || 0);
@@ -5765,7 +5784,7 @@ function rttZoom(poster) {
   var r = poster.getBoundingClientRect();
   var z = document.createElement('div'); z.id = 'rtt-zoom'; z.className = 'rttz';
   z.innerHTML = '<div class="rttz-bg"></div>'
-    + '<div class="rttz-top"><b>' + escapeHtml(st.ex.name) + '</b><span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(st.block, st.ex)) + '</span></div>'
+    + '<div class="rttz-top"><b>' + escapeHtml(st.ex.name) + '</b><span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(st.block, st.ex)) + '</span>' + (st.ex.nota ? '<span class="rtt-nota mini" style="display:block;margin:0.4rem auto 0;">' + escapeHtml(st.ex.nota) + '</span>' : '') + '</div>'
     + '<div class="rttz-frame" id="rttz-frame"><img src="' + jsAttrEscape(poster.querySelector('img') ? poster.querySelector('img').src : '') + '" alt=""></div>'
     + (tiempo ? '<div class="rttz-timer" id="rttz-t"></div>' : '')
     + '<div class="rttz-ex">⏱ <b id="rttz-ex"></b></div>' + (RTT.ejec ? '<div class="rttz-ejec" id="rttz-ejec"></div>' : '')
