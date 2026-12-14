@@ -3646,6 +3646,8 @@ function planEntregado(id) {
   if (!confirm('¿Ya le entregaste a ' + (c.name || 'tu cliente') + ' su rutina y alimentación nuevas?\nSu nuevo ciclo de 4 semanas empieza hoy.')) return;
   c.cicloInicio = planIso(new Date());
   fbSet('clients_custom/' + id + '/cicloInicio', c.cicloInicio);
+  // Para que a la clienta le salga el aviso de "plan nuevo" al entrar.
+  fbSet('rutinas/' + id + '/planNuevo', Date.now());
   planesPintar(); planesAviso();
 }
 // ── Reporte de la semana 4 ──
