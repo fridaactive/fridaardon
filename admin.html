@@ -3212,11 +3212,13 @@ function rutinasAutoSync() {
         withAdminAuth(function() {
           fbGet('rutinas/' + id, function(actual) {
             if (actual && (parseInt(actual.versionClaude, 10) || 0) >= item.version) return;
+            // Si Frida la editó a mano después de la última carga automática, manda su versión.
+            if (actual && actual.editadaFrida && actual.editadaFrida > (actual.claudeTs || 0) && !item.forzar) { rutinaAvisoProtegida((CLIENTS[id] && CLIENTS[id].name) || 'tu cliente'); return; }
             fetch('contenido/rutinas/' + item.archivo + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.text(); }).then(function(txt) {
               var res = rutinaDesdeTexto(txt);
               rutinaConservarIds(res.rutina, actual);
               res.rutina.versionClaude = item.version;
-              saveRutinaData(id, res.rutina);
+              saveRutinaData(id, res.rutina, 'claude');
               bancoAgregar(rutinaNombres(res.rutina));
               rutinaAvisoAuto((CLIENTS[id] && CLIENTS[id].name) || 'tu cliente', !!actual);
             }).catch(function(e) { console.warn('rutina auto', e); });
@@ -3277,6 +3279,11 @@ function rutinaConservarIds(nueva, vieja) {
       if (i >= 0) { e.id = viejos[i].id; viejos.splice(i, 1); }
     }); });
   });
+}
+function rutinaAvisoProtegida(nombre) {
+  var el = document.createElement('div'); el.className = 'rt-auto-aviso';
+  el.textContent = '🔒 La rutina de ' + nombre + ' tiene cambios tuyos: no la reemplacé';
+  document.body.appendChild(el); setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 5000);
 }
 function rutinaAvisoAuto(nombre, actualizada) {
   var el = document.createElement('div');
@@ -10778,7 +10785,11 @@ function getRutinaData(clientId) {
   return all[clientId] || { days: [] };
 }
 
-function saveRutinaData(clientId, data) {
+// origen 'claude' = la cargó la publicación automática; cualquier otro
+// guardado es de Frida (editor o pegado) y queda marcado como editado por ella,
+// para que las publicaciones automáticas no se lo pisen.
+function saveRutinaData(clientId, data, origen) {
+  if (data) { if (origen === 'claude') { data.claudeTs = Date.now(); delete data.editadaFrida; } else data.editadaFrida = Date.now(); }
   var all = JSON.parse(localStorage.getItem('fa_rutinas') || '{}');
   all[clientId] = data;
   localStorage.setItem('fa_rutinas', JSON.stringify(all));
