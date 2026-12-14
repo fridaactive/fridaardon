@@ -11,6 +11,18 @@
    "archivo": "clientes/6bdf07c7bd5d752c.json",
    "version": 1,
    "fecha": "2026-12-01"
+  },
+  {
+   "clave": "f26cd038f0edb4b18bcfac83d15678c2c70ccfcacf5bb0ac13a7b160587f1fd3",
+   "archivo": "clientes/f26cd038f0edb4b1.json",
+   "version": 1,
+   "fecha": "2026-12-10"
+  },
+  {
+   "clave": "1200df3f0702dfc703528c6928d70cf1033735407b549934b6231ead5eed0570",
+   "archivo": "clientes/1200df3f0702dfc7.json",
+   "version": 3,
+   "fecha": "2026-12-13"
   }
  ]
 }

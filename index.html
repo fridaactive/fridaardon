@@ -361,6 +361,28 @@
   .rtt-exn { margin-left:auto; align-self:center; font-size:0.7rem; font-weight:800; color:var(--muted); letter-spacing:0.04em; }
   .rtt-novideo { aspect-ratio:16/9; border-radius:18px; background:var(--surface); border:1px dashed var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; color:var(--muted); font-size:0.75rem; font-weight:700; margin-bottom:0.7rem; }
   .rtt-novideo svg { width:28px; height:28px; }
+  .rtt-nota { position:relative; max-width:24rem; margin:0.1rem auto 0.75rem; background:var(--cream); color:#0D1B3E; border-radius:18px; padding:0.6rem 0.85rem 0.6rem 2.5rem; font-size:0.82rem; line-height:1.4; font-weight:600; box-shadow:0 4px 0 #C9B57A, 0 10px 24px rgba(0,0,0,0.3); transform-origin:50% 100%; }
+  .rtt-nota::before { content:'💡'; position:absolute; left:0.75rem; top:0.55rem; font-size:1.1rem; }
+  .rtt-nota::after { content:''; position:absolute; bottom:-8px; left:50%; margin-left:-9px; border:9px solid transparent; border-bottom:0; border-top-color:var(--cream); filter:drop-shadow(0 4px 0 #C9B57A); }
+  .rtt-nota b { display:block; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:#1C55E5; margin-bottom:0.1rem; }
+  .rtt-nota.pop { animation:notaPop .7s cubic-bezier(.2,1.6,.4,1) both, notaLatido 2.4s ease-in-out 1s 2; }
+  .rtt-nota.mini { font-size:0.72rem; padding:0.35rem 0.75rem 0.35rem 2.2rem; opacity:0.92; }
+  .rtt-nota.mini b { display:none; } .rtt-nota.mini::before { top:0.3rem; font-size:0.95rem; }
+  @keyframes notaPop { 0% { opacity:0; transform:translateY(10px) scale(0.6); } 100% { opacity:1; transform:none; } }
+  @keyframes notaLatido { 0%,100% { transform:none; } 50% { transform:scale(1.04); } }
+  .rtt-sbx-nota { display:block; margin-top:0.2rem; font-size:0.7rem; color:var(--cream); font-weight:700; }
+  .rtt-ejec { max-width:22rem; margin:-0.35rem auto 0.7rem; background:rgba(245,236,203,0.08); border:1px solid rgba(245,236,203,0.25); border-radius:14px; padding:0.4rem 0.8rem 0.45rem; text-align:center; }
+  .rtt-ejec-row { display:flex; align-items:baseline; justify-content:center; gap:0.4rem; color:var(--cream); }
+  .rtt-ejec-row b { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.15rem; font-variant-numeric:tabular-nums; }
+  .rtt-ejec-ico { font-size:1rem; } .rtt-ejec-l { font-size:0.72rem; color:rgba(255,255,255,0.7); }
+  .rtt-ejec-bar { height:5px; border-radius:5px; background:rgba(255,255,255,0.12); overflow:hidden; margin-top:0.25rem; }
+  .rtt-ejec-bar i { display:block; height:100%; width:0; background:var(--cream); border-radius:6px; transition:width 1s linear; }
+  .rtt-ejec-tempo { font-size:0.68rem; color:rgba(255,255,255,0.75); margin-top:0.25rem; font-weight:700; }
+  .rtt-ejec.listo { background:rgba(52,199,123,0.14); border-color:rgba(52,199,123,0.5); }
+  .rtt-ejec.listo .rtt-ejec-row { color:#7BE0A9; } .rtt-ejec.listo .rtt-ejec-bar i { background:#34C77B; }
+  .rtt-rapido { max-width:22rem; background:rgba(232,163,23,0.15); border:1px solid rgba(232,163,23,0.5); color:#FFE3A6; border-radius:14px; padding:0.55rem 0.8rem; font-size:0.8rem; line-height:1.4; animation:faUp .35s ease; }
+  .rtt-rapido b { color:#FFD27A; }
+  .rttz-ejec { position:absolute; left:50%; transform:translateX(-50%); top:4.6rem; z-index:3; background:rgba(7,11,26,0.7); color:var(--cream); border-radius:999px; padding:0.3rem 0.8rem; font:700 0.85rem 'DM Sans',sans-serif; white-space:nowrap; }
   .rtt-target { text-align:center; font-family:'Archivo Black','DM Sans',sans-serif; font-size:1.25rem; color:var(--cream); margin:0.2rem 0 0.8rem; text-transform:uppercase; }
   .rtt-timer { display:flex; flex-direction:column; align-items:center; margin-bottom:0.8rem; }
   .rtt-timer[hidden] { display:none; }
@@ -1517,6 +1539,19 @@
 .in-feel-mini b{color:#F5ECCB}
 .in-feel-mini-ico{font-size:24px;line-height:1}
 .in-feel-mini button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:.35rem .75rem;font:700 .7rem 'DM Sans',sans-serif;cursor:pointer}
+.fa-pn{position:fixed;inset:0;z-index:10001;background:rgba(5,10,30,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.2rem;animation:faCelIn .25s ease}
+.fa-pn-card{position:relative;overflow:hidden;width:100%;max-width:400px;background:linear-gradient(160deg,#1C55E5,#0F3FA8 55%,#0B1229);border:1px solid rgba(255,255,255,.15);border-radius:28px;padding:1.7rem 1.2rem 1.3rem;color:#fff;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:faCelPop .45s cubic-bezier(.2,1.3,.4,1)}
+.fa-pn-tag{display:inline-block;background:#F5ECCB;color:#0D1B3E;font:800 .66rem 'DM Sans',sans-serif;letter-spacing:.1em;padding:.35rem .8rem;border-radius:999px;transform:rotate(-3deg);box-shadow:0 3px 0 #C9B57A}
+.fa-pn-emoji{font-size:3.2rem;margin:.6rem 0 .2rem;animation:pnBrinco 1.4s ease-in-out infinite}
+@keyframes pnBrinco{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.fa-pn-h{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.45rem;line-height:1.1;margin:.2rem 0 .5rem}
+.fa-pn-h span{color:#F5ECCB}
+.fa-pn-p{font-size:.88rem;line-height:1.5;color:rgba(255,255,255,.85);margin:0 0 1rem}
+.fa-pn-btns{display:flex;flex-direction:column;gap:.55rem}
+.fa-pn-btn{border:none;border-radius:16px;padding:.85rem 1rem;font:800 .9rem 'DM Sans',sans-serif;cursor:pointer;background:#F5ECCB;color:#0D1B3E;box-shadow:0 4px 0 #C9B57A}
+.fa-pn-btn.sec{background:rgba(255,255,255,.12);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.fa-pn-x{position:absolute;top:.7rem;right:.8rem;background:none;border:none;color:rgba(255,255,255,.6);font-size:1.3rem;cursor:pointer}
+.fa-pn-conf{position:absolute;inset:0;pointer-events:none}
 .fa-sp{position:fixed;inset:0;z-index:10000;background:rgba(5,10,30,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.2rem;animation:faCelIn .25s ease}
 .fa-sp-card{width:100%;max-width:400px;background:linear-gradient(160deg,#16224A,#0B1229);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:1.5rem 1.1rem 1.2rem;color:#fff;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:faCelPop .35s cubic-bezier(.2,1.3,.4,1)}
 .fa-sp-tag{display:inline-block;background:#F5ECCB;color:#0D1B3E;font-weight:800;font-size:.66rem;letter-spacing:.06em;padding:.3rem .8rem;border-radius:999px;transform:rotate(-2deg)}
@@ -1827,6 +1862,22 @@ body.portal-dark a.pf-plan-pick .plan-price{color:#F5ECCB}
 .al-agua-it.ok{border-color:#1C55E5;box-shadow:0 4px 0 #0F3FA8}.al-agua-it.ok i{background:#1C55E5;color:#fff}
 .al-beb-n{width:2.1rem;flex-shrink:0;text-align:center;font-family:'Archivo Black','DM Sans',sans-serif;font-size:2.3rem;line-height:1;color:#F5ECCB;text-shadow:3px 3px 0 #1C55E5;transform:rotate(-4deg);margin-right:-.15rem}
 .al-beb-tag{display:inline-block;font-style:normal;font-size:.6rem;font-weight:800;background:rgba(245,236,203,.15);color:#F5ECCB;border-radius:100px;padding:.1rem .5rem;margin:.2rem 0 .1rem}
+.al-paso-list{background:#111A36;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:.2rem .9rem;margin-top:1rem}
+.al-paso{display:flex;align-items:center;gap:.7rem;padding:.8rem 0;border-top:1px solid rgba(255,255,255,.1)}.al-paso:first-child{border-top:0}
+.al-paso-e{font-size:1.5rem;flex-shrink:0}
+.al-paso .al-li-n b{display:block;font-size:.9rem}.al-paso .al-li-n small{display:block;font-size:.76rem;opacity:.75;line-height:1.4;margin-top:.15rem}
+.al-tip{background:#F5ECCB;color:#0B1B3F;border-radius:16px;padding:.7rem .85rem;margin-bottom:.5rem;font-size:.8rem;line-height:1.4;box-shadow:0 3px 0 #D9C98E}
+.al-cal{margin-top:1.2rem;background:#fff;color:#0B1B3F;border-radius:22px;padding:1rem;border:3px solid #1C55E5;box-shadow:0 5px 0 #0F3FA8}
+.al-cal-h{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}.al-cal-h b{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;text-transform:uppercase;font-size:.9rem}.al-cal-h span{font-size:.72rem;font-weight:800;color:#1C55E5;white-space:nowrap}
+.al-cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin-top:.7rem;text-align:center}
+.al-cal-g i{font-style:normal;font-size:.6rem;font-weight:800;opacity:.5}
+.al-cal-g span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:.72rem;font-weight:700;background:#EEF3FF}
+.al-cal-g span:empty{background:none}
+.al-cal-g span.ok{background:#1C55E5;font-size:.85rem}
+.al-cal-g span.hoy{box-shadow:0 0 0 2px #1C55E5}
+.al-cal-g span.fut{opacity:.35}
+.al-cal-n{font-size:.68rem;opacity:.65;margin-top:.6rem}
+.al-pos-foto{background-color:#fff!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
 .bw-ring{display:inline-block;margin:0 auto}
 .bw-card-ico{font-size:3.2rem;line-height:1;margin:.3rem 0}
 
@@ -2645,8 +2696,10 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="rtt-progress"><i id="rtt-bar" style="width:0%"></i></div>
     <div class="rtt-chips"><span class="rtt-chip" id="rtt-blk"></span><span class="rtt-chip rtt-chip-cream" id="rtt-ronda"></span><span class="rtt-exn" id="rtt-exn"></span></div>
     <div class="exs-ex-title" id="rtt-ex-title"></div>
+    <div class="rtt-nota" id="rtt-nota" hidden></div>
     <div class="rtt-stage"><div id="rtt-video"></div><div class="rtt-strip" id="rtt-strip"></div></div>
     <div class="rtt-target" id="rtt-target"></div>
+    <div class="rtt-ejec" id="rtt-ejec" hidden><div class="rtt-ejec-row"><span class="rtt-ejec-ico">⏱</span><b id="rtt-ejec-t">0:45</b><span class="rtt-ejec-l" id="rtt-ejec-l">de ejecución</span></div><div class="rtt-ejec-bar"><i id="rtt-ejec-bar"></i></div><div class="rtt-ejec-tempo" id="rtt-ejec-tempo"></div></div>
     <div class="rtt-timer" id="rtt-timer" hidden>
       <div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="rtt-timer-ring" cx="32" cy="32" r="27"/></svg><div class="rtt-timer-t" id="rtt-timer-t">0:40</div></div>
       <div class="rtt-timer-lado" id="rtt-timer-lado"></div>
@@ -2664,6 +2717,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <svg class="fa-sticker rtt-rest-spark1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
       <svg class="fa-sticker rtt-rest-spark2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
       <h3 id="rtt-rest-h">Descansa</h3>
+      <div class="rtt-rapido" id="rtt-rapido" hidden>🐢 <b>¡Fuiste muy rápido!</b> En la siguiente ronda baja más lento y siente el músculo.</div>
       <div class="rtt-rpe-wrap" id="rtt-rpe" hidden></div>
       <div class="ring">
         <svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="rtt-rest-ring" cx="32" cy="32" r="27"/></svg>
@@ -3159,8 +3213,32 @@ function renderBienestarTab() {
   h += '<div class="bw-card faUp"' + (accion ? ' onclick="' + accion + '" role="button" tabindex="0"' : '') + '>' + top
     + '<b>' + titulo + '</b><p>' + texto + '</p>' + (boton ? '<span class="bw-card-btn">' + boton + ' →</span>' : '') + '</div>';
   if (eleg && d.guia) h += '<div class="bw-atajos">' + alAtajosHtml(d.guia) + '</div>';
-  if (eleg && d.guia && d.guia.menus && d.guia.menus.length && !alHoy(d.guia).menu.libre) h = alPortadaHtml(d.guia);
+  if (eleg && d.guia && d.guia.modo === 'habitos') h = alHabitosPortadaHtml(d.guia);
+  else if (eleg && d.guia && d.guia.menus && d.guia.menus.length && !alHoy(d.guia).menu.libre) h = alPortadaHtml(d.guia);
   el.innerHTML = h;
+}
+
+// Guía de hábitos (modo: 'habitos'): sin menús. Tips para la ansiedad, snacks, postres, bebidas y agua.
+// La guía trae `ansiedad` [{icono, titulo, texto}], `snacks` [{icono, nombre, detalle}], `tips`, y opcional `agua` {meta, bloques}.
+function alHabitosPortadaHtml(g) {
+  var h = '<div class="bw-hero"><span class="fa-tag">BIENESTAR</span><h2>La comida es <span>tu aliada</span></h2></div>';
+  h += '<div class="bw-pa faUp"><div class="bw-pa-k">Tu guía de hábitos</div><div class="bw-pa-t">Cuando llega el antojo</div><div class="bw-pa-s">' + alTxt(g.objetivo || 'Pasos sencillos para cuando la ansiedad o el estrés te piden comer.') + '</div>'
+    + '<button type="button" class="bw-pa-go" onclick="alIr(\'ansiedad\')">Ver mis pasos →</button></div>';
+  var sinPostres = Array.isArray(g.postres) && !g.postres.length;
+  h += '<div class="bw-tiles"><button type="button" class="bw-tile sup faUp' + (sinPostres ? ' full' : '') + '" onclick="alIr(\'snacks\')"><b>Snacks</b><small>' + ((g.snacks || []).length || '') + ' ideas para entre comidas</small><span class="bw-tile-ill">🍎</span></button>';
+  if (!sinPostres) h += '<button type="button" class="bw-tile pos faUp" onclick="alIr(\'postres\')"><b>Postres</b><small>con proteína</small><span class="bw-tile-ill">🍫</span></button>';
+  return h + '</div>' + alParaHoyHtml(g);
+}
+function alAnsiedadHtml(g) {
+  var pasos = g.ansiedad || [];
+  var h = '<div class="guia-hero"><span class="fa-tag">PARA TI</span><h2>Cuando llega <span>el antojo</span></h2><p>Le pasa a todo el mundo. Estos pasos te ayudan a escuchar a tu cuerpo, sin culpa.</p></div>';
+  if (pasos.length) h += '<div class="al-paso-list faUp">' + pasos.map(function(p, i) { return '<div class="al-paso"><span class="al-beb-n">' + (i + 1) + '</span><span class="al-paso-e">' + (p.icono || '💙') + '</span><span class="al-li-n"><b>' + alTxt(p.titulo || '') + '</b><small>' + alTxt(p.texto || '') + '</small></span></div>'; }).join('') + '</div>';
+  if (g.tips && g.tips.length) h += '<div class="guia-sec">Para que no llegue con tanta fuerza</div><div class="al-tips faUp">' + g.tips.map(function(t) { return '<div class="al-tip">💡 ' + alTxt(t) + '</div>'; }).join('') + '</div>';
+  return h;
+}
+function alSnacksHtml(g) {
+  var h = '<div class="guia-hero"><span class="fa-tag">TUS SNACKS</span><h2>Para entre <span>comidas</span></h2><p>Con proteína para que te llenen más. Sírvelo en un plato y disfrútalo sentada.</p></div>';
+  return h + '<div class="al-beb-list faUp">' + (g.snacks || []).map(function(x) { return '<div class="al-beb-it"><span class="al-beb-ft">' + (x.icono || '🍎') + '</span><span class="al-li-n"><b>' + alTxt(x.nombre || '') + '</b><small>' + alTxt(x.detalle || '') + '</small></span></div>'; }).join('') + '</div>';
 }
 
 // Portada de Bienestar: tarjeta crema (anillo + burbujas de comidas + "ahora toca") y accesos.
@@ -3195,25 +3273,47 @@ function alPortadaHtml(g) {
 var AL_AGUA_BLOQUES = ['7 – 11 am', '11 am – 3 pm', '3 – 7 pm'];
 function alAguaKey() { return alComiKey().replace('fa_comi_', 'fa_agua_'); }
 function alAguaChecks() { try { return JSON.parse(localStorage.getItem(alAguaKey()) || '{}'); } catch (e) { return {}; } }
+function alAguaCfg() {
+  var g = (alData() || {}).guia || {}, a = (g.agua && typeof g.agua === 'object') ? g.agua : {};
+  return { meta: a.meta || '3 litros', bloques: (a.bloques && a.bloques.length) ? a.bloques : AL_AGUA_BLOQUES.map(function(t) { return { t: t, c: '4 vasos (1 litro)' }; }), calendario: !!(a.calendario || g.modo === 'habitos') };
+}
 function alAguaToggle(i) {
   var a = alAguaChecks(); if (a[i]) delete a[i]; else { a[i] = 1; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} }
   try { localStorage.setItem(alAguaKey(), JSON.stringify(a)); } catch (e) {}
   var el = document.getElementById('al-agua-bl'); if (el) el.outerHTML = alAguaBloquesHtml();
+  var ca = document.getElementById('al-agua-cal'); if (ca) ca.outerHTML = alAguaCalHtml();
+}
+// 📅 Calendario del mes: días en que cumplió todos sus horarios de agua (se lee de su celular).
+function alAguaDiaOk(d, total) {
+  try { var a = JSON.parse(localStorage.getItem('fa_agua_' + (AL_PREVIEW ? 'vista-previa' : currentUid) + '_' + localKey(d)) || '{}'); return Object.keys(a).length >= total; } catch (e) { return false; }
+}
+function alAguaCalHtml() {
+  var cfg = alAguaCfg(), hoy = new Date(), y = hoy.getFullYear(), m = hoy.getMonth(), dias = new Date(y, m + 1, 0).getDate();
+  var meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var ini = (new Date(y, m, 1).getDay() + 6) % 7, ok = 0, celdas = '';
+  for (var i = 0; i < ini; i++) celdas += '<span></span>';
+  for (var d = 1; d <= dias; d++) {
+    var f = new Date(y, m, d), logro = f <= hoy && alAguaDiaOk(f, cfg.bloques.length); if (logro) ok++;
+    celdas += '<span class="' + (logro ? 'ok' : '') + (d === hoy.getDate() ? ' hoy' : '') + (f > hoy ? ' fut' : '') + '">' + (logro ? '💧' : d) + '</span>';
+  }
+  return '<div id="al-agua-cal" class="al-cal faUp"><div class="al-cal-h"><b>Tu mes de agua · ' + meses[m] + '</b><span>' + ok + (ok === 1 ? ' día logrado' : ' días logrados') + '</span></div>'
+    + '<div class="al-cal-g"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i>' + celdas + '</div><div class="al-cal-n">Cada día que completes todos tus horarios se pinta con una gotita 💧</div></div>';
 }
 function alAguaBloquesHtml() {
-  var a = alAguaChecks(), n = AL_AGUA_BLOQUES.filter(function(x, i) { return a[i]; }).length;
-  return '<div id="al-agua-bl"><div class="al-agua-n">' + (n ? '💧 Llevas ' + n + ' de 3 litros' : 'Toca cada horario cuando termines tu litro') + '</div>'
-    + AL_AGUA_BLOQUES.map(function(t, i) { return '<button type="button" class="al-agua-it' + (a[i] ? ' ok' : '') + '" onclick="alAguaToggle(' + i + ')"><i>' + (a[i] ? '✓' : '💧') + '</i><span><b>' + t + '</b><small>1 litro de agua</small></span></button>'; }).join('') + '</div>';
+  var cfg = alAguaCfg(), a = alAguaChecks(), n = cfg.bloques.filter(function(x, i) { return a[i]; }).length;
+  return '<div id="al-agua-bl"><div class="al-agua-n">' + (n ? '💧 Llevas ' + n + ' de ' + cfg.bloques.length + ' horarios' : 'Toca cada horario cuando termines tus vasos') + '</div>'
+    + cfg.bloques.map(function(b, i) { return '<button type="button" class="al-agua-it' + (a[i] ? ' ok' : '') + '" onclick="alAguaToggle(' + i + ')"><i>' + (a[i] ? '✓' : '💧') + '</i><span><b>' + escapeHtml(b.t) + '</b><small>' + escapeHtml(b.c) + '</small></span></button>'; }).join('') + '</div>';
 }
 function alAguaHtml() {
-  return '<div class="guia-hero"><span class="fa-tag">TU AGUA</span><h2>Por lo menos <span>3 litros al día</span></h2><p>Ve tomando durante el día, poquito a poco. Así te queda fácil: 1 litro en cada horario.</p></div>'
-    + alAguaBloquesHtml() + '<div class="al-hint" style="margin-top:.9rem">Marcarlo es opcional: si no lo usas, no pasa nada. Se reinicia cada día.</div>';
+  var cfg = alAguaCfg();
+  return '<div class="guia-hero"><span class="fa-tag">TU AGUA</span><h2>Por lo menos <span>' + escapeHtml(cfg.meta) + ' al día</span></h2><p>Ve tomando durante el día, poquito a poco. 1 vaso es de unos 250 ml: 4 vasos son 1 litro.</p></div>'
+    + alAguaBloquesHtml() + '<div class="al-hint" style="margin-top:.9rem">Márcalo cada vez que cumplas tus vasos. Se reinicia cada día.</div>' + (cfg.calendario ? alAguaCalHtml() : '');
 }
 // Portada: 2 tarjetas, 💧 Tu agua (abre los horarios) y 🥤 Bebidas sugeridas (abre la lista).
 function alParaHoyHtml(g) {
-  var a = alAguaChecks(), n = AL_AGUA_BLOQUES.filter(function(x, i) { return a[i]; }).length;
+  var cfg = alAguaCfg(), a = alAguaChecks(), n = cfg.bloques.filter(function(x, i) { return a[i]; }).length;
   return '<div class="bw-sec">Bebidas sugeridas</div><div class="bw-beb2">'
-    + '<button type="button" class="bw-b2 agua faUp" onclick="alIr(\'agua\')"><span class="bw-b2-e">💧</span><b>Tu agua</b><small>' + (n ? n + ' de 3 litros hoy' : 'Por lo menos 3 litros al día') + '</small><span class="bw-b2-go">Ver horarios ›</span></button>'
+    + '<button type="button" class="bw-b2 agua faUp" onclick="alIr(\'agua\')"><span class="bw-b2-e">💧</span><b>Tu agua</b><small>' + (n ? n + ' de ' + cfg.bloques.length + ' horarios hoy' : 'Por lo menos ' + escapeHtml(cfg.meta) + ' al día') + '</small><span class="bw-b2-go">Ver horarios ›</span></button>'
     + '<button type="button" class="bw-b2 beb faUp" onclick="alIr(\'bebidas\')"><span class="bw-b2-e">🥤</span><b>Bebidas</b><small>Con sabor y sin azúcar</small><span class="bw-b2-go">Ver todas ›</span></button></div>';
 }
 function alCarrDots(el) {
@@ -3548,6 +3648,45 @@ function guardarSueno(id) {
   db().ref('clientasPortal/' + currentUid + '/sueno/' + hoy).set(id).catch(function(e) { console.warn('guardarSueno', e.message); });
 }
 
+// ── Aviso de plan nuevo ──
+// Sale una sola vez cuando Frida le entrega un plan nuevo: la rutina trae
+// planNuevo (lo marca "Plan nuevo entregado" en el panel) y la guía de
+// alimentación trae publicadaEn. Se recuerda en este dispositivo qué ya vio.
+function planNuevoCheck() {
+  if (!currentUid || PLAN_LOCKED || !CURRENT_PORTAL_DATA || document.getElementById('fa-pn')) return;
+  var rtm = document.getElementById('rt-train-modal'); if (rtm && rtm.style.display === 'flex') return;
+  var key = 'fa_plan_visto_' + currentUid, visto = { r: 0, g: 0 };
+  try { visto = JSON.parse(localStorage.getItem(key) || 'null') || visto; } catch (e) {}
+  var rTs = Number((currentRutinaData || {}).planNuevo) || 0;
+  var guia = ((CURRENT_PORTAL_DATA.alimentacion || {}).guia) || {}, gTs = guia.publicadaEn ? new Date(guia.publicadaEn).getTime() || 0 : 0;
+  var reciente = function(t) { return t && Date.now() - t < 14 * 86400000; };
+  var nuevaR = rTs > (visto.r || 0) && reciente(rTs), nuevaG = gTs > (visto.g || 0) && reciente(gTs);
+  if (!nuevaR && !nuevaG) return;
+  var fa = document.getElementById('fa-sp'); if (fa) fa.remove(); // el check-in sale después
+  var nombre = ((CURRENT_PORTAL_DATA.perfil || {}).nombre || '').split(' ')[0];
+  var titulo = nuevaR && nuevaG ? 'Tu plan <span>nuevo</span> está listo' : nuevaR ? 'Tu rutina <span>nueva</span> está lista' : 'Tu guía <span>nueva</span> está lista';
+  var texto = nuevaR && nuevaG ? 'Tu rutina y tu guía de alimentación se actualizaron. Échales un vistazo antes de tu próximo entreno 💪'
+    : nuevaR ? 'Te preparé una rutina nueva. Revísala antes de tu próximo entreno 💪' : 'Tu guía de alimentación se actualizó con tu nuevo plan 🥗';
+  var w = document.createElement('div'); w.id = 'fa-pn'; w.className = 'fa-pn';
+  w.innerHTML = '<div class="fa-pn-card" role="dialog" aria-modal="true"><div class="fa-pn-conf">' + (typeof rttConfeti === 'function' ? rttConfeti(26) : '') + '</div>'
+    + '<button type="button" class="fa-pn-x" aria-label="Cerrar" onclick="planNuevoCerrar()">✕</button>'
+    + '<span class="fa-pn-tag">' + (nuevaR && nuevaG ? 'PLAN NUEVO' : nuevaR ? 'RUTINA NUEVA' : 'GUÍA NUEVA') + '</span>'
+    + '<div class="fa-pn-emoji">🎉</div><div class="fa-pn-h">' + (nombre ? '¡' + escapeHtml(nombre) + '!<br>' : '') + titulo + '</div>'
+    + '<p class="fa-pn-p">' + texto + '</p><div class="fa-pn-btns">'
+    + (nuevaR ? '<button type="button" class="fa-pn-btn" onclick="planNuevoCerrar(\'tab-rutina\')">Ver mi rutina</button>' : '')
+    + (nuevaG ? '<button type="button" class="fa-pn-btn' + (nuevaR ? ' sec' : '') + '" onclick="planNuevoCerrar(\'tab-bienestar\')">Ver mi alimentación</button>' : '')
+    + '</div></div>';
+  document.body.appendChild(w);
+  PLAN_NUEVO_VISTO = { key: key, val: { r: Math.max(rTs, visto.r || 0), g: Math.max(gTs, visto.g || 0) } };
+}
+var PLAN_NUEVO_VISTO = null;
+function planNuevoCerrar(tab) {
+  if (PLAN_NUEVO_VISTO) { try { localStorage.setItem(PLAN_NUEVO_VISTO.key, JSON.stringify(PLAN_NUEVO_VISTO.val)); } catch (e) {} }
+  var w = document.getElementById('fa-pn'); if (w) w.remove();
+  // Orden: plan nuevo → ¿cómo te sientes hoy? → su rutina (o alimentación).
+  if (tab && typeof showTab === 'function') showTab(tab);
+  setTimeout(function() { if (typeof sentirPopupCheck === 'function') sentirPopupCheck(); }, 500);
+}
 function sentirPopupCheck(force) {
   if (!currentUid || PLAN_LOCKED || !CURRENT_PORTAL_DATA) return;
   var dash = document.getElementById('screen-dashboard');
@@ -3555,6 +3694,7 @@ function sentirPopupCheck(force) {
   // No interrumpir el modo entreno: la pregunta sale cuando termina o sale.
   var rtm = document.getElementById('rt-train-modal');
   if (rtm && rtm.style.display === 'flex') return;
+  if (document.getElementById('fa-pn')) return; // primero el aviso de plan nuevo
   var hoyK = localKey(new Date()), yaSentir = (CURRENT_PORTAL_DATA.sentir || {})[hoyK], yaSueno = (CURRENT_PORTAL_DATA.sueno || {})[hoyK];
   if (!force && yaSentir && yaSueno) return;
   var nombre = ((CURRENT_PORTAL_DATA.perfil || {}).nombre || '').split(' ')[0];
@@ -4693,7 +4833,8 @@ function alimentacionInicioHtml() {
 var AL_ICO_MOMENTO = { desayuno: '🍳', merienda: '🍎', almuerzo: '🍗', 'antes de entrenar': '🍌', 'después de entrenar': '🥤', cena: '🥗' };
 var AL_ICO_SUPER = [[/galleta|cookie/i, '🍪'], [/syrup|miel/i, '🍯'], [/huevo/i, '🥚'], [/pollo|pechuga|pavo/i, '🍗'], [/carne|\bres\b|molida|posta|bistec/i, '🥩'], [/atún|atun|sardina|tilapia|pescado|salmón|salmon/i, '🐟'], [/queso|mozzarella|feta|cottage|requesón/i, '🧀'], [/yogurt|leche/i, '🥛'], [/arroz/i, '🍚'], [/pasta|espagueti|fideo/i, '🍝'], [/avena|granola|cereal/i, '🥣'], [/wrap|rapiditas/i, '🌯'], [/pan/i, '🍞'], [/tortilla/i, '🫓'], [/frijol/i, '🫘'], [/papa|camote|yuca/i, '🥔'], [/plátano|platano|banano/i, '🍌'], [/aguacate/i, '🥑'], [/maní|mani|almendra|nuez|semilla/i, '🥜'], [/aceite/i, '🫒'], [/espinaca|lechuga|brócoli|brocoli|verdura|ensalada|pepino|tomate|güisquil|ejote/i, '🥬'], [/fresa|manzana|fruta|piña|papaya|mango|naranja/i, '🍓'], [/proteína|proteina|whey/i, '💪'], [/chocolate/i, '🍫']];
 // Fotos de productos (tomadas por Frida) que salen solas en la lista del súper.
-var AL_FOTO_PRODUCTO = [[/eggcelent|claras? de huevo pasteurizada/i, 'claras-eggcelent'], [/yes griego|yogurt griego/i, 'yes-griego'], [/oikos/i, 'oikos-griego-selecto'], [/salutaris/i, 'agua-salutaris'], [/yes 25|25 ?g prote/i, 'yes-25g-proteina'], [/queso crema/i, 'queso-crema-light-dos-pinos'], [/panela/i, 'queso-panela-san-julian'], [/joseph|pan árabe|pan arabe/i, 'pan-arabe-joseph'], [/pan (de )?hamburguesa/i, 'pan-hamburguesa-bimbo'], [/tostada.*milpa|milpa.*tostada/i, 'tostadas-milpa-real'], [/tortilla.*milpa|milpa.*tortilla/i, 'tortillas-milpa-real']];
+// Solo fotos de tienda con fondo blanco (nunca fotos tomadas en el súper).
+var AL_FOTO_PRODUCTO = [[/yes 25|25 ?g prote/i, 'yogurt-yes-25g'], [/oikos pro/i, 'yogurt-oikos-pro'], [/griego plus|dos pinos griego/i, 'yogurt-dos-pinos'], [/yes griego|yogurt griego/i, 'yogurt-yes-griego'], [/oikos/i, 'yogurt-oikos-selecto'], [/queso crema/i, 'queso-crema-light-dos-pinos-blanco'], [/salutaris/i, 'bebida-salutaris-natural'], [/panela/i, 'queso-panela-san-julian'], [/joseph|pan árabe|pan arabe/i, 'pan-arabe-joseph'], [/pan (de )?hamburguesa/i, 'pan-hamburguesa-bimbo'], [/tostada.*milpa|milpa.*tostada/i, 'tostadas-milpa-real'], [/tortilla.*milpa|milpa.*tortilla/i, 'tortillas-milpa-real']];
 function alFotoProducto(it) { var t = (it.producto || '') + ' ' + (it.marca || ''); for (var i = 0; i < AL_FOTO_PRODUCTO.length; i++) if (AL_FOTO_PRODUCTO[i][0].test(t)) return 'fotos/productos/' + AL_FOTO_PRODUCTO[i][1] + '.jpg'; return ''; }
 function alIcoSuper(it) { if (it.icono) return it.icono; var t = (it.producto || '') + ' ' + (it.marca || ''); for (var i = 0; i < AL_ICO_SUPER.length; i++) if (AL_ICO_SUPER[i][0].test(t)) return AL_ICO_SUPER[i][1]; return '🛒'; }
 // El dibujito sale del plato (para que nunca contradiga la comida); si no se reconoce, se usa el `icono` de la guía.
@@ -4747,6 +4888,7 @@ function openGuiaAlimentacion() {
     document.body.appendChild(m);
   }
   if (AL_VISTA) return alPintar(m, alVistaHtml(g));
+  if (g.modo === 'habitos') return alPintar(m, '<div class="guia-top"><button type="button" class="guia-back" onclick="alCerrarGuia()">←</button><span>Mi guía de hábitos</span></div><div class="guia-body">' + alHabitosPortadaHtml(g) + '</div>');
   var h = '<div class="guia-top"><button type="button" class="guia-back" onclick="alCerrarGuia()">←</button><span>Mi guía de alimentación</span></div><div class="guia-body">';
   h += '<div class="guia-hero"><span class="fa-tag">TU GUÍA</span><h2>La comida es <span>tu aliada</span></h2>' + (g.objetivo ? '<p>' + escapeHtml(g.objetivo) + '</p>' : '') + (g.actualizada ? '<small>Actualizada: ' + escapeHtml(g.actualizada) + '</small>' : '') + '</div>';
   if (g.alerta) h += '<div class="guia-alerta">💙 ' + escapeHtml(g.alerta) + '</div>';
@@ -4888,9 +5030,9 @@ function alAtajosHtml(g) {
   return h + '</div>';
 }
 function alVistaHtml(g) {
-  var v = AL_VISTA, back = 'alIr(' + (v.indexOf('postre:') === 0 ? '\'postres\'' : '') + ')';
+  var v = AL_VISTA, back = v.indexOf('postre:') === 0 ? 'alIr(\'postres\')' : (g.modo === 'habitos' ? 'alCerrarGuia()' : 'alIr()');
   if (v.indexOf('comida:') === 0) return alComidaHtml(g, +v.split(':')[1]);
-  var titulo = v === 'super' ? 'Mi súper' : v === 'bebidas' ? 'Bebidas' : v === 'agua' ? 'Tu agua' : 'Postres con proteína';
+  var titulo = v === 'super' ? 'Mi súper' : v === 'bebidas' ? 'Bebidas' : v === 'agua' ? 'Tu agua' : v === 'ansiedad' ? 'Cuando llega el antojo' : v === 'snacks' ? 'Snacks' : 'Postres con proteína';
   var h = '<div class="guia-top"><button type="button" class="guia-back" onclick="' + back + '">←</button><span>' + titulo + '</span></div><div class="guia-body">';
   if (v === 'super') {
     var sp = g.super || {}, sc = alSuperCuenta(g);
@@ -4907,18 +5049,22 @@ function alVistaHtml(g) {
     h += '<button type="button" class="guia-reset" onclick="alResetSuper()">Desmarcar todo para la próxima compra</button>';
   } else if (v === 'agua') {
     h += alAguaHtml();
+  } else if (v === 'ansiedad') {
+    h += alAnsiedadHtml(g);
+  } else if (v === 'snacks') {
+    h += alSnacksHtml(g);
   } else if (v === 'bebidas') {
     h += alBebidasHtml(g);
   } else if (v === 'postres') {
     h += '<div class="guia-hero"><span class="fa-tag">PARA TUS ANTOJOS</span><h2>Postres <span>con proteína</span></h2><p>Ricos, fáciles y te ayudan con tu meta. Disfrútalos sin culpa.</p></div>'
       + '<div class="al-pos-nota faUp"><span>🕐</span><div><b>No hay día ni hora para tu postre</b>Cómelo cuando se te antoje algo dulce. Para eso es este menú: para cuando te ataquen las ganas de algo rico.</div></div><div class="al-pos-grid">';
     alPostresDe(g).forEach(function(ps, i) {
-      h += '<div class="al-pos faUp" style="animation-delay:' + (i * 60) + 'ms" onclick="alIr(\'postre:' + i + '\')" role="button" tabindex="0"><div class="al-pos-img c' + (i % 4) + '">' + (ps.icono || '🍫') + alLikeBtn(ps.nombre) + '</div><b>' + escapeHtml(ps.nombre || '') + '</b>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' prot</span>' : '') + '</div>';
+      h += '<div class="al-pos faUp" style="animation-delay:' + (i * 60) + 'ms" onclick="alIr(\'postre:' + i + '\')" role="button" tabindex="0"><div class="al-pos-img c' + (i % 4) + (alUrl(ps.foto) ? ' al-pos-foto" style="background-image:url(\'' + alUrl(ps.foto) + '\')">' : '">' + (ps.icono || '🍫')) + alLikeBtn(ps.nombre) + '</div><b>' + escapeHtml(ps.nombre || '') + '</b>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' prot</span>' : '') + '</div>';
     });
     h += '</div>';
   } else {
     var i = +v.split(':')[1], ps = alPostresDe(g)[i] || {};
-    h += '<div class="al-rec-img c' + (i % 4) + ' faUp">' + (ps.icono || '🍫') + '</div><div class="al-rec-h"><h2>' + escapeHtml(ps.nombre || '') + '</h2>' + alLikeBtn(ps.nombre) + '</div>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' de proteína aprox.</span>' : '');
+    h += alUrl(ps.foto) ? '<div class="al-rec-img al-pos-foto faUp" style="background-image:url(\'' + alUrl(ps.foto) + '\')"></div>' : '<div class="al-rec-img c' + (i % 4) + ' faUp">' + (ps.icono || '🍫') + '</div>'; h += '<div class="al-rec-h"><h2>' + escapeHtml(ps.nombre || '') + '</h2>' + alLikeBtn(ps.nombre) + '</div>' + (ps.proteina ? '<span class="al-chip b">' + escapeHtml(ps.proteina) + ' de proteína aprox.</span>' : '');
     h += '<div class="guia-sec">Ingredientes</div>' + alIngHtml(ps.ingredientes || []);
     h += '<div class="guia-sec">Cómo se hace</div><div class="al-rec-p faUp">' + alTxt(ps.pasos || '') + '</div>';
   }
@@ -5069,6 +5215,7 @@ function loadRutinaTab(clientId) {
     }
     currentRutinaData = data;
     renderRutinaTab();
+    setTimeout(planNuevoCheck, 600);
   }).catch(function(e) {
     el.innerHTML = '<div class="empty-note">No se pudo cargar tu rutina.</div>';
     console.warn('loadRutinaTab error', e.message);
@@ -5431,6 +5578,7 @@ function rttEsCal(b) { return /calentamiento/i.test(String((b && b.name) || ''))
 function rttNumBloque(day, block) { var n = 0, out = 0; ((day && day.blocks) || []).forEach(function(b) { if (b.exercises && b.exercises.length && !rttEsCal(b)) { n++; if (b === block) out = n; } }); return out; }
 function rttBlockTxt(n, b) { if (rttEsCal(b)) return 'Calentamiento'; var l = rttBlockLabel(b); return 'Bloque ' + n + (l ? ' · ' + l : ''); }
 function startGuidedWorkout(dayId) {
+  var pn = document.getElementById('fa-pn'); if (pn) pn.remove(); // el aviso de plan nuevo sale después
   if (PLAN_LOCKED) { alert('Tu programa caducó. Adquirí un nuevo plan para seguir registrando tus sesiones.'); return; }
   var day = currentRutinaData.days.find(function(d) { return d.id === dayId; });
   if (!day) return;
@@ -5455,7 +5603,7 @@ function startGuidedWorkout(dayId) {
       var bi = findExerciseBankItem(e.name), v = bi && bi.video, th = v ? getYouTubeThumbnailUrl(v) : null;
       return '<div class="rtt-sbx" data-v="' + (v ? jsAttrEscape(v) : '') + '"><button type="button" class="rtt-sbx-row" onclick="rttVerEjercicio(this)">'
         + '<span class="rt-ex-thumb">' + (th ? '<img src="' + jsAttrEscape(th) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>'
-        + '<span class="rtt-sbx-t"><b>' + escapeHtml(e.name) + '</b><small>' + escapeHtml(exDosisTxt(b, e)) + '</small></span></button><div class="rtt-sbx-video"></div></div>';
+        + '<span class="rtt-sbx-t"><b>' + escapeHtml(e.name) + '</b><small>' + escapeHtml(exDosisTxt(b, e)) + '</small>' + (e.nota ? '<span class="rtt-sbx-nota">💡 ' + escapeHtml(e.nota) + '</span>' : '') + '</span></button><div class="rtt-sbx-video"></div></div>';
     }).join('');
     return '<div class="rtt-sb" style="animation-delay:' + (0.12 + i * 0.08).toFixed(2) + 's"><button type="button" class="rtt-sb-head" onclick="this.parentNode.classList.toggle(\'open\')"><span class="rtt-sb-n">' + (rttEsCal(b) ? '🔥' : String(rttNumBloque(day, b)).padStart(2, '0')) + '</span><span class="rtt-sb-t"><b>' + escapeHtml(rttBlockTxt(rttNumBloque(day, b), b)) + '</b><small>' + b.exercises.map(function(e) { return escapeHtml(e.name); }).join(' · ') + '</small></span><span class="rtt-sb-r">' + rondas + ' rondas</span><span class="rtt-sb-chev">▾</span></button><div class="rtt-sb-list">' + lista + '</div></div>';
   }).join('');
@@ -5489,6 +5637,17 @@ function rttConfeti(n) {
 function rttElapsed() { return RTT && RTT.startTs ? Math.floor((Date.now() - RTT.startTs) / 1000) : 0; }
 function rttClock() { var s = rttElapsed(); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
 var RTT_EXRING = 2 * Math.PI * 15;
+function rttPaintEjec() {
+  if (!RTT || !RTT.ejec) return;
+  var falta = Math.max(0, RTT.ejec - (RTT.exSec || 0));
+  var t = Math.floor(falta / 60) + ':' + String(falta % 60).padStart(2, '0');
+  var el = document.getElementById('rtt-ejec-t'); if (el) el.textContent = falta ? t : '¡Listo!';
+  var l = document.getElementById('rtt-ejec-l'); if (l) l.textContent = falta ? 'de ejecución' : 'tiempo cumplido';
+  var bar = document.getElementById('rtt-ejec-bar'); if (bar) bar.style.width = Math.min(100, (RTT.exSec || 0) / RTT.ejec * 100) + '%';
+  document.getElementById('rtt-ejec').classList.toggle('listo', !falta);
+  var z = document.getElementById('rttz-ejec'); if (z) z.textContent = falta ? '⏱ ' + t + ' de ejecución' : '✓ Tiempo cumplido';
+  if (!falta && !RTT.ejecSonó) { RTT.ejecSonó = true; try { rttSonido('tFin'); } catch (e) {} }
+}
 function rttPaintExClock() {
   var sec = RTT.exSec || 0, t = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
   var el = document.getElementById('rtt-ex-t'); if (el) el.textContent = t;
@@ -5497,7 +5656,7 @@ function rttPaintExClock() {
 }
 function rttPaintClock() {
   if (!RTT) return;
-  if (RTT.startTs && !RTT.finished && document.getElementById('rtt-rest').hidden) { RTT.exSec = (RTT.exSec || 0) + 1; rttPaintExClock(); }
+  if (RTT.startTs && !RTT.finished && document.getElementById('rtt-rest').hidden) { RTT.exSec = (RTT.exSec || 0) + 1; rttPaintExClock(); rttPaintEjec(); }
   document.getElementById('rtt-clock').textContent = rttClock();
   document.getElementById('rtt-clock-meta').textContent = RTT.meta ? 'de ' + RTT.meta + ' min' : '';
   document.getElementById('rtt-clock-box').classList.toggle('over', !!RTT.meta && rttElapsed() > RTT.meta * 60);
@@ -5530,6 +5689,22 @@ function rttPaint() {
     document.getElementById('rtt-reps').textContent = RTT.repsVal;
     document.getElementById('rtt-carga').textContent = RTT.cargaVal;
   }
+  // Nota de Frida en burbuja: grande y animada en la primera ronda del
+  // ejercicio; en las siguientes, chiquita como recordatorio.
+  var nota = document.getElementById('rtt-nota');
+  if (ex.nota) {
+    var primera = !RTT.steps.slice(0, RTT.s).some(function(x) { return x.ex === ex; });
+    nota.hidden = false; nota.className = 'rtt-nota' + (primera ? ' pop' : ' mini');
+    nota.innerHTML = '<b>Nota importante</b>' + escapeHtml(ex.nota);
+  } else { nota.hidden = true; nota.innerHTML = ''; }
+  // Tiempo de ejecución (lo pone Frida por bloque o por ejercicio): cuenta
+  // hacia atrás mientras hace sus reps, con el ritmo sugerido.
+  RTT.ejec = esTiempo ? 0 : (parseInt(ex.ejecucion || block.ejecucion, 10) || 0);
+  RTT.ejecSonó = false;
+  var ej = document.getElementById('rtt-ejec');
+  ej.hidden = !RTT.ejec; ej.classList.remove('listo');
+  document.getElementById('rtt-ejec-tempo').textContent = RTT.ejec ? (ex.tempo || block.tempo || 'Baja en 3 · sube en 1') : '';
+  rttPaintEjec();
   rttPaintMainBtn();
   var lastTxt = exLastTxt(RTT.dayId, ex.id);
   document.getElementById('rtt-last').style.display = lastTxt ? '' : 'none';
@@ -5693,10 +5868,10 @@ function rttZoom(poster) {
   var r = poster.getBoundingClientRect();
   var z = document.createElement('div'); z.id = 'rtt-zoom'; z.className = 'rttz';
   z.innerHTML = '<div class="rttz-bg"></div>'
-    + '<div class="rttz-top"><b>' + escapeHtml(st.ex.name) + '</b><span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(st.block, st.ex)) + '</span></div>'
+    + '<div class="rttz-top"><b>' + escapeHtml(st.ex.name) + '</b><span class="fa-tag rtt-target-tag">' + escapeHtml(exDosisTxt(st.block, st.ex)) + '</span>' + (st.ex.nota ? '<span class="rtt-nota mini" style="display:block;margin:0.4rem auto 0;">' + escapeHtml(st.ex.nota) + '</span>' : '') + '</div>'
     + '<div class="rttz-frame" id="rttz-frame"><img src="' + jsAttrEscape(poster.querySelector('img') ? poster.querySelector('img').src : '') + '" alt=""></div>'
     + (tiempo ? '<div class="rttz-timer" id="rttz-t"></div>' : '')
-    + '<div class="rttz-ex">⏱ <b id="rttz-ex"></b></div>'
+    + '<div class="rttz-ex">⏱ <b id="rttz-ex"></b></div>' + (RTT.ejec ? '<div class="rttz-ejec" id="rttz-ejec"></div>' : '')
     + '<div class="rttz-bottom"><button type="button" class="rttz-min" onclick="rttZoomCerrar()">‹ Volver</button>'
     + '<button type="button" class="rtt-main-btn rttz-go" onclick="rttZoomListo()">' + (tiempo ? '⏸ Pausar' : '✓ Siguiente ejercicio') + '</button></div>';
   document.getElementById('rt-train-modal').appendChild(z);
@@ -5765,6 +5940,8 @@ function rttWriteSeries(st, val) {
 }
 function rttDoneSet() {
   var st = RTT.steps[RTT.s], tiempo = exTipo(st.block, st.ex) === 'tiempo';
+  // ¿Terminó sus reps en mucho menos del tiempo de ejecución? Se le avisa en el descanso.
+  RTT.rapido = !tiempo && RTT.ejec && (RTT.exSec || 0) < RTT.ejec * 0.6;
   rttWriteSeries(st, tiempo ? RTT.timerTotal : RTT.repsVal);
   if (!tiempo && RTT.cargaVal) { var key = rtPendingKey(RTT.dayId, st.ex.id); RT_PENDING[key].carga = RTT.cargaVal; }
   rttAdvance();
@@ -5790,6 +5967,7 @@ function rttRest(sec, titulo, next) {
   document.getElementById('rtt-rest-next').innerHTML = '<span class="rtt-next-thumb">' + (thumb ? '<img src="' + jsAttrEscape(thumb) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>') + '</span>'
     + '<span class="rtt-next-t"><small>Sigue · ' + (next.nb ? 'Bloque ' + next.nb : 'Calentamiento') + ' · ronda ' + (next.r + 1) + '/' + next.rondas + '</small><b>' + escapeHtml(next.ex.name) + '</b><small>' + escapeHtml(exDosisTxt(next.block, next.ex)) + '</small></span>';
   rttRpePintar(document.getElementById('rtt-rpe'), RTT.rpeEx);
+  document.getElementById('rtt-rapido').hidden = !RTT.rapido; RTT.rapido = false;
   document.getElementById('rtt-rest').hidden = false;
   rttPaintRest();
   rttSonido('dStart');
@@ -5975,6 +6153,7 @@ function rttSaveAndExit() {
 }
 function rttExit() {
   rttZoomCerrar(true);
+  setTimeout(function() { if (typeof planNuevoCheck === 'function') planNuevoCheck(); }, 800);
   if (RTT) {
     if (RTT.startTs && !RTT.finished && !confirm('¿Salir del entreno? Lo que llevas queda guardado.')) return;
     clearInterval(RTT.clockInterval); clearInterval(RTT.timerInterval); rttEndRest();
