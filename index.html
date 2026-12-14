@@ -5577,6 +5577,7 @@ function rttEsCal(b) { return /calentamiento/i.test(String((b && b.name) || ''))
 function rttNumBloque(day, block) { var n = 0, out = 0; ((day && day.blocks) || []).forEach(function(b) { if (b.exercises && b.exercises.length && !rttEsCal(b)) { n++; if (b === block) out = n; } }); return out; }
 function rttBlockTxt(n, b) { if (rttEsCal(b)) return 'Calentamiento'; var l = rttBlockLabel(b); return 'Bloque ' + n + (l ? ' · ' + l : ''); }
 function startGuidedWorkout(dayId) {
+  var pn = document.getElementById('fa-pn'); if (pn) pn.remove(); // el aviso de plan nuevo sale después
   if (PLAN_LOCKED) { alert('Tu programa caducó. Adquirí un nuevo plan para seguir registrando tus sesiones.'); return; }
   var day = currentRutinaData.days.find(function(d) { return d.id === dayId; });
   if (!day) return;
@@ -6151,6 +6152,7 @@ function rttSaveAndExit() {
 }
 function rttExit() {
   rttZoomCerrar(true);
+  setTimeout(function() { if (typeof planNuevoCheck === 'function') planNuevoCheck(); }, 800);
   if (RTT) {
     if (RTT.startTs && !RTT.finished && !confirm('¿Salir del entreno? Lo que llevas queda guardado.')) return;
     clearInterval(RTT.clockInterval); clearInterval(RTT.timerInterval); rttEndRest();
