@@ -3683,8 +3683,9 @@ var PLAN_NUEVO_VISTO = null;
 function planNuevoCerrar(tab) {
   if (PLAN_NUEVO_VISTO) { try { localStorage.setItem(PLAN_NUEVO_VISTO.key, JSON.stringify(PLAN_NUEVO_VISTO.val)); } catch (e) {} }
   var w = document.getElementById('fa-pn'); if (w) w.remove();
+  // Orden: plan nuevo → ¿cómo te sientes hoy? → su rutina (o alimentación).
   if (tab && typeof showTab === 'function') showTab(tab);
-  else setTimeout(function() { if (typeof sentirPopupCheck === 'function') sentirPopupCheck(); }, 400);
+  setTimeout(function() { if (typeof sentirPopupCheck === 'function') sentirPopupCheck(); }, 500);
 }
 function sentirPopupCheck(force) {
   if (!currentUid || PLAN_LOCKED || !CURRENT_PORTAL_DATA) return;
