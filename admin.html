@@ -3213,7 +3213,7 @@ function rutinasAutoSync() {
           fbGet('rutinas/' + id, function(actual) {
             if (actual && (parseInt(actual.versionClaude, 10) || 0) >= item.version) return;
             // Si Frida la editó a mano después de la última carga automática, manda su versión.
-            if (actual && actual.editadaFrida && actual.editadaFrida > (actual.claudeTs || 0) && !item.forzar) { rutinaAvisoProtegida((CLIENTS[id] && CLIENTS[id].name) || 'tu cliente'); return; }
+            if (actual && actual.editadaFrida && actual.editadaFrida > (actual.claudeTs || 0) && !item.forzar) return;
             fetch('contenido/rutinas/' + item.archivo + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.text(); }).then(function(txt) {
               var res = rutinaDesdeTexto(txt);
               rutinaConservarIds(res.rutina, actual);
@@ -3279,11 +3279,6 @@ function rutinaConservarIds(nueva, vieja) {
       if (i >= 0) { e.id = viejos[i].id; viejos.splice(i, 1); }
     }); });
   });
-}
-function rutinaAvisoProtegida(nombre) {
-  var el = document.createElement('div'); el.className = 'rt-auto-aviso';
-  el.textContent = '🔒 La rutina de ' + nombre + ' tiene cambios tuyos: no la reemplacé';
-  document.body.appendChild(el); setTimeout(function() { el.classList.add('out'); setTimeout(function() { el.remove(); }, 400); }, 5000);
 }
 function rutinaAvisoAuto(nombre, actualizada) {
   var el = document.createElement('div');
