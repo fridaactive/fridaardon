@@ -17,13 +17,13 @@
    "cliente": "Glenda",
    "clave": "f26cd038f0edb4b18bcfac83d15678c2c70ccfcacf5bb0ac13a7b160587f1fd3",
    "archivo": "clientes/glenda.json",
-   "version": 4
+   "version": 5
   },
   {
    "cliente": "Paola",
    "clave": "1200df3f0702dfc703528c6928d70cf1033735407b549934b6231ead5eed0570",
    "archivo": "clientes/paola.json",
-   "version": 2
+   "version": 3
   }
  ],
  "banco": [
