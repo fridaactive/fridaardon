@@ -6623,7 +6623,7 @@ function premioOverviewPintar(cargando) {
   var item = function(ok, label, extraClass, onclick) {
     return '<div class="prq-item ' + (ok ? 'ok' : 'no') + (extraClass ? ' ' + extraClass : '') + '"' + (onclick ? ' onclick="' + onclick + '"' : '') + '><span class="prq-ic">' + (ok ? '✓' : '✗') + '</span>' + label + '</div>';
   };
-  var ids = Object.keys(CLIENT_LINKS).filter(function(id) { return CLIENTS[id] && CLIENTS[id].status !== 'inactiva'; })
+  var ids = Object.keys(CLIENT_LINKS).filter(function(id) { return CLIENTS[id] && isActive(CLIENTS[id], id); })
     .sort(function(a, b) { return (CLIENTS[a].name || '').localeCompare(CLIENTS[b].name || ''); });
   var filas = ids.map(function(id) {
     var d = PREMIO_DETALLE[id];
