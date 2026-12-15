@@ -1,0 +1,148 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Run & Strength enero</title>
+<style>
+@font-face{font-family:'Archivo Black';src:url(../../../merch/fuentes/ArchivoBlack.ttf)}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(../../../merch/fuentes/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(../../../merch/fuentes/dm-sans-latin-700-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:800;src:url(../../../merch/fuentes/dm-sans-latin-800-normal.woff2)}
+@font-face{font-family:'Yellowtail';src:url(../../../merch/fuentes/yellowtail.woff2)}
+:root{--navy:#0D1B3E;--blue:#1C55E5;--cream:#F5ECCB;--gold:#F2C46B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;width:2400px;font-family:'DM Sans',sans-serif}
+.ab{position:relative;overflow:hidden;color:#fff;background:var(--navy)}
+.st{width:1080px;height:1920px}.po{width:1080px;height:1350px}
+.abs{position:absolute}
+.wm{height:30px;filter:brightness(0) invert(94%) sepia(12%) saturate(500%) hue-rotate(5deg)}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--cream);color:var(--navy);font:800 26px 'DM Sans';letter-spacing:.16em;padding:12px 26px;border-radius:999px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--blue);display:inline-block}
+.title{font:400 170px/.9 'Archivo Black';color:#fff;letter-spacing:-.01em;text-shadow:0 8px 30px rgba(5,12,35,.45)}
+.title b{font-weight:400;color:var(--cream)}
+.script{font:400 92px/1 'Yellowtail';color:var(--gold);transform:rotate(-6deg);text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.yr{font:400 520px/1 'Archivo Black';color:transparent;-webkit-text-stroke:3px rgba(245,236,203,.55);letter-spacing:-.02em}
+.sub{font:700 38px 'DM Sans';color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.date{font:800 34px 'DM Sans';color:var(--cream);letter-spacing:.02em}
+.loc{display:inline-flex;align-items:center;gap:12px;background:var(--cream);color:var(--navy);font:800 30px 'DM Sans';padding:14px 28px;border-radius:999px}
+.loc svg{width:28px;height:28px;stroke:var(--navy);fill:none;stroke-width:2.4}
+.handle{display:inline-flex;align-items:center;gap:10px;font:800 28px 'DM Sans';color:#fff}
+.handle svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2}
+/* preventa */
+.pre{background:var(--cream);color:var(--navy);border-radius:30px;padding:22px 30px;box-shadow:0 14px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:24px}
+.pre .tag{background:var(--blue);color:#fff;font:800 22px 'DM Sans';letter-spacing:.16em;padding:8px 14px;border-radius:12px;display:inline-block}
+.pre .num{font:400 92px/1 'Archivo Black'}
+.pre .old{font:800 30px 'DM Sans';color:#7a7055;text-decoration:line-through;text-decoration-thickness:3px}
+.pre .note{font:700 23px/1.3 'DM Sans';color:#4a4636;margin-top:6px}
+/* detalles */
+.tl{display:flex;flex-direction:column;gap:30px}
+.tli{display:flex;gap:22px;align-items:flex-start}
+.tli .h{width:82px;height:82px;border-radius:50%;background:var(--cream);color:var(--navy);display:grid;place-items:center;font:800 23px 'DM Sans';flex:none;box-shadow:0 0 0 7px rgba(245,236,203,.18)}
+.tli b{display:block;font:400 37px/1.05 'Archivo Black';color:#fff;margin-top:6px}
+.tli span{display:block;font:500 24px/1.3 'DM Sans';color:rgba(255,255,255,.85);margin-top:6px}
+.inc{display:flex;flex-direction:column;gap:20px}
+.inc div{display:flex;gap:18px;align-items:flex-start;font:700 27px/1.25 'DM Sans'}
+.inc div small{display:block;font:500 21px 'DM Sans';opacity:.8;margin-top:3px}
+.inc svg{width:40px;height:40px;flex:none;stroke:var(--cream);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;background:rgba(245,236,203,.12);border-radius:12px;padding:7px}
+.cards{display:flex;gap:18px}
+.free{border:2px solid rgba(245,236,203,.55);border-radius:30px;padding:22px 26px;background:rgba(13,27,62,.45)}
+.free b{font:400 30px 'Archivo Black';color:var(--cream);display:block}
+.free span{font:500 21px/1.35 'DM Sans';display:block;margin-top:8px}
+.close{font:400 34px/1.2 'Archivo Black';text-align:center;letter-spacing:.01em}
+.close em{font-style:normal;color:var(--cream)}
+.fr{filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
+.badge{width:270px;height:270px;border-radius:50%;background:var(--cream);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 16px 30px rgba(0,0,0,.4),inset 0 0 0 8px var(--cream),inset 0 0 0 11px var(--navy)}
+.badge small{font:800 21px "DM Sans";letter-spacing:.16em}
+.badge b{font:400 92px/1 "Archivo Black"}
+.badge s{font:800 24px "DM Sans";color:#7a7055;text-decoration-thickness:3px}
+.badge span{font:700 16px/1.2 "DM Sans";text-align:center;margin-top:4px}
+</style></head><body>
+
+
+<!-- ===== HISTORIA 1 · LUGAR ===== -->
+<div class="ab st" id="historia-1-run-strength">
+  <img class="abs" src="plaza.jpg" style="left:-60px;top:340px;width:1200px">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,#0B1736 0%,#0D1B3E 33%,rgba(13,27,62,.6) 45%,rgba(13,27,62,.15) 58%,rgba(13,27,62,0) 66%,rgba(13,27,62,.2) 76%,rgba(13,27,62,.9) 86%,#0B1736 100%)"></div>
+  <div class="abs" style="inset:0;background:radial-gradient(55% 25% at 80% 40%,rgba(242,196,107,.25),transparent 70%)"></div>
+  <img class="abs wm" src="wm.png" style="left:50%;transform:translateX(-50%);top:110px">
+  <div class="abs" style="left:0;right:0;top:195px;text-align:center"><span class="pill"><i></i>NEW YEAR EDITION</span></div>
+  <div class="abs title" style="left:0;right:0;top:300px;text-align:center">RUN &amp;<br><b>STRENGTH</b></div>
+  <div class="abs sub" style="left:0;right:0;top:635px;text-align:center">Functional strength class + 3 km run</div>
+  <div class="abs date" style="left:0;right:0;top:695px;text-align:center">Domingo 17 de enero · 7:00 a.m.</div>
+  <div class="abs yr" style="left:0;right:0;top:770px;text-align:center;font-size:330px;-webkit-text-stroke:3px rgba(245,236,203,.7)">2027</div>
+  <div class="abs script" style="left:470px;top:1050px;white-space:nowrap">¡Arranca activa!</div>
+  <div class="abs" style="left:100px;right:100px;top:1590px"><div class="pre">
+    <div><span class="tag">PREVENTA</span><div class="note">Hasta el 31 de diciembre<br>primeras 10 personas</div></div>
+    <div style="margin-left:auto;text-align:right"><div class="old">$25</div><div class="num">$20</div></div>
+  </div></div>
+  <div class="abs" style="left:0;right:0;top:1790px;text-align:center"><span class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Presidente Plaza · San Salvador</span></div>
+  <div class="abs" style="left:0;right:0;top:1868px;text-align:center"><span class="handle"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#fff"/></svg>@FridaActive</span></div>
+</div>
+
+<!-- ===== HISTORIA 2 · DETALLES ===== -->
+<div class="ab st" id="historia-2-detalles" style="background:radial-gradient(70% 40% at 90% 40%,rgba(28,85,229,.75),transparent 70%),radial-gradient(60% 30% at 100% 62%,rgba(242,196,107,.30),transparent 70%),linear-gradient(170deg,#12286A 0%,#0D1B3E 55%,#0A1430 100%)">
+  
+  <img class="abs fr" src="frida.png" style="right:-70px;top:470px;height:1180px">
+  <img class="abs wm" src="wm.png" style="left:70px;top:100px">
+  <div class="abs" style="left:70px;top:160px"><span class="pill" style="font-size:24px"><i></i>DOMINGO 17 DE ENERO</span></div>
+  <div class="abs title" style="left:66px;top:250px;font-size:116px;line-height:.92">RUN &amp;<br><b>STRENGTH</b></div>
+  <div class="abs script" style="left:330px;top:445px;font-size:78px">New Year Edition</div>
+  <div class="abs tl" style="left:70px;top:610px;width:560px">
+    <div class="tli"><div class="h">6:45</div><div><b>NOS ENCONTRAMOS</b><span>Entrada de Presidente Plaza, frente al Sheraton</span></div></div>
+    <div class="tli"><div class="h">7:00</div><div><b>FUNCTIONAL STRENGTH</b><span>Clase de 30 min en el punto de encuentro</span></div></div>
+    <div class="tli"><div class="h">7:30</div><div><b>CORREMOS 3 KM</b><span>Recorrido juntas, a tu ritmo</span></div></div>
+  </div>
+  <div class="abs" style="left:70px;width:560px;top:1060px;height:2px;background:rgba(245,236,203,.22)"></div>
+  <div class="abs inc" style="left:70px;top:1100px;width:560px">
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M7 8v8"/></svg><span>Incluye mat y equipo de entrenamiento</span></div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg><span>Kit de bienvenida<small>Camiseta oficial, bebidas y snacks saludables</small></span></div>
+  </div>
+  <div class="abs cards" style="left:70px;right:70px;top:1330px">
+    <div class="pre" style="flex:1.05;padding:22px 26px;flex-direction:column;align-items:flex-start;gap:6px">
+      <span class="tag">PREVENTA</span>
+      <div style="display:flex;align-items:baseline;gap:16px"><span class="num" style="font-size:88px">$20</span><span class="old">$25</span></div>
+      <div class="note" style="margin-top:0">Hasta el 31 de diciembre · primeras 10 personas</div>
+    </div>
+    <div class="free" style="flex:1;background:rgba(13,27,62,.75)"><b>ENTRA GRATIS</b><span>si ya eres parte de FridaActive o al adquirir cualquiera de mis planes en fridaactive.com</span></div>
+  </div>
+  <div class="abs close" style="left:60px;right:60px;top:1700px">AÑO NUEVO, <em>NUEVA VERSIÓN</em><br>EMPEZAMOS ENERO ACTIVAS</div>
+</div>
+
+<!-- ===== POST 1 · LUGAR ===== -->
+<div class="ab po" id="post-1-run-strength">
+  <img class="abs" src="plaza.jpg" style="left:0;top:150px;width:1080px">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,#0B1736 0%,#0D1B3E 30%,rgba(13,27,62,.5) 42%,rgba(13,27,62,0) 55%,rgba(13,27,62,0) 78%,rgba(13,27,62,.85) 92%,#0B1736 100%)"></div>
+  <div class="abs" style="inset:0;background:radial-gradient(55% 30% at 82% 45%,rgba(242,196,107,.25),transparent 70%)"></div>
+  <div class="abs" style="left:0;right:0;top:60px;text-align:center"><span class="pill" style="font-size:24px"><i></i>NEW YEAR EDITION</span></div>
+  <div class="abs title" style="left:0;right:0;top:140px;text-align:center;font-size:122px">RUN &amp;<br><b>STRENGTH</b></div>
+  <div class="abs sub" style="left:0;right:0;top:385px;text-align:center;font-size:34px">Functional strength class + 3 km run</div>
+  <div class="abs date" style="left:0;right:0;top:437px;text-align:center;font-size:31px">Domingo 17 de enero · 7:00 a.m.</div>
+  <div class="abs yr" style="left:60px;top:500px;font-size:230px;-webkit-text-stroke:3px rgba(245,236,203,.7)">2027</div>
+  <div class="abs script" style="left:110px;top:735px;font-size:72px">¡Arranca activa!</div>
+  <div class="abs badge" style="right:60px;top:520px"><small>PREVENTA</small><s>$25</s><b>$20</b><span>hasta el 31 dic<br>primeras 10</span></div>
+  <div class="abs" style="left:0;right:0;top:1250px;text-align:center"><span class="loc" style="font-size:27px"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Presidente Plaza · @FridaActive</span></div>
+</div>
+
+<!-- ===== POST 2 · DETALLES ===== -->
+<div class="ab po" id="post-2-detalles" style="background:radial-gradient(70% 40% at 90% 40%,rgba(28,85,229,.75),transparent 70%),radial-gradient(60% 30% at 100% 62%,rgba(242,196,107,.30),transparent 70%),linear-gradient(170deg,#12286A 0%,#0D1B3E 55%,#0A1430 100%)">
+  
+  <img class="abs fr" src="frida.png" style="right:-60px;top:270px;height:860px">
+  <div class="abs" style="left:60px;top:60px"><span class="pill" style="font-size:22px"><i></i>DOMINGO 17 DE ENERO</span></div>
+  <div class="abs title" style="left:56px;top:135px;font-size:96px;line-height:.92">RUN &amp;<br><b>STRENGTH</b></div>
+  <div class="abs script" style="left:280px;top:300px;font-size:64px">New Year Edition</div>
+  <div class="abs tl" style="left:60px;top:420px;width:540px;gap:22px">
+    <div class="tli"><div class="h" style="width:70px;height:70px;font-size:20px">6:45</div><div><b style="font-size:32px">NOS ENCONTRAMOS</b><span style="font-size:21px">Entrada de Presidente Plaza, frente al Sheraton</span></div></div>
+    <div class="tli"><div class="h" style="width:70px;height:70px;font-size:20px">7:00</div><div><b style="font-size:32px">FUNCTIONAL STRENGTH</b><span style="font-size:21px">Clase de 30 min en el punto de encuentro</span></div></div>
+    <div class="tli"><div class="h" style="width:70px;height:70px;font-size:20px">7:30</div><div><b style="font-size:32px">CORREMOS 3 KM</b><span style="font-size:21px">Recorrido juntas, a tu ritmo</span></div></div>
+  </div>
+  <div class="abs inc" style="left:60px;top:775px;width:560px;gap:14px">
+    <div style="font-size:24px"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M7 8v8"/></svg><span>Incluye mat y equipo de entrenamiento</span></div>
+    <div style="font-size:24px"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg><span>Kit de bienvenida<small style="font-size:19px">Camiseta oficial, bebidas y snacks saludables</small></span></div>
+  </div>
+  <div class="abs cards" style="left:60px;right:60px;top:950px">
+    <div class="pre" style="flex:1.05;padding:18px 24px;flex-direction:column;align-items:flex-start;gap:4px">
+      <span class="tag" style="font-size:19px">PREVENTA</span>
+      <div style="display:flex;align-items:baseline;gap:14px"><span class="num" style="font-size:72px">$20</span><span class="old" style="font-size:26px">$25</span></div>
+      <div class="note" style="margin-top:0;font-size:19px">Hasta el 31 de dic · primeras 10 personas</div>
+    </div>
+    <div class="free" style="flex:1;padding:18px 22px;background:rgba(13,27,62,.75)"><b style="font-size:26px">ENTRA GRATIS</b><span style="font-size:19px">si ya eres parte de FridaActive o al adquirir cualquiera de mis planes en fridaactive.com</span></div>
+  </div>
+  <div class="abs close" style="left:40px;right:40px;top:1215px;font-size:29px">AÑO NUEVO, <em>NUEVA VERSIÓN</em> · EMPEZAMOS ENERO ACTIVAS</div>
+</div>
+</body></html>
