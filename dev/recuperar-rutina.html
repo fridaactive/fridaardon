@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recuperar rutina</title>
+<style>
+:root{--blue:#1C55E5;--cream:#F5ECCB;--night:#0B1229}
+body{margin:0;background:#f4f6fb;font-family:-apple-system,'DM Sans',sans-serif;color:#0D1B3E;padding:16px}
+h1{font-size:1.3rem;margin:.2rem 0 .4rem}p{font-size:.9rem;line-height:1.45;color:#4a5578}
+.c{background:#fff;border:1px solid #e3e8f3;border-radius:16px;padding:14px;margin:12px 0}
+.c b{font-size:1rem}.c small{display:block;color:#6b7590;margin:.2rem 0 .6rem}
+button{border:none;border-radius:12px;padding:.7rem 1rem;font-weight:800;background:var(--blue);color:#fff;font-size:.9rem;margin:.2rem .3rem .2rem 0}
+pre{white-space:pre-wrap;font-size:.75rem;background:#f7f8fb;border-radius:10px;padding:10px;max-height:240px;overflow:auto}
+.ok{color:#1F8A52;font-weight:800}.no{color:#C8282E;font-weight:800}
+</style></head><body>
+<h1>🛟 Recuperar rutina</h1>
+<p>Esta página <b>solo lee</b> la copia de las rutinas que quedó guardada en <b>este dispositivo</b>. No se conecta a tu base de datos ni cambia nada.</p>
+<div id="out"></div>
+<script>
+// Lee la copia local del panel (localStorage 'fa_rutinas') sin abrir Firebase.
+var out = document.getElementById('out'), data = null;
+try { data = JSON.parse(localStorage.getItem('fa_rutinas') || 'null'); } catch (e) {}
+var clientes = {}; try { var cc = JSON.parse(localStorage.getItem('fa_custom_clients') || '{}'); Object.keys(cc).forEach(function(k) { clientes[k] = (cc[k] && cc[k].name) || k; }); } catch (e) {}
+function fecha(t) { if (!t) return ''; var d = new Date(t); return d.toLocaleString('es'); }
+if (!data || !Object.keys(data).length) { out.innerHTML = '<p class="no">No hay ninguna copia guardada en este dispositivo.</p>'; }
+else {
+  var ids = Object.keys(data).sort(function(a, b) { return ((data[b] || {}).editadaFrida || 0) - ((data[a] || {}).editadaFrida || 0); });
+  out.innerHTML = ids.map(function(id, i) {
+    var r = data[id] || {}, n = (r.days || []).length, ed = r.editadaFrida;
+    return '<div class="c"><b>' + (clientes[id] || id) + '</b><small>' + n + ' días' + (ed ? ' · <span class="ok">editada por ti el ' + fecha(ed) + '</span>' : '') + (r.versionClaude ? ' · versión ' + r.versionClaude : '') + '</small>'
+      + '<button onclick="copiar(' + i + ')">📋 Copiar para Claude</button><button onclick="ver(' + i + ')" style="background:#0D1B3E">Ver</button><pre id="v' + i + '" hidden></pre></div>';
+  }).join('');
+  window.copiar = function(i) { var t = 'RESCATE RUTINA ' + ids[i] + '\n' + JSON.stringify(data[ids[i]]); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function() { alert('✓ Copiada. Pégala en el chat con Claude.'); }, function() { prompt('Copia este texto:', t); }); };
+  window.ver = function(i) { var r = data[ids[i]], el = document.getElementById('v' + i), L = [];
+    if (r.mensajeInicial) L.push('MENSAJE: ' + r.mensajeInicial);
+    (r.aclaraciones || []).forEach(function(a) { L.push('• ' + a); });
+    (r.days || []).forEach(function(d) { L.push('', d.name); (d.blocks || []).forEach(function(b) { L.push('  ' + b.name); (b.exercises || []).forEach(function(e) { L.push('   - ' + e.name + ' ' + (e.series || '') + '×' + (e.reps || (e.segundos ? e.segundos + 's' : '')) + (e.carga ? ' · ' + e.carga + ' lbs' : '')); }); }); });
+    el.textContent = L.join('\n'); el.hidden = !el.hidden; };
+}
+</script></body></html>
