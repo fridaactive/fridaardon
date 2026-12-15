@@ -3212,8 +3212,12 @@ function rutinasAutoSync() {
         withAdminAuth(function() {
           fbGet('rutinas/' + id, function(actual) {
             if (actual && (parseInt(actual.versionClaude, 10) || 0) >= item.version) return;
-            // Si Frida la editó a mano después de la última carga automática, manda su versión.
-            if (actual && actual.editadaFrida && actual.editadaFrida > (actual.claudeTs || 0) && !item.forzar) return;
+            // Si la clienta YA tiene una rutina, nunca se reemplaza sola: la de
+            // Frida (editada o no) manda. Solo se carga a quien no tiene rutina,
+            // o si Frida pidió explícitamente reemplazarla (item.forzar con
+            // la versión exacta, para que valga una sola vez).
+            var yaTiene = actual && actual.days && actual.days.length;
+            if (yaTiene && !(item.forzar && item.forzar === item.version)) return;
             fetch('contenido/rutinas/' + item.archivo + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.text(); }).then(function(txt) {
               var res = rutinaDesdeTexto(txt);
               rutinaConservarIds(res.rutina, actual);
