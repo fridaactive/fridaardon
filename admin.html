@@ -3024,12 +3024,14 @@ function rutinaTextoHistorial(clientId, portal) {
   else {
     L.push('', 'RUTINA ACTUAL (lo que pide → lo que hizo en las últimas 5 semanas)');
     if (rt.metaMin) L.push('Meta de tiempo: ' + rt.metaMin + ' min');
+    if (rt.mensajeInicial) L.push('Mensaje: ' + rt.mensajeInicial);
+    if ((rt.aclaraciones || []).length) { L.push('Aclaraciones:'); rt.aclaraciones.forEach(function(a) { L.push(' • ' + a); }); }
     rt.days.forEach(function(d) {
       L.push('', d.name || 'Día');
       (d.blocks || []).forEach(function(b) {
-        L.push('  ' + (b.name || 'Bloque'));
+        L.push('  ' + (b.name || 'Bloque') + ' — descanso ' + (b.restSecs || 40) + ' s' + (b.descansoRonda ? ', al cerrar ronda ' + b.descansoRonda + ' s' : '') + (b.ejecucion ? ', ejecución ' + b.ejecucion + ' s' : '') + (b.tempo ? ', ritmo "' + b.tempo + '"' : ''));
         (b.exercises || []).forEach(function(e) {
-          var pide = (e.series ? e.series + '×' : '') + (e.reps || (e.segundos ? e.segundos + ' s' : '')) + (e.carga ? ' · ' + e.carga + ' lbs' : '');
+          var pide = (e.series ? e.series + '×' : '') + (e.tipo === 'tiempo' || (!e.reps && e.segundos) ? (e.segundos || '?') + ' s' : (e.reps || '')) + (e.carga ? ' · ' + e.carga + ' lbs' : '') + (e.lado ? ' · c/lado' : '') + (e.nota ? ' · nota: "' + e.nota + '"' : '');
           var recs = logs.filter(function(l) { return l.ejercicios && e.id && l.ejercicios[e.id]; }).map(function(l) { return l.ejercicios[e.id]; });
           var hizo = '';
           if (recs.length) {
