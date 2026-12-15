@@ -493,7 +493,7 @@
   .gv-stat.verde { background:#E3F7EC; color:#1F8A52; box-shadow:0 4px 0 #BFE9D1; }
   .gv-stat { opacity:0.65; transition:opacity .15s, transform .15s; }
   .gv-stat.on { opacity:1; transform:translateY(-2px); outline:2.5px solid currentColor; outline-offset:-2.5px; }
-  .grab-row.gv-grab .grab-check { border-color:#E8A317; }
+  .grab-row.gv-grab .grab-check { background:#E8A317; border-color:#E8A317; color:#fff; }
   .grab-row.gv-sub .grab-check { background:#34C77B; border-color:#34C77B; color:#fff; }
   .grab-row.gv-grab, .grab-row.gv-sub { background:none !important; }
   .grab-row.gv-sub .grab-name { text-decoration:none !important; opacity:1 !important; color:var(--text); }
@@ -7766,12 +7766,16 @@ function grabFormHtml(it) {
 function grabFilaHtml(it, n) {
   if (GRAB_EDIT === it.id) return '<div class="grab-row editing">' + grabFormHtml(it) + '</div>';
   var est = grabEstado(it), d = grabDato(it.id), id = it.id;
-  // Un solo gesto: el cuadrito avanza a la siguiente etapa (o regresa en Subidos).
-  var accion = est === 'pend' ? 'grabToggle' : est === 'grab' ? 'grabSubido' : 'grabRegresar';
+  // El cuadrito marca la etapa ya pasada: tocarlo le quita el check y
+  // retrocede un paso (por si se marcó algo sin querer). Tocar el nombre
+  // avanza a la siguiente etapa.
+  var avanza = est === 'pend' ? 'grabToggle' : est === 'grab' ? 'grabSubido' : null;
+  var retrocede = est === 'grab' ? 'grabToggle' : est === 'sub' ? 'grabRegresar' : null;
+  var checkClick = retrocede || avanza, nameClick = avanza || retrocede;
   var fecha = est === 'grab' ? grabFechaTxt(d.g) : est === 'sub' ? grabFechaTxt(d.s) : '';
-  return '<div class="grab-row gv-' + est + '"><button type="button" class="grab-check" onclick="' + accion + '(\'' + id + '\')" aria-label="' + escHtml(it.nombre) + '">' + (est === 'sub' ? '✓' : '') + '</button>'
+  return '<div class="grab-row gv-' + est + '"><button type="button" class="grab-check" onclick="' + checkClick + '(\'' + id + '\')" aria-label="' + escHtml(it.nombre) + '">' + (est !== 'pend' ? '✓' : '') + '</button>'
     + (n ? '<span class="grab-n">' + n + '</span>' : '')
-    + '<span class="grab-name" onclick="' + accion + '(\'' + id + '\')">' + escHtml(it.nombre) + (fecha ? '<small>' + fecha + '</small>' : '') + '</span>'
+    + '<span class="grab-name" onclick="' + nameClick + '(\'' + id + '\')">' + escHtml(it.nombre) + (fecha ? '<small>' + fecha + '</small>' : '') + '</span>'
     + (est === 'pend' ? '<a class="grab-ref" href="' + escHtml(it.ref) + '" target="_blank" rel="noopener">▶ Ver</a><button type="button" class="grab-edit" onclick="grabEditar(\'' + id + '\')" aria-label="Editar">✏️</button>' : '')
     + '</div>';
 }
