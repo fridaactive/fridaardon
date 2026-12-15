@@ -95,7 +95,7 @@ Este archivo es para el chat "Guía de alimentación", que arma las guías y tam
 - El dibujito de cada comida lo pone la página según el `nombre` (🐟 tilapia, 🍗 pollo, 🥩 carne, 🍝 pasta, 🧇 waffles…). `icono` solo se usa si el nombre no se reconoce. Evitar 🍱.
 - Huevos: escribir en claras y yemas cuando se mezclan ("3 claras + 2 yemas"), no "2 huevos + 1 clara".
 - Yogurt: "1 tarro de yogurt griego natural sin azúcar (*Yes Griego* u *Oikos Griego Selecto*)", no una sola marca.
-- Fotos de productos del súper: `fotos/productos/` (tomadas por Frida) y la lista `AL_FOTO_PRODUCTO` en index.html. No copiar fotos de páginas de tiendas.
+- Fotos de productos: `fotos/productos/` y la lista `AL_FOTO_PRODUCTO` en index.html. **Solo fotos de tienda con fondo blanco** (Super Selectos o Walmart El Salvador), 300×300. **Nunca usar fotos tomadas en el súper** (con mano, estante o etiqueta de precio): a Frida no le gustan.
 - Porciones de fruta: la guía muestra una tira "1 porción de fruta =" (manzana, 2 kiwis, ½ taza de arándanos…). Se puede mandar `frutas: [{icono, nombre, porcion}]` para cambiarla; en los menús basta con escribir "1 fruta".
 - `ingredientes` se ven numerados: ordenarlos del principal (la proteína) al secundario (verduras, grasas, condimentos). `preparacion` con pasos detallados (tiempos, fuego, cómo saber que está listo).
 - Ensaladas: decir siempre qué lleva (p. ej. "lechuga, tomate y pepino con sal y limón"). Evitar detalles que la gente no sigue, como "1 cucharadita de aceite" en la ensalada.

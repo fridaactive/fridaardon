@@ -484,6 +484,46 @@
   .grab-save { background:var(--blue); color:#fff; box-shadow:0 3px 0 #0F3FA8; } .grab-cancel { background:#fff; color:var(--muted); } .grab-del { background:#FDECEC; color:#C62828; margin-right:auto; }
   .grab-orig { font-size:0.7rem; color:var(--muted); line-height:1.4; }
   .grab-row.editing { display:block; border-top:none; padding:0; }
+  .gv-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-bottom:1rem; }
+  .gv-stat { border:none; border-radius:18px; padding:0.8rem 0.4rem 0.7rem; text-align:center; cursor:pointer; font-family:'DM Sans',sans-serif; }
+  .gv-stat b { display:block; font-family:'Archivo Black',sans-serif; font-weight:400; font-size:1.7rem; line-height:1.1; }
+  .gv-stat span { font-size:0.7rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; }
+  .gv-stat.azul { background:#EAF0FF; color:#1C55E5; box-shadow:0 4px 0 #C9D7FF; }
+  .gv-stat.ambar { background:#FFF4DA; color:#8A6100; box-shadow:0 4px 0 #F3DFAA; }
+  .gv-stat.verde { background:#E3F7EC; color:#1F8A52; box-shadow:0 4px 0 #BFE9D1; }
+  .gv-stat { opacity:0.65; transition:opacity .15s, transform .15s; }
+  .gv-stat.on { opacity:1; transform:translateY(-2px); outline:2.5px solid currentColor; outline-offset:-2.5px; }
+  .grab-row.gv-grab .grab-check { border-color:#E8A317; }
+  .grab-row.gv-sub .grab-check { background:#34C77B; border-color:#34C77B; color:#fff; }
+  .grab-row.gv-grab, .grab-row.gv-sub { background:none !important; }
+  .grab-row.gv-sub .grab-name { text-decoration:none !important; opacity:1 !important; color:var(--text); }
+  .grab-name small { display:inline !important; margin-left:0.4rem !important; font-size:0.66rem !important; }
+  .gv-card { background:#fff; border:1.5px solid var(--border); border-radius:20px; padding:0.5rem 1rem 0.8rem; margin-bottom:1rem; scroll-margin-top:1rem; }
+  .gv-card.azul { border-top:5px solid #1C55E5; } .gv-card.ambar { border-top:5px solid #E8A317; background:#FFFDF6; } .gv-card.verde { border-top:5px solid #34C77B; }
+  .gv-head { display:flex; align-items:center; gap:0.65rem; margin-bottom:0.6rem; width:100%; background:none; border:none; padding:0; text-align:left; font-family:'DM Sans',sans-serif; }
+  .gv-toggle { cursor:pointer; margin-bottom:0; }
+  .gv-card.verde .gv-toggle + * { margin-top:0.6rem; }
+  .gv-ico { font-size:1.4rem; }
+  .gv-head b { display:block; font-family:'Archivo Black',sans-serif; font-weight:400; text-transform:uppercase; font-size:0.95rem; color:var(--text); }
+  .gv-head small { font-size:0.7rem; color:var(--muted); }
+  .gv-head div { flex:1; }
+  .gv-chev { color:var(--muted); font-size:1rem; }
+  .gv-vacio { font-size:0.78rem; color:var(--muted); text-align:center; padding:0.8rem 0; }
+  .grab-tabs { display:flex; gap:0.35rem; margin:0.4rem 0 0.7rem; }
+  .grab-tabs button { flex:1; border:1px solid var(--border); background:#fff; border-radius:12px; padding:0.5rem 0.3rem; font:800 0.72rem 'DM Sans',sans-serif; color:var(--muted); cursor:pointer; }
+  .grab-tabs button span { display:inline-block; min-width:1.2rem; background:#EEF1F7; color:var(--text); border-radius:999px; padding:0 0.35rem; margin-left:0.15rem; }
+  .grab-tabs button.on { background:var(--blue); color:#fff; border-color:var(--blue); box-shadow:0 3px 0 #0F3FA8; }
+  .grab-tabs button.on span { background:rgba(255,255,255,0.25); color:#fff; }
+  .grab-bar i.gb-s { background:#34C77B; } .grab-bar i.gb-g { background:#E8A317; }
+  .grab-bar { display:flex; }
+  .grab-row.gr { background:#FFFBF0; }
+  .grab-row.ok .grab-name { text-decoration:none !important; opacity:1 !important; color:var(--text); }
+  .grab-row.ok { background:#F3FBF6; }
+  .grab-row.ok .grab-est { color:#1F8A52; font-weight:800; }
+  .grab-est { width:1.6rem; text-align:center; flex-shrink:0; }
+  .grab-name small { display:block; font-size:0.68rem; color:var(--muted); font-weight:600; margin-top:0.1rem; }
+  .grab-subir { border:none; background:var(--blue); color:#fff; border-radius:10px; padding:0.4rem 0.6rem; font:800 0.7rem 'DM Sans',sans-serif; cursor:pointer; white-space:nowrap; box-shadow:0 3px 0 #0F3FA8; }
+  .grab-undo { border:1px solid var(--border); background:#fff; color:var(--muted); border-radius:10px; padding:0.35rem 0.5rem; font-size:0.8rem; cursor:pointer; }
   .grab-hechos-hdr { display:flex; justify-content:space-between; width:100%; margin-top:1rem; background:#F4F7FF; border:none; border-radius:12px; padding:0.6rem 0.8rem; font:800 0.78rem 'DM Sans',sans-serif; color:var(--text); cursor:pointer; }
   .grab-vacio { text-align:center; padding:1rem; font-weight:700; color:var(--blue); }
     .grab-tip { font-size:0.7rem; color:var(--muted); margin-top:0.8rem; line-height:1.4; }
@@ -2968,8 +3008,51 @@ function acpRepetirCuestionario() {
   }).catch(function(e) { alert('No se pudo: ' + (e && e.message ? e.message : 'error')); });
 }
 
+// Rutina actual + cómo le fue: ejercicios por día con lo que pide la rutina y
+// lo que hizo (libras, reps, esfuerzo), entrenos y comentarios de las últimas
+// 5 semanas. Así Claude tiene todo con un solo "Copiar datos para Claude".
+function rutinaTextoHistorial(clientId, portal) {
+  var rt = null; try { rt = JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId] || null; } catch (e) {}
+  if (!(rt && rt.days && rt.days.length) && typeof DEFAULT_RUTINAS !== 'undefined') rt = DEFAULT_RUTINAS[clientId] || rt;
+  var hoy = new Date(), desde = new Date(hoy); desde.setDate(desde.getDate() - 35);
+  var iso = function(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }, di = iso(desde);
+  var logs = Object.keys(portal.entrenoLogs || {}).map(function(k) { return portal.entrenoLogs[k]; }).filter(function(l) { return l && l.fecha && l.fecha >= di; }).sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); });
+  var dias = Object.keys(portal.diasEntrenados || {}).filter(function(k) { return portal.diasEntrenados[k] && k >= di; }).length;
+  var RPE = { 2: 'muy fácil', 4: 'fácil', 6: 'retador', 8: 'muy difícil', 10: 'al límite' };
+  var L = [];
+  if (!(rt && rt.days && rt.days.length)) { L.push('', 'RUTINA ACTUAL: no está cargada en este dispositivo (abre su pestaña Rutina y vuelve a copiar).'); }
+  else {
+    L.push('', 'RUTINA ACTUAL (lo que pide → lo que hizo en las últimas 5 semanas)');
+    if (rt.metaMin) L.push('Meta de tiempo: ' + rt.metaMin + ' min');
+    if (rt.mensajeInicial) L.push('Mensaje: ' + rt.mensajeInicial);
+    if ((rt.aclaraciones || []).length) { L.push('Aclaraciones:'); rt.aclaraciones.forEach(function(a) { L.push(' • ' + a); }); }
+    rt.days.forEach(function(d) {
+      L.push('', d.name || 'Día');
+      (d.blocks || []).forEach(function(b) {
+        L.push('  ' + (b.name || 'Bloque') + ' — descanso ' + (b.restSecs || 40) + ' s' + (b.descansoRonda ? ', al cerrar ronda ' + b.descansoRonda + ' s' : '') + (b.ejecucion ? ', ejecución ' + b.ejecucion + ' s' : '') + (b.tempo ? ', ritmo "' + b.tempo + '"' : ''));
+        (b.exercises || []).forEach(function(e) {
+          var pide = (e.series ? e.series + '×' : '') + (e.tipo === 'tiempo' || (!e.reps && e.segundos) ? (e.segundos || '?') + ' s' : (e.reps || '')) + (e.carga ? ' · ' + e.carga + ' lbs' : '') + (e.lado ? ' · c/lado' : '') + (e.nota ? ' · nota: "' + e.nota + '"' : '');
+          var recs = logs.filter(function(l) { return l.ejercicios && e.id && l.ejercicios[e.id]; }).map(function(l) { return l.ejercicios[e.id]; });
+          var hizo = '';
+          if (recs.length) {
+            var u = recs[recs.length - 1], pr = recs[0];
+            hizo = ' → lo hizo ' + recs.length + (recs.length === 1 ? ' vez' : ' veces') + '; última: ' + (u.carga ? u.carga + ' lbs' : 'sin peso') + (u.reps ? ', reps ' + String(u.reps).split('·').filter(Boolean).join('-') : u.segundos ? ', ' + String(u.segundos).split('·').filter(Boolean).join('-') + ' s' : '')
+              + (pr !== u && pr.carga && pr.carga !== u.carga ? ' (empezó con ' + pr.carga + ' lbs)' : '') + (u.rpe ? '; esfuerzo: ' + (RPE[u.rpe] || u.rpe + '/10') : '');
+          } else if (logs.length) hizo = ' → no lo registró';
+          L.push('   - ' + e.name + ' (' + pide + ')' + hizo);
+        });
+      });
+    });
+  }
+  L.push('', 'CONSTANCIA (últimas 5 semanas): ' + dias + ' días entrenados · ' + logs.length + ' entrenos guiados' + (function(n) { return n ? ' · terminó antes ' + n + (n === 1 ? ' vez' : ' veces') : ''; })(logs.filter(function(l) { return l.terminadoAntes; }).length));
+  var mins = logs.filter(function(l) { return l.duracionSeg; }).map(function(l) { return Math.round(l.duracionSeg / 60); });
+  if (mins.length) L.push('Duración promedio: ' + Math.round(mins.reduce(function(a, b) { return a + b; }, 0) / mins.length) + ' min');
+  var coms = logs.filter(function(l) { return l.comentario; });
+  if (coms.length) { L.push('', 'SUS COMENTARIOS'); coms.forEach(function(l) { L.push('- ' + l.fecha + ' (' + (l.dayName || '') + '): ' + l.comentario); }); }
+  return L.join('\n');
+}
 function rutinaCopiarDatos() {
-  var c = CLIENTS[acpState.clientId] || {}, txt = rutinaTextoParaClaude(c, acpState.portal || {});
+  var c = CLIENTS[acpState.clientId] || {}, txt = rutinaTextoParaClaude(c, acpState.portal || {}) + '\n' + rutinaTextoHistorial(acpState.clientId, acpState.portal || {});
   var ok = function() { alert('✓ Datos copiados. Pégalos en el chat con Claude.'); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function() { prompt('Copia este texto:', txt); });
   else prompt('Copia este texto:', txt);
@@ -2984,8 +3067,9 @@ function acpRutinaTraer(clientId) {
   withAdminAuth(function() {
     fbGet('rutinas/' + clientId, function(data) {
       if (!(data && data.days && data.days.length)) return;
-      try { var st = JSON.parse(localStorage.getItem('fa_rutinas') || '{}'); st[clientId] = data; localStorage.setItem('fa_rutinas', JSON.stringify(st)); } catch (e) {}
-      if (acpState.clientId === clientId && acpState.tab === 'rutina') acpRenderShell();
+      var antes = null;
+      try { var st = JSON.parse(localStorage.getItem('fa_rutinas') || '{}'); antes = JSON.stringify(st[clientId] || null); st[clientId] = data; localStorage.setItem('fa_rutinas', JSON.stringify(st)); } catch (e) {}
+      if (antes !== JSON.stringify(data) && acpState.clientId === clientId && acpState.tab === 'rutina') acpRenderShell();
     });
   });
 }
@@ -3004,7 +3088,7 @@ function renderAcpRutinaHtml(clientId, c) {
     var rd = null; try { rd = JSON.parse(localStorage.getItem('fa_rutinas') || '{}')[clientId] || null; } catch (e) {}
     if (!(rd && rd.days && rd.days.length) && typeof DEFAULT_RUTINAS !== 'undefined' && DEFAULT_RUTINAS[clientId]) rd = DEFAULT_RUTINAS[clientId];
     var rdays = (rd && rd.days) || [];
-    if (!rdays.length) acpRutinaTraer(clientId);
+    acpRutinaTraer(clientId); // se trae fresca de Firebase (para "Copiar datos para Claude")
     if (rdays.length) {
       html += '<div class="acp-rt-days">';
       rdays.forEach(function(d, i) {
@@ -3050,12 +3134,15 @@ function rutinaDesdeTexto(raw) {
   var out = { days: r.days.map(function(d, di) {
     return { id: 'day-' + Date.now() + '-' + di, name: str(d.name) || ('Día ' + (di + 1)), materiales: Array.isArray(d.materiales) ? d.materiales.map(str).filter(Boolean) : null, blocks: (d.blocks || []).map(function(b, bi) {
       var mode = b.mode === 'tiempo' ? 'tiempo' : 'reps';
-      return { id: 'blk-' + Date.now() + '-' + di + '-' + bi, name: str(b.name) || 'Bloque', mode: mode, workSecs: parseInt(b.workSecs) || 40, restSecs: parseInt(b.restSecs) || 40, descansoRonda: parseInt(b.descansoRonda) || null,
+      return { id: 'blk-' + Date.now() + '-' + di + '-' + bi, name: str(b.name) || 'Bloque', mode: mode, workSecs: parseInt(b.workSecs) || 40, restSecs: parseInt(b.restSecs) || 40, descansoRonda: parseInt(b.descansoRonda) || null, ejecucion: parseInt(b.ejecucion) || null, tempo: str(b.tempo) || null,
         exercises: (b.exercises || []).filter(function(e) { return e && str(e.name); }).map(function(e) {
           n++;
           var tipo = (e.tipo === 'tiempo' || e.tipo === 'reps') ? e.tipo : mode;
           var ex = { id: 'ex-' + Date.now() + '-' + uid5(), name: str(e.name), series: str(e.series), reps: str(e.reps), carga: str(e.carga).replace(/\s*lbs?$/i, ''), rpe: str(e.rpe), tipo: tipo, segundos: str(e.segundos) };
           if (e.lado) ex.lado = true;
+          if (parseInt(e.ejecucion)) ex.ejecucion = parseInt(e.ejecucion);
+          if (str(e.tempo)) ex.tempo = str(e.tempo);
+          if (str(e.nota)) ex.nota = str(e.nota);
           return ex;
         }) };
     }) };
@@ -3127,10 +3214,17 @@ function rutinasAutoSync() {
         withAdminAuth(function() {
           fbGet('rutinas/' + id, function(actual) {
             if (actual && (parseInt(actual.versionClaude, 10) || 0) >= item.version) return;
+            // Si la clienta YA tiene una rutina, nunca se reemplaza sola: la de
+            // Frida (editada o no) manda. Solo se carga a quien no tiene rutina,
+            // o si Frida pidió explícitamente reemplazarla (item.forzar con
+            // la versión exacta, para que valga una sola vez).
+            var yaTiene = actual && actual.days && actual.days.length;
+            if (yaTiene && !(item.forzar && item.forzar === item.version)) return;
             fetch('contenido/rutinas/' + item.archivo + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.text(); }).then(function(txt) {
               var res = rutinaDesdeTexto(txt);
+              rutinaConservarIds(res.rutina, actual);
               res.rutina.versionClaude = item.version;
-              saveRutinaData(id, res.rutina);
+              saveRutinaData(id, res.rutina, 'claude');
               bancoAgregar(rutinaNombres(res.rutina));
               rutinaAvisoAuto((CLIENTS[id] && CLIENTS[id].name) || 'tu cliente', !!actual);
             }).catch(function(e) { console.warn('rutina auto', e); });
@@ -3175,6 +3269,22 @@ function premioAutoSync(pr) {
 function premioAutoSyncDesdeRepo() {
   if (PREMIO_AUTO_HECHO || !window.fetch) return;
   fetch('contenido/rutinas/publicar.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(man) { if (man && man.premio) premioAutoSync(man.premio); }).catch(function() {});
+}
+// Al actualizar una rutina, los días y ejercicios que siguen igual conservan
+// su id: así no se pierde el historial (libras, reps, caritas) ni el reporte.
+function rutinaConservarIds(nueva, vieja) {
+  if (!nueva || !vieja || !vieja.days) return;
+  var norm = function(t) { return rutinaNombreNorm(t); };
+  nueva.days.forEach(function(d, di) {
+    var vd = vieja.days[di]; if (!vd) return;
+    if (vd.id) d.id = vd.id;
+    var viejos = [];
+    (vd.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) { if (e && e.id) viejos.push(e); }); });
+    (d.blocks || []).forEach(function(b) { (b.exercises || []).forEach(function(e) {
+      var i = viejos.findIndex(function(v) { return norm(v.name) === norm(e.name); });
+      if (i >= 0) { e.id = viejos[i].id; viejos.splice(i, 1); }
+    }); });
+  });
 }
 function rutinaAvisoAuto(nombre, actualizada) {
   var el = document.createElement('div');
@@ -3542,6 +3652,8 @@ function planEntregado(id) {
   if (!confirm('¿Ya le entregaste a ' + (c.name || 'tu cliente') + ' su rutina y alimentación nuevas?\nSu nuevo ciclo de 4 semanas empieza hoy.')) return;
   c.cicloInicio = planIso(new Date());
   fbSet('clients_custom/' + id + '/cicloInicio', c.cicloInicio);
+  // Para que a la clienta le salga el aviso de "plan nuevo" al entrar.
+  fbSet('rutinas/' + id + '/planNuevo', Date.now());
   planesPintar(); planesAviso();
 }
 // ── Reporte de la semana 4 ──
@@ -7597,14 +7709,26 @@ function grabGuardarCambio(id, datos) {
   localStorage.setItem('fa_content_edits', JSON.stringify(CONTENT_EDITS));
   withAdminAuth(function() { fbSet('contentEdits/_ejercicios/' + id, datos); });
 }
-function grabHecho(id) { return !!(CONTENT_STATUS && CONTENT_STATUS['ej-' + id]); }
-function grabToggle(id) {
-  var v = !grabHecho(id);
-  if (v) CONTENT_STATUS['ej-' + id] = true; else delete CONTENT_STATUS['ej-' + id];
+// Etapas de cada video: Por grabar → Grabado → Subido.
+// contentStatus/ej-<id> = { g: fecha de grabado, s: fecha de subido }
+// (los viejos guardaban true o un número = solo grabado). Si el banco ya
+// tiene video con ese nombre, cuenta como subido aunque no se haya marcado.
+var MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function grabDato(id) { var v = CONTENT_STATUS && CONTENT_STATUS['ej-' + id]; if (!v) return {}; if (typeof v === 'object') return v; return { g: v }; }
+function grabConVideo(it) { var b = bancoBuscar(it.nombre); return !!(b && EXERCISE_BANK[b] && EXERCISE_BANK[b].video); }
+function grabEstado(it) { var d = grabDato(it.id); if (d.s || grabConVideo(it)) return 'sub'; if (d.g) return 'grab'; return 'pend'; }
+function grabHecho(id) { var it = grabItems().find(function(x) { return x.id === id; }); return it ? grabEstado(it) !== 'pend' : !!grabDato(id).g; }
+function grabFechaTxt(v) { if (typeof v !== 'number') return ''; var f = new Date(v); return f.getDate() + ' ' + MESES_C[f.getMonth()]; }
+function grabGuardar(id, d) {
+  var val = (d.g || d.s) ? d : null;
+  if (val) CONTENT_STATUS['ej-' + id] = val; else delete CONTENT_STATUS['ej-' + id];
   localStorage.setItem('fa_content_status', JSON.stringify(CONTENT_STATUS));
-  withAdminAuth(function() { fbSet('contentStatus/ej-' + id, v ? true : null); });
+  withAdminAuth(function() { fbSet('contentStatus/ej-' + id, val); });
   grabRender();
 }
+function grabToggle(id) { var d = grabDato(id); grabGuardar(id, d.g ? {} : { g: Date.now() }); }
+function grabSubido(id) { var d = grabDato(id); grabGuardar(id, { g: d.g || Date.now(), s: Date.now() }); }
+function grabRegresar(id) { var d = grabDato(id); grabGuardar(id, d.s ? { g: d.g || Date.now() } : {}); }
 function grabEditar(id) { GRAB_EDIT = id; GRAB_ADD = false; grabRender(); var i = document.getElementById('grab-in-nombre'); if (i) i.focus(); }
 function grabGuardarEdicion(id) {
   var nombre = (document.getElementById('grab-in-nombre').value || '').trim(); if (!nombre) return;
@@ -7641,39 +7765,40 @@ function grabFormHtml(it) {
 }
 function grabFilaHtml(it, n) {
   if (GRAB_EDIT === it.id) return '<div class="grab-row editing">' + grabFormHtml(it) + '</div>';
-  var ok = grabHecho(it.id);
-  return '<div class="grab-row' + (ok ? ' ok' : '') + '"><button type="button" class="grab-check" onclick="grabToggle(\'' + it.id + '\')" aria-label="Marcar ' + escHtml(it.nombre) + '">' + (ok ? '✓' : '') + '</button>'
-    + (n ? '<span class="grab-n">' + n + '</span>' : '') + '<span class="grab-name" onclick="grabToggle(\'' + it.id + '\')">' + escHtml(it.nombre) + '</span>'
-    + '<a class="grab-ref" href="' + escHtml(it.ref) + '" target="_blank" rel="noopener">▶ Ver</a>'
-    + '<button type="button" class="grab-edit" onclick="grabEditar(\'' + it.id + '\')" aria-label="Editar">✏️</button></div>';
+  var est = grabEstado(it), d = grabDato(it.id), id = it.id;
+  // Un solo gesto: el cuadrito avanza a la siguiente etapa (o regresa en Subidos).
+  var accion = est === 'pend' ? 'grabToggle' : est === 'grab' ? 'grabSubido' : 'grabRegresar';
+  var fecha = est === 'grab' ? grabFechaTxt(d.g) : est === 'sub' ? grabFechaTxt(d.s) : '';
+  return '<div class="grab-row gv-' + est + '"><button type="button" class="grab-check" onclick="' + accion + '(\'' + id + '\')" aria-label="' + escHtml(it.nombre) + '">' + (est === 'sub' ? '✓' : '') + '</button>'
+    + (n ? '<span class="grab-n">' + n + '</span>' : '')
+    + '<span class="grab-name" onclick="' + accion + '(\'' + id + '\')">' + escHtml(it.nombre) + (fecha ? '<small>' + fecha + '</small>' : '') + '</span>'
+    + (est === 'pend' ? '<a class="grab-ref" href="' + escHtml(it.ref) + '" target="_blank" rel="noopener">▶ Ver</a><button type="button" class="grab-edit" onclick="grabEditar(\'' + id + '\')" aria-label="Editar">✏️</button>' : '')
+    + '</div>';
 }
+var GRAB_TAB = 'pend';
 function grabRender() {
   var el = document.getElementById('grab-card'); if (!el) return;
-  var items = grabItems(), pend = items.filter(function(it) { return !grabHecho(it.id); }), hechos = items.filter(function(it) { return grabHecho(it.id); });
-  var total = items.length || 1;
-  var h = '<div class="grab-card"><button type="button" class="grab-hdr" onclick="GRAB_OPEN=!GRAB_OPEN;grabRender()">'
-    + '<span class="grab-tag">🎥 Ejercicios por grabar</span><span class="grab-count"><b>' + pend.length + '</b> pendientes</span><span class="grab-chev">' + (GRAB_OPEN ? '▴' : '▾') + '</span></button>'
-    + '<div class="grab-bar"><i style="width:' + Math.round(hechos.length / total * 100) + '%"></i></div>'
-    + '<div class="grab-sub">' + hechos.length + ' de ' + items.length + ' grabados</div>';
-  if (GRAB_OPEN) {
+  var items = grabItems(), por = { pend: [], grab: [], sub: [] };
+  items.forEach(function(it) { por[grabEstado(it)].push(it); });
+  por.grab.sort(function(a, b) { return (grabDato(b.id).g || 0) - (grabDato(a.id).g || 0); });
+  por.sub.sort(function(a, b) { return (grabDato(b.id).s || 0) - (grabDato(a.id).s || 0); });
+  var tabs = [['pend', 'azul', 'Por grabar'], ['grab', 'ambar', 'Por subir'], ['sub', 'verde', 'Subidos']];
+  var h = '<div class="gv-stats">' + tabs.map(function(t) { return '<button type="button" class="gv-stat ' + t[1] + (GRAB_TAB === t[0] ? ' on' : '') + '" onclick="GRAB_TAB=\'' + t[0] + '\';GRAB_ADD=false;grabRender()"><b>' + por[t[0]].length + '</b><span>' + t[2] + '</span></button>'; }).join('') + '</div>';
+  var tab = tabs.filter(function(t) { return t[0] === GRAB_TAB; })[0], lista = por[GRAB_TAB];
+  h += '<section class="gv-card ' + tab[1] + '">';
+  if (GRAB_TAB === 'pend') {
     h += GRAB_ADD ? grabFormHtml(null) : '<button type="button" class="grab-add" onclick="GRAB_ADD=true;GRAB_EDIT=null;grabRender()">+ Agregar ejercicio</button>';
     var n = 0;
-    GRAB_GRUPOS.forEach(function(g) {
-      var del = pend.filter(function(it) { return it.grupo === g; });
+    GRAB_GRUPOS.concat(['Otros']).forEach(function(g) {
+      var del = lista.filter(function(it) { return g === 'Otros' ? GRAB_GRUPOS.indexOf(it.grupo) === -1 : it.grupo === g; });
       if (!del.length) return;
       h += '<div class="grab-grupo">' + escHtml(g) + ' <span>' + del.length + '</span></div>';
       del.forEach(function(it) { n++; h += grabFilaHtml(it, n); });
     });
-    var otros = pend.filter(function(it) { return GRAB_GRUPOS.indexOf(it.grupo) === -1; });
-    if (otros.length) { h += '<div class="grab-grupo">Otros</div>'; otros.forEach(function(it) { n++; h += grabFilaHtml(it, n); }); }
-    if (!pend.length) h += '<div class="grab-vacio">🎉 ¡No te falta ninguno!</div>';
-    if (hechos.length) {
-      h += '<button type="button" class="grab-hechos-hdr" onclick="GRAB_HECHOS_OPEN=!GRAB_HECHOS_OPEN;grabRender()">✓ Ya grabados (' + hechos.length + ') <span>' + (GRAB_HECHOS_OPEN ? '▴' : '▾') + '</span></button>';
-      if (GRAB_HECHOS_OPEN) hechos.forEach(function(it) { h += grabFilaHtml(it, 0); });
-    }
-    h += '<div class="grab-tip">Toca el cuadrito cuando lo grabes y se pasa a "Ya grabados". ✏️ para cambiar el nombre o eliminarlo. Al subir tu video al banco, usa el mismo nombre que tiene en la rutina.</div>';
-  }
-  el.innerHTML = h + '</div>';
+  } else lista.forEach(function(it) { h += grabFilaHtml(it, 0); });
+  if (!lista.length) h += '<div class="gv-vacio">' + (GRAB_TAB === 'pend' ? '🎉 ¡No te falta ninguno por grabar!' : GRAB_TAB === 'grab' ? 'Nada pendiente de subir 🙌' : 'Todavía no hay videos subidos.') + '</div>';
+  h += '</section>';
+  el.innerHTML = h;
 }
 
 function renderContentList() {
@@ -10663,7 +10788,11 @@ function getRutinaData(clientId) {
   return all[clientId] || { days: [] };
 }
 
-function saveRutinaData(clientId, data) {
+// origen 'claude' = la cargó la publicación automática; cualquier otro
+// guardado es de Frida (editor o pegado) y queda marcado como editado por ella,
+// para que las publicaciones automáticas no se lo pisen.
+function saveRutinaData(clientId, data, origen) {
+  if (data) { if (origen === 'claude') { data.claudeTs = Date.now(); delete data.editadaFrida; } else data.editadaFrida = Date.now(); }
   var all = JSON.parse(localStorage.getItem('fa_rutinas') || '{}');
   all[clientId] = data;
   localStorage.setItem('fa_rutinas', JSON.stringify(all));
@@ -11335,6 +11464,15 @@ function renderRutinaEditor() {
     html += '<input class="fin-form-input rutina-rest-input" data-blockid="'+block.id+'" type="number" value="'+restSecs+'" style="width:4.5rem;text-align:center;padding:0.3rem;">';
     html += '<div style="font-size:0.6rem;color:var(--muted);">seg</div>';
     html += '</div>';
+    // Tiempo de ejecución y ritmo (para los ejercicios de repeticiones):
+    // la clienta ve una cuenta regresiva y, si termina muy rápido, un aviso.
+    html += '<div style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;background:#fffaf0;border-bottom:1px solid var(--border);flex-wrap:wrap;">';
+    html += '<div style="font-size:0.62rem;color:var(--muted);font-weight:700;">⏳ Ejecución por serie:</div>';
+    html += '<input class="fin-form-input rutina-ejec-input" data-blockid="'+block.id+'" type="number" min="0" placeholder="—" value="'+(block.ejecucion||'')+'" style="width:4.5rem;text-align:center;padding:0.3rem;">';
+    html += '<div style="font-size:0.6rem;color:var(--muted);">seg</div>';
+    html += '<div style="font-size:0.62rem;color:var(--muted);font-weight:700;margin-left:0.4rem;">Ritmo:</div>';
+    html += '<input class="fin-form-input rutina-tempo-input" data-blockid="'+block.id+'" type="text" placeholder="Baja en 3 · sube en 1" value="'+escHtml(block.tempo||'')+'" style="flex:1;min-width:9rem;padding:0.3rem 0.5rem;font-size:0.72rem;">';
+    html += '</div>';
 
     // Column headers — solo cuando todo el bloque es de reps; si hay ejercicios
     // de tiempo mezclados, cada fila trae su propio campo con su propia etiqueta.
@@ -11524,6 +11662,18 @@ function renderRutinaEditor() {
           renderRutinaEditor();
         }
       }
+    });
+  });
+
+  // Event: tiempo de ejecución y ritmo del bloque
+  contentEl.querySelectorAll('.rutina-ejec-input, .rutina-tempo-input').forEach(function(input) {
+    input.addEventListener('blur', function() {
+      var blockId = this.getAttribute('data-blockid');
+      var block = rutinaData.days[rutinaCurrentDay].blocks.find(function(b){ return b.id === blockId; });
+      if (!block) return;
+      if (this.classList.contains('rutina-ejec-input')) { var v = parseInt(this.value); block.ejecucion = isNaN(v) || v <= 0 ? null : v; }
+      else block.tempo = this.value.trim() || null;
+      saveRutinaData(rutinaClientId, rutinaData);
     });
   });
 

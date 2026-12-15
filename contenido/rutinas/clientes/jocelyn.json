@@ -4,6 +4,7 @@
  "aclaraciones": [
   "Cada día tiene 3 bloques: calentamiento (2 rondas), principal (3 rondas) y finisher (3 rondas).",
   "Descansa 30 segundos entre ejercicios y 90 segundos al terminar cada ronda del principal.",
+  "En cada serie verás un reloj de ejecución: tómate por lo menos 45 segundos, bajando en 3 segundos y subiendo en 1. Si terminas antes, ve más lento.",
   "Tu semana: lunes día 1 · martes caminar 25 min · miércoles día 2 · jueves caminar 25 min · viernes o sábado día 3.",
   "Cuida tu pie: nada de saltos. Si te molesta, haz las planchas con las rodillas apoyadas y avísame.",
   "Las libras son una guía. Si las repeticiones te salen muy fáciles, avísame y subimos.",
@@ -77,7 +78,9 @@
        "carga": "5"
       }
      ],
-     "descansoRonda": 90
+     "descansoRonda": 90,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Finisher · 3 rondas",
@@ -105,7 +108,9 @@
        "lado": true
       }
      ],
-     "descansoRonda": 30
+     "descansoRonda": 30,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     }
    ]
   },
@@ -173,7 +178,9 @@
        "carga": "10"
       }
      ],
-     "descansoRonda": 90
+     "descansoRonda": 90,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Finisher · 3 rondas",
@@ -202,7 +209,9 @@
        "lado": true
       }
      ],
-     "descansoRonda": 30
+     "descansoRonda": 30,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     }
    ]
   },
@@ -269,7 +278,9 @@
        "tipo": "reps"
       }
      ],
-     "descansoRonda": 90
+     "descansoRonda": 90,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Finisher · 3 rondas",
@@ -296,7 +307,9 @@
        "segundos": "30"
       }
      ],
-     "descansoRonda": 30
+     "descansoRonda": 30,
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     }
    ]
   }

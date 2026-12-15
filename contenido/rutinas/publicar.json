@@ -5,18 +5,24 @@
    "cliente": "Jocelyn",
    "clave": "6bdf07c7bd5d752c86e8d9727a1164634dc5ea23fa47da815b17d2b6908d2cc1",
    "archivo": "clientes/jocelyn.json",
-   "version": 3
+   "version": 4
   },
   {
    "cliente": "Fátima",
    "clave": "02d3791c65bb7694a8d21e59d5336bddefff39f78648ff58baf083124fd6daaf",
    "archivo": "clientes/fatima.json",
-   "version": 1
+   "version": 2
   },
   {
    "cliente": "Glenda",
    "clave": "f26cd038f0edb4b18bcfac83d15678c2c70ccfcacf5bb0ac13a7b160587f1fd3",
    "archivo": "clientes/glenda.json",
+   "version": 5
+  },
+  {
+   "cliente": "Paola",
+   "clave": "1200df3f0702dfc703528c6928d70cf1033735407b549934b6231ead5eed0570",
+   "archivo": "clientes/paola.json",
    "version": 3
   }
  ],
@@ -26,10 +32,5 @@
   "Círculos de cadera",
   "Círculos de rodillas",
   "Círculos de tobillos"
- ],
- "premio": {
-  "mes": "2026-12",
-  "texto": "la clase gratis del 20 de diciembre",
-  "version": 1
- }
+ ]
 }

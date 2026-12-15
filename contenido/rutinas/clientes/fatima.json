@@ -4,6 +4,7 @@
  "aclaraciones": [
   "Cada bloque lo realizas 3 veces.",
   "Te doy sugerencias de pesos: puedes bajarle o aumentarle según qué tan segura te sientas con la técnica del ejercicio.",
+  "En cada serie verás un reloj de ejecución: tómate por lo menos 45 segundos, bajando en 3 segundos y subiendo en 1. Si terminas antes, ve más lento.",
   "Cuando usas una mancuerna en cada mano, el peso es por brazo.",
   "Descansa 45 segundos entre los 2 ejercicios y 90 segundos al terminar cada ronda.",
   "Si tienes iPhone, sube el volumen para escuchar los sonidos del modo entreno."
@@ -32,7 +33,9 @@
        "reps": "10",
        "tipo": "reps"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 2 · 3 rondas",
@@ -55,7 +58,9 @@
        "tipo": "reps",
        "carga": "10-15"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 3 · 3 rondas",
@@ -77,7 +82,9 @@
        "reps": "12 c/pierna",
        "tipo": "reps"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     }
    ]
   },
@@ -104,7 +111,9 @@
        "tipo": "tiempo",
        "segundos": "30"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 2 · 3 rondas",
@@ -127,7 +136,9 @@
        "tipo": "reps",
        "carga": "10-15"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 3 · 3 rondas",
@@ -150,7 +161,9 @@
        "tipo": "reps",
        "carga": "5-10"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     }
    ]
   },
@@ -177,7 +190,9 @@
        "reps": "12 c/pierna",
        "tipo": "reps"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 2 · 3 rondas",
@@ -193,7 +208,9 @@
        "tipo": "reps",
        "carga": "10"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 3 · 3 rondas",
@@ -215,7 +232,9 @@
        "reps": "10 pasos c/lado",
        "tipo": "reps"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     }
    ]
   },
@@ -243,7 +262,9 @@
        "tipo": "reps",
        "carga": "5"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 2 · 3 rondas",
@@ -265,7 +286,9 @@
        "reps": "8-10",
        "tipo": "reps"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     },
     {
      "name": "Bloque 3 · 3 rondas",
@@ -287,7 +310,9 @@
        "reps": "10",
        "tipo": "reps"
       }
-     ]
+     ],
+     "ejecucion": 45,
+     "tempo": "Baja en 3 · sube en 1"
     }
    ]
   }
