@@ -7711,26 +7711,25 @@ function grabGuardarCambio(id, datos) {
 }
 // Etapas de cada video: Por grabar → Grabado → Subido.
 // contentStatus/ej-<id> = { g: fecha de grabado, s: fecha de subido }
-// (los viejos guardaban true o un número = solo grabado). Si el banco ya
-// tiene video con ese nombre, cuenta como subido aunque no se haya marcado,
-// SALVO que ella lo haya destachado a mano (oculto: true): eso manda mientras
-// no vuelva a marcarlo subido ella misma, para poder corregir un error.
+// (los viejos guardaban true o un número = solo grabado). Manda siempre lo
+// que ella marcó a mano aquí: que el banco de ejercicios ya tenga un video
+// anclado NO cuenta como subido, porque muchos de esos videos son de otras
+// personas (referencias de técnica), no grabaciones de ella.
 var MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function grabDato(id) { var v = CONTENT_STATUS && CONTENT_STATUS['ej-' + id]; if (!v) return {}; if (typeof v === 'object') return v; return { g: v }; }
-function grabConVideo(it) { var b = bancoBuscar(it.nombre); return !!(b && EXERCISE_BANK[b] && EXERCISE_BANK[b].video); }
-function grabEstado(it) { var d = grabDato(it.id); if (d.s) return 'sub'; if (!d.oculto && grabConVideo(it)) return 'sub'; if (d.g) return 'grab'; return 'pend'; }
+function grabEstado(it) { var d = grabDato(it.id); if (d.s) return 'sub'; if (d.g) return 'grab'; return 'pend'; }
 function grabHecho(id) { var it = grabItems().find(function(x) { return x.id === id; }); return it ? grabEstado(it) !== 'pend' : !!grabDato(id).g; }
 function grabFechaTxt(v) { if (typeof v !== 'number') return ''; var f = new Date(v); return f.getDate() + ' ' + MESES_C[f.getMonth()]; }
 function grabGuardar(id, d) {
-  var val = (d.g || d.s || d.oculto) ? d : null;
+  var val = (d.g || d.s) ? d : null;
   if (val) CONTENT_STATUS['ej-' + id] = val; else delete CONTENT_STATUS['ej-' + id];
   localStorage.setItem('fa_content_status', JSON.stringify(CONTENT_STATUS));
   withAdminAuth(function() { fbSet('contentStatus/ej-' + id, val); });
   grabRender();
 }
-function grabToggle(id) { var d = grabDato(id); grabGuardar(id, d.g ? { oculto: true } : { g: Date.now(), oculto: d.oculto }); }
+function grabToggle(id) { var d = grabDato(id); grabGuardar(id, d.g ? {} : { g: Date.now() }); }
 function grabSubido(id) { var d = grabDato(id); grabGuardar(id, { g: d.g || Date.now(), s: Date.now() }); }
-function grabRegresar(id) { var d = grabDato(id); grabGuardar(id, d.s ? { g: d.g || Date.now(), oculto: true } : { oculto: true }); }
+function grabRegresar(id) { var d = grabDato(id); grabGuardar(id, d.s ? { g: d.g || Date.now() } : {}); }
 function grabEditar(id) { GRAB_EDIT = id; GRAB_ADD = false; grabRender(); var i = document.getElementById('grab-in-nombre'); if (i) i.focus(); }
 function grabGuardarEdicion(id) {
   var nombre = (document.getElementById('grab-in-nombre').value || '').trim(); if (!nombre) return;
