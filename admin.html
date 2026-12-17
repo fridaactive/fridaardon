@@ -2044,6 +2044,9 @@
     <div class="evt-form-row"><label>Descripción / enfoque</label><textarea id="evt-in-descripcion" rows="2" placeholder="Ej: Fuerza funcional + 3 km"></textarea></div>
     <div class="evt-form-row"><label>Cupo máximo</label><input id="evt-in-cupo" type="number" min="1" placeholder="20"></div>
     <div class="evt-form-row"><label>Precio base ($)</label><input id="evt-in-precio" type="number" min="0" step="0.01" placeholder="25"></div>
+    <div class="evt-form-row"><label>Precio preventa ($, opcional)</label><input id="evt-in-precio-preventa" type="number" min="0" step="0.01" placeholder="Ej: 20"></div>
+    <div class="evt-form-row"><label>Cupos de preventa</label><input id="evt-in-preventa-cupo" type="number" min="1" placeholder="Ej: 10"></div>
+    <div class="evt-form-row"><label>Preventa válida hasta</label><input id="evt-in-preventa-fecha" type="date"></div>
     <div class="evt-form-row"><label>Estado</label>
       <select id="evt-in-estado">
         <option>Planeación</option><option>En venta</option><option>Lleno</option><option>Realizado</option><option>Cerrado</option>
@@ -8434,13 +8437,15 @@ var DEFAULT_AHORROS = [
 // Cada evento vive en Firebase bajo eventos/{id}:
 // { nombre, fecha, horaEncuentro, horaCierre, lugar, lugarMapaLink, descripcion,
 //   cronograma:[{hora,texto}], cupoMax, precioBase, estado,
+//   precioPreventa, preventaCupo, preventaFecha (los 3 opcionales: precio
+//   de entrada anticipada, límite de cupos y fecha límite — ver evtPrecioActivo),
 //   asistentes:{id:{...}}, listaEspera:{id:{...}} }
 var EVENTOS = {}, EVENTOS_LOADED = false, EVT_VIEW_ID = null, EVT_EDIT_ID = null;
 var EVT_ESTADOS = ['Planeación', 'En venta', 'Lleno', 'Realizado', 'Cerrado'];
 var DEFAULT_EVENTOS = {
-  'evt-dic-2026': {
-    nombre: 'Active Christmas Morning (Run & Strength)',
-    fecha: '2026-12-19',
+  'evt-ene-2027': {
+    nombre: 'Run & Strength · New Year Edition',
+    fecha: '2027-01-17',
     horaEncuentro: '06:45',
     horaCierre: '',
     lugar: 'Entrada de Presidente Plaza, frente al Sheraton, San Salvador',
@@ -8453,6 +8458,9 @@ var DEFAULT_EVENTOS = {
     ],
     cupoMax: 20,
     precioBase: 25,
+    precioPreventa: 20,
+    preventaCupo: 10,
+    preventaFecha: '2026-12-31',
     estado: 'En venta',
     asistentes: {},
     listaEspera: {},
@@ -8465,15 +8473,15 @@ var DEFAULT_EVENTOS = {
       g6: { concepto: 'Transporte del equipo', proveedor: '', tipo: 'fijo', costoUnitario: null, cantidad: 1, estado: 'porCotizar' }
     },
     checklist: {
-      c1: { texto: 'Mandar a hacer las camisetas, con las tallas tomadas de la lista de inscritas', fecha: '2026-12-09', responsable: 'Frida', hecho: false },
-      c2: { texto: 'Mandar a hacer el sticker FridaActive para el espejo', fecha: '2026-12-09', responsable: 'Frida', hecho: false },
-      c3: { texto: 'Confirmar patrocinadores (ya se escribió a Electrolit y Con Huevos)', fecha: '2026-12-10', responsable: 'Frida', hecho: false },
-      c4: { texto: 'Publicar historias y post, y mostrar la imagen en la TV', fecha: '2026-12-15', responsable: 'Frida', hecho: false },
-      c5: { texto: 'Recoger los paquetes de agua y las perlitas', fecha: '2026-12-17', responsable: 'Frida', hecho: false },
-      c6: { texto: 'Recordatorio a las inscritas 1 día antes', fecha: '2026-12-18', responsable: 'Frida', hecho: false },
-      c7: { texto: 'Tomar fotos y video del evento', fecha: '2026-12-19', responsable: 'Frida', hecho: false },
-      c8: { texto: 'Agradecer a los patrocinadores', fecha: '2026-12-20', responsable: 'Frida', hecho: false },
-      c9: { texto: 'Anotar ingresos y gastos reales', fecha: '2026-12-20', responsable: 'Frida', hecho: false }
+      c1: { texto: 'Mandar a hacer las camisetas, con las tallas tomadas de la lista de inscritas', fecha: '2027-01-07', responsable: 'Frida', hecho: false },
+      c2: { texto: 'Mandar a hacer el sticker FridaActive para el espejo', fecha: '2027-01-07', responsable: 'Frida', hecho: false },
+      c3: { texto: 'Confirmar patrocinadores (Electrolit confirmado; Con Huevos contactada)', fecha: '2027-01-08', responsable: 'Frida', hecho: false },
+      c4: { texto: 'Publicar historias y post, y mostrar la imagen en la TV', fecha: '2027-01-13', responsable: 'Frida', hecho: false },
+      c5: { texto: 'Recoger los paquetes de agua y las perlitas', fecha: '2027-01-15', responsable: 'Frida', hecho: false },
+      c6: { texto: 'Recordatorio a las inscritas 1 día antes', fecha: '2027-01-16', responsable: 'Frida', hecho: false },
+      c7: { texto: 'Tomar fotos y video del evento', fecha: '2027-01-17', responsable: 'Frida', hecho: false },
+      c8: { texto: 'Agradecer a los patrocinadores', fecha: '2027-01-18', responsable: 'Frida', hecho: false },
+      c9: { texto: 'Anotar ingresos y gastos reales', fecha: '2027-01-18', responsable: 'Frida', hecho: false }
     },
     equipo: {
       e1: { nombre: 'Mats', cantidad: 20, ubicacion: 'Bodega', llevado: false },
@@ -8486,7 +8494,7 @@ var DEFAULT_EVENTOS = {
       e8: { nombre: 'Extensión o cargadores', cantidad: 1, ubicacion: 'Casa', llevado: false }
     },
     patrocinadores: {
-      p1: { marca: 'Electrolit', contacto: '', estado: 'contactada', aporte: 'producto', aporteDetalle: '', ofrecido: 'Logo, menciones y fotos', fechaContacto: '' },
+      p1: { marca: 'Electrolit', contacto: '', estado: 'confirmada', aporte: 'producto', aporteDetalle: '60 botellas y activación de marca', ofrecido: 'Logo, menciones y fotos', fechaContacto: '' },
       p2: { marca: 'Con Huevos', contacto: '', estado: 'contactada', aporte: 'producto', aporteDetalle: '', ofrecido: 'Logo, menciones y fotos', fechaContacto: '' }
     }
   }
@@ -8847,7 +8855,7 @@ function evtAsistAbrirForm(eventId, asistId) {
   document.getElementById('evt-in-asist-nombre').value = a ? a.nombre || '' : '';
   document.getElementById('evt-in-asist-contacto').value = a ? a.contacto || '' : '';
   document.getElementById('evt-in-asist-tipo').value = a ? a.tipo || 'pagada' : 'pagada';
-  document.getElementById('evt-in-asist-precio').value = a ? (a.precio != null ? a.precio : '') : (ev.precioBase || '');
+  document.getElementById('evt-in-asist-precio').value = a ? (a.precio != null ? a.precio : '') : (evtPrecioActivo(ev) || '');
   document.getElementById('evt-in-asist-motivo').value = a ? a.motivo || '' : '';
   document.getElementById('evt-in-asist-estado').value = a ? a.estadoPago || 'pendiente' : 'pendiente';
   document.getElementById('evt-in-asist-metodo').value = a ? a.metodoPago || '' : '';
@@ -8924,7 +8932,7 @@ function evtEsperaPasar(id, eid) {
   var ev = EVENTOS[id], e = ev.listaEspera[eid];
   if (!e) return;
   if (!ev.asistentes) ev.asistentes = {};
-  ev.asistentes['a' + Date.now().toString(36)] = { nombre: e.nombre, contacto: e.contacto || '', tipo: 'pagada', precio: ev.precioBase || 0, estadoPago: 'pendiente', metodoPago: '', motivo: '', talla: '', notas: '', checkin: false };
+  ev.asistentes['a' + Date.now().toString(36)] = { nombre: e.nombre, contacto: e.contacto || '', tipo: 'pagada', precio: evtPrecioActivo(ev), estadoPago: 'pendiente', metodoPago: '', motivo: '', talla: '', notas: '', checkin: false };
   delete ev.listaEspera[eid];
   evtGuardarEvento(id);
   evtRenderDetail(id);
@@ -8968,6 +8976,21 @@ function evtFinanzas(ev) {
 }
 function evtGastoTotal(g) { return Number(g.costoUnitario || 0) * Number(g.cantidad || 1); }
 
+// Precio preventa: válido solo mientras queden cupos de preventa y no se
+// haya pasado la fecha límite. Se cuenta cuántas ya pagaron ese precio
+// (no un contador aparte) para que no se descuadre si se borra a alguien.
+function evtPrecioActivo(ev) {
+  if (ev.precioPreventa != null && ev.precioPreventa !== '') {
+    var usados = Object.keys(ev.asistentes || {}).filter(function(k) {
+      return Number((ev.asistentes[k] || {}).precio) === Number(ev.precioPreventa);
+    }).length;
+    var dentroCupo = !ev.preventaCupo || usados < Number(ev.preventaCupo);
+    var dentroFecha = !ev.preventaFecha || new Date().toISOString().slice(0, 10) <= ev.preventaFecha;
+    if (dentroCupo && dentroFecha) return Number(ev.precioPreventa);
+  }
+  return Number(ev.precioBase || 0);
+}
+
 var EVT_SIM = null;
 function evtSimInit(ev) {
   var f = evtFinanzas(ev);
@@ -9003,6 +9026,11 @@ function evtDineroBodyHtml(id, ev) {
 
   html += '<div class="evt-sec"><h3 style="font-size:0.95rem;">Precio base</h3><a onclick="evtAbrirForm(\'' + id + '\')">Editar</a></div>';
   html += '<div class="evt-list"><div class="evt-li"><div style="flex:1;"><b style="display:block;font-weight:700;">Por entrada pagada</b></div><div style="font:400 1.1rem \'Archivo Black\',\'DM Sans\',sans-serif;color:var(--evt-navy);">$' + Number(ev.precioBase || 0).toFixed(2) + '</div></div></div>';
+  if (ev.precioPreventa != null) {
+    var preventaVigente = evtPrecioActivo(ev) === Number(ev.precioPreventa);
+    var preventaUsados = Object.keys(ev.asistentes || {}).filter(function(k) { return Number((ev.asistentes[k] || {}).precio) === Number(ev.precioPreventa); }).length;
+    html += '<div class="evt-list" style="margin-top:0.5rem;"><div class="evt-li"><div style="flex:1;"><b style="display:block;font-weight:700;">Preventa <span class="evt-st ' + (preventaVigente ? 'ok' : 'bad') + '" style="cursor:default;">' + (preventaVigente ? 'vigente' : 'cerrada') + '</span></b><small style="color:var(--muted);">' + preventaUsados + (ev.preventaCupo ? ' / ' + ev.preventaCupo : '') + ' cupos' + (ev.preventaFecha ? ' · hasta ' + ev.preventaFecha : '') + '</small></div><div style="font:400 1.1rem \'Archivo Black\',\'DM Sans\',sans-serif;color:var(--evt-navy);">$' + Number(ev.precioPreventa).toFixed(2) + '</div></div></div>';
+  }
 
   html += '<div class="evt-sim" style="margin-top:1rem;">';
   html += '<small>SIMULADOR</small>';
@@ -9415,7 +9443,11 @@ function evtDuplicar(id) {
     nombre: orig.nombre, fecha: '', horaEncuentro: orig.horaEncuentro, horaCierre: orig.horaCierre,
     lugar: orig.lugar, lugarMapaLink: orig.lugarMapaLink, descripcion: orig.descripcion,
     cronograma: (orig.cronograma || []).map(function(c) { return Object.assign({}, c); }),
-    cupoMax: orig.cupoMax, precioBase: orig.precioBase, estado: 'Planeación',
+    cupoMax: orig.cupoMax, precioBase: orig.precioBase,
+    precioPreventa: orig.precioPreventa != null ? orig.precioPreventa : null,
+    preventaCupo: orig.preventaCupo != null ? orig.preventaCupo : null,
+    preventaFecha: orig.preventaFecha || null,
+    estado: 'Planeación',
     asistentes: {}, listaEspera: {}
   };
   evtGuardarEvento(newId);
@@ -9435,6 +9467,9 @@ function evtAbrirForm(id) {
   document.getElementById('evt-in-descripcion').value = ev ? ev.descripcion || '' : '';
   document.getElementById('evt-in-cupo').value = ev ? ev.cupoMax || '' : '';
   document.getElementById('evt-in-precio').value = ev ? ev.precioBase || '' : '';
+  document.getElementById('evt-in-precio-preventa').value = ev && ev.precioPreventa != null ? ev.precioPreventa : '';
+  document.getElementById('evt-in-preventa-cupo').value = ev && ev.preventaCupo != null ? ev.preventaCupo : '';
+  document.getElementById('evt-in-preventa-fecha').value = ev ? ev.preventaFecha || '' : '';
   document.getElementById('evt-in-estado').value = ev ? ev.estado || 'Planeación' : 'Planeación';
   document.getElementById('evt-form-modal').classList.add('open');
 }
@@ -9458,6 +9493,9 @@ function evtGuardarForm() {
     cronograma: prev.cronograma || [],
     cupoMax: parseInt(document.getElementById('evt-in-cupo').value, 10) || 0,
     precioBase: parseFloat(document.getElementById('evt-in-precio').value) || 0,
+    precioPreventa: document.getElementById('evt-in-precio-preventa').value === '' ? null : parseFloat(document.getElementById('evt-in-precio-preventa').value),
+    preventaCupo: document.getElementById('evt-in-preventa-cupo').value === '' ? null : parseInt(document.getElementById('evt-in-preventa-cupo').value, 10),
+    preventaFecha: document.getElementById('evt-in-preventa-fecha').value || null,
     estado: document.getElementById('evt-in-estado').value,
     asistentes: prev.asistentes || {},
     listaEspera: prev.listaEspera || {}
