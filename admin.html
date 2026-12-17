@@ -493,7 +493,7 @@
   .gv-stat.verde { background:#E3F7EC; color:#1F8A52; box-shadow:0 4px 0 #BFE9D1; }
   .gv-stat { opacity:0.65; transition:opacity .15s, transform .15s; }
   .gv-stat.on { opacity:1; transform:translateY(-2px); outline:2.5px solid currentColor; outline-offset:-2.5px; }
-  .grab-row.gv-grab .grab-check { border-color:#E8A317; }
+  .grab-row.gv-grab .grab-check { background:#E8A317; border-color:#E8A317; color:#fff; }
   .grab-row.gv-sub .grab-check { background:#34C77B; border-color:#34C77B; color:#fff; }
   .grab-row.gv-grab, .grab-row.gv-sub { background:none !important; }
   .grab-row.gv-sub .grab-name { text-decoration:none !important; opacity:1 !important; color:var(--text); }
@@ -7712,23 +7712,25 @@ function grabGuardarCambio(id, datos) {
 // Etapas de cada video: Por grabar → Grabado → Subido.
 // contentStatus/ej-<id> = { g: fecha de grabado, s: fecha de subido }
 // (los viejos guardaban true o un número = solo grabado). Si el banco ya
-// tiene video con ese nombre, cuenta como subido aunque no se haya marcado.
+// tiene video con ese nombre, cuenta como subido aunque no se haya marcado,
+// SALVO que ella lo haya destachado a mano (oculto: true): eso manda mientras
+// no vuelva a marcarlo subido ella misma, para poder corregir un error.
 var MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function grabDato(id) { var v = CONTENT_STATUS && CONTENT_STATUS['ej-' + id]; if (!v) return {}; if (typeof v === 'object') return v; return { g: v }; }
 function grabConVideo(it) { var b = bancoBuscar(it.nombre); return !!(b && EXERCISE_BANK[b] && EXERCISE_BANK[b].video); }
-function grabEstado(it) { var d = grabDato(it.id); if (d.s || grabConVideo(it)) return 'sub'; if (d.g) return 'grab'; return 'pend'; }
+function grabEstado(it) { var d = grabDato(it.id); if (d.s) return 'sub'; if (!d.oculto && grabConVideo(it)) return 'sub'; if (d.g) return 'grab'; return 'pend'; }
 function grabHecho(id) { var it = grabItems().find(function(x) { return x.id === id; }); return it ? grabEstado(it) !== 'pend' : !!grabDato(id).g; }
 function grabFechaTxt(v) { if (typeof v !== 'number') return ''; var f = new Date(v); return f.getDate() + ' ' + MESES_C[f.getMonth()]; }
 function grabGuardar(id, d) {
-  var val = (d.g || d.s) ? d : null;
+  var val = (d.g || d.s || d.oculto) ? d : null;
   if (val) CONTENT_STATUS['ej-' + id] = val; else delete CONTENT_STATUS['ej-' + id];
   localStorage.setItem('fa_content_status', JSON.stringify(CONTENT_STATUS));
   withAdminAuth(function() { fbSet('contentStatus/ej-' + id, val); });
   grabRender();
 }
-function grabToggle(id) { var d = grabDato(id); grabGuardar(id, d.g ? {} : { g: Date.now() }); }
+function grabToggle(id) { var d = grabDato(id); grabGuardar(id, d.g ? { oculto: true } : { g: Date.now(), oculto: d.oculto }); }
 function grabSubido(id) { var d = grabDato(id); grabGuardar(id, { g: d.g || Date.now(), s: Date.now() }); }
-function grabRegresar(id) { var d = grabDato(id); grabGuardar(id, d.s ? { g: d.g || Date.now() } : {}); }
+function grabRegresar(id) { var d = grabDato(id); grabGuardar(id, d.s ? { g: d.g || Date.now(), oculto: true } : { oculto: true }); }
 function grabEditar(id) { GRAB_EDIT = id; GRAB_ADD = false; grabRender(); var i = document.getElementById('grab-in-nombre'); if (i) i.focus(); }
 function grabGuardarEdicion(id) {
   var nombre = (document.getElementById('grab-in-nombre').value || '').trim(); if (!nombre) return;
@@ -7766,12 +7768,16 @@ function grabFormHtml(it) {
 function grabFilaHtml(it, n) {
   if (GRAB_EDIT === it.id) return '<div class="grab-row editing">' + grabFormHtml(it) + '</div>';
   var est = grabEstado(it), d = grabDato(it.id), id = it.id;
-  // Un solo gesto: el cuadrito avanza a la siguiente etapa (o regresa en Subidos).
-  var accion = est === 'pend' ? 'grabToggle' : est === 'grab' ? 'grabSubido' : 'grabRegresar';
+  // El cuadrito marca la etapa ya pasada: tocarlo le quita el check y
+  // retrocede un paso (por si se marcó algo sin querer). Tocar el nombre
+  // avanza a la siguiente etapa.
+  var avanza = est === 'pend' ? 'grabToggle' : est === 'grab' ? 'grabSubido' : null;
+  var retrocede = est === 'grab' ? 'grabToggle' : est === 'sub' ? 'grabRegresar' : null;
+  var checkClick = retrocede || avanza, nameClick = avanza || retrocede;
   var fecha = est === 'grab' ? grabFechaTxt(d.g) : est === 'sub' ? grabFechaTxt(d.s) : '';
-  return '<div class="grab-row gv-' + est + '"><button type="button" class="grab-check" onclick="' + accion + '(\'' + id + '\')" aria-label="' + escHtml(it.nombre) + '">' + (est === 'sub' ? '✓' : '') + '</button>'
+  return '<div class="grab-row gv-' + est + '"><button type="button" class="grab-check" onclick="' + checkClick + '(\'' + id + '\')" aria-label="' + escHtml(it.nombre) + '">' + (est !== 'pend' ? '✓' : '') + '</button>'
     + (n ? '<span class="grab-n">' + n + '</span>' : '')
-    + '<span class="grab-name" onclick="' + accion + '(\'' + id + '\')">' + escHtml(it.nombre) + (fecha ? '<small>' + fecha + '</small>' : '') + '</span>'
+    + '<span class="grab-name" onclick="' + nameClick + '(\'' + id + '\')">' + escHtml(it.nombre) + (fecha ? '<small>' + fecha + '</small>' : '') + '</span>'
     + (est === 'pend' ? '<a class="grab-ref" href="' + escHtml(it.ref) + '" target="_blank" rel="noopener">▶ Ver</a><button type="button" class="grab-edit" onclick="grabEditar(\'' + id + '\')" aria-label="Editar">✏️</button>' : '')
     + '</div>';
 }
