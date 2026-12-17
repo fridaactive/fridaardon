@@ -276,12 +276,13 @@
     </div>
     <div class="svc-body">
       <div class="svc-desc">2 diferentes modalidades, en la que buscaré motivarte, guiarte y corregirte en cada sesión contigo.</div>
+      <div id="svc-descuento-dic" style="display:inline-block;background:#F5ECCB;color:#5a4a10;font-weight:700;font-size:0.68rem;padding:0.3rem 0.65rem;border-radius:100px;margin-bottom:0.65rem;">🎉 15% de descuento · válido en diciembre</div>
 
       <!-- Modalidad En vivo -->
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
         <div style="font-size:0.65rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.08em;">En vivo · Videollamada</div>
         <div class="svc-price-badge" style="padding:0.25rem 0.55rem;">
-          <div class="svc-price-val" id="svc-price-vc-sesion" style="font-size:0.85rem;">$15</div>
+          <div class="svc-price-val" id="svc-price-vc-sesion" style="font-size:0.85rem;">$17</div>
           <div class="svc-price-unit" style="font-size:0.45rem;">/ sesión</div>
         </div>
       </div>
@@ -292,7 +293,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">2 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-vc-starter">$155</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-vc-starter">$136</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 8 sesiones</div>
         </div>
       </div>
@@ -303,7 +304,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">3 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-vc-active">$235</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-vc-active">$204</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 12 sesiones</div>
         </div>
       </div>
@@ -312,7 +313,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
         <div style="font-size:0.65rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.08em;">Presencial · Hasta tu casa</div>
         <div class="svc-price-badge" style="padding:0.25rem 0.55rem;">
-          <div class="svc-price-val" id="svc-price-pr-sesion" style="font-size:0.85rem;">$25</div>
+          <div class="svc-price-val" id="svc-price-pr-sesion" style="font-size:0.85rem;">$26</div>
           <div class="svc-price-unit" style="font-size:0.45rem;">/ sesión</div>
         </div>
       </div>
@@ -323,7 +324,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">2 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-pr-starter">$235</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-pr-starter">$204</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 8 sesiones</div>
         </div>
       </div>
@@ -334,7 +335,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">3 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-pr-active">$355</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-pr-active">$306</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 12 sesiones</div>
         </div>
       </div>
@@ -379,8 +380,9 @@
 </div>
 
 <script>
-  // Hasta el 31 de diciembre se muestra el precio con $5 de descuento (precio
-  // de lanzamiento). Desde el 1 de enero de 2027 rige el precio completo.
+  // Hasta el 31 de diciembre se muestra el precio con 15% de descuento
+  // (precio de lanzamiento). Desde el 1 de enero de 2027 rige el precio
+  // completo y desaparece la etiqueta de descuento.
   if (new Date().toISOString().slice(0, 10) >= '2027-01-01') {
     var svcPreciosNuevos = {
       'svc-price-vc-sesion': '$20', 'svc-price-vc-starter': '$160', 'svc-price-vc-active': '$240',
@@ -390,6 +392,8 @@
       var el = document.getElementById(id);
       if (el) el.textContent = svcPreciosNuevos[id];
     });
+    var svcDescuentoEl = document.getElementById('svc-descuento-dic');
+    if (svcDescuentoEl) svcDescuentoEl.style.display = 'none';
   }
 </script>
 </body>
