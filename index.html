@@ -2021,8 +2021,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       </div>
       <nav class="pl-pill-nav" id="pl-pill-nav">
         <a href="#pl-inicio" class="pl-active" data-target="pl-inicio">Inicio</a>
-        <a href="#pl-planes" data-target="pl-planes">Planes</a>
         <a href="#pl-beneficios" data-target="pl-beneficios">Beneficios</a>
+        <a href="#pl-planes" data-target="pl-planes">Planes</a>
         <a href="#pl-servicios" data-target="pl-servicios">Servicios</a>
         <a href="#pl-contacto" data-target="pl-contacto">Contacto</a>
       </nav>
@@ -8320,7 +8320,7 @@ function plScrollToContact() {
       if (target) target.scrollIntoView({ behavior: 'smooth' });
     });
   });
-  var sectionIds = ['pl-inicio', 'pl-planes', 'pl-beneficios', 'pl-servicios', 'pl-contacto'];
+  var sectionIds = ['pl-inicio', 'pl-beneficios', 'pl-planes', 'pl-servicios', 'pl-contacto'];
   var sections = sectionIds.map(function(id) { return document.getElementById(id); }).filter(Boolean);
   if (sections.length && window.IntersectionObserver) {
     var observer = new IntersectionObserver(function(entries) {
