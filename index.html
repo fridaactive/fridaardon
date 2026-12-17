@@ -956,15 +956,11 @@
     #screen-public-landing .pl-btn, #screen-public-landing .pl-login-link, #screen-public-landing .pl-pill-nav a { transition:none; }
   }
  
-  .pl-hero { position:relative; overflow:hidden; padding:3.5rem 0; text-align:center; min-height:620px; display:flex; align-items:center; background:#06123a; }
-  .pl-hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 32%; transform:scale(1.18); }
-  .pl-hero-tint { position:absolute; inset:0; background:var(--pl-blue); mix-blend-mode:color; opacity:0.45; }
-  .pl-hero-tint2 { position:absolute; inset:0; background:#0a1e63; mix-blend-mode:multiply; opacity:0.14; }
-  .pl-hero-scrim-top { position:absolute; top:0; left:0; right:0; height:35%; background:linear-gradient(180deg, rgba(5,13,45,0.55) 0%, rgba(5,13,45,0) 100%); }
-  .pl-hero-scrim-bottom { display:none; }
-  .pl-hero-fade { display:none; }
+  .pl-hero { position:relative; overflow:hidden; padding:3.5rem 0; text-align:center; min-height:560px; display:flex; align-items:center; background:linear-gradient(160deg, #1442b8 0%, #0a1e63 55%, #06123a 100%); }
+  .pl-hero-glow-a { position:absolute; top:-18%; right:-12%; width:40rem; height:40rem; border-radius:50%; background:radial-gradient(circle, rgba(28,85,229,0.55) 0%, rgba(28,85,229,0) 70%); pointer-events:none; }
+  .pl-hero-glow-b { position:absolute; bottom:-25%; left:-14%; width:32rem; height:32rem; border-radius:50%; background:radial-gradient(circle, rgba(245,236,203,0.16) 0%, rgba(245,236,203,0) 70%); pointer-events:none; }
   .pl-hero-content { position:relative; z-index:2; width:100%; display:flex; justify-content:center; }
-  .pl-hero-panel { backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); background:rgba(6,14,45,0.42); border:1px solid rgba(255,255,255,0.14); border-radius:28px; padding:2.4rem 1.6rem; max-width:34rem; animation:pl-hero-in .7s cubic-bezier(.2,.8,.2,1) both; }
+  .pl-hero-panel { backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:28px; padding:2.4rem 1.6rem; max-width:36rem; animation:pl-hero-in .7s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes pl-hero-in { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
   @media (prefers-reduced-motion: reduce) { .pl-hero-panel { animation:none; } }
   .pl-eyebrow { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--pl-cream); margin-bottom:1.1rem; }
@@ -973,14 +969,26 @@
   .pl-hero-actions { display:flex; flex-direction:column; align-items:center; gap:0.8rem; }
   .pl-login-link.pl-hero-login { color:rgba(255,255,255,0.8); }
   @media (min-width:1100px) {
-    .pl-hero { min-height:720px; padding:5rem 0; }
-    .pl-hero-bg { object-position:8% 40%; transform:scale(1.55); }
-    .pl-hero-content { justify-content:flex-start; }
-    .pl-hero-panel { max-width:38rem; padding:3.2rem 3rem; text-align:left; }
-    .pl-hero-panel .pl-hero-actions { align-items:flex-start; }
-    .pl-hero h1 { font-size:2.9rem; max-width:17ch; }
-    .pl-hero p { font-size:1.1rem; max-width:28rem; }
+    .pl-hero { min-height:600px; padding:5rem 0; }
+    .pl-hero-panel { max-width:42rem; padding:3.2rem 3.5rem; }
+    .pl-hero h1 { font-size:3rem; max-width:22ch; margin-left:auto; margin-right:auto; }
+    .pl-hero p { font-size:1.1rem; max-width:30rem; margin-left:auto; margin-right:auto; }
   }
+
+  /* VISTA PREVIA (video recorrido de la app) */
+  .pl-preview { background:linear-gradient(180deg, #06123a 0%, #0a1e63 100%); }
+  .pl-preview .pl-kicker { color:var(--pl-cream); }
+  .pl-preview .pl-sec-head h2 { color:#fff; }
+  .pl-preview .pl-sec-head p { color:rgba(255,255,255,0.6); }
+  .pl-preview-frame { position:relative; max-width:46rem; margin:0 auto; border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.12); background:#000; }
+  .pl-preview-video { display:block; width:100%; height:auto; }
+  .pl-preview-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(6,14,45,0.22); cursor:pointer; border:none; padding:0; transition:background-color .18s ease; }
+  .pl-preview-play:hover { background:rgba(6,14,45,0.32); }
+  .pl-preview-play-circle { width:68px; height:68px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,0.35); transition:transform .18s ease; }
+  .pl-preview-play:hover .pl-preview-play-circle { transform:scale(1.08); }
+  .pl-preview-play-circle svg { margin-left:4px; }
+  .pl-preview-frame.pl-playing .pl-preview-play { display:none; }
+  @media (prefers-reduced-motion: reduce) { .pl-preview-play, .pl-preview-play-circle { transition:none; } }
 
   .pl-marquee { overflow:hidden; white-space:nowrap; background:var(--pl-blue); padding:0.85rem 0; }
   .pl-marquee-track { display:inline-block; animation:pl-marquee-scroll 22s linear infinite; }
@@ -2017,12 +2025,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </header>
  
   <div id="pl-inicio" class="pl-hero">
-    <img class="pl-hero-bg" src="hero-frida.jpg" alt="Frida, coach de FridaActive">
-    <div class="pl-hero-tint"></div>
-    <div class="pl-hero-tint2"></div>
-    <div class="pl-hero-scrim-top"></div>
-    <div class="pl-hero-scrim-bottom"></div>
-    <div class="pl-hero-fade"></div>
+    <div class="pl-hero-glow-a"></div>
+    <div class="pl-hero-glow-b"></div>
     <div class="pl-wrap pl-hero-content">
       <div class="pl-hero-panel">
         <div class="pl-eyebrow">Fitness coach</div>
@@ -2042,6 +2046,24 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <span>Constancia + estructura = resultados</span><span>Constancia + estructura = resultados</span><span>Constancia + estructura = resultados</span><span>Constancia + estructura = resultados</span>
     </div>
   </div>
+
+  <section id="pl-preview" class="pl-preview">
+    <div class="pl-wrap">
+      <div class="pl-sec-head">
+        <div class="pl-kicker">Mira la app</div>
+        <h2>Así se ve entrenar en FridaActive</h2>
+        <p>Un vistazo rápido a tu inicio, tu rutina, tu plan de alimentación y todo lo que vas a encontrar adentro.</p>
+      </div>
+      <div class="pl-preview-frame" id="pl-preview-frame">
+        <video class="pl-preview-video" id="pl-preview-video" src="contenido/imagenes/tv/FridaActive-recorrido-pagina-web.mp4" poster="contenido/imagenes/tv/recorrido-poster.jpg" preload="metadata" playsinline></video>
+        <button class="pl-preview-play" id="pl-preview-play" aria-label="Reproducir video">
+          <span class="pl-preview-play-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C55E5"><path d="M6 4l15 8-15 8V4z"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
 
   <!-- TODO: reposicionar pl-testimonios después de pl-beneficios una vez que esa sección también se rediseñe -->
   <section id="pl-testimonios" style="background:linear-gradient(180deg,#EEF3FF 0%, #fff 100%);">
@@ -3086,6 +3108,22 @@ function showScreen(id) {
   // Por dentro (dashboard) el portal usa el estilo oscuro "Energía Azul"
   document.body.classList.toggle('portal-dark', id === 'screen-dashboard');
 }
+
+(function() {
+  var frame = document.getElementById('pl-preview-frame');
+  var video = document.getElementById('pl-preview-video');
+  var playBtn = document.getElementById('pl-preview-play');
+  if (!frame || !video || !playBtn) return;
+  playBtn.addEventListener('click', function() {
+    frame.classList.add('pl-playing');
+    video.controls = true;
+    video.play();
+  });
+  video.addEventListener('ended', function() {
+    frame.classList.remove('pl-playing');
+    video.controls = false;
+  });
+})();
 
 // Tip de "agregar a pantalla de inicio": solo para iPhone/iPad en Safari
 // que todavía no abrieron el sitio como app instalada.
