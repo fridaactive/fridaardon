@@ -55,6 +55,16 @@
   .auth-error { font-size:0.72rem; color:#e53e3e; margin-top:0.75rem; text-align:center; min-height:1rem; font-weight:500; }
   .auth-switch { text-align:center; margin-top:1.25rem; font-size:0.78rem; color:var(--muted); }
   .auth-switch a { color:var(--blue); font-weight:700; text-decoration:none; cursor:pointer; }
+  .auth-tabs { display:flex; gap:2px; background:#F1F4FB; border-radius:100px; padding:4px; margin-bottom:1.5rem; }
+  .auth-tab { flex:1; text-align:center; font-size:0.8rem; font-weight:700; color:var(--muted); padding:0.6rem 0.5rem; border-radius:100px; cursor:pointer; transition:background-color .16s ease, color .16s ease; }
+  .auth-tab:hover { color:var(--blue); }
+  .auth-tab.auth-tab-active, .auth-tab.auth-tab-active:hover { background:var(--blue); color:#fff; }
+  .auth-pwa-tip { display:none; margin-top:1.5rem; background:#F1F4FB; border-radius:12px; padding:0.85rem 1rem; }
+  .auth-pwa-tip.auth-pwa-show { display:block; }
+  .auth-pwa-tip summary { font-size:0.78rem; font-weight:700; color:var(--text); cursor:pointer; list-style:none; }
+  .auth-pwa-tip summary::-webkit-details-marker { display:none; }
+  .auth-pwa-tip ol { margin:0.65rem 0 0; padding-left:1.1rem; font-size:0.76rem; color:var(--muted); line-height:1.55; }
+  .auth-pwa-tip ol li { margin-bottom:0.3rem; }
 
   /* ── DASHBOARD SHELL ── */
   .dash-hero { background:linear-gradient(160deg, #0F3FA8 0%, #1C55E5 100%); padding:1.75rem 1.5rem 1.25rem; color:#fff; position:relative; overflow:hidden; }
@@ -2240,6 +2250,10 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="login-logo">fa</div>
     <div class="login-brand">fridaactive · fitness club</div>
     <div class="auth-card">
+      <div class="auth-tabs">
+        <div class="auth-tab auth-tab-active">Iniciar sesión</div>
+        <div class="auth-tab" onclick="showScreen('screen-register')">Registrarme</div>
+      </div>
       <div class="auth-title">¡Hola!</div>
       <div class="auth-sub">Ingresá con tu cuenta para ver tu rutina y tu progreso.</div>
       <label class="auth-label">Email</label>
@@ -2249,7 +2263,14 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <button class="auth-btn" onclick="doLogin()">Ingresar</button>
       <div class="auth-error" id="login-error"></div>
       <div class="auth-switch"><a onclick="doForgotPassword()">¿Olvidaste tu contraseña?</a></div>
-      <div class="auth-switch">¿Aún no tenés cuenta? <a onclick="showScreen('screen-register')">Registrate acá</a></div>
+      <details class="auth-pwa-tip">
+        <summary>📲 Guardá FridaActive como una app en tu iPhone</summary>
+        <ol>
+          <li>Tocá el botón <strong>Compartir</strong> (el cuadrito con la flecha hacia arriba) en Safari.</li>
+          <li>Deslizá hacia abajo y tocá <strong>"Agregar a pantalla de inicio"</strong>.</li>
+          <li>Tocá <strong>"Agregar"</strong>. Listo, el ícono va a aparecer como una app en tu celular.</li>
+        </ol>
+      </details>
     </div>
   </div>
 </div>
@@ -2260,6 +2281,10 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="login-logo">fa</div>
     <div class="login-brand">fridaactive · fitness club</div>
     <div class="auth-card">
+      <div class="auth-tabs">
+        <div class="auth-tab" onclick="showScreen('screen-login')">Iniciar sesión</div>
+        <div class="auth-tab auth-tab-active">Registrarme</div>
+      </div>
       <div class="auth-title">Creá tu cuenta</div>
       <div class="auth-sub">Registrate para conocer nuestros planes de entrenamiento.</div>
       <label class="auth-label">Nombre completo</label>
@@ -2272,7 +2297,14 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <input class="auth-input" type="password" id="reg-password" placeholder="Mínimo 6 caracteres">
       <button class="auth-btn" onclick="doRegister()">Crear cuenta</button>
       <div class="auth-error" id="register-error"></div>
-      <div class="auth-switch">¿Ya tenés cuenta? <a onclick="showScreen('screen-login')">Iniciá sesión</a></div>
+      <details class="auth-pwa-tip">
+        <summary>📲 Guardá FridaActive como una app en tu iPhone</summary>
+        <ol>
+          <li>Tocá el botón <strong>Compartir</strong> (el cuadrito con la flecha hacia arriba) en Safari.</li>
+          <li>Deslizá hacia abajo y tocá <strong>"Agregar a pantalla de inicio"</strong>.</li>
+          <li>Tocá <strong>"Agregar"</strong>. Listo, el ícono va a aparecer como una app en tu celular.</li>
+        </ol>
+      </details>
     </div>
   </div>
 </div>
@@ -3054,6 +3086,17 @@ function showScreen(id) {
   // Por dentro (dashboard) el portal usa el estilo oscuro "Energía Azul"
   document.body.classList.toggle('portal-dark', id === 'screen-dashboard');
 }
+
+// Tip de "agregar a pantalla de inicio": solo para iPhone/iPad en Safari
+// que todavía no abrieron el sitio como app instalada.
+(function() {
+  var ua = navigator.userAgent;
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (isIOS && !isStandalone) {
+    document.querySelectorAll('.auth-pwa-tip').forEach(function(el) { el.classList.add('auth-pwa-show'); });
+  }
+})();
 
 function faTodayLabel() {
   var d = new Date();
