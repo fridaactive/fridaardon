@@ -11,5 +11,3 @@ Precios vigentes (desde enero 2027, y para toda clienta nueva):
 - Presencial: $30 sesión · Starter $240 · Active $360. Plan de alimentación con nutricionista +$20.
 - Videollamada: $20 sesión · Starter $160 · Active $240. Incluye guía de alimentación.
 - Rutina online: $50/mes. Incluye guía de alimentación.
-
-Precio anterior (solo Ángela): presencial $25 · $200 · $300.
