@@ -493,7 +493,7 @@
   .gv-stat.verde { background:#E3F7EC; color:#1F8A52; box-shadow:0 4px 0 #BFE9D1; }
   .gv-stat { opacity:0.65; transition:opacity .15s, transform .15s; }
   .gv-stat.on { opacity:1; transform:translateY(-2px); outline:2.5px solid currentColor; outline-offset:-2.5px; }
-  .grab-row.gv-grab .grab-check { border-color:#E8A317; }
+  .grab-row.gv-grab .grab-check { background:#E8A317; border-color:#E8A317; color:#fff; }
   .grab-row.gv-sub .grab-check { background:#34C77B; border-color:#34C77B; color:#fff; }
   .grab-row.gv-grab, .grab-row.gv-sub { background:none !important; }
   .grab-row.gv-sub .grab-name { text-decoration:none !important; opacity:1 !important; color:var(--text); }
@@ -3024,12 +3024,14 @@ function rutinaTextoHistorial(clientId, portal) {
   else {
     L.push('', 'RUTINA ACTUAL (lo que pide → lo que hizo en las últimas 5 semanas)');
     if (rt.metaMin) L.push('Meta de tiempo: ' + rt.metaMin + ' min');
+    if (rt.mensajeInicial) L.push('Mensaje: ' + rt.mensajeInicial);
+    if ((rt.aclaraciones || []).length) { L.push('Aclaraciones:'); rt.aclaraciones.forEach(function(a) { L.push(' • ' + a); }); }
     rt.days.forEach(function(d) {
       L.push('', d.name || 'Día');
       (d.blocks || []).forEach(function(b) {
-        L.push('  ' + (b.name || 'Bloque'));
+        L.push('  ' + (b.name || 'Bloque') + ' — descanso ' + (b.restSecs || 40) + ' s' + (b.descansoRonda ? ', al cerrar ronda ' + b.descansoRonda + ' s' : '') + (b.ejecucion ? ', ejecución ' + b.ejecucion + ' s' : '') + (b.tempo ? ', ritmo "' + b.tempo + '"' : ''));
         (b.exercises || []).forEach(function(e) {
-          var pide = (e.series ? e.series + '×' : '') + (e.reps || (e.segundos ? e.segundos + ' s' : '')) + (e.carga ? ' · ' + e.carga + ' lbs' : '');
+          var pide = (e.series ? e.series + '×' : '') + (e.tipo === 'tiempo' || (!e.reps && e.segundos) ? (e.segundos || '?') + ' s' : (e.reps || '')) + (e.carga ? ' · ' + e.carga + ' lbs' : '') + (e.lado ? ' · c/lado' : '') + (e.nota ? ' · nota: "' + e.nota + '"' : '');
           var recs = logs.filter(function(l) { return l.ejercicios && e.id && l.ejercicios[e.id]; }).map(function(l) { return l.ejercicios[e.id]; });
           var hizo = '';
           if (recs.length) {
@@ -3212,8 +3214,12 @@ function rutinasAutoSync() {
         withAdminAuth(function() {
           fbGet('rutinas/' + id, function(actual) {
             if (actual && (parseInt(actual.versionClaude, 10) || 0) >= item.version) return;
-            // Si Frida la editó a mano después de la última carga automática, manda su versión.
-            if (actual && actual.editadaFrida && actual.editadaFrida > (actual.claudeTs || 0) && !item.forzar) return;
+            // Si la clienta YA tiene una rutina, nunca se reemplaza sola: la de
+            // Frida (editada o no) manda. Solo se carga a quien no tiene rutina,
+            // o si Frida pidió explícitamente reemplazarla (item.forzar con
+            // la versión exacta, para que valga una sola vez).
+            var yaTiene = actual && actual.days && actual.days.length;
+            if (yaTiene && !(item.forzar && item.forzar === item.version)) return;
             fetch('contenido/rutinas/' + item.archivo + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.text(); }).then(function(txt) {
               var res = rutinaDesdeTexto(txt);
               rutinaConservarIds(res.rutina, actual);
@@ -6617,7 +6623,7 @@ function premioOverviewPintar(cargando) {
   var item = function(ok, label, extraClass, onclick) {
     return '<div class="prq-item ' + (ok ? 'ok' : 'no') + (extraClass ? ' ' + extraClass : '') + '"' + (onclick ? ' onclick="' + onclick + '"' : '') + '><span class="prq-ic">' + (ok ? '✓' : '✗') + '</span>' + label + '</div>';
   };
-  var ids = Object.keys(CLIENT_LINKS).filter(function(id) { return CLIENTS[id] && CLIENTS[id].status !== 'inactiva'; })
+  var ids = Object.keys(CLIENT_LINKS).filter(function(id) { return CLIENTS[id] && isActive(CLIENTS[id], id); })
     .sort(function(a, b) { return (CLIENTS[a].name || '').localeCompare(CLIENTS[b].name || ''); });
   var filas = ids.map(function(id) {
     var d = PREMIO_DETALLE[id];
@@ -7705,12 +7711,13 @@ function grabGuardarCambio(id, datos) {
 }
 // Etapas de cada video: Por grabar → Grabado → Subido.
 // contentStatus/ej-<id> = { g: fecha de grabado, s: fecha de subido }
-// (los viejos guardaban true o un número = solo grabado). Si el banco ya
-// tiene video con ese nombre, cuenta como subido aunque no se haya marcado.
+// (los viejos guardaban true o un número = solo grabado). Manda siempre lo
+// que ella marcó a mano aquí: que el banco de ejercicios ya tenga un video
+// anclado NO cuenta como subido, porque muchos de esos videos son de otras
+// personas (referencias de técnica), no grabaciones de ella.
 var MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function grabDato(id) { var v = CONTENT_STATUS && CONTENT_STATUS['ej-' + id]; if (!v) return {}; if (typeof v === 'object') return v; return { g: v }; }
-function grabConVideo(it) { var b = bancoBuscar(it.nombre); return !!(b && EXERCISE_BANK[b] && EXERCISE_BANK[b].video); }
-function grabEstado(it) { var d = grabDato(it.id); if (d.s || grabConVideo(it)) return 'sub'; if (d.g) return 'grab'; return 'pend'; }
+function grabEstado(it) { var d = grabDato(it.id); if (d.s) return 'sub'; if (d.g) return 'grab'; return 'pend'; }
 function grabHecho(id) { var it = grabItems().find(function(x) { return x.id === id; }); return it ? grabEstado(it) !== 'pend' : !!grabDato(id).g; }
 function grabFechaTxt(v) { if (typeof v !== 'number') return ''; var f = new Date(v); return f.getDate() + ' ' + MESES_C[f.getMonth()]; }
 function grabGuardar(id, d) {
@@ -7760,12 +7767,16 @@ function grabFormHtml(it) {
 function grabFilaHtml(it, n) {
   if (GRAB_EDIT === it.id) return '<div class="grab-row editing">' + grabFormHtml(it) + '</div>';
   var est = grabEstado(it), d = grabDato(it.id), id = it.id;
-  // Un solo gesto: el cuadrito avanza a la siguiente etapa (o regresa en Subidos).
-  var accion = est === 'pend' ? 'grabToggle' : est === 'grab' ? 'grabSubido' : 'grabRegresar';
+  // El cuadrito marca la etapa ya pasada: tocarlo le quita el check y
+  // retrocede un paso (por si se marcó algo sin querer). Tocar el nombre
+  // avanza a la siguiente etapa.
+  var avanza = est === 'pend' ? 'grabToggle' : est === 'grab' ? 'grabSubido' : null;
+  var retrocede = est === 'grab' ? 'grabToggle' : est === 'sub' ? 'grabRegresar' : null;
+  var checkClick = retrocede || avanza, nameClick = avanza || retrocede;
   var fecha = est === 'grab' ? grabFechaTxt(d.g) : est === 'sub' ? grabFechaTxt(d.s) : '';
-  return '<div class="grab-row gv-' + est + '"><button type="button" class="grab-check" onclick="' + accion + '(\'' + id + '\')" aria-label="' + escHtml(it.nombre) + '">' + (est === 'sub' ? '✓' : '') + '</button>'
+  return '<div class="grab-row gv-' + est + '"><button type="button" class="grab-check" onclick="' + checkClick + '(\'' + id + '\')" aria-label="' + escHtml(it.nombre) + '">' + (est !== 'pend' ? '✓' : '') + '</button>'
     + (n ? '<span class="grab-n">' + n + '</span>' : '')
-    + '<span class="grab-name" onclick="' + accion + '(\'' + id + '\')">' + escHtml(it.nombre) + (fecha ? '<small>' + fecha + '</small>' : '') + '</span>'
+    + '<span class="grab-name" onclick="' + nameClick + '(\'' + id + '\')">' + escHtml(it.nombre) + (fecha ? '<small>' + fecha + '</small>' : '') + '</span>'
     + (est === 'pend' ? '<a class="grab-ref" href="' + escHtml(it.ref) + '" target="_blank" rel="noopener">▶ Ver</a><button type="button" class="grab-edit" onclick="grabEditar(\'' + id + '\')" aria-label="Editar">✏️</button>' : '')
     + '</div>';
 }

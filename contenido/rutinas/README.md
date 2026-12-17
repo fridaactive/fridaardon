@@ -16,3 +16,8 @@ El nombre en la rutina tiene que ser idéntico al del banco para que salga el vi
    y los ejercicios nuevos se agregan al banco (sin video).
 Si Frida edita la rutina en el panel, no se pisa hasta que se suba una versión mayor.
 Ojo: reemplazar una rutina cambia los ids de los ejercicios (el historial anterior queda guardado, pero no se liga a la nueva).
+
+## Regla importante: nunca pisar lo que edita Frida
+- `publicar.json` **solo carga una rutina si la clienta todavía no tiene ninguna**.
+- Si ya tiene rutina (aunque sea mía), **no se reemplaza**: Frida la edita en su editor y esa manda.
+- Solo si Frida lo pide explícitamente, se reemplaza una vez poniendo en el item `"forzar": <versión>` (igual a `version`).
