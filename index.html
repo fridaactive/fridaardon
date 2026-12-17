@@ -909,13 +909,12 @@
 
   #screen-public-landing header.pl-header {
     position:sticky; top:0; z-index:50; padding:0.9rem 0;
-    background:rgba(255,255,255,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--pl-border);
+    background:rgba(6,18,58,0.92); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,0.08);
   }
   .pl-nav-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-  .pl-logo-group { display:flex; align-items:center; gap:0.55rem; }
-  .pl-logo-mark { width:28px; height:28px; object-fit:contain; display:block; }
-  .pl-logo { font-weight:800; font-size:1.15rem; color:var(--pl-text); }
-  .pl-logo span { color:var(--pl-blue); }
+  .pl-logo-group { display:flex; align-items:center; }
+  .pl-logo-full { height:22px; width:auto; object-fit:contain; display:block; }
+  @media (min-width:760px) { .pl-logo-full { height:27px; } }
   .pl-pill-nav { display:none; gap:2px; background:#fff; border:1px solid var(--pl-border); border-radius:100px; padding:4px; }
   .pl-pill-nav a { font-size:0.8rem; font-weight:600; color:var(--pl-muted); padding:0.5rem 0.9rem; border-radius:100px; text-decoration:none; transition:background-color .18s ease, color .18s ease; }
   .pl-pill-nav a:hover { background:#EEF3FF; color:var(--pl-blue-dk); }
@@ -929,6 +928,8 @@
   .pl-btn-outline { background:transparent; border:1.5px solid var(--pl-blue); color:var(--pl-blue); }
   .pl-btn-outline:hover { background:#EEF3FF; transform:translateY(-2px); }
   .pl-btn-outline:active { transform:translateY(0); }
+  .pl-header .pl-btn-outline { border-color:rgba(255,255,255,0.5); color:#fff; }
+  .pl-header .pl-btn-outline:hover { background:rgba(255,255,255,0.12); border-color:#fff; }
   .pl-btn-cream { background:var(--pl-cream); color:var(--pl-blue-dk); box-shadow:0 4px 0 #D9C98E; }
   .pl-btn-cream:hover { background:#F8F0D8; transform:translateY(-2px); box-shadow:0 6px 0 #D9C98E; }
   .pl-btn-cream:active { transform:translateY(2px); box-shadow:0 2px 0 #D9C98E; }
@@ -1030,13 +1031,19 @@
   }
 
   /* TESTIMONIOS (cascarón temporal — Frida va a pasar las citas reales) */
-  .pl-testimonios { display:grid; grid-template-columns:1fr; gap:1.25rem; }
+  .pl-testimonios { display:grid; grid-template-columns:1fr; gap:1.5rem; }
   @media (min-width:700px) { .pl-testimonios { grid-template-columns:repeat(3,1fr); } }
-  .pl-testi-card { background:#fff; border:1.5px solid var(--pl-border); border-radius:18px; padding:1.6rem 1.4rem; transition:transform .18s ease, box-shadow .18s ease; }
-  .pl-testi-card:hover { transform:translateY(-4px); box-shadow:0 14px 28px rgba(13,27,62,0.08); }
-  .pl-testi-quote { font-family:'DM Sans',sans-serif; font-size:2.6rem; line-height:1; font-weight:800; color:var(--pl-cream); margin-bottom:0.4rem; }
-  .pl-testi-text { font-size:0.88rem; font-style:italic; color:var(--pl-muted); line-height:1.55; margin:0 0 1rem; }
-  .pl-testi-name { font-size:0.82rem; font-weight:800; color:var(--pl-muted); border-top:1px dashed var(--pl-border); padding-top:0.7rem; }
+  .pl-testi-card { background:#fff; border:1.5px solid var(--pl-border); border-top:4px solid var(--pl-blue); border-radius:18px; padding:1.8rem 1.5rem; box-shadow:0 10px 26px rgba(13,27,62,0.06); transition:transform .18s ease, box-shadow .18s ease; }
+  .pl-testi-card:hover { transform:translateY(-5px); box-shadow:0 18px 36px rgba(13,27,62,0.12); }
+  .pl-testi-card.pl-c-gold { border-top-color:#C9A22B; }
+  .pl-testi-card.pl-c-navy { border-top-color:var(--pl-text); }
+  .pl-testi-stars { color:#D9A62B; font-size:0.8rem; letter-spacing:0.18em; margin-bottom:0.9rem; }
+  .pl-testi-quote { width:42px; height:42px; border-radius:50%; background:#EEF3FF; color:var(--pl-blue); display:flex; align-items:center; justify-content:center; font-family:'DM Sans',sans-serif; font-size:1.4rem; font-weight:800; margin-bottom:1.1rem; }
+  .pl-testi-text { font-size:0.9rem; font-style:italic; color:var(--pl-text); line-height:1.6; margin:0 0 1.3rem; }
+  .pl-testi-foot { display:flex; align-items:center; gap:0.65rem; border-top:1px dashed var(--pl-border); padding-top:0.9rem; }
+  .pl-testi-avatar { width:34px; height:34px; border-radius:50%; background:var(--pl-blue); color:#fff; font-weight:800; font-size:0.76rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .pl-testi-name { font-size:0.82rem; font-weight:800; color:var(--pl-text); }
+  .pl-testi-role { font-size:0.74rem; color:var(--pl-muted); }
   @media (prefers-reduced-motion: reduce) { .pl-testi-card { transition:none; } }
 
   .pl-servicios { display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; margin-bottom:2rem; }
@@ -1061,7 +1068,7 @@
   .pl-contact-success p { color:rgba(255,255,255,0.55); font-size:0.85rem; margin:0; }
  
   .pl-footer { background:#131C42; padding:2.5rem 0 2rem; text-align:center; }
-  .pl-footer-brand { color:var(--pl-cream); font-weight:800; font-size:1rem; margin-bottom:0.6rem; }
+  .pl-footer-logo { height:24px; width:auto; margin-bottom:0.8rem; }
   .pl-footer-tagline { font-size:0.78rem; color:rgba(255,255,255,0.5); }
   .pl-footer-tagline a { color:rgba(255,255,255,0.75); font-weight:700; cursor:pointer; }
 
@@ -1986,8 +1993,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   <header class="pl-header">
     <div class="pl-wrap pl-nav-bar">
       <div class="pl-logo-group">
-        <img class="pl-logo-mark" src="FA_logozul-07.png" alt="">
-        <div class="pl-logo">frida<span>active</span></div>
+        <img class="pl-logo-full" src="dev/planes-imagenes/logo-recortado.png" alt="FridaActive">
       </div>
       <nav class="pl-pill-nav" id="pl-pill-nav">
         <a href="#pl-inicio" class="pl-active" data-target="pl-inicio">Inicio</a>
@@ -2028,7 +2034,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </div>
 
   <!-- TODO: reposicionar pl-testimonios después de pl-beneficios una vez que esa sección también se rediseñe -->
-  <section id="pl-testimonios">
+  <section id="pl-testimonios" style="background:linear-gradient(180deg,#EEF3FF 0%, #fff 100%);">
     <div class="pl-wrap">
       <div class="pl-sec-head">
         <div class="pl-kicker">Testimonios</div>
@@ -2036,20 +2042,41 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <p>Historias reales de quienes ya entrenan con estructura.</p>
       </div>
       <div class="pl-testimonios">
-        <div class="pl-testi-card">
+        <div class="pl-testi-card pl-c-blue">
+          <div class="pl-testi-stars">★★★★★</div>
           <div class="pl-testi-quote">“</div>
           <p class="pl-testi-text">— Aquí irá la cita real de una clienta —</p>
-          <div class="pl-testi-name">Nombre de la clienta</div>
+          <div class="pl-testi-foot">
+            <div class="pl-testi-avatar">··</div>
+            <div>
+              <div class="pl-testi-name">Nombre de la clienta</div>
+              <div class="pl-testi-role">Clienta FridaActive</div>
+            </div>
+          </div>
         </div>
-        <div class="pl-testi-card">
+        <div class="pl-testi-card pl-c-gold">
+          <div class="pl-testi-stars">★★★★★</div>
           <div class="pl-testi-quote">“</div>
           <p class="pl-testi-text">— Aquí irá la cita real de una clienta —</p>
-          <div class="pl-testi-name">Nombre de la clienta</div>
+          <div class="pl-testi-foot">
+            <div class="pl-testi-avatar">··</div>
+            <div>
+              <div class="pl-testi-name">Nombre de la clienta</div>
+              <div class="pl-testi-role">Clienta FridaActive</div>
+            </div>
+          </div>
         </div>
-        <div class="pl-testi-card">
+        <div class="pl-testi-card pl-c-navy">
+          <div class="pl-testi-stars">★★★★★</div>
           <div class="pl-testi-quote">“</div>
           <p class="pl-testi-text">— Aquí irá la cita real de una clienta —</p>
-          <div class="pl-testi-name">Nombre de la clienta</div>
+          <div class="pl-testi-foot">
+            <div class="pl-testi-avatar">··</div>
+            <div>
+              <div class="pl-testi-name">Nombre de la clienta</div>
+              <div class="pl-testi-role">Clienta FridaActive</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2203,7 +2230,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </section>
  
   <footer class="pl-footer">
-    <div class="pl-footer-brand">fridaactive</div>
+    <img class="pl-footer-logo" src="dev/planes-imagenes/logo-recortado.png" alt="FridaActive">
     <div class="pl-footer-tagline">Fitness Club · <a onclick="showScreen('screen-login')">¿Ya sos cliente? Iniciá sesión</a> · © 2026</div>
   </footer>
 </div>
