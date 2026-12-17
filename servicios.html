@@ -292,7 +292,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">2 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-vc-starter">$130</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-vc-starter">$155</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 8 sesiones</div>
         </div>
       </div>
@@ -303,7 +303,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">3 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-vc-active">$190</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-vc-active">$235</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 12 sesiones</div>
         </div>
       </div>
@@ -323,7 +323,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">2 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-pr-starter">$200</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-pr-starter">$235</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 8 sesiones</div>
         </div>
       </div>
@@ -334,7 +334,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">3 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-pr-active">$300</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-pr-active">$355</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 12 sesiones</div>
         </div>
       </div>
@@ -379,7 +379,8 @@
 </div>
 
 <script>
-  // Aumento de precio vigente desde el 1 de enero de 2027 (para toda clienta nueva).
+  // Hasta el 31 de diciembre se muestra el precio con $5 de descuento (precio
+  // de lanzamiento). Desde el 1 de enero de 2027 rige el precio completo.
   if (new Date().toISOString().slice(0, 10) >= '2027-01-01') {
     var svcPreciosNuevos = {
       'svc-price-vc-sesion': '$20', 'svc-price-vc-starter': '$160', 'svc-price-vc-active': '$240',

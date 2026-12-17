@@ -2123,7 +2123,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
  
         <div class="pl-plan-card pl-c-gold">
           <div class="pl-plan-badge pl-gold">El más flexible</div>
-          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-online">$130</span><span class="pl-plan-price-unit">/mes</span></div>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-online">$155</span><span class="pl-plan-price-unit">/mes</span></div>
           <h3>Entrenamiento 1:1 online</h3>
           <p>Te guío en vivo por videollamada, corrigiendo cada repetición. Ideal si necesitás motivación y corrección constante.</p>
           <details class="pl-plan-details">
@@ -2140,7 +2140,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         </div>
  
         <div class="pl-plan-card pl-c-navy">
-          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-presencial">$200</span><span class="pl-plan-price-unit">/mes</span></div>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-presencial">$235</span><span class="pl-plan-price-unit">/mes</span></div>
           <h3>Entrenamiento 1:1 presencial</h3>
           <p>Atención 100% presencial y personalizada, pensada para llevar tu potencial al siguiente nivel.</p>
           <details class="pl-plan-details">
@@ -3091,7 +3091,8 @@ try { firebase.initializeApp(firebaseConfig); } catch(e) {}
 
 function db() { return firebase.database(); }
 
-// Aumento de precio vigente desde el 1 de enero de 2027 (para toda clienta nueva).
+// Hasta el 31 de diciembre se muestra el precio con $5 de descuento (precio
+// de lanzamiento). Desde el 1 de enero de 2027 rige el precio completo.
 if (new Date().toISOString().slice(0, 10) >= '2027-01-01') {
   var plPrecioOnlineEl = document.getElementById('pl-price-online');
   if (plPrecioOnlineEl) plPrecioOnlineEl.textContent = '$160';
