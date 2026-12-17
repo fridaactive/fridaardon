@@ -1023,6 +1023,10 @@
   .pl-plan-badge { display:inline-block; font-size:0.65rem; font-weight:700; padding:0.22rem 0.65rem; border-radius:100px; margin-bottom:0.6rem; }
   .pl-plan-badge.pl-blue { background:#EEF3FF; color:var(--pl-blue-dk); }
   .pl-plan-badge.pl-gold { background:#FBF1D2; color:#8A6D14; }
+  .pl-plan-price { display:flex; align-items:baseline; gap:0.3rem; margin-bottom:0.4rem; }
+  .pl-plan-price .pl-plan-price-from { font-size:0.72rem; color:var(--pl-muted); }
+  .pl-plan-price .pl-plan-price-val { font-size:1.4rem; font-weight:800; color:var(--pl-text); }
+  .pl-plan-price .pl-plan-price-unit { font-size:0.75rem; color:var(--pl-muted); }
   .pl-plan-card h3 { font-size:0.98rem; font-weight:800; margin:0 0 0.5rem; color:var(--pl-text); }
   .pl-plan-card p { font-size:0.85rem; color:var(--pl-muted); line-height:1.5; margin:0 0 0.6rem; }
   .pl-plan-details summary { list-style:none; cursor:pointer; font-size:0.8rem; font-weight:700; color:var(--pl-blue); display:flex; align-items:center; gap:0.35rem; }
@@ -2099,6 +2103,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
  
         <div class="pl-plan-card pl-c-blue">
           <div class="pl-plan-badge pl-blue">El más popular</div>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val">$50</span><span class="pl-plan-price-unit">/mes</span></div>
           <h3>Rutina online</h3>
           <p>Entrenás por tu cuenta con una estructura de entrenamiento hecha a tu medida. A través de la plataforma lograrás progreso y tendrás una guía de ejercicios que te ayudará a entrenar con técnica y confianza.</p>
           <details class="pl-plan-details">
@@ -2115,6 +2120,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
  
         <div class="pl-plan-card pl-c-gold">
           <div class="pl-plan-badge pl-gold">El más flexible</div>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val">$130</span><span class="pl-plan-price-unit">/mes</span></div>
           <h3>Entrenamiento 1:1 online</h3>
           <p>Te guío en vivo por videollamada, corrigiendo cada repetición. Ideal si necesitás motivación y corrección constante.</p>
           <details class="pl-plan-details">
@@ -2131,6 +2137,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         </div>
  
         <div class="pl-plan-card pl-c-navy">
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val">$200</span><span class="pl-plan-price-unit">/mes</span></div>
           <h3>Entrenamiento 1:1 presencial</h3>
           <p>Atención 100% presencial y personalizada, pensada para llevar tu potencial al siguiente nivel.</p>
           <details class="pl-plan-details">
