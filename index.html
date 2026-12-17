@@ -945,7 +945,6 @@
   .pl-btn-cream:active { transform:translateY(2px); box-shadow:0 2px 0 #D9C98E; }
   .pl-login-link { font-size:0.8rem; color:var(--pl-muted); font-weight:600; cursor:pointer; transition:color .16s ease; }
   .pl-login-link:hover { color:var(--pl-blue); }
-  .pl-login-link.pl-hero-login:hover { color:#fff; }
   #screen-public-landing .pl-btn:focus-visible,
   #screen-public-landing .pl-login-link:focus-visible,
   #screen-public-landing .pl-pill-nav a:focus-visible {
@@ -956,18 +955,17 @@
     #screen-public-landing .pl-btn, #screen-public-landing .pl-login-link, #screen-public-landing .pl-pill-nav a { transition:none; }
   }
  
-  .pl-hero { position:relative; overflow:hidden; padding:3.5rem 0; text-align:center; min-height:560px; display:flex; align-items:center; background:linear-gradient(160deg, #1442b8 0%, #0a1e63 55%, #06123a 100%); }
-  .pl-hero-glow-a { position:absolute; top:-18%; right:-12%; width:40rem; height:40rem; border-radius:50%; background:radial-gradient(circle, rgba(28,85,229,0.55) 0%, rgba(28,85,229,0) 70%); pointer-events:none; }
-  .pl-hero-glow-b { position:absolute; bottom:-25%; left:-14%; width:32rem; height:32rem; border-radius:50%; background:radial-gradient(circle, rgba(245,236,203,0.16) 0%, rgba(245,236,203,0) 70%); pointer-events:none; }
+  .pl-hero { position:relative; overflow:hidden; padding:3.5rem 0; text-align:center; min-height:560px; display:flex; align-items:center; background:linear-gradient(160deg, #FBFCFF 0%, #F0F4FF 55%, #FBFCFF 100%); }
+  .pl-hero-glow-a { position:absolute; top:-18%; right:-12%; width:40rem; height:40rem; border-radius:50%; background:radial-gradient(circle, rgba(28,85,229,0.12) 0%, rgba(28,85,229,0) 70%); pointer-events:none; }
+  .pl-hero-glow-b { position:absolute; bottom:-25%; left:-14%; width:32rem; height:32rem; border-radius:50%; background:radial-gradient(circle, rgba(245,236,203,0.8) 0%, rgba(245,236,203,0) 70%); pointer-events:none; }
   .pl-hero-content { position:relative; z-index:2; width:100%; display:flex; justify-content:center; }
-  .pl-hero-panel { backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:28px; padding:2.4rem 1.6rem; max-width:36rem; animation:pl-hero-in .7s cubic-bezier(.2,.8,.2,1) both; }
+  .pl-hero-panel { background:#fff; border:1px solid var(--pl-border); box-shadow:0 24px 60px rgba(13,27,62,0.1); border-radius:28px; padding:2.4rem 1.6rem; max-width:36rem; animation:pl-hero-in .7s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes pl-hero-in { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
   @media (prefers-reduced-motion: reduce) { .pl-hero-panel { animation:none; } }
-  .pl-eyebrow { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--pl-cream); margin-bottom:1.1rem; }
-  .pl-hero h1 { font-size:2rem; font-weight:800; letter-spacing:-0.02em; line-height:1.15; margin:0 auto 1.1rem; color:#fff; }
-  .pl-hero p { font-size:0.98rem; color:rgba(255,255,255,0.88); margin:0 auto 1.75rem; font-weight:400; line-height:1.6; }
+  .pl-eyebrow { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--pl-blue); margin-bottom:1.1rem; }
+  .pl-hero h1 { font-size:2rem; font-weight:800; letter-spacing:-0.02em; line-height:1.15; margin:0 auto 1.1rem; color:var(--pl-text); }
+  .pl-hero p { font-size:0.98rem; color:var(--pl-muted); margin:0 auto 1.75rem; font-weight:400; line-height:1.6; }
   .pl-hero-actions { display:flex; flex-direction:column; align-items:center; gap:0.8rem; }
-  .pl-login-link.pl-hero-login { color:rgba(255,255,255,0.8); }
   @media (min-width:1100px) {
     .pl-hero { min-height:600px; padding:5rem 0; }
     .pl-hero-panel { max-width:42rem; padding:3.2rem 3.5rem; }
@@ -2034,7 +2032,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <p>Un plan de entrenamiento 100% personalizado, adaptado a tus objetivos y tu estilo de vida.</p>
         <div class="pl-hero-actions">
           <span class="pl-btn pl-btn-primary" onclick="plScrollToContact()">Comienza aquí</span>
-          <span class="pl-login-link pl-hero-login" onclick="showScreen('screen-login')">¿Ya tenés cuenta? Iniciá sesión</span>
+          <span class="pl-login-link" onclick="showScreen('screen-login')">¿Ya tenés cuenta? Iniciá sesión</span>
         </div>
       </div>
     </div>
