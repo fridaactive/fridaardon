@@ -8,6 +8,6 @@ Para actualizar precios:
 3. Subir `PLANES_VERSION` en `admin.html` para que el celular no muestre la imagen vieja.
 
 Precios vigentes (desde enero 2027, y para toda clienta nueva):
-- Presencial: $30 sesión · Starter $240 · Active $360. Plan de alimentación con nutricionista +$20.
+- Presencial: $30 sesión · Starter $240 · Active $360.
 - Videollamada: $20 sesión · Starter $160 · Active $240. Incluye guía de alimentación.
 - Rutina online: $50/mes. Incluye guía de alimentación.

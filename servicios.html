@@ -281,7 +281,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
         <div style="font-size:0.65rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.08em;">En vivo · Videollamada</div>
         <div class="svc-price-badge" style="padding:0.25rem 0.55rem;">
-          <div class="svc-price-val" style="font-size:0.85rem;">$15</div>
+          <div class="svc-price-val" id="svc-price-vc-sesion" style="font-size:0.85rem;">$15</div>
           <div class="svc-price-unit" style="font-size:0.45rem;">/ sesión</div>
         </div>
       </div>
@@ -292,7 +292,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">2 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);">$130</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-vc-starter">$130</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 8 sesiones</div>
         </div>
       </div>
@@ -303,7 +303,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">3 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);">$190</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-vc-active">$190</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 12 sesiones</div>
         </div>
       </div>
@@ -312,7 +312,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
         <div style="font-size:0.65rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.08em;">Presencial · Hasta tu casa</div>
         <div class="svc-price-badge" style="padding:0.25rem 0.55rem;">
-          <div class="svc-price-val" style="font-size:0.85rem;">$25</div>
+          <div class="svc-price-val" id="svc-price-pr-sesion" style="font-size:0.85rem;">$25</div>
           <div class="svc-price-unit" style="font-size:0.45rem;">/ sesión</div>
         </div>
       </div>
@@ -323,7 +323,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">2 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);">$200</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-pr-starter">$200</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 8 sesiones</div>
         </div>
       </div>
@@ -334,7 +334,7 @@
           <div style="font-size:0.7rem;color:var(--muted);">3 sesiones por semana</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);">$300</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);" id="svc-price-pr-active">$300</div>
           <div style="font-size:0.55rem;color:var(--muted);">/mes · 12 sesiones</div>
         </div>
       </div>
@@ -377,5 +377,19 @@
   </div>
 
 </div>
+
+<script>
+  // Aumento de precio vigente desde el 1 de enero de 2027 (para toda clienta nueva).
+  if (new Date().toISOString().slice(0, 10) >= '2027-01-01') {
+    var svcPreciosNuevos = {
+      'svc-price-vc-sesion': '$20', 'svc-price-vc-starter': '$160', 'svc-price-vc-active': '$240',
+      'svc-price-pr-sesion': '$30', 'svc-price-pr-starter': '$240', 'svc-price-pr-active': '$360'
+    };
+    Object.keys(svcPreciosNuevos).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = svcPreciosNuevos[id];
+    });
+  }
+</script>
 </body>
 </html>

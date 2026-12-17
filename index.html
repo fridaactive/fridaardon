@@ -2120,7 +2120,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
  
         <div class="pl-plan-card pl-c-gold">
           <div class="pl-plan-badge pl-gold">El más flexible</div>
-          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val">$130</span><span class="pl-plan-price-unit">/mes</span></div>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-online">$130</span><span class="pl-plan-price-unit">/mes</span></div>
           <h3>Entrenamiento 1:1 online</h3>
           <p>Te guío en vivo por videollamada, corrigiendo cada repetición. Ideal si necesitás motivación y corrección constante.</p>
           <details class="pl-plan-details">
@@ -2137,7 +2137,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         </div>
  
         <div class="pl-plan-card pl-c-navy">
-          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val">$200</span><span class="pl-plan-price-unit">/mes</span></div>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-presencial">$200</span><span class="pl-plan-price-unit">/mes</span></div>
           <h3>Entrenamiento 1:1 presencial</h3>
           <p>Atención 100% presencial y personalizada, pensada para llevar tu potencial al siguiente nivel.</p>
           <details class="pl-plan-details">
@@ -3085,6 +3085,14 @@ var firebaseConfig = {
 try { firebase.initializeApp(firebaseConfig); } catch(e) {}
 
 function db() { return firebase.database(); }
+
+// Aumento de precio vigente desde el 1 de enero de 2027 (para toda clienta nueva).
+if (new Date().toISOString().slice(0, 10) >= '2027-01-01') {
+  var plPrecioOnlineEl = document.getElementById('pl-price-online');
+  if (plPrecioOnlineEl) plPrecioOnlineEl.textContent = '$160';
+  var plPrecioPresencialEl = document.getElementById('pl-price-presencial');
+  if (plPrecioPresencialEl) plPrecioPresencialEl.textContent = '$240';
+}
 
 // EmailJS: notifies Frida by email whenever someone registers. Best-effort —
 // never blocks or breaks the registration flow if it fails.
