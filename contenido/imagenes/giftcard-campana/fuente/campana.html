@@ -45,6 +45,18 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;width:350
 .inc .ic svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .inc b{display:block;font:400 34px/1.1 'Archivo Black'}
 .inc span{display:block;font:500 25px/1.3 'DM Sans';opacity:.75;margin-top:4px}
+.chk2{display:flex;gap:16px;align-items:flex-start;font:500 31px/1.3 Inter,sans-serif;padding:13px 0;border-bottom:1px solid #eee;color:#111}
+.chk2:last-child{border:0}
+.chk2 i{width:34px;height:34px;border-radius:50%;flex:none;margin-top:2px;background:#E0A800;display:grid;place-items:center}
+.chk2 i svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.grid2{left:50px;right:50px;top:740px;display:grid;grid-template-columns:1fr 1fr;gap:6px 0;justify-items:center;align-items:center}
+.grid2 img{height:150px}
+.stack{left:150px;right:150px;top:690px;display:flex;flex-direction:column;gap:18px}
+.pl{display:flex;align-items:center;gap:20px;background:#fff;border-radius:999px;padding:12px 30px 12px 12px;box-shadow:0 10px 22px -6px rgba(0,0,0,.45)}
+.pl .ic{width:76px;height:76px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.pl .ic svg{width:38px;height:38px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pl span{color:var(--navy);font:800 34px/1.1 'DM Sans'}
+.pl small{display:block;font:800 18px 'DM Sans';color:var(--blue);letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
 </style></head><body>
 
 <!-- ========== GIFT CARD NAVIDAD (historia) ========== -->
@@ -124,25 +136,27 @@ body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;width:350
 </div>
 <!-- 2 -->
 <div class="ab po" id="carrusel-2">
-  <div class="abs h1" style="left:80px;top:110px;font-size:84px">Todos tenemos<br>a alguien que…</div>
-  <div class="abs note" style="left:60px;right:60px;top:330px;padding-top:20px">
-    <div class="chk"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Dice que en enero sí empieza a entrenar</div>
-    <div class="chk"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Quiere sentirse con más energía</div>
-    <div class="chk"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>No sabe por dónde empezar</div>
-    <div class="chk"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Se merece un regalo que dure más que diciembre</div>
+  <img class="abs" src="bowl.jpg" style="left:-25px;top:-20px;width:1140px">
+  <div class="abs" style="inset:0;background:rgba(13,27,62,.18)"></div>
+  <div class="abs note" style="left:120px;right:120px;top:110px;padding:20px 30px 18px">
+    <div class="top" style="font-size:22px;margin-bottom:8px"><span>‹ Notas</span><span>Listo</span></div>
+    <div style="font:800 40px/1.15 Inter,sans-serif;margin-bottom:6px">Todos tenemos a alguien que…</div>
+    <div class="chk2"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Dice que en enero sí empieza a entrenar</div>
+    <div class="chk2"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Quiere sentirse con más energía</div>
+    <div class="chk2"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>No sabe por dónde empezar</div>
+    <div class="chk2"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Se merece un regalo que dure más que diciembre</div>
   </div>
-  <div class="abs script" style="left:0;right:0;top:1080px;text-align:center;color:var(--blue);transform:rotate(-4deg)">Y pensando en esa persona…</div>
-  <div class="dots" style="color:var(--navy)"><span></span><span class="on"></span><span></span><span></span><span></span></div>
+  <div class="abs" style="left:0;right:0;top:1130px;text-align:center"><span style="display:inline-block;background:#fff;color:var(--navy);font:800 30px 'DM Sans';padding:16px 30px;border-radius:999px;box-shadow:0 10px 24px -6px rgba(0,0,0,.4)">¿Ya pensaste en alguien? Desliza →</span></div>
+  <div class="dots" style="color:#fff"><span></span><span class="on"></span><span></span><span></span><span></span></div>
 </div>
 <!-- 3 -->
-<div class="ab po" id="carrusel-3" style="color:#fff;background:radial-gradient(70% 45% at 50% 50%,rgba(28,85,229,.6),transparent 70%),linear-gradient(170deg,#12286A,#0D1B3E 60%,#0A1430)">
-  <i class="spark" style="--s:40px;left:920px;top:150px"></i><i class="spark" style="--s:22px;left:980px;top:230px"></i><i class="spark" style="--s:28px;left:110px;top:1060px"></i>
-  <div class="abs script" style="left:0;right:0;top:90px;text-align:center;color:var(--gold);font-size:100px;transform:rotate(-4deg)">…creé esto</div>
-  <img class="abs card" src="giftcard.png" style="left:140px;top:250px;width:800px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))">
-  <img class="abs" src="burbuja-1-clase-gratis.png" style="left:30px;top:200px;width:430px;transform:rotate(-5deg)">
-  <img class="abs" src="burbuja-2-entrenamiento-online.png" style="right:20px;top:760px;width:520px;transform:rotate(4deg)">
-  <img class="abs" src="burbuja-3-guia-alimentacion.png" style="left:20px;top:900px;width:500px;transform:rotate(-3deg)">
-  <img class="abs" src="burbuja-4-seguimiento-progreso.png" style="right:60px;top:1040px;width:420px;transform:rotate(3deg)">
+<div class="ab po" id="carrusel-3" style="color:#fff">
+  <img class="abs" src="waffles.jpg" style="left:-560px;top:0;height:1350px;filter:blur(3px)">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(13,27,62,.55),rgba(13,27,62,.78) 55%,rgba(10,20,48,.92))"></div>
+  <div class="abs" style="left:0;right:0;top:80px;text-align:center;font:400 60px/1.1 'Archivo Black'">Así que creé esto</div>
+  <div class="abs" style="left:0;right:0;top:160px;text-align:center;font:700 30px 'DM Sans';color:var(--cream)">La gift card FridaActive</div>
+  <img class="abs card" src="giftcard.png" style="left:165px;top:200px;width:750px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))">
+  <div class="abs stack"><div class="pl"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3-6 3 3v4M6 12l3-4 4 1 2 4 3 1M11 15l1-5"/></svg></div><span><small>Clase gratis</small>Run &amp; Strength · 17 de enero</span></div><div class="pl"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div><span><small>1 mes de</small>Entrenamiento online</span></div><div class="pl"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg></div><span><small>Incluye</small>Guía de alimentación</span></div><div class="pl"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><span><small>Seguimiento</small>De tu progreso</span></div></div>
   <div class="dots" style="color:#fff"><span></span><span></span><span class="on"></span><span></span><span></span></div>
 </div>
 <!-- 4 -->
