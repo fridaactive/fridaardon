@@ -936,11 +936,13 @@
   .pl-pill-nav a.pl-active:hover { background:var(--pl-blue); color:#fff; }
   @media (min-width:760px) { .pl-pill-nav { display:flex; } }
   .pl-btn { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.85rem; padding:0.7rem 1.3rem; border-radius:100px; border:none; cursor:pointer; text-decoration:none; transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease, color .16s ease, border-color .16s ease; }
-  .pl-btn-primary { background:var(--pl-pop); color:#fff; box-shadow:0 4px 0 var(--pl-pop-dk); }
+  .pl-btn-primary { position:relative; background:var(--pl-pop); color:#fff; box-shadow:0 4px 0 var(--pl-pop-dk); }
+  .pl-btn-primary::before { content:''; position:absolute; inset:-6px; border-radius:100px; background:var(--pl-pop); opacity:0.35; z-index:-1; animation:plCtaPulse 2.6s ease-in-out infinite; }
+  @keyframes plCtaPulse { 0%,100% { opacity:0.35; transform:scale(1); } 50% { opacity:0; transform:scale(1.18); } }
   .pl-btn-primary:hover { background:#FF7452; transform:translateY(-2px); box-shadow:0 6px 0 var(--pl-pop-dk); }
   .pl-btn-arrow { transition:transform .18s ease; }
   .pl-btn-primary:hover .pl-btn-arrow { transform:translateX(3px); }
-  @media (prefers-reduced-motion: reduce) { .pl-btn-arrow { transition:none; } .pl-btn-primary:hover .pl-btn-arrow { transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .pl-btn-arrow { transition:none; } .pl-btn-primary:hover .pl-btn-arrow { transform:none; } .pl-btn-primary::before { animation:none; opacity:0; } }
   .pl-btn-primary:active { transform:translateY(2px); box-shadow:0 2px 0 var(--pl-pop-dk); }
   .pl-btn-outline { background:transparent; border:1.5px solid var(--pl-blue); color:var(--pl-blue); }
   .pl-btn-outline:hover { background:#EEF3FF; transform:translateY(-2px); }
@@ -1005,7 +1007,28 @@
   #screen-public-landing section { padding:4rem 0; }
   html.pl-reveal-active #screen-public-landing .pl-reveal { opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
   html.pl-reveal-active #screen-public-landing .pl-reveal.pl-revealed { opacity:1; transform:none; }
+  html.pl-reveal-active #screen-public-landing .pl-reveal-left { transform:translateX(-26px); }
+  html.pl-reveal-active #screen-public-landing .pl-reveal-right { transform:translateX(26px); }
+  html.pl-reveal-active #screen-public-landing .pl-reveal-scale { transform:scale(0.93); }
+  html.pl-reveal-active #screen-public-landing .pl-reveal-left.pl-revealed,
+  html.pl-reveal-active #screen-public-landing .pl-reveal-right.pl-revealed,
+  html.pl-reveal-active #screen-public-landing .pl-reveal-scale.pl-revealed { transform:none; }
   @media (prefers-reduced-motion: reduce) { html.pl-reveal-active #screen-public-landing .pl-reveal { opacity:1; transform:none; transition:none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(1),
+    html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(1),
+    html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(1),
+    html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(1) { transition-delay:0s; }
+    html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(2),
+    html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(2),
+    html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(2),
+    html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(2) { transition-delay:.1s; }
+    html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(3),
+    html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(3),
+    html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(3),
+    html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(3) { transition-delay:.2s; }
+    html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(4) { transition-delay:.3s; }
+  }
   .pl-sec-head { text-align:center; max-width:30rem; margin:0 auto 2.5rem; }
   .pl-kicker { font-size:0.75rem; font-weight:700; color:var(--pl-blue); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem; }
   .pl-sec-head h2 { font-size:1.55rem; font-weight:800; color:var(--pl-text); margin:0 0 0.5rem; }
@@ -2098,18 +2121,18 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <div class="pl-kicker">Beneficios</div>
         <h2>Beneficios que adquirís con nuestros planes</h2>
       </div>
-      <div class="pl-benefits pl-reveal">
-        <div class="pl-benefit">
+      <div class="pl-benefits">
+        <div class="pl-benefit pl-reveal">
           <div class="pl-benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg></div>
           <h3>100% personalizado</h3>
           <p>Tu plan se arma según tu objetivo: aumentar masa muscular, bajar de peso, o mejorar resistencia y rendimiento.</p>
         </div>
-        <div class="pl-benefit">
+        <div class="pl-benefit pl-reveal">
           <div class="pl-benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4V5Z"/></svg></div>
           <h3>Seguimiento directo</h3>
           <p>Comunicación directa por el chat de tu cuenta o WhatsApp para tus dudas puntuales — siempre atenta a tu progreso.</p>
         </div>
-        <div class="pl-benefit">
+        <div class="pl-benefit pl-reveal">
           <div class="pl-benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 3.2"/></svg></div>
           <h3>Flexibilidad</h3>
           <p>Entrenás donde y cuando puedas, según el tiempo que tengas disponible: en casa, en el gym, o donde te encuentres.</p>
@@ -2126,7 +2149,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <h2>Así se ve entrenar en FridaActive</h2>
         <p>Un vistazo rápido a tu inicio, tu rutina, tu plan de alimentación y todo lo que vas a encontrar en la web.</p>
       </div>
-      <div class="pl-preview-frame pl-reveal" id="pl-preview-frame">
+      <div class="pl-preview-frame pl-reveal pl-reveal-scale" id="pl-preview-frame">
         <video class="pl-preview-video" id="pl-preview-video" src="contenido/imagenes/tv/FridaActive-recorrido-pagina-web.mp4" poster="contenido/imagenes/tv/recorrido-poster.jpg" preload="metadata" playsinline></video>
         <button class="pl-preview-play" id="pl-preview-play" aria-label="Reproducir video">
           <span class="pl-preview-play-circle">
@@ -2146,9 +2169,9 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="pl-planes-note-wrap pl-reveal" id="pl-planes-note-wrap">
         <div class="pl-planes-note">💛 Precio de lanzamiento: 15% de descuento en diciembre en los planes 1:1</div>
       </div>
-      <div class="pl-planes pl-reveal">
+      <div class="pl-planes">
 
-        <div class="pl-plan-card pl-c-blue">
+        <div class="pl-plan-card pl-c-blue pl-reveal">
           <div class="pl-plan-top">
             <span class="pl-plan-icon" aria-hidden="true">📲</span>
             <span class="pl-plan-badge pl-blue">El más popular</span>
@@ -2174,7 +2197,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <a class="pl-btn pl-btn-outline" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20comenzar%20una%20rutina%20online" target="_blank">Quiero comenzar</a>
         </div>
 
-        <div class="pl-plan-card pl-c-gold pl-featured">
+        <div class="pl-plan-card pl-c-gold pl-featured pl-reveal">
           <div class="pl-plan-top">
             <span class="pl-plan-icon" aria-hidden="true">🎥</span>
             <span class="pl-plan-badge pl-gold">El más flexible</span>
@@ -2205,7 +2228,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <a class="pl-btn pl-btn-outline" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20comenzar%20entrenamiento%201%3A1%20online" target="_blank">Quiero comenzar</a>
         </div>
 
-        <div class="pl-plan-card pl-c-navy">
+        <div class="pl-plan-card pl-c-navy pl-reveal">
           <div class="pl-plan-top">
             <span class="pl-plan-icon" aria-hidden="true">🤝</span>
             <span class="pl-plan-badge pl-navy">Atención 100% personal</span>
@@ -2247,8 +2270,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <h2>Lo que dicen nuestras clientas</h2>
         <p>Historias reales de quienes ya entrenan con estructura.</p>
       </div>
-      <div class="pl-testimonios pl-reveal">
-        <div class="pl-testi-card pl-c-blue">
+      <div class="pl-testimonios">
+        <div class="pl-testi-card pl-c-blue pl-reveal pl-reveal-left">
           <div class="pl-testi-stars">★★★★★</div>
           <div class="pl-testi-quote"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-4v-10h10z"/></svg></div>
           <p class="pl-testi-text">Me está gustando mucho los ejercicios de la página, los estoy disfrutando mucho 💪</p>
@@ -2260,7 +2283,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             </div>
           </div>
         </div>
-        <div class="pl-testi-card pl-c-gold">
+        <div class="pl-testi-card pl-c-gold pl-reveal pl-reveal-scale">
           <div class="pl-testi-stars">★★★★★</div>
           <div class="pl-testi-quote"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-4v-10h10z"/></svg></div>
           <p class="pl-testi-text">Sí logré entregar hoy 🙌 y súper chivo, muy bien explicado y fácil de entender 😊</p>
@@ -2272,7 +2295,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             </div>
           </div>
         </div>
-        <div class="pl-testi-card pl-c-navy">
+        <div class="pl-testi-card pl-c-navy pl-reveal pl-reveal-right">
           <div class="pl-testi-stars">★★★★★</div>
           <div class="pl-testi-quote"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-4v-10h10z"/></svg></div>
           <p class="pl-testi-text">Ya estuve curioseando y está súper cool la web 😊</p>
@@ -2295,23 +2318,23 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <h2>Experiencias FridaActive</h2>
         <p>Sumá a Frida a tu próxima celebración, evento o jornada corporativa.</p>
       </div>
-      <div class="pl-servicios pl-reveal">
-        <div class="pl-service">
+      <div class="pl-servicios">
+        <div class="pl-service pl-reveal">
           <div class="pl-benefit-icon" style="margin:0 auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M11 19c0-3 2.2-5 5-5s5 2 5 5"/></svg></div>
           <h3>Entrenamientos grupales</h3>
           <p>Sumá a tus amigas o compañeras a clases funcionales o de pilates, y entrenen juntas.</p>
         </div>
-        <div class="pl-service">
+        <div class="pl-service pl-reveal">
           <div class="pl-benefit-icon" style="margin:0 auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></div>
           <h3>Cobertura de eventos</h3>
           <p>Activaciones de fitness para tu evento, empresa o comunidad.</p>
         </div>
-        <div class="pl-service">
+        <div class="pl-service pl-reveal">
           <div class="pl-benefit-icon" style="margin:0 auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v3M9 3.5c0 1.2.9 1.5.9 2.5S9 7.5 9 8.5M15 3.5c0 1.2-.9 1.5-.9 2.5S15 7.5 15 8.5"/><rect x="4" y="9" width="16" height="10" rx="1.5"/><path d="M4 14h16"/></svg></div>
           <h3>Birthday class</h3>
           <p>Una clase especial para celebrar tu cumple entrenando.</p>
         </div>
-        <div class="pl-service">
+        <div class="pl-service pl-reveal">
           <div class="pl-benefit-icon" style="margin:0 auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
           <h3>Pausas activas para empresas</h3>
           <p>Programas de movimiento en tu oficina para prevenir el sedentarismo y mejorar el bienestar del equipo.</p>
