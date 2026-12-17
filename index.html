@@ -1017,10 +1017,12 @@
     .pl-sec-head p { font-size:1.02rem; }
   }
 
-  .pl-planes { display:grid; grid-template-columns:1fr; gap:1.25rem; }
+  .pl-planes-note { text-align:center; font-size:0.82rem; color:#8A6D14; background:#FBF1D2; display:inline-block; padding:0.45rem 0.9rem; border-radius:100px; margin:-0.75rem auto 2rem; }
+  .pl-planes-note-wrap { text-align:center; }
+  .pl-planes { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
   @media (min-width:700px) { .pl-planes { grid-template-columns:repeat(3,1fr); } }
   @media (min-width:1100px) { .pl-planes { gap:1.75rem; } }
-  .pl-plan-card { border:1.5px solid var(--pl-border); border-top:5px solid var(--pl-border); border-radius:16px; padding:1.6rem 1.4rem; background:#fff; transition:transform .22s ease, box-shadow .22s ease; }
+  .pl-plan-card { display:flex; flex-direction:column; border:1.5px solid var(--pl-border); border-top:5px solid var(--pl-border); border-radius:16px; padding:1.6rem 1.4rem; background:#fff; transition:transform .22s ease, box-shadow .22s ease; }
   .pl-plan-card:hover { transform:translateY(-6px); box-shadow:0 20px 40px rgba(13,27,62,0.1); }
   @media (prefers-reduced-motion: reduce) { .pl-plan-card { transition:none; } .pl-plan-card:hover { transform:none; } }
   @media (min-width:1100px) {
@@ -1032,18 +1034,33 @@
   .pl-plan-card.pl-c-blue h3 { color:var(--pl-blue-dk); }
   .pl-plan-card.pl-c-gold { border-top-color:#C9A22B; }
   .pl-plan-card.pl-c-gold h3 { color:#8A6D14; }
-  .pl-plan-card.pl-c-navy { border-top-color:var(--pl-text); opacity:0.94; }
-  .pl-plan-badge { display:inline-block; font-size:0.65rem; font-weight:700; padding:0.22rem 0.65rem; border-radius:100px; margin-bottom:0.6rem; }
+  .pl-plan-card.pl-c-navy { border-top-color:var(--pl-text); }
+  .pl-plan-card.pl-featured { background:#FFFDF6; box-shadow:0 14px 34px rgba(138,109,20,0.14); }
+  @media (min-width:700px) { .pl-plan-card.pl-featured { transform:translateY(-10px); } .pl-plan-card.pl-featured:hover { transform:translateY(-15px); } }
+  @media (prefers-reduced-motion: reduce) { .pl-plan-card.pl-featured { transform:none; } .pl-plan-card.pl-featured:hover { transform:none; } }
+  .pl-plan-top { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.9rem; }
+  .pl-plan-icon { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0; }
+  .pl-c-blue .pl-plan-icon { background:#EEF3FF; }
+  .pl-c-gold .pl-plan-icon { background:#FBF1D2; }
+  .pl-c-navy .pl-plan-icon { background:#EDEFF4; }
+  .pl-plan-badge { display:inline-block; font-size:0.65rem; font-weight:700; padding:0.3rem 0.65rem; border-radius:100px; white-space:nowrap; }
   .pl-plan-badge.pl-blue { background:#EEF3FF; color:var(--pl-blue-dk); }
   .pl-plan-badge.pl-gold { background:#FBF1D2; color:#8A6D14; }
-  .pl-plan-discount { display:inline-flex; align-items:center; gap:0.3rem; font-size:0.68rem; font-weight:700; background:#FBF1D2; color:#8A6D14; padding:0.25rem 0.6rem; border-radius:100px; margin-bottom:0.5rem; }
-  .pl-plan-price { display:flex; align-items:baseline; gap:0.3rem; margin-bottom:0.4rem; }
+  .pl-plan-badge.pl-navy { background:#EDEFF4; color:var(--pl-text); }
+  .pl-plan-card h3 { font-size:0.98rem; font-weight:800; margin:0 0 0.3rem; color:var(--pl-text); }
+  .pl-plan-tagline { font-size:0.82rem; color:var(--pl-muted); line-height:1.45; margin:0 0 1.1rem; min-height:2.3em; }
+  .pl-plan-price { display:flex; align-items:baseline; gap:0.3rem; }
   .pl-plan-price .pl-plan-price-from { font-size:0.72rem; color:var(--pl-muted); }
-  .pl-plan-price .pl-plan-price-val { font-size:1.4rem; font-weight:800; color:var(--pl-text); }
-  .pl-plan-price .pl-plan-price-unit { font-size:0.75rem; color:var(--pl-muted); }
-  .pl-plan-price-strike { font-size:0.85rem; color:var(--pl-muted); text-decoration:line-through; margin-left:0.15rem; }
-  .pl-plan-card h3 { font-size:0.98rem; font-weight:800; margin:0 0 0.5rem; color:var(--pl-text); }
-  .pl-plan-card p { font-size:0.85rem; color:var(--pl-muted); line-height:1.5; margin:0 0 0.6rem; }
+  .pl-plan-price .pl-plan-price-val { font-size:1.65rem; font-weight:800; color:var(--pl-text); }
+  .pl-plan-price .pl-plan-price-unit { font-size:0.78rem; color:var(--pl-muted); }
+  .pl-plan-price-discount { display:flex; align-items:center; gap:0.5rem; margin:0.4rem 0 1.1rem; }
+  .pl-plan-price-off { display:inline-block; font-size:0.72rem; font-weight:800; background:#2a9d5c; color:#fff; padding:0.12rem 0.5rem; border-radius:6px; }
+  .pl-plan-price-strike { font-size:0.85rem; color:var(--pl-muted); text-decoration:line-through; }
+  .pl-plan-card > .pl-plan-price { margin-bottom:1.1rem; }
+  .pl-plan-highlights { list-style:none; margin:0 0 0.9rem; padding:0.9rem 0 0; border-top:1px solid var(--pl-border); font-size:0.84rem; color:var(--pl-text); }
+  .pl-plan-highlights li { display:flex; gap:0.5rem; padding:0.3rem 0; }
+  .pl-plan-highlights li span { color:#2a9d5c; font-weight:800; flex-shrink:0; }
+  .pl-plan-card p.pl-plan-desc { font-size:0.85rem; color:var(--pl-muted); line-height:1.5; margin:0 0 0.6rem; }
   .pl-plan-details summary { list-style:none; cursor:pointer; font-size:0.8rem; font-weight:700; color:var(--pl-blue); display:flex; align-items:center; gap:0.35rem; }
   .pl-plan-details summary::-webkit-details-marker { display:none; }
   .pl-plan-details summary::after { content:'⌄'; font-size:0.85rem; }
@@ -1051,7 +1068,8 @@
   .pl-plan-details ul { list-style:none; margin:0.75rem 0 0; padding:0; font-size:0.8rem; color:var(--pl-muted); }
   .pl-plan-details ul li { display:flex; gap:0.4rem; padding:0.28rem 0; }
   .pl-plan-details ul li span { color:var(--pl-blue); font-weight:800; flex-shrink:0; }
-  .pl-plan-card .pl-btn { width:100%; margin-top:1rem; }
+  .pl-plan-card .pl-plan-spacer { flex:1; }
+  .pl-plan-card .pl-btn { width:100%; margin-top:1.1rem; }
  
   .pl-benefits { display:grid; grid-template-columns:1fr; gap:1.75rem; text-align:center; }
   @media (min-width:700px) { .pl-benefits { grid-template-columns:repeat(3,1fr); } }
@@ -2119,15 +2137,27 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <div class="pl-kicker">Planes</div>
         <h2>Tres formas de entrenar, vos elegís cuál se adapta a ti</h2>
       </div>
+      <div class="pl-planes-note-wrap pl-reveal" id="pl-planes-note-wrap">
+        <div class="pl-planes-note">💛 Precio de lanzamiento: 15% de descuento en diciembre en los planes 1:1</div>
+      </div>
       <div class="pl-planes pl-reveal">
- 
+
         <div class="pl-plan-card pl-c-blue">
-          <div class="pl-plan-badge pl-blue">El más popular</div>
-          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val">$50</span><span class="pl-plan-price-unit">/mes</span></div>
+          <div class="pl-plan-top">
+            <span class="pl-plan-icon" aria-hidden="true">📲</span>
+            <span class="pl-plan-badge pl-blue">El más popular</span>
+          </div>
           <h3>Rutina online</h3>
-          <p>Entrenás por tu cuenta con una estructura de entrenamiento hecha a tu medida. A través de la plataforma lograrás progreso y tendrás una guía de ejercicios que te ayudará a entrenar con técnica y confianza.</p>
+          <p class="pl-plan-tagline">Entrenás a tu ritmo, con estructura y seguimiento real.</p>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val">$50</span><span class="pl-plan-price-unit">/mes</span></div>
+          <ul class="pl-plan-highlights">
+            <li><span>✓</span> Rutina de entrenamiento hecha a tu medida</li>
+            <li><span>✓</span> Seguimiento de tu progreso en la plataforma</li>
+            <li><span>✓</span> Descuentos exclusivos con marcas aliadas</li>
+          </ul>
+          <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
-            <summary>Ver beneficios</summary>
+            <summary>Ver todo lo incluido</summary>
             <ul>
               <li><span>✓</span> Descripción y video de cada ejercicio</li>
               <li><span>✓</span> Seguimiento de tu progreso dentro de tu cuenta en la web</li>
@@ -2137,15 +2167,27 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           </details>
           <a class="pl-btn pl-btn-outline" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20comenzar%20una%20rutina%20online" target="_blank">Quiero comenzar</a>
         </div>
- 
-        <div class="pl-plan-card pl-c-gold">
-          <div class="pl-plan-badge pl-gold">El más flexible</div>
-          <div class="pl-plan-discount" id="pl-discount-online">🎉 15% off · diciembre</div>
-          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-online">$136</span><span class="pl-plan-price-unit">/mes</span><span class="pl-plan-price-strike" id="pl-price-online-strike">$160</span></div>
+
+        <div class="pl-plan-card pl-c-gold pl-featured">
+          <div class="pl-plan-top">
+            <span class="pl-plan-icon" aria-hidden="true">🎥</span>
+            <span class="pl-plan-badge pl-gold">El más flexible</span>
+          </div>
           <h3>Entrenamiento 1:1 online</h3>
-          <p>Te guío en vivo por videollamada, corrigiendo cada repetición. Ideal si necesitás motivación y corrección constante.</p>
+          <p class="pl-plan-tagline">Te guío en vivo por videollamada, corrigiendo cada repetición.</p>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-online">$136</span><span class="pl-plan-price-unit">/mes</span></div>
+          <div class="pl-plan-price-discount" id="pl-discount-online">
+            <span class="pl-plan-price-off">-15%</span>
+            <span class="pl-plan-price-strike" id="pl-price-online-strike">$160</span>
+          </div>
+          <ul class="pl-plan-highlights">
+            <li><span>✓</span> Sesiones en vivo por videollamada</li>
+            <li><span>✓</span> Corrección de técnica en tiempo real</li>
+            <li><span>✓</span> Ajustes a tu plan según tu progreso</li>
+          </ul>
+          <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
-            <summary>Ver beneficios</summary>
+            <summary>Ver todo lo incluido</summary>
             <ul>
               <li><span>✓</span> Sesiones en vivo por videollamada</li>
               <li><span>✓</span> Corrección de técnica en tiempo real</li>
@@ -2156,14 +2198,27 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           </details>
           <a class="pl-btn pl-btn-outline" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20comenzar%20entrenamiento%201%3A1%20online" target="_blank">Quiero comenzar</a>
         </div>
- 
+
         <div class="pl-plan-card pl-c-navy">
-          <div class="pl-plan-discount" id="pl-discount-presencial">🎉 15% off · diciembre</div>
-          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-presencial">$204</span><span class="pl-plan-price-unit">/mes</span><span class="pl-plan-price-strike" id="pl-price-presencial-strike">$240</span></div>
+          <div class="pl-plan-top">
+            <span class="pl-plan-icon" aria-hidden="true">🤝</span>
+            <span class="pl-plan-badge pl-navy">Atención 100% personal</span>
+          </div>
           <h3>Entrenamiento 1:1 presencial</h3>
-          <p>Atención 100% presencial y personalizada, pensada para llevar tu potencial al siguiente nivel.</p>
+          <p class="pl-plan-tagline">Atención presencial y personalizada para llevar tu potencial al siguiente nivel.</p>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-presencial">$204</span><span class="pl-plan-price-unit">/mes</span></div>
+          <div class="pl-plan-price-discount" id="pl-discount-presencial">
+            <span class="pl-plan-price-off">-15%</span>
+            <span class="pl-plan-price-strike" id="pl-price-presencial-strike">$240</span>
+          </div>
+          <ul class="pl-plan-highlights">
+            <li><span>✓</span> Servicio a domicilio: tu casa, gym, parque, etc.</li>
+            <li><span>✓</span> Corrección de técnica y posturas</li>
+            <li><span>✓</span> Plan y seguimiento sesión a sesión</li>
+          </ul>
+          <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
-            <summary>Ver beneficios</summary>
+            <summary>Ver todo lo incluido</summary>
             <ul>
               <li><span>✓</span> Servicio a domicilio: tu casa, gym, parque, etc.</li>
               <li><span>✓</span> Corrección de técnica y posturas</li>
@@ -2174,7 +2229,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           </details>
           <a class="pl-btn pl-btn-outline" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20comenzar%20entrenamiento%201%3A1%20presencial" target="_blank">Quiero comenzar</a>
         </div>
- 
+
       </div>
     </div>
   </section>
@@ -3118,7 +3173,7 @@ if (new Date().toISOString().slice(0, 10) >= '2027-01-01') {
   if (plPrecioOnlineEl) plPrecioOnlineEl.textContent = '$160';
   var plPrecioPresencialEl = document.getElementById('pl-price-presencial');
   if (plPrecioPresencialEl) plPrecioPresencialEl.textContent = '$240';
-  ['pl-discount-online', 'pl-discount-presencial', 'pl-price-online-strike', 'pl-price-presencial-strike'].forEach(function(id) {
+  ['pl-discount-online', 'pl-discount-presencial', 'pl-price-online-strike', 'pl-price-presencial-strike', 'pl-planes-note-wrap'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
