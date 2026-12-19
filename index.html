@@ -1096,8 +1096,8 @@
   .pl-plan-badge.pl-gold { background:#FBF1D2; color:#8A6D14; }
   .pl-plan-badge.pl-navy { background:#EDEFF4; color:var(--pl-text); }
   .pl-plan-card h3 { font-size:0.98rem; font-weight:800; margin:0 0 0.3rem; color:var(--pl-text); }
-  .pl-plan-tagline { font-size:0.82rem; color:var(--pl-muted); line-height:1.45; margin:0 0 1.1rem; min-height:2.3em; }
-  .pl-plan-price { display:flex; align-items:baseline; gap:0.3rem; }
+  .pl-plan-tagline { font-size:0.82rem; color:var(--pl-muted); line-height:1.45; margin:0 0 1.1rem; min-height:4.1rem; }
+  .pl-plan-price { display:flex; align-items:baseline; gap:0.3rem; min-height:3.4rem; align-content:flex-start; }
   .pl-plan-price .pl-plan-price-from { font-size:0.72rem; color:var(--pl-muted); }
   .pl-plan-price .pl-plan-price-val { font-size:1.65rem; font-weight:800; color:var(--pl-text); }
   .pl-plan-price .pl-plan-price-unit { font-size:0.78rem; color:var(--pl-muted); }
@@ -1106,7 +1106,7 @@
   .pl-plan-price-strike { font-size:0.85rem; color:var(--pl-muted); text-decoration:line-through; }
   .pl-plan-card > .pl-plan-price { margin-bottom:1.1rem; }
   .pl-plan-highlights { list-style:none; margin:0 0 0.9rem; padding:0.9rem 0 0; border-top:1px solid var(--pl-border); font-size:0.84rem; color:var(--pl-text); }
-  .pl-plan-highlights li { display:flex; gap:0.5rem; padding:0.3rem 0; }
+  .pl-plan-highlights li { display:flex; gap:0.5rem; padding:0.3rem 0; min-height:2.5em; align-items:flex-start; }
   .pl-plan-highlights li span { color:#2a9d5c; font-weight:800; flex-shrink:0; }
   .pl-plan-card p.pl-plan-desc { font-size:0.85rem; color:var(--pl-muted); line-height:1.5; margin:0 0 0.6rem; }
   .pl-plan-details summary { list-style:none; cursor:pointer; font-size:0.8rem; font-weight:700; color:var(--pl-blue); display:flex; align-items:center; gap:0.35rem; }
@@ -1163,6 +1163,8 @@
   .pl-testi-card:hover { transform:translateY(-5px); box-shadow:0 18px 36px rgba(13,27,62,0.12); }
   .pl-testi-card.pl-c-gold { border-top-color:#C9A22B; }
   .pl-testi-card.pl-c-navy { border-top-color:var(--pl-text); }
+  .pl-testi-card.pl-c-gold .pl-testi-avatar { background:#C9A22B; }
+  .pl-testi-card.pl-c-navy .pl-testi-avatar { background:var(--pl-text); }
   .pl-testi-stars { color:#D9A62B; font-size:0.8rem; letter-spacing:0.18em; margin-bottom:0.9rem; }
   .pl-testi-quote { width:42px; height:42px; border-radius:50%; background:#EEF3FF; color:var(--pl-blue); display:flex; align-items:center; justify-content:center; margin-bottom:1.1rem; }
   .pl-testi-quote svg { display:block; }
@@ -1187,11 +1189,15 @@
   .pl-service h3 { font-size:0.88rem; font-weight:800; margin:0.7rem 0 0.35rem; color:var(--pl-text); text-align:center; }
   .pl-service p { font-size:0.78rem; color:var(--pl-muted); text-align:center; margin:0; }
   .pl-service .pl-benefit-icon { width:40px; height:40px; }
-  .pl-events-block { margin-top:3rem; text-align:center; }
-  .pl-events-note { font-size:0.82rem; font-weight:700; color:var(--pl-muted); margin-bottom:1.25rem; }
+  .fa-events-v2 { margin-top:3rem; padding:2rem 1.25rem 2.25rem; border:1px solid var(--pl-border); border-radius:22px; background:#fff; text-align:center; }
+  @media (min-width:700px) { .fa-events-v2 { padding:2.5rem 2.5rem 2.75rem; } }
+  .fa-events-head { margin-bottom:1.5rem; }
+  .fa-events-head .pl-kicker { margin-bottom:0.3rem; }
+  .fa-events-head p { font-size:0.88rem; color:var(--pl-muted); margin:0; }
   .pl-events-grid { display:grid; grid-template-columns:1fr; gap:1.25rem; max-width:40rem; margin:0 auto; }
   @media (min-width:700px) { .pl-events-grid { grid-template-columns:1fr 1fr; gap:1.75rem; } }
   .pl-events-grid .pl-comunidad-photo img { aspect-ratio:3/4; }
+  .fa-events-card { position:relative; }
  
   .pl-contact { background:linear-gradient(180deg,#0B1230 0%,#131C42 100%); }
   .pl-contact .pl-kicker { color:var(--pl-cream); }
@@ -1199,9 +1205,13 @@
   .pl-contact .pl-sec-head p { color:rgba(255,255,255,0.55); }
   .pl-contact-form { max-width:26rem; margin:0 auto; }
   .pl-field { margin-bottom:0.9rem; }
-  .pl-field input { width:100%; padding:0.85rem 1rem; border-radius:12px; border:1.5px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.05); color:#fff; font-size:0.9rem; font-family:'DM Sans',sans-serif; }
+  .pl-field input { width:100%; padding:0.85rem 1rem; border-radius:12px; border:1.5px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.05); color:#fff; font-size:0.9rem; font-family:'DM Sans',sans-serif; transition:border-color .16s ease, background-color .16s ease, box-shadow .16s ease; }
   .pl-field input::placeholder { color:rgba(255,255,255,0.4); }
-  .pl-field input:focus { outline:none; border-color:var(--pl-blue); }
+  .pl-field input:hover { border-color:rgba(255,255,255,0.28); background:rgba(255,255,255,0.08); }
+  .pl-field input:focus { outline:none; border-color:var(--pl-blue); background:rgba(255,255,255,0.08); box-shadow:0 0 0 3px rgba(28,85,229,0.25); }
+  .pl-field input:active { border-color:var(--pl-blue); }
+  .pl-field input:focus-visible { outline:2px solid var(--pl-cream); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce) { .pl-field input { transition:none; } }
   .pl-contact-submit { width:100%; background:var(--pl-blue); color:#fff; border:none; font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.9rem; padding:0.9rem; border-radius:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.5rem; margin-top:0.3rem; }
   .pl-contact-success { display:none; text-align:center; max-width:24rem; margin:0 auto; }
   .pl-contact-success.pl-open { display:block; }
@@ -2192,10 +2202,12 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   box-shadow: 0 16px 32px rgba(13,27,62,0.08);
   transform: translateY(-4px);
 }
-#screen-public-landing .pl-benefit-icon {
+#screen-public-landing .pl-benefits .pl-benefit-icon {
   box-shadow: 0 0 0 0 rgba(28,85,229,0);
   transition: box-shadow .25s ease, transform .25s ease;
+  flex-shrink: 0;
 }
+#screen-public-landing .pl-benefits .pl-benefit-icon svg { width: 20px; height: 20px; flex-shrink: 0; }
 #screen-public-landing .pl-benefit:hover .pl-benefit-icon { box-shadow: 0 0 0 6px rgba(28,85,229,0.1); transform: scale(1.06); }
 @media (prefers-reduced-motion: reduce) {
   #screen-public-landing .pl-benefit, #screen-public-landing .pl-benefit-icon { transition: none; }
@@ -2260,6 +2272,27 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   #screen-public-landing .pl-comunidad-photo img, #screen-public-landing .pl-comunidad-photo::after { transition: none; }
   #screen-public-landing .pl-comunidad-photo:hover img { transform: none; }
 }
+#screen-public-landing .fa-events-card { transition: transform .25s ease, box-shadow .25s ease; border-radius: 18px; }
+#screen-public-landing .fa-events-card .pl-comunidad-photo { border-radius: 18px; }
+#screen-public-landing .fa-events-card:hover { transform: translateY(-6px); box-shadow: 0 22px 45px rgba(13,27,62,0.16); }
+#screen-public-landing .fa-events-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background: rgba(255,255,255,0.94);
+  color: var(--pl-blue-dk);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #screen-public-landing .fa-events-card { transition: none; }
+  #screen-public-landing .fa-events-card:hover { transform: none; box-shadow: none; }
+}
 
 /* --- Planes: altura/estructura alineada, badges unificados, precio en una línea --- */
 #screen-public-landing .pl-planes { align-items: stretch; }
@@ -2279,7 +2312,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   border-top: 5px solid #C9A22B;
 }
 #screen-public-landing .pl-plan-price { flex-wrap: wrap; row-gap: 0.3rem; }
-#screen-public-landing .pl-plan-price-discount-inline { display: inline-flex; align-items: baseline; gap: 0.4rem; margin-left: 0.3rem; }
+#screen-public-landing .pl-plan-price-discount-inline { display: inline-flex; align-items: baseline; gap: 0.4rem; flex-basis: 100%; margin-left: 0; margin-top: 0.35rem; }
 
 /* ============================================================
    DIRECCIÓN DE ARTE V3 — continuidad de fondo, 2 atmósferas
@@ -2358,6 +2391,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 #screen-public-landing.fa-canvas-v3 .pl-contact-submit { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease; box-shadow: 0 4px 0 var(--pl-blue-dk); }
 #screen-public-landing.fa-canvas-v3 .pl-contact-submit:hover { background: #2a62ed; transform: translateY(-2px); box-shadow: 0 6px 0 var(--pl-blue-dk); }
 #screen-public-landing.fa-canvas-v3 .pl-contact-submit:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--pl-blue-dk); }
+#screen-public-landing.fa-canvas-v3 .pl-contact-submit:focus-visible { outline: 2px solid var(--pl-cream); outline-offset: 2px; }
 
 /* 6) Halos con paralaje sutil ligado al scroll (mejora progresiva vía JS) */
 #screen-public-landing.fa-canvas-v3 .fa-parallax { will-change: transform; }
@@ -2665,9 +2699,9 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <div class="pl-testi-quote"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-4v-10h10z"/></svg></div>
           <p class="pl-testi-text">Me está gustando mucho los ejercicios de la página, los estoy disfrutando mucho 💪</p>
           <div class="pl-testi-foot">
-            <div class="pl-testi-avatar">💬</div>
+            <div class="pl-testi-avatar">M</div>
             <div>
-              <div class="pl-testi-name">Clienta FridaActive</div>
+              <div class="pl-testi-name">M. — Clienta FridaActive</div>
               <div class="pl-testi-role">Mensaje real de WhatsApp</div>
             </div>
           </div>
@@ -2677,9 +2711,9 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <div class="pl-testi-quote"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-4v-10h10z"/></svg></div>
           <p class="pl-testi-text">Sí logré entregar hoy 🙌 y súper chivo, muy bien explicado y fácil de entender 😊</p>
           <div class="pl-testi-foot">
-            <div class="pl-testi-avatar">💬</div>
+            <div class="pl-testi-avatar">L</div>
             <div>
-              <div class="pl-testi-name">Clienta FridaActive</div>
+              <div class="pl-testi-name">L. — Clienta FridaActive</div>
               <div class="pl-testi-role">Mensaje real de WhatsApp</div>
             </div>
           </div>
@@ -2689,9 +2723,9 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <div class="pl-testi-quote"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-4v-10h10z"/></svg></div>
           <p class="pl-testi-text">Ya estuve curioseando y está súper cool la web 😊</p>
           <div class="pl-testi-foot">
-            <div class="pl-testi-avatar">💬</div>
+            <div class="pl-testi-avatar">K</div>
             <div>
-              <div class="pl-testi-name">Clienta FridaActive</div>
+              <div class="pl-testi-name">K. — Clienta FridaActive</div>
               <div class="pl-testi-role">Mensaje real de WhatsApp</div>
             </div>
           </div>
@@ -2738,11 +2772,20 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       </div>
       </div>
       </div>
-      <div class="pl-events-block">
-        <div class="pl-events-note">Algunos de los eventos y activaciones de marca que hemos hecho</div>
+      <div class="fa-events-v2">
+        <div class="fa-events-head pl-reveal">
+          <div class="pl-kicker">Marcas y activaciones</div>
+          <p>Algunos de los eventos y activaciones de marca que hemos hecho.</p>
+        </div>
         <div class="pl-events-grid">
-          <div class="pl-comunidad-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/servicios-farmasi.jpg" alt="Activación fitness de FridaActive para la marca Farmasi" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Activación de marca — Farmasi</div></div>
-          <div class="pl-comunidad-photo pl-reveal pl-reveal-right"><img src="contenido/imagenes/landing-real/servicios-bmw.jpg" alt="Pausa activa de FridaActive para el equipo de BMW" loading="lazy" width="760" height="1013"><div class="pl-comunidad-caption">Pausa activa — BMW</div></div>
+          <div class="fa-events-card pl-reveal pl-reveal-left">
+            <span class="fa-events-badge">Activación B2B</span>
+            <div class="pl-comunidad-photo"><img src="contenido/imagenes/landing-real/servicios-farmasi.jpg" alt="Activación fitness de FridaActive para la marca Farmasi" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Farmasi</div></div>
+          </div>
+          <div class="fa-events-card pl-reveal pl-reveal-right">
+            <span class="fa-events-badge">Pausa activa</span>
+            <div class="pl-comunidad-photo"><img src="contenido/imagenes/landing-real/servicios-bmw.jpg" alt="Pausa activa de FridaActive para el equipo de BMW" loading="lazy" width="760" height="1013"><div class="pl-comunidad-caption">BMW</div></div>
+          </div>
         </div>
       </div>
     </div>
