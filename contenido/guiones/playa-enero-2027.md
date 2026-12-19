@@ -1,6 +1,6 @@
 # Grabación en la playa: contenido para enero 2027
 
-Objetivo: 2 reels orgánicos y 2 carruseles de fotos para publicar y pautar en enero. Que se sientan cercanos y no de venta, pero que siempre lleven a sus planes (sobre todo la rutina online de $50/mes, que funciona "para gym o casa").
+Objetivo: 3 reels orgánicos (rutina, carta a diciembre y waffles) y 2 carruseles de fotos para publicar y pautar en enero. Que se sientan cercanos y no de venta, pero que siempre lleven a sus planes (sobre todo la rutina online de $50/mes, que funciona "para gym o casa").
 
 Palabra clave para todos: **ENERO** (que comenten o escriban ENERO por DM).
 
@@ -60,28 +60,82 @@ Palabra clave para todos: **ENERO** (que comenten o escriban ENERO por DM).
 
 ---
 
-## REEL 3: "Querida yo de febrero"
-**Tipo:** una carta a tu "yo" de febrero, cuando la emoción de enero ya pasó y es cuando la mayoría abandona. Con voz en off tuya, suave, y tomas estéticas de la playa. Es emocional y muy compartible.
-**Duración:** 25 a 35 s.
+## REEL 3: "Querida yo de diciembre"
+**Tipo:** una carta que le escribes en enero a tu "yo" de diciembre de 2027. El año pasa en un chispazo, y si eres constante, en diciembre vas a ver los resultados. Con voz en off tuya, suave, y tomas estéticas de la playa. Es emocional, la gente lo guarda y lo comparte.
+**Duración:** 30 a 40 s.
 
-**Gancho (texto en pantalla):** "Le escribí una carta a mi yo de febrero (para cuando quiera rendirme)"
+**Gancho (texto en pantalla):** "Le escribí una carta a mi yo de diciembre 2027"
 
 **Voz en off, con cada frase en subtítulo:**
-1. "Querida yo de febrero:" (toma: tú escribiendo en la libreta, sentada en la arena)
-2. "Sé que la emoción de enero ya pasó." (caminando por la orilla, de espaldas)
-3. "Sé que hay días que no vas a tener ganas." (olas, pies en la arena)
-4. "Pero acuérdate de por qué empezaste. No fue por un número, fue para sentirte bien contigo." (entrenando con las mancuernas)
-5. "No tiene que ser perfecto. Solo no te rindas." (tú mirando el atardecer)
-6. "Con cariño, yo de enero." (cierras la libreta y sonríes a la cámara)
+1. "Querida yo de diciembre:" (toma: tú escribiendo en la libreta, sentada en la arena)
+2. "Te escribo desde enero, desde el inicio." (amanecer, olas)
+3. "Sé que este año se va a pasar volando. Siempre pasa." (caminando por la orilla, de espaldas)
+4. "Por eso te prometo algo: no voy a esperar el lunes perfecto. Voy a ser constante, aunque sea poquito." (entrenando con las mancuernas)
+5. "Habrá semanas difíciles, pero no me voy a rendir." (pies en la arena, respirando)
+6. "Y cuando leas esto, ojalá te mires y digas: valió la pena." (tú mirando el atardecer)
+7. "Con cariño, yo de enero." (cierras la libreta y sonríes a la cámara)
 
-**Texto final en pantalla:** "Guárdalo y mándaselo a quien lo necesite en febrero"
+**Texto final en pantalla:** "En un chispazo vuelve a ser diciembre. ¿Lo empezamos juntas? Escríbeme ENERO"
 
 **Caption:**
-> Para la que siempre empieza con todo en enero y en febrero se rinde: esta carta es para ti 🤍
-> Mándasela a tu amiga que va a empezar contigo.
-> Y si quieres que febrero te encuentre todavía en el camino, con un plan y alguien que te acompañe, escríbeme ENERO.
+> Guárdalo y vuelve a verlo en diciembre 📌
+> Sabemos que este año se va a pasar volando. La diferencia la hace lo que hagas, poquito a poquito, cada semana.
+> Si quieres que en diciembre 2027 te mires y digas "valió la pena", empecemos juntas: escríbeme ENERO 💙
 
 **Tomas extra:** la carta escrita de verdad, en primer plano (escríbela tú a mano en la libreta).
+**Idea extra:** en diciembre 2027 puedes subir la segunda parte, "leyendo la carta que me escribí en enero", con los resultados de tus clientas.
+
+---
+
+## REEL 4: Waffles proteicos en la cocina del Airbnb
+**Tipo:** "cocina conmigo", súper orgánico. Tú en pijama o con ropa cómoda de playa, luz de la mañana, sonidos reales (licuadora, wafflera, el tenedor). Sin hablar, o con una voz en off corta.
+**Duración:** 25 a 35 s.
+
+**Gancho (texto en pantalla):** "Desayuno de vacaciones con 36 g de proteína"
+(o: "Sí, se puede comer waffles y seguir con tu meta")
+
+**Receta** (es la de tu guía de alimentación, rinde 1 porción):
+- ½ taza de avena
+- 1 banano
+- 1 huevo
+- ½ taza de leche Dos Pinos Doble Proteína
+- ½ scoop de proteína en polvo
+- Vainilla o canela
+- **Encima:** 1 cucharada de crema de maní + 2 a 4 cucharadas de syrup sugar free. Opcional: fresas o arándanos.
+- **Valores:** ≈ 560 cal · 36 g de proteína. Con el scoop completo, +12 g de proteína.
+
+**Tomas (de 2 a 3 s cada una, con el ingrediente en texto):**
+1. Tú entrando a la cocina con la luz de la mañana y el mar de fondo, si se ve.
+2. Cada ingrediente cayendo en la licuadora (de arriba, en cámara cenital).
+3. La licuadora prendida.
+4. La mezcla cayendo en la wafflera.
+5. Abres la wafflera y sale el vapor: es la toma estrella, grábala 2 o 3 veces.
+6. Armas el plato: crema de maní, syrup cayendo en cámara lenta y la fruta.
+7. Primer mordisco, mirando a la cámara y sonriendo.
+8. **Texto final:** "560 cal · 36 g de proteína. Esta receta está en la guía de alimentación de mis planes"
+
+**Caption** (con la receta completa, para que la guarden):
+> Waffles proteicos de vacaciones 🧇🌊
+> Porque comer rico y cuidarte no están peleados.
+>
+> Licúa:
+> • ½ taza de avena
+> • 1 banano
+> • 1 huevo
+> • ½ taza de leche Dos Pinos Doble Proteína
+> • ½ scoop de proteína
+> • Vainilla o canela
+>
+> Cocina en la wafflera y termina con 1 cda de crema de maní + syrup sugar free.
+> ≈ 560 cal · 36 g de proteína 💪
+>
+> Guárdala para tu próximo desayuno. Y si quieres más recetas así, armadas para tu meta, vienen en la guía de alimentación de mis planes: escríbeme ENERO 💙
+
+**Tips:**
+- Limpia la encimera y deja a la vista solo lo que vas a usar.
+- Pon los ingredientes en recipientes o tacitas bonitas, no en sus empaques. Así se ve más estético y no le haces publicidad a marcas sin convenio.
+- Usa un plato blanco o de cerámica y un mantelito o servilleta de tela.
+- Graba de día, cerca de una ventana.
 
 ---
 
@@ -102,10 +156,11 @@ Las armo yo cuando me mandes las fotos.
 ## Cuándo publicar (enero)
 | Fecha | Qué | ¿Pautar? |
 |---|---|---|
-| Jue 1 o vie 2 ene | Carrusel de propósitos (orgánico, para abrir el año) | No |
+| Jue 1 o vie 2 ene | Reel 3, "querida yo de diciembre" (para abrir el año) | **Sí** |
 | Lun 5 ene | Carrusel 1, "si empezara de cero" | **Sí**, es el principal |
 | Jue 8 ene | Reel 2, la rutina en la arena (se guarda y se comparte) | **Sí** |
-| Lun 26 ene | Reel 3, "querida yo de febrero" (justo antes de que empiece febrero) | Sí |
+| Mié 14 ene | Reel 4, los waffles proteicos | Opcional |
+| Mié 21 ene | Carrusel de propósitos | Opcional |
 | Del 12 al 16 ene | Historias del evento Run & Strength del 17 | No |
 
 **Pauta:** empieza con $3 a $5 diarios por reel durante 5 a 7 días, dirigida a mujeres de 22 a 40 años en San Salvador con interés en fitness o bienestar, y objetivo "mensajes". Deja la mayor parte del presupuesto en el que mejor funcione en los primeros 3 días.
