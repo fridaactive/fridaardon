@@ -1023,15 +1023,18 @@
     html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(1),
     html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(1),
     html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(1),
+    html.pl-reveal-active #screen-public-landing .pl-events-grid > .pl-reveal:nth-child(1),
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(1) { transition-delay:0s; }
     html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(2),
+    html.pl-reveal-active #screen-public-landing .pl-events-grid > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(2) { transition-delay:.1s; }
     html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(3),
     html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(3),
     html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(3),
+    html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(3),
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(3) { transition-delay:.2s; }
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(4) { transition-delay:.3s; }
   }
@@ -1125,6 +1128,7 @@
   @media (min-width:900px) { .pl-about-photo { max-width:none; } }
   .pl-comunidad-grid { display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:2.75rem; }
   @media (min-width:700px) { .pl-comunidad-grid { grid-template-columns:1fr 1fr; gap:1.75rem; } }
+  @media (min-width:1100px) { .pl-comunidad-grid { grid-template-columns:repeat(3,1fr); } }
   .pl-comunidad-photo { border-radius:18px; overflow:hidden; box-shadow:0 18px 40px rgba(13,27,62,0.12); }
   .pl-comunidad-photo img { display:block; width:100%; height:100%; aspect-ratio:4/5; object-fit:cover; }
   .pl-benefit-icon { width:46px; height:46px; border-radius:50%; background:#EEF3FF; color:var(--pl-blue); display:flex; align-items:center; justify-content:center; margin:0 auto 0.9rem; }
@@ -1167,6 +1171,11 @@
   .pl-service h3 { font-size:0.88rem; font-weight:800; margin:0.7rem 0 0.35rem; color:var(--pl-text); text-align:center; }
   .pl-service p { font-size:0.78rem; color:var(--pl-muted); text-align:center; margin:0; }
   .pl-service .pl-benefit-icon { width:40px; height:40px; }
+  .pl-events-block { margin-top:3rem; text-align:center; }
+  .pl-events-note { font-size:0.82rem; font-weight:700; color:var(--pl-muted); margin-bottom:1.25rem; }
+  .pl-events-grid { display:grid; grid-template-columns:1fr; gap:1.25rem; max-width:40rem; margin:0 auto; }
+  @media (min-width:700px) { .pl-events-grid { grid-template-columns:1fr 1fr; gap:1.75rem; } }
+  .pl-events-grid .pl-comunidad-photo img { aspect-ratio:3/4; }
  
   .pl-contact { background:linear-gradient(180deg,#0B1230 0%,#131C42 100%); }
   .pl-contact .pl-kicker { color:var(--pl-cream); }
@@ -2465,6 +2474,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="pl-comunidad-grid">
         <div class="pl-comunidad-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/comunidad-parque.jpg" alt="Clase grupal de FridaActive al aire libre en el parque" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Clases grupales al aire libre</div></div>
         <div class="pl-comunidad-photo pl-reveal pl-reveal-right"><img src="contenido/imagenes/landing-real/comunidad-gym.jpg" alt="Grupo de clientas de FridaActive después de una clase en el gym" loading="lazy" width="760" height="1350"><div class="pl-comunidad-caption">La comunidad después de entrenar juntas</div></div>
+        <div class="pl-comunidad-photo pl-reveal pl-reveal-scale"><img src="contenido/imagenes/landing-real/comunidad-estudio.jpg" alt="Grupo grande de clientas de FridaActive en el estudio" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Toda la comunidad, en un mismo lugar</div></div>
       </div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L1440,0 L1440,90 Z" fill="#06123a"/></svg></div>
@@ -2672,6 +2682,13 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <a class="pl-btn pl-btn-cream" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20consultar%20disponibilidad%20para%20una%20Experiencia%20FridaActive" target="_blank">Consultar disponibilidad</a>
       </div>
       </div>
+      </div>
+      <div class="pl-events-block">
+        <div class="pl-events-note">Algunos de los eventos y activaciones de marca que hemos hecho</div>
+        <div class="pl-events-grid">
+          <div class="pl-comunidad-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/servicios-farmasi.jpg" alt="Activación fitness de FridaActive para la marca Farmasi" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Activación de marca — Farmasi</div></div>
+          <div class="pl-comunidad-photo pl-reveal pl-reveal-right"><img src="contenido/imagenes/landing-real/servicios-bmw.jpg" alt="Pausa activa de FridaActive para el equipo de BMW" loading="lazy" width="760" height="1013"><div class="pl-comunidad-caption">Pausa activa — BMW</div></div>
+        </div>
       </div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L1440,90 L0,90 Z" fill="#0B1230"/></svg></div>
