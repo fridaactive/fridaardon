@@ -992,7 +992,10 @@
   .pl-preview .pl-kicker { color:var(--pl-cream); }
   .pl-preview .pl-sec-head h2 { color:#fff; }
   .pl-preview .pl-sec-head p { color:rgba(255,255,255,0.6); }
-  .pl-preview-frame { position:relative; max-width:46rem; margin:0 auto; border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.12); background:#000; }
+  .pl-preview-grid { display:grid; grid-template-columns:1fr; gap:2.5rem; max-width:34rem; margin:0 auto; }
+  @media (min-width:800px) { .pl-preview-grid { grid-template-columns:1fr 1fr; max-width:62rem; gap:2rem; } }
+  .pl-preview-frame { position:relative; border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.12); background:#000; }
+  .pl-preview-caption { text-align:center; margin-top:1rem; font-size:0.85rem; font-weight:700; color:rgba(255,255,255,0.7); }
   .pl-preview-video { display:block; width:100%; height:auto; }
   .pl-preview-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(6,14,45,0.22); cursor:pointer; border:none; padding:0; transition:background-color .18s ease; }
   .pl-preview-play:hover { background:rgba(6,14,45,0.32); }
@@ -2485,15 +2488,31 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Mira la plataforma</div>
         <h2>Así se ve entrenar en FridaActive</h2>
-        <p>Un vistazo rápido a tu inicio, tu rutina, tu plan de alimentación y todo lo que vas a encontrar en la web.</p>
+        <p>Un vistazo rápido a la plataforma y a cómo entrenamos en cada clase.</p>
       </div>
-      <div class="pl-preview-frame pl-reveal pl-reveal-scale" id="pl-preview-frame">
-        <video class="pl-preview-video" id="pl-preview-video" src="contenido/imagenes/tv/FridaActive-recorrido-pagina-web.mp4" poster="contenido/imagenes/tv/recorrido-poster.jpg" preload="metadata" playsinline></video>
-        <button class="pl-preview-play" id="pl-preview-play" aria-label="Reproducir video">
-          <span class="pl-preview-play-circle">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C55E5"><path d="M6 4l15 8-15 8V4z"/></svg>
-          </span>
-        </button>
+      <div class="pl-preview-grid">
+        <div class="pl-preview-item pl-reveal pl-reveal-left">
+          <div class="pl-preview-frame">
+            <video class="pl-preview-video" src="contenido/imagenes/tv/FridaActive-recorrido-pagina-web.mp4" poster="contenido/imagenes/tv/recorrido-poster.jpg" preload="metadata" playsinline></video>
+            <button class="pl-preview-play" aria-label="Reproducir video">
+              <span class="pl-preview-play-circle">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C55E5"><path d="M6 4l15 8-15 8V4z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="pl-preview-caption">La plataforma, paso a paso</div>
+        </div>
+        <div class="pl-preview-item pl-reveal pl-reveal-right">
+          <div class="pl-preview-frame">
+            <video class="pl-preview-video" src="contenido/imagenes/tv/farmasi-clip.mp4" poster="contenido/imagenes/tv/farmasi-poster.jpg" preload="metadata" playsinline></video>
+            <button class="pl-preview-play" aria-label="Reproducir video">
+              <span class="pl-preview-play-circle">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C55E5"><path d="M6 4l15 8-15 8V4z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="pl-preview-caption">Así entrenamos en vivo</div>
+        </div>
       </div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L1440,0 L1440,90 Z" fill="#FCF8EE"/></svg></div>
@@ -3584,18 +3603,19 @@ function showScreen(id) {
 }
 
 (function() {
-  var frame = document.getElementById('pl-preview-frame');
-  var video = document.getElementById('pl-preview-video');
-  var playBtn = document.getElementById('pl-preview-play');
-  if (!frame || !video || !playBtn) return;
-  playBtn.addEventListener('click', function() {
-    frame.classList.add('pl-playing');
-    video.controls = true;
-    video.play();
-  });
-  video.addEventListener('ended', function() {
-    frame.classList.remove('pl-playing');
-    video.controls = false;
+  document.querySelectorAll('.pl-preview-frame').forEach(function(frame) {
+    var video = frame.querySelector('.pl-preview-video');
+    var playBtn = frame.querySelector('.pl-preview-play');
+    if (!video || !playBtn) return;
+    playBtn.addEventListener('click', function() {
+      frame.classList.add('pl-playing');
+      video.controls = true;
+      video.play();
+    });
+    video.addEventListener('ended', function() {
+      frame.classList.remove('pl-playing');
+      video.controls = false;
+    });
   });
 })();
 
