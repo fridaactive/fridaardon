@@ -1111,12 +1111,6 @@
   @media (min-width:1100px) { .pl-benefits { gap:2.5rem; } }
   #pl-beneficios { position:relative; overflow:hidden; }
   .pl-beneficios-glow { position:absolute; top:-10%; right:-8%; width:30rem; height:30rem; border-radius:50%; background:radial-gradient(circle, rgba(28,85,229,0.07) 0%, rgba(28,85,229,0) 70%); pointer-events:none; }
-  .pl-about-dark { position:relative; overflow:hidden; background:linear-gradient(180deg, #06123a 0%, #0a1e63 100%); }
-  .pl-about-dark .pl-kicker { color:var(--pl-cream); }
-  .pl-about-dark .pl-about-text h2 { color:#fff; }
-  .pl-about-dark .pl-about-text p { color:rgba(255,255,255,0.65); }
-  .pl-about-dark .pl-about-text li { color:#fff; }
-  .pl-about-dark .pl-about-text li svg { color:var(--pl-cream); }
   .pl-about-row { display:grid; grid-template-columns:1fr; gap:2.25rem; align-items:center; }
   @media (min-width:900px) { .pl-about-row { grid-template-columns:1.2fr 1fr; gap:3.5rem; } }
   .pl-about-text h2 { font-size:1.55rem; font-weight:800; color:var(--pl-text); margin:0 0 1rem; text-align:left; }
@@ -2265,6 +2259,103 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 }
 #screen-public-landing .pl-plan-price { flex-wrap: wrap; row-gap: 0.3rem; }
 #screen-public-landing .pl-plan-price-discount-inline { display: inline-flex; align-items: baseline; gap: 0.4rem; margin-left: 0.3rem; }
+
+/* ============================================================
+   DIRECCIÓN DE ARTE V3 — continuidad de fondo, 2 atmósferas
+   Antes: diagonales duras entre cada sección y 4 colores de fondo
+   distintos (blanco/marino/crema/lavanda) sin relación entre sí.
+   Ahora: un único degradado claro compartido para Hero/Beneficios/
+   Coach/Comunidad/Testimonios/Servicios, una zona inmersiva marino
+   para Preview/Contacto, y Planes como bloque crema flotante
+   (spotlight) en vez de franja de borde a borde. Todo bajo
+   #screen-public-landing.fa-canvas-v3 — no toca login/dashboard/admin.
+   ============================================================ */
+
+/* 1) Oculta los cortes diagonales — la continuidad de fondo reemplaza el corte */
+#screen-public-landing.fa-canvas-v3 .pl-seam { display: none; }
+
+/* 2) Atmósfera clara compartida: mismo degradado en todas las secciones claras */
+#screen-public-landing.fa-canvas-v3 #pl-beneficios,
+#screen-public-landing.fa-canvas-v3 #pl-about,
+#screen-public-landing.fa-canvas-v3 #pl-comunidad,
+#screen-public-landing.fa-canvas-v3 #pl-planes,
+#screen-public-landing.fa-canvas-v3 #pl-testimonios,
+#screen-public-landing.fa-canvas-v3 #pl-servicios {
+  background: linear-gradient(160deg, #FBFCFF 0%, #F0F4FF 55%, #FBFCFF 100%);
+  position: relative;
+  overflow: hidden;
+}
+#screen-public-landing.fa-canvas-v3 #pl-beneficios::before,
+#screen-public-landing.fa-canvas-v3 #pl-about::before,
+#screen-public-landing.fa-canvas-v3 #pl-comunidad::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(rgba(28,85,229,0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(0,0,0,0.6), transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(0,0,0,0.6), transparent 80%);
+  pointer-events: none;
+}
+#screen-public-landing.fa-canvas-v3 #pl-beneficios > .pl-wrap,
+#screen-public-landing.fa-canvas-v3 #pl-about > .pl-wrap,
+#screen-public-landing.fa-canvas-v3 #pl-comunidad > .pl-wrap { position: relative; z-index: 1; }
+#screen-public-landing.fa-canvas-v3 .pl-beneficios-glow { z-index: 0; }
+
+/* Conocé a Frida vuelve a ser parte de la atmósfera clara */
+#screen-public-landing.fa-canvas-v3 #pl-about .pl-about-photo { box-shadow: 0 20px 45px rgba(13,27,62,0.16); max-width: 320px; }
+#screen-public-landing.fa-canvas-v3 #pl-about .pl-about-photo::after { box-shadow: inset 0 0 40px rgba(232,186,61,0.14); }
+@media (min-width:900px) { #screen-public-landing.fa-canvas-v3 #pl-about .pl-about-photo { max-width: none; } }
+
+/* 3) Planes: bloque focal flotante, no franja de borde a borde */
+#screen-public-landing.fa-canvas-v3 .fa-planes-spotlight {
+  background: #FCF8EE;
+  border: 1px solid rgba(201,162,43,0.25);
+  border-radius: 28px;
+  padding: 2.5rem 1.25rem;
+  box-shadow: 0 30px 70px rgba(138,109,20,0.14);
+}
+@media (min-width:700px) { #screen-public-landing.fa-canvas-v3 .fa-planes-spotlight { padding: 3rem 2.5rem; } }
+@media (min-width:1100px) { #screen-public-landing.fa-canvas-v3 .fa-planes-spotlight { padding: 3.5rem 3.5rem; } }
+
+/* 4) Zona inmersiva: Preview + Contacto comparten iluminación ambiental */
+#screen-public-landing.fa-canvas-v3 #pl-preview,
+#screen-public-landing.fa-canvas-v3 #pl-contacto {
+  position: relative;
+  overflow: hidden;
+}
+#screen-public-landing.fa-canvas-v3 #pl-preview::before,
+#screen-public-landing.fa-canvas-v3 #pl-contacto::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -20%;
+  left: 50%;
+  width: 54rem;
+  height: 54rem;
+  transform: translateX(-50%) translateY(var(--fa-parallax-y, 0px));
+  background: radial-gradient(circle, rgba(28,85,229,0.22) 0%, rgba(28,85,229,0) 70%);
+  pointer-events: none;
+}
+#screen-public-landing.fa-canvas-v3 #pl-preview .pl-wrap,
+#screen-public-landing.fa-canvas-v3 #pl-contacto .pl-wrap { position: relative; z-index: 1; }
+
+/* 5) Respuesta táctil real también en el botón de contacto */
+#screen-public-landing.fa-canvas-v3 .pl-contact-submit { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease; box-shadow: 0 4px 0 var(--pl-blue-dk); }
+#screen-public-landing.fa-canvas-v3 .pl-contact-submit:hover { background: #2a62ed; transform: translateY(-2px); box-shadow: 0 6px 0 var(--pl-blue-dk); }
+#screen-public-landing.fa-canvas-v3 .pl-contact-submit:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--pl-blue-dk); }
+
+/* 6) Halos con paralaje sutil ligado al scroll (mejora progresiva vía JS) */
+#screen-public-landing.fa-canvas-v3 .fa-parallax { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  #screen-public-landing.fa-canvas-v3 .fa-parallax { transform: none !important; }
+  #screen-public-landing.fa-canvas-v3 .pl-contact-submit { transition: background-color .16s ease; }
+  #screen-public-landing.fa-canvas-v3 .pl-contact-submit:hover,
+  #screen-public-landing.fa-canvas-v3 .pl-contact-submit:active { transform: none; }
+  #screen-public-landing.fa-canvas-v3 #pl-preview::before,
+  #screen-public-landing.fa-canvas-v3 #pl-contacto::before { transform: translateX(-50%); }
+}
 </style>
 </head>
 <body>
@@ -2273,7 +2364,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 
 <!-- ══════════ LOGIN ══════════ -->
 <!-- ══════════ LANDING PÚBLICA (primera pantalla, sin login) ══════════ -->
-<div id="screen-public-landing" class="screen active">
+<div id="screen-public-landing" class="screen active fa-canvas-v3">
   <header class="pl-header">
     <div class="pl-wrap pl-nav-bar">
       <div class="pl-logo-group">
@@ -2291,8 +2382,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </header>
  
   <div id="pl-inicio" class="pl-hero">
-    <div class="pl-hero-glow-a"></div>
-    <div class="pl-hero-glow-b"></div>
+    <div class="pl-hero-glow-a fa-parallax"></div>
+    <div class="pl-hero-glow-b fa-parallax"></div>
     <div class="pl-wrap pl-hero-content">
       <div class="pl-hero-panel">
         <div class="pl-eyebrow">Fitness coach</div>
@@ -2315,7 +2406,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </div>
 
   <section id="pl-beneficios">
-    <div class="pl-beneficios-glow" aria-hidden="true"></div>
+    <div class="pl-beneficios-glow fa-parallax" aria-hidden="true"></div>
     <div class="pl-wrap">
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Beneficios</div>
@@ -2342,7 +2433,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L1440,0 L1440,90 Z" fill="#06123a"/></svg></div>
   </section>
 
-  <section id="pl-about" class="pl-about-dark">
+  <section id="pl-about">
     <div class="pl-wrap">
       <div class="pl-about-row">
         <div class="pl-about-text pl-reveal pl-reveal-left">
@@ -2356,7 +2447,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           </ul>
         </div>
         <div class="pl-about-photo-wrap pl-reveal pl-reveal-right">
-          <div class="pl-about-photo"><img src="contenido/imagenes/landing-real/about-frida-azul.jpg" alt="Frida, entrenadora de FridaActive" loading="lazy" width="700" height="982"></div>
+          <div class="pl-about-photo"><img src="contenido/imagenes/landing-real/about-frida.jpg" alt="Frida, entrenadora de FridaActive" loading="lazy" width="700" height="982"></div>
           <div class="pl-about-credibility"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Fitness coach · acompañamiento real</div>
         </div>
       </div>
@@ -2364,7 +2455,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L1440,90 L0,90 Z" fill="#F3F6FF"/></svg></div>
   </section>
 
-  <section id="pl-comunidad" style="background:#F3F6FF;">
+  <section id="pl-comunidad">
     <div class="pl-wrap">
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Comunidad</div>
@@ -2398,8 +2489,9 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L1440,0 L1440,90 Z" fill="#FCF8EE"/></svg></div>
   </section>
 
-  <section id="pl-planes" style="background:#FCF8EE;">
+  <section id="pl-planes">
     <div class="pl-wrap">
+     <div class="fa-planes-spotlight">
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Planes</div>
         <h2>Tres formas de entrenar, vos elegís cuál se adapta a ti</h2>
@@ -2490,11 +2582,12 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         </div>
 
       </div>
+     </div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L1440,90 L0,90 Z" fill="#EEF3FF"/></svg></div>
   </section>
 
-  <section id="pl-testimonios" style="background:linear-gradient(180deg,#EEF3FF 0%, #fff 100%);">
+  <section id="pl-testimonios">
     <div class="pl-wrap">
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Testimonios</div>
@@ -2543,7 +2636,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L1440,0 L1440,90 Z" fill="#EEF3FF"/></svg></div>
   </section>
 
-  <section id="pl-servicios" style="background:#EEF3FF;">
+  <section id="pl-servicios">
     <div class="pl-wrap">
       <div class="pl-servicios-row">
       <div class="pl-servicios-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/servicios-accion.jpg" alt="Frida corrigiendo la técnica de una clienta" loading="lazy" width="700" height="955"></div>
@@ -8690,6 +8783,40 @@ function plScrollToContact() {
       }, { threshold: 0.12 });
       revealEls.forEach(function(el) { revealObserver.observe(el); });
     }
+  } catch (e) {}
+})();
+
+(function() {
+  try {
+    var root = document.querySelector('#screen-public-landing.fa-canvas-v3');
+    if (!root) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var directEls = Array.prototype.slice.call(root.querySelectorAll('.fa-parallax'));
+    var glowHosts = Array.prototype.slice.call(root.querySelectorAll('#pl-preview, #pl-contacto'));
+    if (!directEls.length && !glowHosts.length) return;
+    var ticking = false;
+    function update() {
+      var vh = window.innerHeight || 800;
+      directEls.forEach(function(el) {
+        var rect = el.getBoundingClientRect();
+        var center = rect.top + rect.height / 2;
+        var offset = (center - vh / 2) / vh;
+        el.style.transform = 'translateY(' + (offset * -22).toFixed(1) + 'px)';
+      });
+      glowHosts.forEach(function(el) {
+        var rect = el.getBoundingClientRect();
+        var center = rect.top + rect.height / 2;
+        var offset = (center - vh / 2) / vh;
+        el.style.setProperty('--fa-parallax-y', (offset * -16).toFixed(1) + 'px');
+      });
+      ticking = false;
+    }
+    function onScroll() {
+      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
   } catch (e) {}
 })();
 
