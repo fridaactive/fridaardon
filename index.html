@@ -2204,6 +2204,37 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 }
 
 /* --- Conocé a Frida v2 (.fa-coach-v2): editorial, marco con halo ambiental --- */
+#screen-public-landing .fa-coach-v2 .fa-coach-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+#screen-public-landing .fa-coach-v2 .fa-coach-bg::before {
+  content: '';
+  position: absolute;
+  top: -18%;
+  right: -14%;
+  width: 60%;
+  height: 130%;
+  background: linear-gradient(135deg, rgba(28,85,229,0.1) 0%, rgba(13,27,62,0.06) 100%);
+  border-radius: 42% 58% 56% 44% / 48% 44% 56% 52%;
+}
+#screen-public-landing .fa-coach-v2 .fa-coach-bg-word {
+  position: absolute;
+  left: -2.5%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Archivo Black', 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(6.5rem, 19vw, 13.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--pl-blue);
+  opacity: 0.05;
+  white-space: nowrap;
+  user-select: none;
+}
+#screen-public-landing .fa-coach-v2 .fa-coach-corner { position: absolute; width: 30px; height: 30px; z-index: 0; pointer-events: none; opacity: 0.4; }
+#screen-public-landing .fa-coach-v2 .fa-coach-corner-tl { top: 2rem; left: 1.25rem; border-top: 2px solid var(--pl-blue); border-left: 2px solid var(--pl-blue); }
+#screen-public-landing .fa-coach-v2 .fa-coach-corner-br { bottom: 2rem; right: 1.25rem; border-bottom: 2px solid var(--pl-blue); border-right: 2px solid var(--pl-blue); }
+@media (min-width: 900px) { #screen-public-landing .fa-coach-v2 .fa-coach-corner-tl { left: 2.5rem; } #screen-public-landing .fa-coach-v2 .fa-coach-corner-br { right: 2.5rem; } }
+
 #screen-public-landing .fa-coach-v2 .pl-about-row { grid-template-columns: 1fr; }
 @media (min-width: 900px) { #screen-public-landing .fa-coach-v2 .pl-about-row { grid-template-columns: 1.4fr 1fr; gap: 4rem; } }
 #screen-public-landing .fa-coach-v2 .pl-about-text { position: relative; }
@@ -2516,6 +2547,11 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </section>
 
   <section id="pl-about" class="fa-coach-v2">
+    <div class="fa-coach-bg" aria-hidden="true">
+      <span class="fa-coach-bg-word">FRIDA</span>
+    </div>
+    <span class="fa-coach-corner fa-coach-corner-tl" aria-hidden="true"></span>
+    <span class="fa-coach-corner fa-coach-corner-br" aria-hidden="true"></span>
     <div class="pl-wrap">
       <div class="pl-about-row">
         <div class="pl-about-text pl-reveal pl-reveal-left">
