@@ -11,3 +11,5 @@ Precios vigentes (desde enero 2027, y para toda clienta nueva):
 - Presencial: $30 sesión · Starter $240 · Active $360.
 - Videollamada: $20 sesión · Starter $160 · Active $240. Incluye guía de alimentación.
 - Rutina online: $50/mes. Incluye guía de alimentación.
+
+Beneficio de todos los planes (activo): entrada gratis a la clase/evento mensual al aire libre con la comunidad (ej. Run & Strength).
