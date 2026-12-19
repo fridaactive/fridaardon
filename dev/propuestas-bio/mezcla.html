@@ -19,13 +19,14 @@ body{background:#ccc;font-family:'DM',sans-serif}
 .c p{font-size:15px;line-height:1.45}
 .cta{display:flex;gap:26px;align-items:center}
 .btn{background:#1C55E5;color:#fff;font-weight:800;font-size:17px;padding:15px 28px;border-radius:99px;box-shadow:0 10px 24px rgba(28,85,229,.45)}
+.btn.ol{background:transparent;border:2px solid #F5ECCB;color:#F5ECCB;box-shadow:none}
 .btn.cr{background:#F5ECCB;color:#0D1B3E;box-shadow:none}
 .lnk{font-weight:700;font-size:16px;color:#F5ECCB}
 .label{position:absolute;right:24px;bottom:18px;font-size:13px;font-weight:800;letter-spacing:.12em;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff}
 
 /* A1: foto izquierda, tarjetas de vidrio en fila */
-#a1 .ph{position:absolute;left:0;top:0;width:600px;height:900px;background:url('../../contenido/imagenes/landing-real/about-frida.jpg') center/cover}
-#a1 .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#0D1B3E 100%)}
+#a1 .ph{position:absolute;left:0;top:0;width:640px;height:900px;background:url('../../contenido/imagenes/landing-real/about-frida-azul.jpg') center/cover}
+#a1 .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,#0D1B3E 100%)}
 #a1 .k{position:absolute;left:560px;top:96px}
 #a1 .big{position:absolute;left:556px;top:128px;font-size:104px}
 #a1 .bio{position:absolute;left:560px;top:345px;width:760px}
@@ -78,11 +79,11 @@ body{background:#ccc;font-family:'DM',sans-serif}
   <div class="big">HOLA,<br>SOY <span>FRIDA.</span></div>
   <p class="bio">Seré tu entrenadora personal. <b>Estoy detrás de cada rutina que recibes:</b> la armo yo, la ajusto según tu progreso y te acompaño por WhatsApp cuando lo necesites.</p>
   <div class="cards">
-    <div class="c"><div class="ic"><svg><use href="#i1"/></svg></div><h4>Diagnóstico anatómico</h4><p>Reviso tu postura, movilidad y objetivo antes de armar tu plan.</p></div>
+    <div class="c"><div class="ic"><svg><use href="#i1"/></svg></div><h4>Análisis inicial</h4><p>Te analizo visualmente, en persona o con tus fotos, y conozco tu objetivo antes de armar tu plan.</p></div>
     <div class="c"><div class="ic"><svg><use href="#i2"/></svg></div><h4>Ajuste mensual</h4><p>Cada mes reviso tu progreso real y ajusto tu rutina en base a eso.</p></div>
     <div class="c"><div class="ic"><svg><use href="#i3"/></svg></div><h4>Respuesta directa</h4><p>Resolución de dudas puntuales a través de WhatsApp.</p></div>
   </div>
-  <div class="cta"><span class="btn">Comienza tu plan</span><span class="lnk">Ver planes y precios →</span></div>
+  <div class="cta"><span class="btn ol">Ver planes y precios →</span></div>
   <div class="label">A1 · TARJETAS DE VIDRIO</div>
 </div>
 
