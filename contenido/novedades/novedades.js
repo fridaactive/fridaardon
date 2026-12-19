@@ -30,6 +30,11 @@
   #pl-novedades .nv-precio:first-child{background:#0D1B3E;color:#F5ECCB}
   #pl-novedades .nv-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;background:#1C55E5;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:.78rem 1.25rem;border-radius:99px;box-shadow:0 8px 18px rgba(28,85,229,.28);transition:transform .15s}
   #pl-novedades .nv-btn:hover{transform:translateY(-2px)}
+  @media(max-width:699px){
+    #pl-novedades .nv-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;margin:0 -1.5rem;padding:0 1.5rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+    #pl-novedades .nv-grid::-webkit-scrollbar{display:none}
+    #pl-novedades .nv-grid>.nv-card{flex:0 0 86%;scroll-snap-align:center}
+  }
   `;
 
   function hoySV() {
@@ -70,12 +75,17 @@
         '</div></article>';
     }).join('');
 
+    var swipeUI = items.length > 1 ?
+      '<div class="pl-carousel-dots" aria-hidden="true"></div>' +
+      '<div class="pl-swipe-hint" aria-hidden="true"><span>Desliza</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M13 7l5 5-5 5"/></svg></div>' : '';
+
     sec.innerHTML = '<div class="pl-wrap">' +
       '<div class="nv-head"><div class="nv-kicker">Novedades</div><h2>Lo nuevo este mes</h2>' +
       '<p class="nv-sub">Eventos, promociones y regalos de FridaActive.</p></div>' +
-      '<div class="nv-grid">' + cards + '</div></div>';
+      '<div class="nv-grid" data-fa-carousel>' + cards + '</div>' + swipeUI + '</div>';
     sec.hidden = false;
     if (link) link.hidden = false;
+    if (window.FA_initCarousel) window.FA_initCarousel(sec.querySelector('.nv-grid'));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);

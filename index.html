@@ -1147,6 +1147,25 @@
   @media (min-width:1100px) { .pl-comunidad-grid { grid-template-columns:repeat(3,1fr); } }
   .pl-comunidad-photo { border-radius:18px; overflow:hidden; box-shadow:0 18px 40px rgba(13,27,62,0.12); }
   .pl-comunidad-photo img { display:block; width:100%; height:100%; aspect-ratio:4/5; object-fit:cover; }
+
+  /* Carrusel swipe en móvil (Novedades, Comunidad): evita el scroll vertical eterno */
+  .pl-carousel-dots { display:none; }
+  .pl-swipe-hint { display:none; }
+  @media (max-width:699px) {
+    [data-fa-carousel] { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:1rem; margin:0 -1.5rem; padding:0 1.5rem; -webkit-overflow-scrolling:touch; scrollbar-width:none; -ms-overflow-style:none; }
+    [data-fa-carousel]::-webkit-scrollbar { display:none; }
+    [data-fa-carousel] > * { flex:0 0 80%; scroll-snap-align:center; }
+    [data-fa-carousel] .pl-reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+    .pl-carousel-dots { display:flex; justify-content:center; gap:0.45rem; margin-top:1.1rem; }
+    .pl-carousel-dots span { width:6px; height:6px; border-radius:50%; background:rgba(13,27,62,0.18); transition:background-color .2s ease, width .2s ease; }
+    .pl-carousel-dots span.active { background:var(--pl-blue); width:18px; border-radius:4px; }
+    .pl-swipe-hint { display:flex; align-items:center; justify-content:center; gap:0.35rem; margin:0.85rem auto 0; width:fit-content; font-size:0.76rem; font-weight:700; color:var(--pl-blue); background:#EEF3FF; padding:0.4rem 0.85rem 0.4rem 1rem; border-radius:100px; opacity:1; transition:opacity .4s ease; }
+    .pl-swipe-hint.pl-swipe-hint-done { opacity:0; pointer-events:none; }
+    .pl-swipe-hint svg { animation:fa-swipe-nudge 1.3s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .pl-swipe-hint svg { animation:none; } }
+  }
+  @keyframes fa-swipe-nudge { 0%,100% { transform:translateX(0); } 50% { transform:translateX(5px); } }
+
   .pl-benefit-icon { width:46px; height:46px; border-radius:50%; background:#EEF3FF; color:var(--pl-blue); display:flex; align-items:center; justify-content:center; margin:0 auto 0.9rem; }
   .pl-benefit h3 { font-size:0.95rem; font-weight:800; margin:0 0 0.4rem; color:var(--pl-text); }
   .pl-benefit p { color:var(--pl-muted); font-size:0.84rem; margin:0; max-width:18rem; margin:0 auto; }
@@ -2543,11 +2562,13 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <p>Una vez al mes entrenamos juntas al aire libre. Con cualquier plan activo, tu entrada es gratis.</p>
         <div class="pl-comunidad-note">📅 Próxima clase: Run &amp; Strength · domingo 17 de enero · Presidente Plaza</div>
       </div>
-      <div class="pl-comunidad-grid">
+      <div class="pl-comunidad-grid" data-fa-carousel>
         <div class="pl-comunidad-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/comunidad-parque.jpg" alt="Clase grupal de FridaActive al aire libre en el parque" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Clases grupales al aire libre</div></div>
         <div class="pl-comunidad-photo pl-reveal pl-reveal-right"><img src="contenido/imagenes/landing-real/comunidad-gym.jpg" alt="Grupo de clientas de FridaActive después de una clase en el gym" loading="lazy" width="760" height="1350"><div class="pl-comunidad-caption">La comunidad después de entrenar juntas</div></div>
         <div class="pl-comunidad-photo pl-reveal pl-reveal-scale"><img src="contenido/imagenes/landing-real/comunidad-estudio.jpg" alt="Grupo grande de clientas de FridaActive en el estudio" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Toda la comunidad, en un mismo lugar</div></div>
       </div>
+      <div class="pl-carousel-dots" aria-hidden="true"></div>
+      <div class="pl-swipe-hint" aria-hidden="true"><span>Desliza</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M13 7l5 5-5 5"/></svg></div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L1440,0 L1440,90 Z" fill="#06123a"/></svg></div>
   </section>
@@ -8818,25 +8839,27 @@ function handleChatMediaSelect(input) {
 }
 
 // ── SESSION PERSISTENCE ──
-firebase.auth().onAuthStateChanged(function(user) {
-  if (user && user.email === ADMIN_EMAIL) {
-    firebase.auth().signOut();
-    return;
-  }
-  if (user) {
-    if (!user.emailVerified) {
-      currentUid = user.uid;
-      document.getElementById('verify-email-address').textContent = user.email;
-      showScreen('screen-verify-email');
+try {
+  firebase.auth().onAuthStateChanged(function(user) {
+    if (user && user.email === ADMIN_EMAIL) {
+      firebase.auth().signOut();
       return;
     }
-    loadDashboard(user.uid);
-  } else {
-    currentUid = null;
-    currentClientId = null;
-    showScreen(pendingRegCode ? 'screen-register' : 'screen-public-landing');
-  }
-});
+    if (user) {
+      if (!user.emailVerified) {
+        currentUid = user.uid;
+        document.getElementById('verify-email-address').textContent = user.email;
+        showScreen('screen-verify-email');
+        return;
+      }
+      loadDashboard(user.uid);
+    } else {
+      currentUid = null;
+      currentClientId = null;
+      showScreen(pendingRegCode ? 'screen-register' : 'screen-public-landing');
+    }
+  });
+} catch (e) {}
   
 // ── LANDING PÚBLICA: scroll suave + pestaña activa + contacto por WhatsApp ──
 function plScrollToContact() {
@@ -8899,6 +8922,48 @@ function plScrollToContact() {
       }, { threshold: 0.12 });
       revealEls.forEach(function(el) { revealObserver.observe(el); });
     }
+  } catch (e) {}
+})();
+
+window.FA_initCarousel = function(track) {
+  try {
+    if (!track || track.__faCarouselInit) return;
+    track.__faCarouselInit = true;
+    var items = Array.prototype.slice.call(track.children);
+    if (items.length < 2) return;
+    var wrap = track.parentElement;
+    var dotsWrap = wrap.querySelector('.pl-carousel-dots');
+    var hint = wrap.querySelector('.pl-swipe-hint');
+    if (dotsWrap) {
+      dotsWrap.innerHTML = items.map(function(_, i) { return '<span' + (i === 0 ? ' class="active"' : '') + '></span>'; }).join('');
+    }
+    var dots = dotsWrap ? Array.prototype.slice.call(dotsWrap.children) : [];
+    function update() {
+      var center = track.scrollLeft + track.clientWidth / 2;
+      var best = 0, bestDist = Infinity;
+      items.forEach(function(it, i) {
+        var dist = Math.abs((it.offsetLeft + it.offsetWidth / 2) - center);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      dots.forEach(function(d, i) { d.classList.toggle('active', i === best); });
+    }
+    var ticking = false;
+    function onScroll() {
+      if (hint) hint.classList.add('pl-swipe-hint-done');
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function() { update(); ticking = false; });
+    }
+    track.addEventListener('scroll', onScroll, { passive: true });
+    track.addEventListener('touchstart', function() {
+      if (hint) hint.classList.add('pl-swipe-hint-done');
+    }, { passive: true });
+    if (dots.length) update();
+  } catch (e) {}
+};
+(function() {
+  try {
+    document.querySelectorAll('[data-fa-carousel]').forEach(function(track) { window.FA_initCarousel(track); });
   } catch (e) {}
 })();
 
