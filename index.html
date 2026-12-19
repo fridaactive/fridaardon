@@ -2292,6 +2292,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 #screen-public-landing.fa-canvas-v3 #pl-about,
 #screen-public-landing.fa-canvas-v3 #pl-comunidad,
 #screen-public-landing.fa-canvas-v3 #pl-planes,
+#screen-public-landing.fa-canvas-v3 #pl-promo,
 #screen-public-landing.fa-canvas-v3 #pl-testimonios,
 #screen-public-landing.fa-canvas-v3 #pl-servicios {
   background: linear-gradient(160deg, #FBFCFF 0%, #F0F4FF 55%, #FBFCFF 100%);
@@ -2332,6 +2333,23 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 @media (min-width:700px) { #screen-public-landing.fa-canvas-v3 .fa-planes-spotlight { padding: 3rem 2.5rem; } }
 @media (min-width:1100px) { #screen-public-landing.fa-canvas-v3 .fa-planes-spotlight { padding: 3.5rem 3.5rem; } }
 
+/* 3b) Próximo evento + gift card: dos tarjetas, la de regalo con acento crema/dorado */
+#pl-promo .pl-promo-grid { display:grid; grid-template-columns:1fr; gap:1.75rem; }
+@media (min-width:900px) { #pl-promo .pl-promo-grid { grid-template-columns:1fr 1fr; gap:2rem; align-items:stretch; } }
+#pl-promo .pl-promo-card { background:#fff; border:1.5px solid var(--pl-border); border-radius:20px; padding:2rem 1.75rem; box-shadow:0 18px 40px rgba(13,27,62,0.08); display:flex; flex-direction:column; }
+#pl-promo .pl-promo-badge { display:inline-block; align-self:flex-start; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--pl-blue); background:#EEF3FF; padding:0.3rem 0.75rem; border-radius:999px; margin-bottom:0.9rem; }
+#pl-promo .pl-promo-card h3 { font-size:1.3rem; font-weight:800; color:var(--pl-text); margin:0 0 1rem; line-height:1.25; }
+#pl-promo .pl-promo-accent { color:var(--pl-blue); }
+#pl-promo .pl-promo-details { list-style:none; margin:0 0 1.1rem; padding:0; display:flex; flex-direction:column; gap:0.55rem; }
+#pl-promo .pl-promo-details li { display:flex; align-items:center; gap:0.6rem; font-size:0.88rem; color:var(--pl-text); font-weight:600; }
+#pl-promo .pl-promo-details li svg { flex-shrink:0; color:var(--pl-blue); }
+#pl-promo .pl-promo-price { font-size:0.85rem; color:var(--pl-muted); margin:0 0 1.25rem; line-height:1.5; }
+#pl-promo .pl-promo-price b { color:var(--pl-text); }
+#pl-promo .pl-promo-card .pl-btn { margin-top:auto; align-self:flex-start; }
+#pl-promo .pl-promo-gift { background:#FCF8EE; border-color:rgba(201,162,43,0.3); }
+#pl-promo .pl-promo-gift-img { width:100%; height:auto; border-radius:14px; display:block; margin-bottom:1.1rem; box-shadow:0 12px 30px rgba(138,109,20,0.18); }
+#pl-promo .pl-promo-gift p { font-size:0.9rem; color:var(--pl-muted); line-height:1.55; margin:0 0 1.25rem; }
+
 /* 4) Zona inmersiva: Preview + Contacto comparten iluminación ambiental */
 #screen-public-landing.fa-canvas-v3 #pl-preview,
 #screen-public-landing.fa-canvas-v3 #pl-contacto {
@@ -2369,6 +2387,21 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   #screen-public-landing.fa-canvas-v3 #pl-preview::before,
   #screen-public-landing.fa-canvas-v3 #pl-contacto::before { transform: translateX(-50%); }
 }
+
+/* 7) Tipografía de marca: Archivo Black en titulares, acento sólido en íconos */
+#screen-public-landing .pl-hero h1,
+#screen-public-landing .pl-sec-head h2,
+#screen-public-landing .pl-about-text h2 {
+  font-family: 'Archivo Black', 'DM Sans', sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+#screen-public-landing .pl-marquee-track span { font-family: 'Archivo Black', 'DM Sans', sans-serif; font-weight: 400; letter-spacing: 0.01em; }
+#screen-public-landing .pl-benefit-icon,
+#screen-public-landing .pl-service .pl-benefit-icon {
+  background: var(--pl-blue);
+  color: #fff;
+}
 </style>
 </head>
 <body>
@@ -2400,11 +2433,11 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="pl-wrap pl-hero-content">
       <div class="pl-hero-panel">
         <div class="pl-eyebrow">Fitness coach</div>
-        <h1>Basta de improvisar. Entrená con <span class="pl-hero-hl">estructura</span>.</h1>
+        <h1>Basta de improvisar. Entrena con <span class="pl-hero-hl">estructura</span>.</h1>
         <p>Un plan de entrenamiento 100% personalizado, adaptado a tus objetivos y tu estilo de vida.</p>
         <div class="pl-hero-actions">
           <span class="pl-btn pl-btn-primary" onclick="plScrollToContact()">Comienza aquí<svg class="pl-btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <span class="pl-login-link" onclick="showScreen('screen-login')">¿Ya tenés cuenta? Iniciá sesión</span>
+          <span class="pl-login-link" onclick="showScreen('screen-login')">¿Ya tienes cuenta? Inicia sesión</span>
         </div>
       </div>
       <div class="pl-hero-photo"><img src="contenido/imagenes/landing-real/hero-frida.jpg" alt="Frida, entrenadora de FridaActive" width="760" height="1157"></div>
@@ -2423,7 +2456,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="pl-wrap">
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Beneficios</div>
-        <h2>Beneficios que adquirís con nuestros planes</h2>
+        <h2>Beneficios que obtienes con nuestros planes</h2>
       </div>
       <div class="pl-benefits">
         <div class="pl-benefit pl-reveal">
@@ -2439,7 +2472,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <div class="pl-benefit pl-reveal">
           <div class="pl-benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 3.2"/></svg></div>
           <h3>Flexibilidad</h3>
-          <p>Entrenás donde y cuando puedas, según el tiempo que tengas disponible: en casa, en el gym, o donde te encuentres.</p>
+          <p>Entrenas donde y cuando puedas, según el tiempo que tengas disponible: en casa, en el gym, o donde te encuentres.</p>
         </div>
       </div>
     </div>
@@ -2450,9 +2483,9 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="pl-wrap">
       <div class="pl-about-row">
         <div class="pl-about-text pl-reveal pl-reveal-left">
-          <div class="pl-kicker">Conocé a Frida</div>
+          <div class="pl-kicker">Conoce a Frida</div>
           <h2>Tu entrenadora, no una app</h2>
-          <p>Soy fitness coach y estoy detrás de cada rutina que recibís: la armo yo, la ajusto según tu progreso y te acompaño por chat o WhatsApp cuando lo necesites.</p>
+          <p>Soy fitness coach y estoy detrás de cada rutina que recibes: la armo yo, la ajusto según tu progreso y te acompaño por chat o WhatsApp cuando lo necesites.</p>
           <ul>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Planes 100% personalizados</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Seguimiento real, no automatizado</li>
@@ -2494,7 +2527,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="pl-preview-grid">
         <div class="pl-preview-item pl-reveal pl-reveal-left">
           <div class="pl-preview-frame">
-            <video class="pl-preview-video" src="contenido/imagenes/tv/FridaActive-recorrido-pagina-web.mp4" poster="contenido/imagenes/tv/recorrido-poster.jpg" preload="metadata" playsinline></video>
+            <video class="pl-preview-video" src="contenido/imagenes/tv/FridaActive-recorrido-corto.mp4" poster="contenido/imagenes/tv/recorrido-corto-poster.jpg" preload="metadata" playsinline></video>
             <button class="pl-preview-play" aria-label="Reproducir video">
               <span class="pl-preview-play-circle">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C55E5"><path d="M6 4l15 8-15 8V4z"/></svg>
@@ -2535,7 +2568,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
      <div class="fa-planes-spotlight">
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Planes</div>
-        <h2>Tres formas de entrenar, vos elegís cuál se adapta a ti</h2>
+        <h2>Tres formas de entrenar, tú eliges cuál se adapta a ti</h2>
       </div>
       <div class="pl-planes-note-wrap pl-reveal" id="pl-planes-note-wrap">
         <div class="pl-planes-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:0.3rem;"><path d="M20.3 13.3 12.7 20.9a2 2 0 0 1-2.8 0L3 13.9V5a2 2 0 0 1 2-2h8.9c.5 0 1 .2 1.4.6l5 5c.8.8.8 2 0 2.7Z"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg>Precio de lanzamiento: 15% de descuento en diciembre en los planes 1:1</div>
@@ -2548,7 +2581,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <span class="pl-plan-badge pl-blue">El más popular</span>
           </div>
           <h3>Rutina online</h3>
-          <p class="pl-plan-tagline">Entrenás a tu ritmo, con estructura y seguimiento real.</p>
+          <p class="pl-plan-tagline">Entrenas a tu ritmo, con estructura y seguimiento real.</p>
           <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val">$50</span><span class="pl-plan-price-unit">/mes</span></div>
           <ul class="pl-plan-highlights">
             <li><span>✓</span> Rutina de entrenamiento hecha a tu medida</li>
@@ -2628,6 +2661,29 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L1440,90 L0,90 Z" fill="#EEF3FF"/></svg></div>
   </section>
 
+  <section id="pl-promo">
+    <div class="pl-wrap">
+      <div class="pl-promo-grid">
+        <div class="pl-promo-card pl-reveal pl-reveal-left">
+          <div class="pl-promo-badge">Próximo evento</div>
+          <h3>Run &amp; Strength <span class="pl-promo-accent">New Year Edition</span></h3>
+          <ul class="pl-promo-details">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Domingo 17 de enero, 2027</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>Presidente Plaza (entrada frente al Sheraton)</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 3.2"/></svg>6:45 am</li>
+          </ul>
+          <p class="pl-promo-price">Preventa <b>$20</b> antes del 31 de diciembre · Regular <b>$25</b> · <b>Gratis</b> para clientas</p>
+          <a class="pl-btn pl-btn-primary" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20reservar%20mi%20lugar%20para%20el%20Run%20%26%20Strength%20del%2017%20de%20enero" target="_blank">Reservar mi lugar</a>
+        </div>
+        <div class="pl-promo-card pl-promo-gift pl-reveal pl-reveal-right">
+          <img class="pl-promo-gift-img" src="contenido/imagenes/tv/FridaActive-Gift-Card.png" alt="Gift card FridaActive de $50: 1 mes de entrenamiento online + guía de alimentación + seguimiento + clase gratis Run &amp; Strength" width="1920" height="1080">
+          <p>1 mes de entrenamiento online + guía de alimentación + seguimiento + clase gratis Run &amp; Strength.</p>
+          <a class="pl-btn pl-btn-outline" href="https://wa.me/50372005790?text=REGALO" target="_blank">Escríbele "REGALO" por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="pl-testimonios">
     <div class="pl-wrap">
       <div class="pl-sec-head pl-reveal">
@@ -2685,13 +2741,13 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Servicios</div>
         <h2>Experiencias FridaActive</h2>
-        <p>Sumá a Frida a tu próxima celebración, evento o jornada corporativa.</p>
+        <p>Suma a Frida a tu próxima celebración, evento o jornada corporativa.</p>
       </div>
       <div class="pl-servicios">
         <div class="pl-service pl-reveal">
           <div class="pl-benefit-icon" style="margin:0 auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M11 19c0-3 2.2-5 5-5s5 2 5 5"/></svg></div>
           <h3>Entrenamientos grupales</h3>
-          <p>Sumá a tus amigas o compañeras a clases funcionales o de pilates, y entrenen juntas.</p>
+          <p>Suma a tus amigas o compañeras a clases funcionales o de pilates, y entrenen juntas.</p>
         </div>
         <div class="pl-service pl-reveal">
           <div class="pl-benefit-icon" style="margin:0 auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></div>
@@ -2730,7 +2786,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Contacto</div>
         <h2>Empecemos con tu plan</h2>
-        <p>Completá tus datos personales y te contacto en las próximas horas.</p>
+        <p>Completa tus datos personales y te contacto en las próximas horas.</p>
       </div>
       <div id="pl-contact-form" class="pl-contact-form pl-reveal">
         <form onsubmit="plSubmitContact(event)">
@@ -2752,7 +2808,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 
   <footer class="pl-footer">
     <img class="pl-footer-logo" src="dev/planes-imagenes/logo-recortado.png" alt="FridaActive">
-    <div class="pl-footer-tagline">Fitness Club · <a onclick="showScreen('screen-login')">¿Ya sos cliente? Iniciá sesión</a> · © 2026</div>
+    <div class="pl-footer-tagline">Fitness Club · <a onclick="showScreen('screen-login')">¿Ya eres cliente? Inicia sesión</a> · © 2026</div>
   </footer>
 </div>
  
@@ -2767,7 +2823,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <div class="auth-tab" onclick="showScreen('screen-register')">Registrarme</div>
       </div>
       <div class="auth-title">¡Hola!</div>
-      <div class="auth-sub">Ingresá con tu cuenta para ver tu rutina y tu progreso.</div>
+      <div class="auth-sub">Ingresa con tu cuenta para ver tu rutina y tu progreso.</div>
       <label class="auth-label">Email</label>
       <input class="auth-input" type="email" id="login-email" placeholder="tu@email.com">
       <label class="auth-label">Contraseña</label>
@@ -2776,11 +2832,11 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="auth-error" id="login-error"></div>
       <div class="auth-switch"><a onclick="doForgotPassword()">¿Olvidaste tu contraseña?</a></div>
       <details class="auth-pwa-tip">
-        <summary>📲 Guardá FridaActive como una app en tu iPhone</summary>
+        <summary>📲 Guarda FridaActive como una app en tu iPhone</summary>
         <ol>
-          <li>Tocá el botón <strong>Compartir</strong> (el cuadrito con la flecha hacia arriba) en Safari.</li>
-          <li>Deslizá hacia abajo y tocá <strong>"Agregar a pantalla de inicio"</strong>.</li>
-          <li>Tocá <strong>"Agregar"</strong>. Listo, el ícono va a aparecer como una app en tu celular.</li>
+          <li>Toca el botón <strong>Compartir</strong> (el cuadrito con la flecha hacia arriba) en Safari.</li>
+          <li>Desliza hacia abajo y toca <strong>"Agregar a pantalla de inicio"</strong>.</li>
+          <li>Toca <strong>"Agregar"</strong>. Listo, el ícono va a aparecer como una app en tu celular.</li>
         </ol>
       </details>
     </div>
@@ -2798,8 +2854,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <div class="auth-tab" onclick="showScreen('screen-login')">Iniciar sesión</div>
         <div class="auth-tab auth-tab-active">Registrarme</div>
       </div>
-      <div class="auth-title">Creá tu cuenta</div>
-      <div class="auth-sub">Registrate para conocer nuestros planes de entrenamiento.</div>
+      <div class="auth-title">Crea tu cuenta</div>
+      <div class="auth-sub">Regístrate para conocer nuestros planes de entrenamiento.</div>
       <label class="auth-label">Nombre completo</label>
       <input class="auth-input" type="text" id="reg-nombre" placeholder="Tu nombre">
       <label class="auth-label">Email</label>
@@ -2811,11 +2867,11 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <button class="auth-btn" onclick="doRegister()">Crear cuenta</button>
       <div class="auth-error" id="register-error"></div>
       <details class="auth-pwa-tip">
-        <summary>📲 Guardá FridaActive como una app en tu iPhone</summary>
+        <summary>📲 Guarda FridaActive como una app en tu iPhone</summary>
         <ol>
-          <li>Tocá el botón <strong>Compartir</strong> (el cuadrito con la flecha hacia arriba) en Safari.</li>
-          <li>Deslizá hacia abajo y tocá <strong>"Agregar a pantalla de inicio"</strong>.</li>
-          <li>Tocá <strong>"Agregar"</strong>. Listo, el ícono va a aparecer como una app en tu celular.</li>
+          <li>Toca el botón <strong>Compartir</strong> (el cuadrito con la flecha hacia arriba) en Safari.</li>
+          <li>Desliza hacia abajo y toca <strong>"Agregar a pantalla de inicio"</strong>.</li>
+          <li>Toca <strong>"Agregar"</strong>. Listo, el ícono va a aparecer como una app en tu celular.</li>
         </ol>
       </details>
     </div>
@@ -3062,10 +3118,10 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <span class="benef-faq-chevron">▾</span>
           </summary>
           <div class="benef-faq-body">
-            <div class="rt-acl-item"><div class="rt-acl-num">1</div><div class="rt-acl-text">Tocá el botón "Canjear cupón".</div></div>
-            <div class="rt-acl-item"><div class="rt-acl-num">2</div><div class="rt-acl-text">Enviá el mensaje para canjear tu cupón por el chat.</div></div>
-            <div class="rt-acl-item"><div class="rt-acl-num">3</div><div class="rt-acl-text">Esperá la confirmación por mensaje.</div></div>
-            <div class="rt-acl-item"><div class="rt-acl-num">4</div><div class="rt-acl-text">Mostrá tu cupón en el negocio (los cupones solo son válidos en el local).</div></div>
+            <div class="rt-acl-item"><div class="rt-acl-num">1</div><div class="rt-acl-text">Toca el botón "Canjear cupón".</div></div>
+            <div class="rt-acl-item"><div class="rt-acl-num">2</div><div class="rt-acl-text">Envía el mensaje para canjear tu cupón por el chat.</div></div>
+            <div class="rt-acl-item"><div class="rt-acl-num">3</div><div class="rt-acl-text">Espera la confirmación por mensaje.</div></div>
+            <div class="rt-acl-item"><div class="rt-acl-num">4</div><div class="rt-acl-text">Muestra tu cupón en el negocio (los cupones solo son válidos en el local).</div></div>
           </div>
         </details>
         <div class="card">
@@ -3097,7 +3153,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <!-- VINCULAR CON CÓDIGO (para cuentas ya existentes sin perfil de cliente) -->
     <div style="background:#fff;border:1.5px solid var(--ls-border);border-radius:16px;padding:1rem 1.1rem;margin-bottom:1.25rem;">
       <div style="font-size:0.78rem;font-weight:700;color:var(--ls-text);margin-bottom:0.5rem;">¿Tu coach ya te armó un plan?</div>
-      <div style="font-size:0.72rem;color:var(--ls-muted);margin-bottom:0.7rem;line-height:1.4;">Ingresá tu nombre y el código de acceso que te compartió para ver tu rutina con esta misma cuenta.</div>
+      <div style="font-size:0.72rem;color:var(--ls-muted);margin-bottom:0.7rem;line-height:1.4;">Ingresa tu nombre y el código de acceso que te compartió para ver tu rutina con esta misma cuenta.</div>
       <div style="display:flex;flex-direction:column;gap:0.5rem;">
         <input id="ls-linkcode-name" type="text" placeholder="Tu nombre" style="border:1.5px solid var(--ls-border);border-radius:10px;padding:0.6rem 0.75rem;font-size:0.85rem;font-family:'DM Sans',sans-serif;">
         <div style="display:flex;gap:0.5rem;">
@@ -3114,7 +3170,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div style="background:linear-gradient(135deg,#F5ECCB,#FFF3C4);border:1.5px solid #E8D8A0;border-radius:16px;padding:1.1rem 1.25rem;margin-bottom:0.85rem;">
       <div style="font-size:0.58rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#9A7700;margin-bottom:0.35rem;">Introducción</div>
       <div style="font-size:1rem;font-weight:800;color:#0D1B3E;margin-bottom:0.3rem;">¿Por qué online con Frida?</div>
-      <div style="font-size:0.78rem;color:#7A5C00;line-height:1.5;">Misma calidad y seguimiento personalizado — sin importar dónde estés. Entrenás desde casa, el gym o donde quieras.</div>
+      <div style="font-size:0.78rem;color:#7A5C00;line-height:1.5;">Misma calidad y seguimiento personalizado — sin importar dónde estés. Entrenas desde casa, el gym o donde quieras.</div>
     </div>
 
     <!-- RUTINA PERSONALIZADA (más vendido) -->
@@ -3435,7 +3491,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="ficha-field-row"><div class="ficha-field-label">Objetivo principal</div><input class="cq-input ficha-field" data-field="objetivo" type="text" placeholder="Ej: Pérdida de grasa, fuerza..."></div>
       <div class="ficha-field-row"><div class="ficha-field-label">Nivel de condición física</div>
         <select class="cq-input ficha-field" data-field="nivel">
-          <option value="">Seleccioná</option>
+          <option value="">Selecciona</option>
           <option value="Principiante">Principiante</option>
           <option value="Intermedio">Intermedio</option>
           <option value="Avanzado">Avanzado</option>
@@ -3470,7 +3526,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   <div class="chat-input-row">
     <input type="file" id="chat-media-input" accept="image/*,video/*" style="display:none;" onchange="handleChatMediaSelect(this)">
     <button type="button" class="chat-media-btn" onclick="document.getElementById('chat-media-input').click()" title="Adjuntar foto o video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-    <input type="text" id="chat-input" placeholder="Escribí tu mensaje..." onkeypress="if(event.key==='Enter'){sendChatMessage();}">
+    <input type="text" id="chat-input" placeholder="Escribe tu mensaje..." onkeypress="if(event.key==='Enter'){sendChatMessage();}">
     <button onclick="sendChatMessage()" class="chat-send-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 18-8L3 4v7l12 1-12 1v7Z"/></svg></button>
   </div>
 </div>
@@ -3552,7 +3608,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 
     <div class="form-row"><input class="form-input" type="number" step="0.1" id="tc-peso" placeholder="Peso (kg)"></div>
     <div class="form-row"><input class="form-input" type="number" step="0.1" id="tc-cintura" placeholder="Cintura (cm) — opcional"></div>
-    <div class="form-row"><textarea class="form-input" id="tc-notas" rows="3" placeholder="¿Cómo te sentís? — opcional" style="resize:vertical;"></textarea></div>
+    <div class="form-row"><textarea class="form-input" id="tc-notas" rows="3" placeholder="¿Cómo te sientes? — opcional" style="resize:vertical;"></textarea></div>
 
     <div id="tc-error" style="color:#c0392b;font-size:0.72rem;margin-bottom:0.6rem;display:none;"></div>
     <button class="save-btn" id="tc-save-btn" onclick="saveTransfCaption()">Publicar</button>
@@ -4853,7 +4909,7 @@ function doRegister() {
   errEl.textContent = '';
 
   if (!nombre || !email || !password) {
-    errEl.textContent = 'Completá tu nombre, email y contraseña.';
+    errEl.textContent = 'Completa tu nombre, email y contraseña.';
     return;
   }
   if (password.length < 6) {
@@ -4912,7 +4968,7 @@ function doRegister() {
     });
   }).catch(function(e) {
     setLoading(false);
-    errEl.textContent = e.code === 'auth/email-already-in-use' ? 'Ese email ya está registrado. Iniciá sesión.' : 'Error: ' + e.message;
+    errEl.textContent = e.code === 'auth/email-already-in-use' ? 'Ese email ya está registrado. Inicia sesión.' : 'Error: ' + e.message;
   });
 }
 
@@ -4929,8 +4985,8 @@ function redeemLinkCode() {
   var code = codeInput.value.trim().toUpperCase();
   errEl.textContent = '';
 
-  if (!nombre) { errEl.textContent = 'Ingresá tu nombre.'; return; }
-  if (!code) { errEl.textContent = 'Ingresá el código de acceso.'; return; }
+  if (!nombre) { errEl.textContent = 'Ingresa tu nombre.'; return; }
+  if (!code) { errEl.textContent = 'Ingresa el código de acceso.'; return; }
   if (!currentUid) return;
 
   setLoading(true);
@@ -4969,7 +5025,7 @@ function doLogin() {
   var password = document.getElementById('login-password').value;
   var errEl = document.getElementById('login-error');
   errEl.textContent = '';
-  if (!email || !password) { errEl.textContent = 'Completá tu email y contraseña.'; return; }
+  if (!email || !password) { errEl.textContent = 'Completa tu email y contraseña.'; return; }
   setLoading(true);
   firebase.auth().signInWithEmailAndPassword(email, password).then(function(cred) {
     setLoading(false);
@@ -4996,7 +5052,7 @@ function doForgotPassword() {
   var errEl = document.getElementById('login-error');
   if (!email) {
     errEl.style.color = '#e53e3e';
-    errEl.textContent = 'Escribí tu email arriba y volvé a hacer clic en "¿Olvidaste tu contraseña?".';
+    errEl.textContent = 'Escribe tu email arriba y vuelve a hacer clic en "¿Olvidaste tu contraseña?".';
     return;
   }
   setLoading(true);
@@ -5030,7 +5086,7 @@ function checkEmailVerified() {
     if (firebase.auth().currentUser.emailVerified) {
       loadDashboard(user.uid);
     } else {
-      errEl.textContent = 'Todavía no verificamos tu correo. Revisá tu bandeja de entrada (y spam).';
+      errEl.textContent = 'Todavía no verificamos tu correo. Revisa tu bandeja de entrada (y spam).';
     }
   }).catch(function(e) {
     setLoading(false);
@@ -5275,7 +5331,7 @@ function cqRender() {
   } else if (q.type === 'number') {
     fieldEl.innerHTML = '<div class="cq-number-wrap"><input type="number" inputmode="decimal" class="cq-input" id="cq-input" placeholder="0" value="' + (currentVal != null ? currentVal : '') + '"><span class="cq-unit">' + (q.unit || '') + '</span></div>';
   } else if (q.type === 'text') {
-    fieldEl.innerHTML = '<textarea class="cq-input cq-textarea" id="cq-input" rows="3" placeholder="Escribí acá…">' + escapeHtml(currentVal || '') + '</textarea>';
+    fieldEl.innerHTML = '<textarea class="cq-input cq-textarea" id="cq-input" rows="3" placeholder="Escribe acá…">' + escapeHtml(currentVal || '') + '</textarea>';
   } else if (q.type === 'multi') {
     var sel = (currentVal && currentVal.items) || [], pesos = (currentVal && currentVal.pesos) || {};
     var owned = q.skipOwned && cqAnswers[q.skipOwned] ? (cqAnswers[q.skipOwned].items || []) : [];
@@ -5857,7 +5913,7 @@ function handleAvatarFileSelect(input) {
   var file = input.files && input.files[0];
   input.value = '';
   if (!file || !currentUid) return;
-  if (!file.type.startsWith('image/')) { alert('Elegí un archivo de imagen.'); return; }
+  if (!file.type.startsWith('image/')) { alert('Elige un archivo de imagen.'); return; }
   var els = document.querySelectorAll('.js-avatar-circle');
   var prevHtmls = Array.prototype.map.call(els, function(el) { return el.innerHTML; });
   els.forEach(function(el) { el.innerHTML = '<span style="font-size:0.5rem;">Subiendo…</span>'; });
@@ -7153,7 +7209,7 @@ function guardarSesion(dayIndex, btnEl) {
     ejercicios[exId][field] = input.value;
     any = true;
   });
-  if (!any) { alert('Ingresá al menos la carga o las repeticiones de un ejercicio.'); return; }
+  if (!any) { alert('Ingresa al menos la carga o las repeticiones de un ejercicio.'); return; }
 
   // Clientes online (rutina personalizada): el día solo cuenta como
   // entrenado si quedaron registradas TODAS las series de TODOS los
@@ -7179,7 +7235,7 @@ function guardarSesion(dayIndex, btnEl) {
     var yaEstaba = !!CURRENT_DIAS_ENTRENADOS[hoyKey];
     var puedeMarcar = !entrenoAutoMarcado() || diaCompleto;
     if (!yaEstaba && puedeMarcar) toggleDiaEntrenado(hoyKey);
-    celebrate('💪', '¡Sesión guardada!', !puedeMarcar ? 'Guardamos tu avance. Completá todas las series para que el día cuente.' : yaEstaba ? 'Excelente trabajo hoy.' : 'Marcamos hoy como día entrenado. Ya sumas ' + inicioCounts().mes + ' este mes.');
+    celebrate('💪', '¡Sesión guardada!', !puedeMarcar ? 'Guardamos tu avance. Completa todas las series para que el día cuente.' : yaEstaba ? 'Excelente trabajo hoy.' : 'Marcamos hoy como día entrenado. Ya sumas ' + inicioCounts().mes + ' este mes.');
     if (commentEl) commentEl.value = '';
     db().ref('clientasPortal/' + currentUid + '/entrenoLogs').once('value').then(function(snap) {
       CURRENT_ENTRENO_LOGS = snap.val() || {};
@@ -7472,7 +7528,7 @@ function updateTcPhotoPreview(url) {
 function handleTcFileSelect(input) {
   var file = input.files && input.files[0];
   if (!file) return;
-  if (!file.type.startsWith('image/')) { alert('Elegí un archivo de imagen.'); return; }
+  if (!file.type.startsWith('image/')) { alert('Elige un archivo de imagen.'); return; }
   tcSelectedFile = file;
   var reader = new FileReader();
   reader.onload = function(e) { updateTcPhotoPreview(e.target.result); };
@@ -7484,7 +7540,7 @@ function saveTransfCaption() {
   var errEl = document.getElementById('tc-error');
   errEl.style.display = 'none';
   if (!tcSelectedFile && !tcExistingUrl) {
-    errEl.textContent = 'Elegí una foto primero.';
+    errEl.textContent = 'Elige una foto primero.';
     errEl.style.display = 'block';
     return;
   }
@@ -7845,7 +7901,7 @@ function renderFichaPlanTab() {
   db().ref('clients/' + currentClientId).once('value').then(function(snap) {
     var c = snap.val() || {};
     if (!c.cuota) {
-      actualEl.innerHTML = '<div class="empty-note">Todavía no tenés un plan activo.</div>';
+      actualEl.innerHTML = '<div class="empty-note">Todavía no tienes un plan activo.</div>';
       histEl.innerHTML = '';
       return;
     }
@@ -8730,10 +8786,10 @@ function handleChatMediaSelect(input) {
   if (!file || !currentUid) return;
   var isImage = file.type.startsWith('image/');
   var isVideo = file.type.startsWith('video/');
-  if (!isImage && !isVideo) { alert('Elegí una foto o un video.'); return; }
+  if (!isImage && !isVideo) { alert('Elige una foto o un video.'); return; }
   var maxMB = isVideo ? 60 : 15;
   if (file.size > maxMB * 1024 * 1024) {
-    alert('El archivo es muy pesado (máx ' + maxMB + ' MB). Probá con uno más liviano.');
+    alert('El archivo es muy pesado (máx ' + maxMB + ' MB). Prueba con uno más liviano.');
     return;
   }
   var btn = document.querySelector('.chat-media-btn');
