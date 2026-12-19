@@ -2103,6 +2103,168 @@ body.portal-dark .anuncio-text{font-size:.76rem!important;color:#F5ECCB!importan
 .anuncio-btn{flex-shrink:0;margin-left:auto;background:#F5ECCB;color:#0B1B3F;border:none;border-radius:100px;padding:.35rem .7rem;font-size:.7rem;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 #D9C98E;white-space:nowrap}
 .anuncio-btn.done{background:rgba(124,203,106,.2);color:#BDF0AE;box-shadow:none;cursor:default}
 body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
+
+/* ============================================================
+   DIRECCIÓN DE ARTE V2 — ritmo visual, hero, planes, comunidad
+   Bloque aislado: todo scoped a #screen-public-landing, no toca
+   login / dashboard / admin / auth. Solo extiende selectores
+   .pl-* existentes, no los reemplaza (gana por orden de cascada).
+   ============================================================ */
+
+/* --- Hero: quitar el efecto "caja blanca flotando en el aire" --- */
+#screen-public-landing .pl-hero-panel {
+  position: relative;
+  background:
+    radial-gradient(circle at top right, rgba(28,85,229,0.07), transparent 60%),
+    linear-gradient(145deg, #ffffff 0%, #f6f8ff 100%);
+  border: 1px solid rgba(28,85,229,0.16);
+  overflow: hidden;
+}
+#screen-public-landing .pl-hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(28,85,229,0.09) 1px, transparent 1px);
+  background-size: 15px 15px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.85), rgba(0,0,0,0) 75%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.85), rgba(0,0,0,0) 75%);
+  pointer-events: none;
+}
+#screen-public-landing .pl-hero-panel > * { position: relative; z-index: 1; }
+#screen-public-landing .pl-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  margin-right: 0.5rem;
+  vertical-align: 2px;
+  background: var(--pl-blue);
+  border-radius: 2px;
+}
+#screen-public-landing .pl-hero h1 { letter-spacing: -0.03em; line-height: 1.06; }
+#screen-public-landing .pl-hero p { line-height: 1.55; margin-bottom: 1.75rem; }
+
+/* Botón principal: barrido de luz + estado active más real */
+#screen-public-landing .pl-btn-primary {
+  background-color: var(--pl-blue);
+  background-image: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.4) 32%, transparent 46%);
+  background-repeat: no-repeat;
+  background-size: 220% 100%;
+  background-position: 160% 0;
+  transition: background-position .6s ease, transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+#screen-public-landing .pl-btn-primary:hover { background-color: #2a62ed; background-position: -60% 0; }
+#screen-public-landing .pl-btn-primary:active { background-color: #1b4ad1; }
+@media (prefers-reduced-motion: reduce) {
+  #screen-public-landing .pl-btn-primary { transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease; background-position: 160% 0; }
+  #screen-public-landing .pl-btn-primary:hover { background-position: 160% 0; }
+}
+
+/* --- Beneficios: tarjetas reales con borde reactivo --- */
+#screen-public-landing .pl-benefit {
+  background: #fff;
+  border: 1.5px solid var(--pl-border);
+  border-radius: 18px;
+  padding: 2rem 1.5rem 1.75rem;
+  transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+#screen-public-landing .pl-benefit:hover {
+  border-color: var(--pl-blue);
+  box-shadow: 0 16px 32px rgba(13,27,62,0.08);
+  transform: translateY(-4px);
+}
+#screen-public-landing .pl-benefit-icon {
+  box-shadow: 0 0 0 0 rgba(28,85,229,0);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+#screen-public-landing .pl-benefit:hover .pl-benefit-icon { box-shadow: 0 0 0 6px rgba(28,85,229,0.1); transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+  #screen-public-landing .pl-benefit, #screen-public-landing .pl-benefit-icon { transition: none; }
+  #screen-public-landing .pl-benefit:hover { transform: none; }
+  #screen-public-landing .pl-benefit:hover .pl-benefit-icon { transform: none; }
+}
+
+/* --- Conocé a Frida: composición editorial, marco + detalle de credibilidad --- */
+#screen-public-landing .pl-about-photo-wrap { position: relative; }
+#screen-public-landing .pl-about-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(232,186,61,0.45);
+  border-radius: 20px;
+  transform: translate(14px, 14px);
+  z-index: 0;
+}
+#screen-public-landing .pl-about-photo-wrap .pl-about-photo { position: relative; z-index: 1; margin: 0; }
+#screen-public-landing .pl-about-credibility {
+  position: absolute;
+  left: -14px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #fff;
+  color: var(--pl-text);
+  border-radius: 14px;
+  padding: 0.6rem 0.95rem;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.28);
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#screen-public-landing .pl-about-credibility svg { color: var(--pl-blue); flex-shrink: 0; }
+@media (min-width: 900px) {
+  #screen-public-landing .pl-about-photo-wrap::before { transform: translate(20px, 20px); }
+  #screen-public-landing .pl-about-credibility { left: -22px; }
+}
+
+/* --- Comunidad: overlay en hover + caption limpio --- */
+#screen-public-landing .pl-comunidad-photo { position: relative; }
+#screen-public-landing .pl-comunidad-photo img { transition: transform .5s ease; }
+#screen-public-landing .pl-comunidad-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(6,18,58,0.8) 0%, rgba(6,18,58,0.12) 38%, rgba(6,18,58,0) 62%);
+  opacity: 0.88;
+  transition: opacity .25s ease;
+}
+#screen-public-landing .pl-comunidad-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  padding: 1.1rem 1.2rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+#screen-public-landing .pl-comunidad-photo:hover::after { opacity: 1; }
+#screen-public-landing .pl-comunidad-photo:hover img { transform: scale(1.045); }
+@media (prefers-reduced-motion: reduce) {
+  #screen-public-landing .pl-comunidad-photo img, #screen-public-landing .pl-comunidad-photo::after { transition: none; }
+  #screen-public-landing .pl-comunidad-photo:hover img { transform: none; }
+}
+
+/* --- Planes: altura/estructura alineada, badges unificados, precio en una línea --- */
+#screen-public-landing .pl-planes { align-items: stretch; }
+#screen-public-landing .pl-plan-badge {
+  background: #fff;
+  border: 1.5px solid var(--pl-border);
+  color: var(--pl-text);
+}
+#screen-public-landing .pl-plan-card.pl-featured .pl-plan-badge {
+  border-color: rgba(201,162,43,0.5);
+  color: #8A6D14;
+  transform: none;
+  box-shadow: none;
+}
+#screen-public-landing .pl-plan-card.pl-featured {
+  border: 2px solid #C9A22B;
+  border-top: 5px solid #C9A22B;
+}
+#screen-public-landing .pl-plan-price { flex-wrap: wrap; row-gap: 0.3rem; }
+#screen-public-landing .pl-plan-price-discount-inline { display: inline-flex; align-items: baseline; gap: 0.4rem; margin-left: 0.3rem; }
 </style>
 </head>
 <body>
@@ -2193,7 +2355,10 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Formación y experiencia real como coach</li>
           </ul>
         </div>
-        <div class="pl-about-photo pl-reveal pl-reveal-right"><img src="contenido/imagenes/landing-real/about-frida-azul.jpg" alt="Frida, entrenadora de FridaActive" loading="lazy" width="700" height="982"></div>
+        <div class="pl-about-photo-wrap pl-reveal pl-reveal-right">
+          <div class="pl-about-photo"><img src="contenido/imagenes/landing-real/about-frida-azul.jpg" alt="Frida, entrenadora de FridaActive" loading="lazy" width="700" height="982"></div>
+          <div class="pl-about-credibility"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Fitness coach · acompañamiento real</div>
+        </div>
       </div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L1440,90 L0,90 Z" fill="#F3F6FF"/></svg></div>
@@ -2207,8 +2372,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <p>Clases grupales, encuentros al aire libre y un grupo que te acompaña en cada entrenamiento.</p>
       </div>
       <div class="pl-comunidad-grid">
-        <div class="pl-comunidad-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/comunidad-parque.jpg" alt="Clase grupal de FridaActive al aire libre en el parque" loading="lazy" width="760" height="1351"></div>
-        <div class="pl-comunidad-photo pl-reveal pl-reveal-right"><img src="contenido/imagenes/landing-real/comunidad-gym.jpg" alt="Grupo de clientas de FridaActive después de una clase en el gym" loading="lazy" width="760" height="1350"></div>
+        <div class="pl-comunidad-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/comunidad-parque.jpg" alt="Clase grupal de FridaActive al aire libre en el parque" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Clases grupales al aire libre</div></div>
+        <div class="pl-comunidad-photo pl-reveal pl-reveal-right"><img src="contenido/imagenes/landing-real/comunidad-gym.jpg" alt="Grupo de clientas de FridaActive después de una clase en el gym" loading="lazy" width="760" height="1350"><div class="pl-comunidad-caption">La comunidad después de entrenar juntas</div></div>
       </div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L1440,0 L1440,90 Z" fill="#06123a"/></svg></div>
@@ -2277,11 +2442,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           </div>
           <h3>Entrenamiento 1:1 online</h3>
           <p class="pl-plan-tagline">Te guío en vivo por videollamada, corrigiendo cada repetición.</p>
-          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-online">$136</span><span class="pl-plan-price-unit">/mes</span></div>
-          <div class="pl-plan-price-discount" id="pl-discount-online">
-            <span class="pl-plan-price-off">-15%</span>
-            <span class="pl-plan-price-strike" id="pl-price-online-strike">$160</span>
-          </div>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-online">$136</span><span class="pl-plan-price-unit">/mes</span><span class="pl-plan-price-discount-inline" id="pl-discount-online"><span class="pl-plan-price-strike" id="pl-price-online-strike">$160</span><span class="pl-plan-price-off">-15%</span></span></div>
           <ul class="pl-plan-highlights">
             <li><span>✓</span> Sesiones en vivo por videollamada</li>
             <li><span>✓</span> Corrección de técnica en tiempo real</li>
@@ -2308,11 +2469,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           </div>
           <h3>Entrenamiento 1:1 presencial</h3>
           <p class="pl-plan-tagline">Atención presencial y personalizada para llevar tu potencial al siguiente nivel.</p>
-          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-presencial">$204</span><span class="pl-plan-price-unit">/mes</span></div>
-          <div class="pl-plan-price-discount" id="pl-discount-presencial">
-            <span class="pl-plan-price-off">-15%</span>
-            <span class="pl-plan-price-strike" id="pl-price-presencial-strike">$240</span>
-          </div>
+          <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-presencial">$204</span><span class="pl-plan-price-unit">/mes</span><span class="pl-plan-price-discount-inline" id="pl-discount-presencial"><span class="pl-plan-price-strike" id="pl-price-presencial-strike">$240</span><span class="pl-plan-price-off">-15%</span></span></div>
           <ul class="pl-plan-highlights">
             <li><span>✓</span> Servicio a domicilio: tu casa, gym, parque, etc.</li>
             <li><span>✓</span> Corrección de técnica y posturas</li>
