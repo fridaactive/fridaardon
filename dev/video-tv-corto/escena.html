@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Archivo Black';src:url('../../contenido/merch/fuentes/ArchivoBlack.ttf')}
+@font-face{font-family:'DM Sans';font-weight:500;src:url('../../contenido/merch/fuentes/dm-sans-latin-500-normal.woff2')}
+@font-face{font-family:'DM Sans';font-weight:700;src:url('../../contenido/merch/fuentes/dm-sans-latin-700-normal.woff2')}
+@font-face{font-family:'DM Sans';font-weight:800;src:url('../../contenido/merch/fuentes/dm-sans-latin-800-normal.woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0D1B3E}
+.layer{position:absolute;inset:0;opacity:0}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sec{font-family:'DM Sans',sans-serif}
+.bg-azul{background:radial-gradient(ellipse at 18% 8%,#5b8ff9 0%,#2a63ec 38%,#1C55E5 62%,#1747c8 100%)}
+.bg-navy{background:radial-gradient(ellipse at 72% 50%,#1f429f 0%,#11285e 38%,#0D1B3E 70%,#081229 100%)}
+.bg-crema{background:radial-gradient(ellipse at 20% 15%,#fbf5e1 0%,#F5ECCB 55%,#ecdfb4 100%)}
+.txt{position:absolute;left:150px;top:0;width:900px;height:1080px}
+.dots{position:absolute;top:248px;display:flex;gap:12px;align-items:center}
+.dots i{display:block;width:14px;height:14px;border-radius:7px;background:rgba(255,255,255,.35)}
+.dots i.on{width:52px;background:#F5ECCB}
+.bg-crema .dots i{background:rgba(13,27,62,.18)}
+.bg-crema .dots i.on{background:#1C55E5}
+.num{position:absolute;top:290px;font-weight:800;font-size:24px;letter-spacing:.22em;color:rgba(255,255,255,.75)}
+.bg-crema .num{color:rgba(13,27,62,.6)}
+h1{position:absolute;top:330px;font-family:'Archivo Black';font-weight:400;font-size:104px;line-height:.98;color:#fff;letter-spacing:.01em}
+h1 em{font-style:normal;color:#F5ECCB}
+.bg-navy h1 em{color:#6f9bff}
+.bg-crema h1{color:#0D1B3E}
+.bg-crema h1 em{color:#1C55E5}
+.ben{position:absolute;font-weight:800;font-size:46px;line-height:1.15;color:#fff;width:860px}
+.bg-crema .ben{color:#0D1B3E}
+.pts{position:absolute;display:flex;flex-direction:column;gap:22px}
+.pt{display:flex;align-items:center;gap:22px;font-weight:700;font-size:32px;color:rgba(255,255,255,.92)}
+.bg-crema .pt{color:#0D1B3E}
+.pt b{flex:none;width:50px;height:50px;border-radius:25px;background:#F5ECCB;color:#0D1B3E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px}
+.bg-navy .pt b{background:#1C55E5;color:#fff}
+.bg-crema .pt b{background:#1C55E5;color:#fff}
+.pill{position:absolute;top:902px;padding:16px 32px;border-radius:40px;background:#F5ECCB;color:#0D1B3E;font-weight:800;font-size:38px}
+.bg-navy .pill,.bg-crema .pill{background:#1C55E5;color:#fff}
+.phone{position:absolute;left:1180px;top:67px;width:454px;height:946px;border-radius:70px;background:#02040c;padding:2px;
+  box-shadow:0 40px 90px rgba(3,8,30,.55),0 0 0 2px rgba(255,255,255,.06)}
+.scr{position:relative;width:450px;height:942px;border-radius:68px;overflow:hidden;background:#02040c}
+.scr img{position:absolute;inset:0;width:450px;height:942px}
+.glow{position:absolute;left:1020px;top:140px;width:780px;height:800px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,160,255,.35),transparent);filter:blur(10px)}
+.bg-crema .glow{background:radial-gradient(closest-side,rgba(28,85,229,.16),transparent)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// Guion: cada pestaña con su beneficio y 3 puntos que aparecen al ritmo del celular.
+const SECS = [
+  {bg:'azul', title:'TU <em>INICIO</em>', ben:'Abres la app y ya sabes qué te toca hoy.',
+   pts:['Check-in de cómo te sientes y dormiste','Tu entreno del día, listo para darle play','Tu avance de la semana a la vista']},
+  {bg:'azul', title:'TU <em>RUTINA</em>', ben:'Entrenas con guía, sin adivinar.',
+   pts:['Rutina hecha a tu medida, por bloques','Video de cada ejercicio para hacerlo bien','En el gym, en casa o donde quieras']},
+  {bg:'navy', title:'TU <em>PROGRESO</em>', ben:'Ves tu avance, y eso te motiva.',
+   pts:['Tu perfil y tus metas','El calendario de tus entrenos','Tu ánimo, sueño y ciclo, mes a mes']},
+  {bg:'crema', title:'TU GUÍA DE<br><em>ALIMENTACIÓN</em>', ben:'Comes rico, sin complicarte.',
+   pts:['Menús hechos para ti','Recetas paso a paso','Lista del súper y postres con proteína']},
+  {bg:'navy', title:'TUS<br><em>BENEFICIOS</em>', ben:'Entrenar conmigo te hace ahorrar.',
+   pts:['Descuentos en marcas aliadas','Tu cupón listo en la app','Solo por ser parte de FridaActive']},
+];
+const root = document.getElementById('root');
+root.innerHTML =
+  `<div class="layer" id="cover"><img class="full" src="w/cover.png"></div>` +
+  SECS.map((s,i)=>{
+    const twoLine = s.title.includes('<br>');
+    const benTop = twoLine ? 560 : 470;
+    const ptsTop = benTop + (s.ben.length > 34 ? 150 : 100);
+    return `<div class="layer sec bg-${s.bg}" id="s${i}">
+      <div class="glow"></div>
+      <div class="txt">
+        <div class="dots">${SECS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
+        <div class="num">PESTAÑA 0${i+1} / 05</div>
+        <h1>${s.title}</h1>
+        <div class="ben" style="top:${benTop}px">${s.ben}</div>
+        <div class="pts" style="top:${ptsTop}px">${s.pts.map((p,k)=>`<div class="pt"><b>${k+1}</b>${p}</div>`).join('')}</div>
+        <div class="pill">fridaactive.com</div>
+      </div>
+      <div class="phone"><div class="scr"><img class="a"><img class="b"></div></div>
+    </div>`;}).join('') +
+  `<div class="layer" id="end"><img class="full" src="w/end.png"></div>`;
+
+const ease = x => x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const clamp = x => Math.max(0,Math.min(1,x));
+let PLAN = null; // lo llena el script: tiempos y cuadros del celular
+
+window.render = async function(t){
+  const P = PLAN, waits = [];
+  const fade = (a,b) => clamp((t-a)/(b-a));
+  document.getElementById('cover').style.opacity = 1 - fade(P.s0 - 0.1, P.s0 + 0.5);
+  document.getElementById('end').style.opacity = fade(P.end, P.end + 0.6);
+  P.secs.forEach((s,i)=>{
+    const el = document.getElementById('s'+i);
+    const lt = t - s.start;
+    const vis = (i===0 ? 1 : fade(s.start, s.start + P.xf));
+    el.style.opacity = (lt < -0.01 || t > P.end + 0.6) ? 0 : vis;
+    el.style.zIndex = i + 1;
+    if (lt < -0.01 || lt > s.len + 0.5) return;
+    // textos entrando
+    const tx = el.querySelector('.txt');
+    const h = el.querySelector('h1'), ben = el.querySelector('.ben');
+    const e1 = ease((lt-0.05)/0.6), e2 = ease((lt-0.25)/0.6);
+    h.style.transform = `translateY(${(1-e1)*40}px)`; h.style.opacity = e1;
+    ben.style.transform = `translateY(${(1-e2)*30}px)`; ben.style.opacity = e2;
+    el.querySelectorAll('.pt').forEach((p,k)=>{
+      const e = ease((lt - s.ptAt[k]) / 0.5);
+      p.style.opacity = e; p.style.transform = `translateX(${(1-e)*-40}px)`;
+    });
+    // celular: leve subida al entrar
+    const ph = el.querySelector('.phone');
+    const ep = ease((lt+0.1)/0.7);
+    ph.style.transform = `translateY(${(1-ep)*30}px) scale(${0.985+0.015*ep})`;
+    // cuadros del celular con fundido corto en los cortes
+    const [fa, fb, mix] = s.frameAt(lt);
+    const a = el.querySelector('img.a'), b = el.querySelector('img.b');
+    const sa = 'w/f/'+fa+'.jpg', sb = fb ? 'w/f/'+fb+'.jpg' : null;
+    if (!a.src.endsWith(sa)) { a.src = sa; waits.push(a.decode().catch(()=>{})); }
+    if (sb) { if (!b.src.endsWith(sb)) { b.src = sb; waits.push(b.decode().catch(()=>{})); } b.style.opacity = mix; }
+    else b.style.opacity = 0;
+  });
+  await Promise.all(waits);
+};
+
+window.setPlan = function(plan){
+  PLAN = plan;
+  plan.secs.forEach(s=>{
+    // segs: [{from, n}] cuadros consecutivos en el video original; nombres "seg_i_k"
+    s.frameAt = lt => {
+      const fr = Math.max(0, Math.round(lt*30));
+      let acc = 0;
+      for (let j=0;j<s.segs.length;j++){
+        const g = s.segs[j];
+        if (fr < acc + g.n || j===s.segs.length-1){
+          const k = Math.min(g.n-1, fr-acc);
+          const name = g.id + '_' + String(k+1).padStart(4,'0');
+          // fundido de 8 cuadros al empezar un segmento nuevo
+          if (j>0 && k < 8){
+            const p = s.segs[j-1];
+            return [p.id+'_'+String(p.n).padStart(4,'0'), name, (k+1)/9];
+          }
+          return [name, null, 0];
+        }
+        acc += g.n;
+      }
+    };
+  });
+};
+</script>
+</body>
+</html>
