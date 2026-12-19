@@ -61,6 +61,7 @@ Palabra clave para todos: **ENERO** (que comenten o escriban ENERO por DM).
 ---
 
 ## REEL 3: "Mi yo de diciembre 2027 me va a agradecer esto"
+**Estado:** idea abierta. Frida la puede ajustar sobre la marcha. Reemplaza a la "carta" (descartada).
 **Tipo:** con energía y positivo, nada melancólico. Cortes rápidos al ritmo de una canción alegre, y en cada clip un texto corto de lo que haces hoy y que tu yo de diciembre te va a agradecer. Sin hablar. La idea de fondo: el año pasa en un chispazo y, si eres constante, en diciembre se nota.
 **Duración:** 15 a 25 s.
 
