@@ -15,7 +15,7 @@
 - [ ] Micrófono de solapa, por el viento
 - [ ] Cargador y power bank
 - [ ] Paño para limpiar el lente
-- [ ] Libreta bonita y pluma (para la carta a diciembre y el carrusel)
+- [ ] Libreta bonita y pluma (para el carrusel de propósitos)
 - [ ] Bocina o audífonos (para marcar el ritmo de la música)
 
 ## Waffles proteicos

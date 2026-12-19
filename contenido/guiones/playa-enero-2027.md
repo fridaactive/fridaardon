@@ -1,6 +1,6 @@
 # Grabación en la playa: contenido para enero 2027
 
-Objetivo: 3 reels orgánicos (rutina, carta a diciembre y waffles) y 2 carruseles de fotos para publicar y pautar en enero. Que se sientan cercanos y no de venta, pero que siempre lleven a sus planes (sobre todo la rutina online de $50/mes, que funciona "para gym o casa").
+Objetivo: 3 reels orgánicos (rutina, "mi yo de diciembre" y waffles) y 2 carruseles de fotos para publicar y pautar en enero. Que se sientan cercanos y no de venta, pero que siempre lleven a sus planes (sobre todo la rutina online de $50/mes, que funciona "para gym o casa").
 
 Palabra clave para todos: **ENERO** (que comenten o escriban ENERO por DM).
 
@@ -60,30 +60,32 @@ Palabra clave para todos: **ENERO** (que comenten o escriban ENERO por DM).
 
 ---
 
-## REEL 3: "Querida yo de diciembre"
-**Tipo:** una carta que le escribes en enero a tu "yo" de diciembre de 2027. El año pasa en un chispazo, y si eres constante, en diciembre vas a ver los resultados. Con voz en off tuya, suave, y tomas estéticas de la playa. Es emocional, la gente lo guarda y lo comparte.
-**Duración:** 30 a 40 s.
+## REEL 3: "Mi yo de diciembre 2027 me va a agradecer esto"
+**Tipo:** con energía y positivo, nada melancólico. Cortes rápidos al ritmo de una canción alegre, y en cada clip un texto corto de lo que haces hoy y que tu yo de diciembre te va a agradecer. Sin hablar. La idea de fondo: el año pasa en un chispazo y, si eres constante, en diciembre se nota.
+**Duración:** 15 a 25 s.
 
-**Gancho (texto en pantalla):** "Le escribí una carta a mi yo de diciembre 2027"
+**Gancho (texto en pantalla, sobre ti caminando hacia la cámara con actitud):**
+"Cosas que mi yo de diciembre 2027 me va a agradecer"
 
-**Voz en off, con cada frase en subtítulo:**
-1. "Querida yo de diciembre:" (toma: tú escribiendo en la libreta, sentada en la arena)
-2. "Te escribo desde enero, desde el inicio." (amanecer, olas)
-3. "Sé que este año se va a pasar volando. Siempre pasa." (caminando por la orilla, de espaldas)
-4. "Por eso te prometo algo: no voy a esperar el lunes perfecto. Voy a ser constante, aunque sea poquito." (entrenando con las mancuernas)
-5. "Habrá semanas difíciles, pero no me voy a rendir." (pies en la arena, respirando)
-6. "Y cuando leas esto, ojalá te mires y digas: valió la pena." (tú mirando el atardecer)
-7. "Con cariño, yo de enero." (cierras la libreta y sonríes a la cámara)
+**Clips (de 2 a 3 s cada uno, con su texto):**
+1. Entrenando con mancuernas en la arena: "Entrenar aunque no tenga ganas"
+2. Sirviendo los waffles: "Comer rico, pero con intención"
+3. Tomando agua de la botella: "Tomar agua (de verdad)"
+4. Caminando o trotando por la orilla: "Moverme todos los días, aunque sean 20 min"
+5. Haciendo la plancha y aguantando: "No rendirme en la semana difícil"
+6. Tú riendo con tu familia o en el mar: "Disfrutar el proceso"
+7. **Cierre**, tú a la cámara, guiñando o sonriendo: "En un chispazo vuelve a ser diciembre. ¿Empezamos?"
 
-**Texto final en pantalla:** "En un chispazo vuelve a ser diciembre. ¿Lo empezamos juntas? Escríbeme ENERO"
+**Texto final:** "Escríbeme ENERO y lo hacemos juntas"
+
+**Música:** una canción alegre y en tendencia. Haz los cortes justo en el beat.
 
 **Caption:**
-> Guárdalo y vuelve a verlo en diciembre 📌
-> Sabemos que este año se va a pasar volando. La diferencia la hace lo que hagas, poquito a poquito, cada semana.
-> Si quieres que en diciembre 2027 te mires y digas "valió la pena", empecemos juntas: escríbeme ENERO 💙
+> Mi yo de diciembre 2027 ya me está dando las gracias 😌✨
+> El año se pasa en un chispazo. Lo que hagas hoy, poquito a poquito, es lo que vas a ver en diciembre.
+> ¿Cuál de estas vas a empezar tú? Y si quieres hacerlo con un plan y conmigo, escríbeme ENERO 💙
 
-**Tomas extra:** la carta escrita de verdad, en primer plano (escríbela tú a mano en la libreta).
-**Idea extra:** en diciembre 2027 puedes subir la segunda parte, "leyendo la carta que me escribí en enero", con los resultados de tus clientas.
+**Ventaja:** se arma con las mismas tomas que ya vas a grabar (rutina, waffles, caminata), así que no tienes que grabar nada extra.
 
 ---
 
@@ -156,7 +158,7 @@ Las armo yo cuando me mandes las fotos.
 ## Cuándo publicar (enero)
 | Fecha | Qué | ¿Pautar? |
 |---|---|---|
-| Jue 1 o vie 2 ene | Reel 3, "querida yo de diciembre" (para abrir el año) | **Sí** |
+| Jue 1 o vie 2 ene | Reel 3, "mi yo de diciembre 2027 me va a agradecer esto" (para abrir el año) | **Sí** |
 | Lun 5 ene | Carrusel 1, "si empezara de cero" | **Sí**, es el principal |
 | Jue 8 ene | Reel 2, la rutina en la arena (se guarda y se comparte) | **Sí** |
 | Mié 14 ene | Reel 4, los waffles proteicos | Opcional |
