@@ -2418,6 +2418,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       </div>
       <nav class="pl-pill-nav" id="pl-pill-nav">
         <a href="#pl-inicio" class="pl-active" data-target="pl-inicio">Inicio</a>
+        <a href="#pl-novedades" data-target="pl-novedades" id="pl-nav-novedades" hidden>Novedades</a>
         <a href="#pl-beneficios" data-target="pl-beneficios">Beneficios</a>
         <a href="#pl-planes" data-target="pl-planes">Planes</a>
         <a href="#pl-servicios" data-target="pl-servicios">Servicios</a>
@@ -2450,6 +2451,9 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <span>Constancia + estructura = resultados</span><span>Constancia + estructura = resultados</span><span>Constancia + estructura = resultados</span><span>Constancia + estructura = resultados</span>
     </div>
   </div>
+
+  <!-- Novedades: se llena desde contenido/novedades/novedades-datos.js -->
+  <section id="pl-novedades" hidden></section>
 
   <section id="pl-beneficios">
     <div class="pl-beneficios-glow fa-parallax" aria-hidden="true"></div>
@@ -8952,5 +8956,7 @@ function plSubmitContact(e) {
 }
  
 </script>
+<script src="contenido/novedades/novedades-datos.js"></script>
+<script src="contenido/novedades/novedades.js"></script>
 </body>
 </html>

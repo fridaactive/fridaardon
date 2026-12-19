@@ -1,0 +1,43 @@
+// NOVEDADES de fridaactive.com
+// Cada anuncio se muestra solo entre "desde" y "hasta" (inclusive, fecha de El Salvador).
+// Cuando vence, desaparece solo. Si no hay ninguno vigente, la sección no se muestra.
+//
+// Campos:
+//   tipo:    'Evento' | 'Regalo' | 'Promo' | 'Nuevo'   (cambia el color de la etiqueta)
+//   titulo, fecha (texto corto bajo la etiqueta), texto
+//   puntos:  lista de lo que incluye (opcional)
+//   precios: [{ texto, hasta? }]  -> un precio con "hasta" se oculta solo después de esa fecha
+//   imagen:  ruta del post (4:5) dentro del repo
+//   boton:   { texto, url }
+window.FA_NOVEDADES = [
+  {
+    id: 'run-strength-enero-2027',
+    tipo: 'Evento',
+    desde: '2026-12-01',
+    hasta: '2027-01-17',
+    fecha: 'Domingo 17 de enero · 7:00 am',
+    titulo: 'Run & Strength · New Year Edition',
+    texto: 'Empezamos el año entrenando juntas al aire libre: functional strength y luego corremos 3 km. Encuentro 6:45 am en Presidente Plaza, entrada frente al Sheraton.',
+    puntos: ['Mat y equipo incluidos', 'Kit de bienvenida', 'Solo 20 cupos'],
+    precios: [
+      { texto: 'Preventa $20 (primeras 10)', hasta: '2026-12-31' },
+      { texto: 'Regular $25' },
+      { texto: 'Gratis con plan activo' }
+    ],
+    imagen: 'contenido/novedades/img/run-strength-enero-2027.jpg',
+    boton: { texto: 'Aparta tu cupo por DM', url: 'https://ig.me/m/fridaactive' }
+  },
+  {
+    id: 'giftcard-ano-nuevo',
+    tipo: 'Regalo',
+    desde: '2026-12-01',
+    hasta: '2027-01-17',
+    fecha: 'Para regalar salud este año',
+    titulo: 'Gift card de $50',
+    texto: 'El regalo perfecto para esa persona que quiere empezar a entrenar.',
+    puntos: ['1 mes de entrenamiento online', 'Guía de alimentación', 'Seguimiento de tu progreso', 'Clase gratis Run & Strength (17 ene)'],
+    precios: [],
+    imagen: 'contenido/novedades/img/giftcard-ano-nuevo.jpg',
+    boton: { texto: 'Escríbeme REGALO por DM', url: 'https://ig.me/m/fridaactive' }
+  }
+];
