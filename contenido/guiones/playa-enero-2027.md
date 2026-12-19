@@ -1,6 +1,6 @@
 # Grabación en la playa: contenido para enero 2027
 
-Objetivo: 2 reels orgánicos y 2 carruseles de fotos para publicar y pautar en enero. Que se sientan cercanos y no de venta, pero que siempre lleven a sus planes (sobre todo la rutina online de $50/mes, que funciona "para gym o casa").
+Objetivo: 3 reels orgánicos (rutina, carta a diciembre y waffles) y 2 carruseles de fotos para publicar y pautar en enero. Que se sientan cercanos y no de venta, pero que siempre lleven a sus planes (sobre todo la rutina online de $50/mes, que funciona "para gym o casa").
 
 Palabra clave para todos: **ENERO** (que comenten o escriban ENERO por DM).
 
@@ -87,6 +87,58 @@ Palabra clave para todos: **ENERO** (que comenten o escriban ENERO por DM).
 
 ---
 
+## REEL 4: Waffles proteicos en la cocina del Airbnb
+**Tipo:** "cocina conmigo", súper orgánico. Tú en pijama o con ropa cómoda de playa, luz de la mañana, sonidos reales (licuadora, wafflera, el tenedor). Sin hablar, o con una voz en off corta.
+**Duración:** 25 a 35 s.
+
+**Gancho (texto en pantalla):** "Desayuno de vacaciones con 36 g de proteína"
+(o: "Sí, se puede comer waffles y seguir con tu meta")
+
+**Receta** (es la de tu guía de alimentación, rinde 1 porción):
+- ½ taza de avena
+- 1 banano
+- 1 huevo
+- ½ taza de leche Dos Pinos Doble Proteína
+- ½ scoop de proteína en polvo
+- Vainilla o canela
+- **Encima:** 1 cucharada de crema de maní + 2 a 4 cucharadas de syrup sugar free. Opcional: fresas o arándanos.
+- **Valores:** ≈ 560 cal · 36 g de proteína. Con el scoop completo, +12 g de proteína.
+
+**Tomas (de 2 a 3 s cada una, con el ingrediente en texto):**
+1. Tú entrando a la cocina con la luz de la mañana y el mar de fondo, si se ve.
+2. Cada ingrediente cayendo en la licuadora (de arriba, en cámara cenital).
+3. La licuadora prendida.
+4. La mezcla cayendo en la wafflera.
+5. Abres la wafflera y sale el vapor: es la toma estrella, grábala 2 o 3 veces.
+6. Armas el plato: crema de maní, syrup cayendo en cámara lenta y la fruta.
+7. Primer mordisco, mirando a la cámara y sonriendo.
+8. **Texto final:** "560 cal · 36 g de proteína. Esta receta está en la guía de alimentación de mis planes"
+
+**Caption** (con la receta completa, para que la guarden):
+> Waffles proteicos de vacaciones 🧇🌊
+> Porque comer rico y cuidarte no están peleados.
+>
+> Licúa:
+> • ½ taza de avena
+> • 1 banano
+> • 1 huevo
+> • ½ taza de leche Dos Pinos Doble Proteína
+> • ½ scoop de proteína
+> • Vainilla o canela
+>
+> Cocina en la wafflera y termina con 1 cda de crema de maní + syrup sugar free.
+> ≈ 560 cal · 36 g de proteína 💪
+>
+> Guárdala para tu próximo desayuno. Y si quieres más recetas así, armadas para tu meta, vienen en la guía de alimentación de mis planes: escríbeme ENERO 💙
+
+**Tips:**
+- Limpia la encimera y deja a la vista solo lo que vas a usar.
+- Pon los ingredientes en recipientes o tacitas bonitas, no en sus empaques. Así se ve más estético y no le haces publicidad a marcas sin convenio.
+- Usa un plato blanco o de cerámica y un mantelito o servilleta de tela.
+- Graba de día, cerca de una ventana.
+
+---
+
 ## BONUS · Carrusel de fotos: "Mis propósitos 2027 (realistas)"
 Toma de 6 a 8 fotos sueltas: tú en la orilla, de espaldas al mar, entrenando, con tu desayuno, con la libreta, un detalle de pies en la arena y el atardecer.
 Encima va una notita de iPhone (como la de la gift card) con un propósito por foto:
@@ -107,6 +159,7 @@ Las armo yo cuando me mandes las fotos.
 | Jue 1 o vie 2 ene | Reel 3, "querida yo de diciembre" (para abrir el año) | **Sí** |
 | Lun 5 ene | Carrusel 1, "si empezara de cero" | **Sí**, es el principal |
 | Jue 8 ene | Reel 2, la rutina en la arena (se guarda y se comparte) | **Sí** |
+| Mié 14 ene | Reel 4, los waffles proteicos | Opcional |
 | Mié 21 ene | Carrusel de propósitos | Opcional |
 | Del 12 al 16 ene | Historias del evento Run & Strength del 17 | No |
 
