@@ -2201,6 +2201,32 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 }
 
 /* --- Conocé a Frida: composición editorial con potencia visual --- */
+#screen-public-landing .pl-about-text { position: relative; }
+#screen-public-landing .pl-about-quote-mark {
+  position: absolute;
+  top: -3.2rem;
+  left: -0.5rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 9rem;
+  line-height: 1;
+  font-weight: 700;
+  color: rgba(28,85,229,0.1);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+#screen-public-landing .pl-about-text > *:not(.pl-about-quote-mark) { position: relative; z-index: 1; }
+#screen-public-landing .pl-about-mantra {
+  margin-top: 1.75rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--pl-border);
+  font-family: 'Archivo Black', 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--pl-blue);
+}
+@media (min-width: 1100px) { #screen-public-landing .pl-about-mantra { font-size: 1.55rem; } }
 #screen-public-landing .pl-about-photo-wrap { position: relative; max-width: 320px; margin: 0 auto; }
 #screen-public-landing .pl-about-photo-wrap::before {
   content: "";
@@ -2503,6 +2529,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="pl-wrap">
       <div class="pl-about-row">
         <div class="pl-about-text pl-reveal pl-reveal-left">
+          <div class="pl-about-quote-mark" aria-hidden="true">&rdquo;</div>
           <div class="pl-kicker">Conoce a Frida</div>
           <h2>Tu entrenadora, no una app</h2>
           <p>Soy fitness coach y estoy detrás de cada rutina que recibes: la armo yo, la ajusto según tu progreso y te acompaño por chat o WhatsApp cuando lo necesites.</p>
@@ -2511,6 +2538,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Seguimiento real, no automatizado</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Formación y experiencia real como coach</li>
           </ul>
+          <div class="pl-about-mantra">Constancia + estructura<br>= resultados</div>
         </div>
         <div class="pl-about-photo-wrap pl-reveal pl-reveal-right">
           <div class="pl-about-tag">Entrenadora real</div>
