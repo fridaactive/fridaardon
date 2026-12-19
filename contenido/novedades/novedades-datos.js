@@ -18,7 +18,7 @@ window.FA_NOVEDADES = [
     fecha: 'Domingo 17 de enero · 7:00 am',
     titulo: 'Run & Strength · New Year Edition',
     texto: 'Empezamos el año entrenando juntas al aire libre: functional strength y luego corremos 3 km. Encuentro 6:45 am en Presidente Plaza, entrada frente al Sheraton.',
-    puntos: ['Mat y equipo incluidos', 'Kit de bienvenida', 'Solo 20 cupos'],
+    puntos: ['Mat y equipo incluidos', 'Kit de bienvenida'],
     precios: [
       { texto: 'Preventa $20 (primeras 10)', hasta: '2026-12-31' },
       { texto: 'Regular $25' },
