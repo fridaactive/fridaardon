@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'AB';src:url('../../contenido/merch/fuentes/ArchivoBlack.ttf')}
+@font-face{font-family:'DM';font-weight:500;src:url('../../contenido/merch/fuentes/dm-sans-latin-500-normal.woff2')}
+@font-face{font-family:'DM';font-weight:700;src:url('../../contenido/merch/fuentes/dm-sans-latin-700-normal.woff2')}
+@font-face{font-family:'DM';font-weight:800;src:url('../../contenido/merch/fuentes/dm-sans-latin-800-normal.woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd;font-family:'DM',sans-serif;color:#0D1B3E}
+.ab{width:1440px;height:900px;position:relative;overflow:hidden;margin:0 0 40px}
+.k{font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#1C55E5}
+.ph{background-size:cover;background-position:center}
+.ph-tag{position:absolute;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.fill{color:#E59A12}
+
+/* ===== A · Editorial ===== */
+#a{background:#0D1B3E;color:#fff}
+#a .ph{position:absolute;left:0;top:0;width:620px;height:900px;background-image:url('../../contenido/imagenes/landing-real/about-frida.jpg')}
+#a .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#0D1B3E 100%)}
+#a .big{position:absolute;left:520px;top:150px;font-family:'AB';font-size:118px;line-height:.9;letter-spacing:-.01em}
+#a .big span{color:#F5ECCB}
+#a .k{position:absolute;left:530px;top:110px;color:#6f9bff}
+#a .bio{position:absolute;left:700px;top:430px;width:600px;font-size:21px;line-height:1.55;color:rgba(255,255,255,.85)}
+#a .bio b{color:#fff}
+#a .stats{position:absolute;left:700px;top:660px;display:flex;gap:56px}
+#a .st b{display:block;font-family:'AB';font-size:52px;color:#F5ECCB;line-height:1}
+#a .st span{font-size:14px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.04em}
+#a .firma{position:absolute;left:700px;top:790px;font-size:15px;font-weight:700;color:#6f9bff;letter-spacing:.08em}
+
+/* ===== B · Método ===== */
+#b{background:#F5ECCB}
+#b .ph{position:absolute;right:90px;top:90px;width:470px;height:720px;border-radius:28px;background-image:url('../../contenido/imagenes/landing-real/hero-frida.jpg');box-shadow:0 30px 60px rgba(13,27,62,.25)}
+#b .badge{position:absolute;right:330px;top:690px;background:#1C55E5;color:#fff;border-radius:20px;padding:18px 22px;width:230px;box-shadow:0 18px 40px rgba(28,85,229,.35)}
+#b .badge b{font-family:'AB';font-size:30px;display:block}
+#b .badge span{font-size:14px;font-weight:700}
+#b .k{position:absolute;left:110px;top:100px}
+#b h2{position:absolute;left:110px;top:135px;width:760px;font-family:'AB';font-weight:400;font-size:62px;line-height:1.02}
+#b h2 em{font-style:normal;color:#1C55E5}
+#b .intro{position:absolute;left:110px;top:310px;width:640px;font-size:19px;line-height:1.55;color:#3b4766}
+#b .steps{position:absolute;left:110px;top:430px;width:700px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#b .step{background:#fff;border-radius:18px;padding:22px 22px 20px;box-shadow:0 8px 22px rgba(13,27,62,.07)}
+#b .step i{font-style:normal;font-family:'AB';font-size:15px;color:#fff;background:#0D1B3E;width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
+#b .step h4{font-family:'AB';font-weight:400;font-size:21px;margin-bottom:6px}
+#b .step p{font-size:15px;line-height:1.45;color:#4a5675}
+
+/* ===== C · Cosas sobre mí (nota de iPhone) ===== */
+#c{background:radial-gradient(ellipse at 25% 20%,#5b8ff9,#1C55E5 55%,#1747c8)}
+#c .ph{position:absolute;left:120px;top:110px;width:500px;height:690px;border-radius:30px;background-image:url('../../contenido/imagenes/landing-real/about-frida-azul.jpg');transform:rotate(-3deg);box-shadow:0 30px 70px rgba(5,15,50,.45);border:10px solid #fff}
+#c .hola{position:absolute;left:400px;top:70px;background:#F5ECCB;color:#0D1B3E;font-family:'AB';font-size:34px;padding:14px 26px;border-radius:16px;transform:rotate(4deg);box-shadow:0 14px 30px rgba(5,15,50,.3)}
+#c .note{position:absolute;left:700px;top:150px;width:610px;height:540px;background:#fffdf6;border-radius:26px;box-shadow:0 30px 70px rgba(5,15,50,.45);overflow:hidden;font-family:'DM'}
+#c .bar{height:54px;background:#f4f1e6;display:flex;align-items:center;padding:0 24px;justify-content:space-between;color:#d79b1c;font-weight:700;font-size:17px;border-bottom:1px solid #ebe5d2}
+#c .nb{padding:26px 34px}
+#c .nt{font-family:'AB';font-size:34px;color:#111;margin-bottom:4px}
+#c .nd{font-size:13px;color:#999;margin-bottom:20px}
+#c .nb li{list-style:none;font-size:19px;line-height:1.35;color:#222;padding:10px 0;border-bottom:1px dashed #e8e1cc;display:flex;gap:14px}
+#c .nb li::before{content:'';flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #d79b1c;margin-top:2px}
+#c .nb li.on::before{background:#d79b1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+#c .cta{position:absolute;left:700px;top:730px;display:flex;gap:16px;align-items:center}
+#c .btn{background:#F5ECCB;color:#0D1B3E;font-weight:800;font-size:17px;padding:14px 26px;border-radius:99px}
+#c .lnk{color:#fff;font-weight:700;font-size:16px}
+.label{position:absolute;right:24px;bottom:18px;font-size:13px;font-weight:800;letter-spacing:.12em;padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff}
+</style></head><body>
+
+<div class="ab" id="a">
+  <div class="ph"></div>
+  <div class="k">Conoce a Frida</div>
+  <div class="big">HOLA,<br>SOY <span>FRIDA.</span></div>
+  <p class="bio">Soy fitness coach y creo en algo simple: <b>la constancia le gana a la motivación.</b> Por eso no te doy una rutina y ya. Te conozco, armo tu plan yo misma, lo ajusto cada mes y te acompaño en el camino. <span class="fill">[1 frase de tu historia: por qué empezaste]</span></p>
+  <div class="stats">
+    <div class="st"><b class="fill">[X]</b><span>años entrenando</span></div>
+    <div class="st"><b class="fill">[X]+</b><span>clientas acompañadas</span></div>
+    <div class="st"><b>1</b><span>clase al mes en comunidad</span></div>
+  </div>
+  <div class="firma">— FRIDA · FRIDAACTIVE</div>
+  <div class="label">A · EDITORIAL</div>
+</div>
+
+<div class="ab" id="b">
+  <div class="k">Conoce a Frida</div>
+  <h2>No te doy una rutina.<br><em>Te acompaño.</em></h2>
+  <p class="intro">Soy Frida, tu entrenadora. Detrás de cada plan estoy yo, no un algoritmo. Así trabajo contigo:</p>
+  <div class="steps">
+    <div class="step"><i>1</i><h4>Te conozco</h4><p>Tu objetivo, tu postura, tu tiempo y cómo te sientes.</p></div>
+    <div class="step"><i>2</i><h4>Armo tu plan</h4><p>Rutina y guía de alimentación hechas para ti.</p></div>
+    <div class="step"><i>3</i><h4>Te acompaño</h4><p>Chat directo conmigo para tus dudas del día a día.</p></div>
+    <div class="step"><i>4</i><h4>Ajustamos cada mes</h4><p>Reviso tu progreso real y subimos de nivel.</p></div>
+  </div>
+  <div class="ph"></div>
+  <div class="badge"><b>1 a 1</b><span>Cada plan lo reviso yo, personalmente</span></div>
+  <div class="label">B · MI MÉTODO</div>
+</div>
+
+<div class="ab" id="c">
+  <div class="ph"></div>
+  <div class="hola">¡Hola, soy Frida!</div>
+  <div class="note">
+    <div class="bar"><span>‹ Notas</span><span>Listo</span></div>
+    <div class="nb">
+      <div class="nt">Cosas sobre mí</div>
+      <div class="nd">Fitness coach · El Salvador</div>
+      <ul>
+        <li class="on">Creo más en la constancia que en la motivación</li>
+        <li class="on">Me encanta cocinar: mis recetas van en tu guía</li>
+        <li class="on">Entreno contigo en cada evento, no solo lo organizo</li>
+        <li class="on">Cada mes armo una clase al aire libre con la comunidad</li>
+        <li class="on">Cada rutina que recibes la armo yo, no una app</li>
+        <li><span class="fill">[un dato tuyo divertido]</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="cta"><span class="btn">Entrena conmigo</span><span class="lnk">Ver planes y precios →</span></div>
+  <div class="label">C · COSAS SOBRE MÍ</div>
+</div>
+</body></html>
