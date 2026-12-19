@@ -1109,6 +1109,16 @@
   .pl-benefits { display:grid; grid-template-columns:1fr; gap:1.75rem; text-align:center; }
   @media (min-width:700px) { .pl-benefits { grid-template-columns:repeat(3,1fr); } }
   @media (min-width:1100px) { .pl-benefits { gap:2.5rem; } }
+  .pl-about-row { display:grid; grid-template-columns:1fr; gap:2.25rem; align-items:center; }
+  @media (min-width:900px) { .pl-about-row { grid-template-columns:1.2fr 1fr; gap:3.5rem; } }
+  .pl-about-text h2 { font-size:1.55rem; font-weight:800; color:var(--pl-text); margin:0 0 1rem; text-align:left; }
+  @media (min-width:1100px) { .pl-about-text h2 { font-size:2.05rem; } }
+  .pl-about-text p { color:var(--pl-muted); line-height:1.7; font-size:0.98rem; margin:0 0 1.25rem; max-width:34rem; }
+  .pl-about-text ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:0.65rem; }
+  .pl-about-text li { display:flex; align-items:center; gap:0.6rem; font-size:0.92rem; color:var(--pl-text); font-weight:700; }
+  .pl-about-text li svg { flex-shrink:0; color:var(--pl-blue); }
+  .pl-about-photo { border-radius:20px; overflow:hidden; box-shadow:0 20px 45px rgba(13,27,62,0.14); max-width:340px; margin:0 auto; }
+  .pl-about-photo img { display:block; width:100%; height:auto; }
   .pl-comunidad-grid { display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:2.75rem; }
   @media (min-width:700px) { .pl-comunidad-grid { grid-template-columns:1fr 1fr; gap:1.75rem; } }
   .pl-comunidad-photo { border-radius:18px; overflow:hidden; box-shadow:0 18px 40px rgba(13,27,62,0.12); }
@@ -1139,8 +1149,14 @@
   .pl-testi-role { font-size:0.74rem; color:var(--pl-muted); }
   @media (prefers-reduced-motion: reduce) { .pl-testi-card { transition:none; } }
 
+  .pl-servicios-row { display:grid; grid-template-columns:1fr; gap:2rem; align-items:start; }
+  @media (min-width:900px) { .pl-servicios-row { grid-template-columns:0.85fr 1.15fr; gap:3rem; align-items:center; } }
+  .pl-servicios-photo { border-radius:20px; overflow:hidden; box-shadow:0 20px 45px rgba(13,27,62,0.12); }
+  .pl-servicios-photo img { display:block; width:100%; height:auto; }
+  @media (min-width:900px) { .pl-servicios-row .pl-sec-head { text-align:left; margin:0 0 2rem; max-width:none; } }
   .pl-servicios { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem; }
   @media (min-width:700px) { .pl-servicios { grid-template-columns:repeat(4,1fr); } }
+  @media (min-width:900px) { .pl-servicios-row .pl-servicios { grid-template-columns:repeat(2,1fr); } }
   .pl-service { background:#fff; border:1px solid var(--pl-border); border-radius:14px; padding:1.5rem 1rem; transition:transform .2s ease, box-shadow .2s ease; }
   .pl-service:hover { transform:translateY(-4px); box-shadow:0 14px 28px rgba(13,27,62,0.08); }
   @media (prefers-reduced-motion: reduce) { .pl-service { transition:none; } .pl-service:hover { transform:none; } }
@@ -2152,6 +2168,24 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     </div>
   </section>
 
+  <section id="pl-about">
+    <div class="pl-wrap">
+      <div class="pl-about-row">
+        <div class="pl-about-text pl-reveal pl-reveal-left">
+          <div class="pl-kicker">Conocé a Frida</div>
+          <h2>Tu entrenadora, no una app</h2>
+          <p>Soy fitness coach y estoy detrás de cada rutina que recibís: la armo yo, la ajusto según tu progreso y te acompaño por chat o WhatsApp cuando lo necesites.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Planes 100% personalizados</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Seguimiento real, no automatizado</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Formación y experiencia real como coach</li>
+          </ul>
+        </div>
+        <div class="pl-about-photo pl-reveal pl-reveal-right"><img src="contenido/imagenes/landing-real/about-frida.jpg" alt="Frida, entrenadora de FridaActive" loading="lazy" width="700" height="982"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="pl-comunidad">
     <div class="pl-wrap">
       <div class="pl-sec-head pl-reveal">
@@ -2338,6 +2372,9 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 
   <section id="pl-servicios" style="background:#EEF3FF;">
     <div class="pl-wrap">
+      <div class="pl-servicios-row">
+      <div class="pl-servicios-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/servicios-accion.jpg" alt="Frida corrigiendo la técnica de una clienta" loading="lazy" width="700" height="955"></div>
+      <div>
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Servicios</div>
         <h2>Experiencias FridaActive</h2>
@@ -2367,6 +2404,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       </div>
       <div style="text-align:center;">
         <a class="pl-btn pl-btn-cream" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20consultar%20disponibilidad%20para%20una%20Experiencia%20FridaActive" target="_blank">Consultar disponibilidad</a>
+      </div>
+      </div>
       </div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L1440,90 L0,90 Z" fill="#0B1230"/></svg></div>
