@@ -988,13 +988,20 @@
   }
 
   /* VISTA PREVIA (video recorrido de la app) */
+  #pl-live { position:relative; min-height:360px; display:flex; align-items:center; overflow:hidden; background:#06123a; }
+  .pl-live-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .pl-live-overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,18,58,0.6) 0%, rgba(6,18,58,0.78) 100%); }
+  .pl-live-content { position:relative; z-index:1; text-align:center; max-width:34rem; margin:0 auto; padding:4rem 0; }
+  .pl-live-content .pl-kicker { color:var(--pl-cream); }
+  .pl-live-content h2 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:clamp(1.6rem,4vw,2.3rem); line-height:1.1; color:#fff; margin:0.5rem 0 0.75rem; }
+  .pl-live-content p { color:rgba(255,255,255,0.72); font-size:0.98rem; margin:0; }
+  @media (min-width:1100px) { #pl-live { min-height:440px; } }
+  @media (prefers-reduced-motion: reduce) { .pl-live-video { display:none; } }
   .pl-preview { background:linear-gradient(180deg, #06123a 0%, #0a1e63 100%); }
   .pl-preview .pl-kicker { color:var(--pl-cream); }
   .pl-preview .pl-sec-head h2 { color:#fff; }
   .pl-preview .pl-sec-head p { color:rgba(255,255,255,0.6); }
-  .pl-preview-grid { display:grid; grid-template-columns:1fr; gap:2.5rem; max-width:34rem; margin:0 auto; }
-  @media (min-width:800px) { .pl-preview-grid { grid-template-columns:1fr 1fr; max-width:62rem; gap:2rem; } }
-  @media (min-width:1100px) { .pl-preview-grid { grid-template-columns:repeat(3,1fr); max-width:74rem; align-items:start; } }
+  .pl-preview-grid { display:grid; grid-template-columns:1fr; max-width:46rem; margin:0 auto; }
   .pl-preview-frame { position:relative; border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.12); background:#000; }
   .pl-preview-caption { text-align:center; margin-top:1rem; font-size:0.85rem; font-weight:700; color:rgba(255,255,255,0.7); }
   .pl-preview-video { display:block; width:100%; height:auto; }
@@ -2511,15 +2518,25 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L1440,0 L1440,90 Z" fill="#06123a"/></svg></div>
   </section>
 
+  <section id="pl-live">
+    <video class="pl-live-video" src="contenido/imagenes/tv/farmasi-clip.mp4" poster="contenido/imagenes/tv/farmasi-poster.jpg" autoplay muted loop playsinline></video>
+    <div class="pl-live-overlay" aria-hidden="true"></div>
+    <div class="pl-wrap pl-live-content pl-reveal">
+      <div class="pl-kicker">En acción</div>
+      <h2>Así entrenamos, en vivo</h2>
+      <p>Clases funcionales, activaciones de marca y la energía real de entrenar en comunidad.</p>
+    </div>
+  </section>
+
   <section id="pl-preview" class="pl-preview">
     <div class="pl-wrap">
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Mira la plataforma</div>
         <h2>Así se ve entrenar en FridaActive</h2>
-        <p>Un vistazo rápido a la plataforma y a cómo entrenamos en cada clase.</p>
+        <p>Un vistazo rápido a tu inicio, tu rutina, tu plan de alimentación y todo lo que vas a encontrar en la web.</p>
       </div>
       <div class="pl-preview-grid">
-        <div class="pl-preview-item pl-reveal pl-reveal-left">
+        <div class="pl-preview-item pl-reveal">
           <div class="pl-preview-frame">
             <video class="pl-preview-video" src="contenido/imagenes/tv/FridaActive-recorrido-corto.mp4" poster="contenido/imagenes/tv/recorrido-corto-poster.jpg" preload="metadata" playsinline></video>
             <button class="pl-preview-play" aria-label="Reproducir video">
@@ -2528,29 +2545,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
               </span>
             </button>
           </div>
-          <div class="pl-preview-caption">La plataforma, paso a paso</div>
-        </div>
-        <div class="pl-preview-item pl-reveal pl-reveal-right">
-          <div class="pl-preview-frame">
-            <video class="pl-preview-video" src="contenido/imagenes/tv/farmasi-clip.mp4" poster="contenido/imagenes/tv/farmasi-poster.jpg" preload="metadata" playsinline></video>
-            <button class="pl-preview-play" aria-label="Reproducir video">
-              <span class="pl-preview-play-circle">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C55E5"><path d="M6 4l15 8-15 8V4z"/></svg>
-              </span>
-            </button>
-          </div>
-          <div class="pl-preview-caption">Así entrenamos en vivo</div>
-        </div>
-        <div class="pl-preview-item pl-reveal pl-reveal-scale">
-          <div class="pl-preview-frame">
-            <video class="pl-preview-video" src="contenido/imagenes/tv/entrenando-montaje.mp4" poster="contenido/imagenes/tv/entrenando-poster.jpg" preload="metadata" playsinline></video>
-            <button class="pl-preview-play" aria-label="Reproducir video">
-              <span class="pl-preview-play-circle">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C55E5"><path d="M6 4l15 8-15 8V4z"/></svg>
-              </span>
-            </button>
-          </div>
-          <div class="pl-preview-caption">Así entreno yo</div>
         </div>
       </div>
     </div>
