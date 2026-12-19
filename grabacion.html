@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Día de grabación · Playa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1B3E;--blue:#1C55E5;--blue-lt:#EAF1FF;--cream:#F5ECCB;--bg:#F4F7FF;--line:#E2E8F4;--muted:#6B7590;--ok:#1F9D6B;--ok-lt:#E3F6EE;--amb:#E59A12;--amb-lt:#FFF3D9;--coral:#F0645A;--coral-lt:#FFE9E6;--vio:#7A5AF0;--vio-lt:#F0EBFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--navy);font:500 16px/1.5 'DM Sans',sans-serif;padding-bottom:60px}
+.hero{background:linear-gradient(135deg,#1C55E5,#0D2C8F 80%);color:#fff;padding:36px 20px 30px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.tag{display:inline-block;background:var(--cream);color:var(--navy);font:800 12px 'DM Sans';letter-spacing:.14em;padding:6px 12px;border-radius:999px}
+h1{font:400 30px/1.05 'Archivo Black';margin:14px 0 8px}
+.hero p{opacity:.85;font-size:15px}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+.prog{margin:-18px 16px 0;position:relative;z-index:2;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 8px 20px rgba(13,27,62,.1);display:flex;align-items:center;gap:14px;max-width:588px}
+@media(min-width:652px){.prog{margin:-18px auto 0}}
+.prog b{font:400 20px 'Archivo Black'}
+.bar{flex:1;height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+h2{font:400 20px 'Archivo Black';margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+h2 i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;color:#fff;font:800 15px 'DM Sans'}
+.card{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 2px 0 var(--line);margin-bottom:12px}
+.time{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.time:last-child{border:0}
+.time b{font:800 14px 'DM Sans';color:var(--blue);min-width:92px}
+.time span{font-size:15px}
+.grp{font:800 12px 'DM Sans';letter-spacing:.14em;color:var(--muted);margin:14px 0 4px;text-transform:uppercase}
+label.ck{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.ck:last-child{border:0}
+label.ck input{appearance:none;width:24px;height:24px;border-radius:8px;border:2px solid #C6CEDF;flex:none;margin-top:1px;display:grid;place-items:center;cursor:pointer}
+label.ck input:checked{background:var(--ok);border-color:var(--ok)}
+label.ck input:checked:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+label.ck input:checked+span{text-decoration:line-through;opacity:.5}
+details{background:#fff;border-radius:20px;margin-bottom:12px;box-shadow:0 2px 0 var(--line);overflow:hidden;border-left:6px solid var(--c)}
+summary{list-style:none;padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary .n{width:40px;height:40px;border-radius:13px;background:var(--c);color:#fff;display:grid;place-items:center;font:400 16px 'Archivo Black';flex:none}
+summary div{flex:1}summary b{display:block;font:400 16px/1.2 'Archivo Black'}summary small{color:var(--muted);font-size:13px}
+summary:after{content:"›";font:800 24px 'DM Sans';color:var(--c);transition:transform .2s}
+details[open] summary:after{transform:rotate(90deg)}
+details[open] summary{background:var(--cl)}
+.body{padding:6px 18px 18px}
+.body h4{font:800 13px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin:16px 0 6px}
+.body ol,.body ul{padding-left:20px}.body li{margin:5px 0}
+.hook{background:var(--cl);border-radius:14px;padding:12px 14px;font-weight:700}
+.cap{background:var(--bg);border-radius:14px;padding:12px 14px;white-space:pre-line;font-size:14.5px;position:relative}
+.copy{margin-top:8px;background:var(--c);color:#fff;border:0;border-radius:999px;font:800 13px 'DM Sans';padding:8px 14px;cursor:pointer}
+.c1{--c:var(--blue);--cl:var(--blue-lt)}.c2{--c:var(--ok);--cl:var(--ok-lt)}.c3{--c:var(--vio);--cl:var(--vio-lt)}.c4{--c:var(--amb);--cl:var(--amb-lt)}.c5{--c:var(--coral);--cl:var(--coral-lt)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:800;color:var(--blue);white-space:nowrap;padding-right:12px}
+.reset{background:none;border:0;color:var(--muted);font:700 13px 'DM Sans';text-decoration:underline;margin-top:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap" style="padding:0">
+  <span class="tag">VIERNES 25 DE DICIEMBRE</span>
+  <h1>Día de grabación<br>en la playa</h1>
+  <p>Contenido para enero 2027. En todo, la palabra clave es <b>ENERO</b>.</p>
+</div></div>
+
+<div class="prog"><b id="pct">0%</b><div class="bar"><span id="pbar"></span></div><small style="color:var(--muted)">lista</small></div>
+
+<div class="wrap">
+
+<h2><i style="background:var(--blue)">1</i>Plan del día</h2>
+<div class="card">
+  <div class="time"><b>El día antes</b><span>Empacar con la lista, cargar todo y escribir la carta en la libreta.</span></div>
+  <div class="time"><b>5:45–6:30</b><span><b>Amanecer:</b> tomas de la carta (escribiendo en la arena, caminando por la orilla, olas, pies) y fotos de los carruseles.</span></div>
+  <div class="time"><b>6:30–7:15</b><span><b>Rutina en la arena</b>, con mancuernas y bandas.</span></div>
+  <div class="time"><b>7:30–8:30</b><span><b>Waffles</b> en la cocina del Airbnb, con la luz de la mañana.</span></div>
+  <div class="time"><b>16:30–17:30</b><span><b>Atardecer:</b> cierre de la carta (mirando el atardecer y cerrando la libreta), fotos sonriendo y carrusel de propósitos.</span></div>
+  <div class="time"><b>Noche</b><span>Grabar la <b>voz en off</b> de la carta en un cuarto callado.</span></div>
+</div>
+<div class="card" style="font-size:14.5px">
+  <b>Tips:</b> celular vertical en 4K a 30 fps · limpia el lente · micrófono de solapa si hablas · ropa azul, navy, blanco o crema (nada rosado) · graba cada toma de 5 a 8 s y toma extras.
+</div>
+
+<h2><i style="background:var(--ok)">2</i>Lista para empacar</h2>
+<div class="card" id="lista">
+  <div class="grp">Entreno</div>
+  <label class="ck"><input type="checkbox"><span>Mat</span></label>
+  <label class="ck"><input type="checkbox"><span>Mancuernas</span></label>
+  <label class="ck"><input type="checkbox"><span>Bandas de resistencia (de rodilla y larga)</span></label>
+  <label class="ck"><input type="checkbox"><span>Toalla de entreno y botella de agua</span></label>
+  <label class="ck"><input type="checkbox"><span>Ropa de entreno azul, navy, blanco o crema (2 cambios)</span></label>
+  <label class="ck"><input type="checkbox"><span>Camiseta FridaActive y tenis</span></label>
+  <div class="grp">Grabación</div>
+  <label class="ck"><input type="checkbox"><span>Trípode o soporte para el celular</span></label>
+  <label class="ck"><input type="checkbox"><span>Micrófono de solapa</span></label>
+  <label class="ck"><input type="checkbox"><span>Cargador y power bank</span></label>
+  <label class="ck"><input type="checkbox"><span>Paño para limpiar el lente</span></label>
+  <label class="ck"><input type="checkbox"><span>Libreta bonita y pluma (para la carta)</span></label>
+  <div class="grp">Waffles: equipo</div>
+  <label class="ck"><input type="checkbox"><span>Wafflera</span></label>
+  <label class="ck"><input type="checkbox"><span>Mini licuadora (pregunta si el Airbnb tiene)</span></label>
+  <label class="ck"><input type="checkbox"><span>Taza y cucharas medidoras</span></label>
+  <label class="ck"><input type="checkbox"><span>Spray de aceite</span></label>
+  <label class="ck"><input type="checkbox"><span>Plato blanco bonito, tenedor y servilleta de tela</span></label>
+  <label class="ck"><input type="checkbox"><span>4 o 5 tacitas para los ingredientes</span></label>
+  <label class="ck"><input type="checkbox"><span>Hielera</span></label>
+  <div class="grp">Waffles: ingredientes (4 porciones)</div>
+  <label class="ck"><input type="checkbox"><span>Avena (2 tazas)</span></label>
+  <label class="ck"><input type="checkbox"><span>Bananos (4 o 5)</span></label>
+  <label class="ck"><input type="checkbox"><span>Huevos (4 o más)</span></label>
+  <label class="ck"><input type="checkbox"><span>Leche Dos Pinos Doble Proteína (1 litro)</span></label>
+  <label class="ck"><input type="checkbox"><span>Proteína en polvo, con su scoop</span></label>
+  <label class="ck"><input type="checkbox"><span>Vainilla y canela</span></label>
+  <label class="ck"><input type="checkbox"><span>Crema de maní</span></label>
+  <label class="ck"><input type="checkbox"><span>Syrup sugar free</span></label>
+  <label class="ck"><input type="checkbox"><span>Fresas o arándanos</span></label>
+  <div class="grp">Personal</div>
+  <label class="ck"><input type="checkbox"><span>Bloqueador y gorra</span></label>
+  <label class="ck"><input type="checkbox"><span>Traje de baño y salida de playa en tonos de marca</span></label>
+  <label class="ck"><input type="checkbox"><span>Pijama bonita para la toma de la cocina</span></label>
+  <button class="reset" onclick="resetLista()">Desmarcar todo</button>
+</div>
+
+<h2><i style="background:var(--vio)">3</i>Qué grabar</h2>
+
+<details class="c3"><summary><span class="n">1</span><div><b>Querida yo de diciembre</b><small>Reel · voz en off · publicar 1 o 2 de enero</small></div></summary><div class="body">
+  <h4>Gancho en pantalla</h4><div class="hook">"Le escribí una carta a mi yo de diciembre 2027"</div>
+  <h4>Voz en off y tomas</h4>
+  <ol>
+    <li>"Querida yo de diciembre:" (escribiendo en la libreta, en la arena)</li>
+    <li>"Te escribo desde enero, desde el inicio." (amanecer, olas)</li>
+    <li>"Sé que este año se va a pasar volando. Siempre pasa." (caminando de espaldas por la orilla)</li>
+    <li>"Por eso te prometo algo: no voy a esperar el lunes perfecto. Voy a ser constante, aunque sea poquito." (entrenando con mancuernas)</li>
+    <li>"Habrá semanas difíciles, pero no me voy a rendir." (pies en la arena)</li>
+    <li>"Y cuando leas esto, ojalá te mires y digas: valió la pena." (mirando el atardecer)</li>
+    <li>"Con cariño, yo de enero." (cierras la libreta y sonríes)</li>
+  </ol>
+  <h4>Texto final</h4><div class="hook">"En un chispazo vuelve a ser diciembre. ¿Lo empezamos juntas? Escríbeme ENERO"</div>
+  <h4>Caption</h4><div class="cap">Guárdalo y vuelve a verlo en diciembre 📌
+Sabemos que este año se va a pasar volando. La diferencia la hace lo que hagas, poquito a poquito, cada semana.
+Si quieres que en diciembre 2027 te mires y digas "valió la pena", empecemos juntas: escríbeme ENERO 💙</div><button class="copy">Copiar caption</button>
+</div></details>
+
+<details class="c1"><summary><span class="n">2</span><div><b>Si empezara de cero en 2027</b><small>Carrusel de 6 láminas · publicar el 5 de enero</small></div></summary><div class="body">
+  <h4>Fotos que necesito</h4><p>Caminando por la orilla, de espaldas al mar, sentada en la arena, con tu desayuno, entrenando y sonriendo a la cámara. Todas verticales.</p>
+  <h4>Frases (una por lámina)</h4>
+  <ol>
+    <li>"Si empezara de cero en 2027, haría esto"</li>
+    <li>"No empezaría con 6 días de gym. Empezaría con 3, pero sin fallar."</li>
+    <li>"No haría dieta. Aprendería a armar mi plato."</li>
+    <li>"No me pesaría cada día. Mediría mi fuerza, mi energía y cómo me queda la ropa."</li>
+    <li>"Y no lo haría sola. Sola es más fácil rendirse."</li>
+    <li>"Eso es justo lo que hago con mis clientas. ¿Empezamos juntas? Escríbeme ENERO"</li>
+  </ol>
+  <h4>Caption</h4><div class="cap">Guárdalo para cuando enero se ponga difícil 📌
+Enero no se trata de hacerlo perfecto, se trata de empezar bien. Si este año quieres un plan hecho para ti (gym o casa) y alguien que te acompañe, escríbeme ENERO 💙</div><button class="copy">Copiar caption</button>
+</div></details>
+
+<details class="c2"><summary><span class="n">3</span><div><b>15 minutos, sin gym, sin excusas</b><small>Reel de rutina en la arena · publicar el 8 de enero</small></div></summary><div class="body">
+  <h4>Gancho</h4><div class="hook">"15 minutos. Sin gym. Sin excusas." Tú mirando el mar y te volteas a la cámara.</div>
+  <h4>Ejercicios (un clip de 3 a 4 s cada uno, de lado)</h4>
+  <ol>
+    <li>Sentadilla goblet con mancuerna: 15</li>
+    <li>Zancadas alternas con mancuernas: 12 por pierna</li>
+    <li>Puente de glúteo con banda: 15</li>
+    <li>Caminata lateral con banda: 10 por lado</li>
+    <li>Remo con mancuernas: 12</li>
+    <li>Lagartijas: 10</li>
+    <li>Plancha: 30 s</li>
+  </ol>
+  <p><b>Texto final:</b> "3 rondas · descansa 1 min". Después, "Guárdalo para tu primer entreno del año. ¿Quieres tu rutina completa para gym o casa? Escríbeme ENERO"</p>
+  <h4>Caption</h4><div class="cap">Tu primer entreno del 2027 ya está listo ✅ Guárdalo y hazlo esta semana.
+Si quieres un plan completo hecho para ti (gym o casa + guía de alimentación), escríbeme ENERO.</div><button class="copy">Copiar caption</button>
+</div></details>
+
+<details class="c4"><summary><span class="n">4</span><div><b>Waffles proteicos</b><small>Reel en la cocina del Airbnb · publicar el 14 de enero</small></div></summary><div class="body">
+  <h4>Gancho</h4><div class="hook">"Desayuno de vacaciones con 36 g de proteína"</div>
+  <h4>Receta (1 porción)</h4>
+  <ul><li>½ taza de avena</li><li>1 banano</li><li>1 huevo</li><li>½ taza de leche Dos Pinos Doble Proteína</li><li>½ scoop de proteína</li><li>Vainilla o canela</li><li>Encima: 1 cda de crema de maní + syrup sugar free + fruta</li></ul>
+  <p><b>≈ 560 cal · 36 g de proteína</b></p>
+  <h4>Tomas</h4>
+  <ol><li>Entrando a la cocina con la luz de la mañana</li><li>Ingredientes cayendo en la licuadora (desde arriba)</li><li>Licuadora prendida</li><li>Mezcla en la wafflera</li><li><b>Abres la wafflera y sale el vapor</b> (grábala 2 o 3 veces)</li><li>Crema de maní, syrup en cámara lenta y fruta</li><li>Primer mordisco sonriendo</li></ol>
+  <p><b>Tip:</b> los ingredientes en tacitas bonitas, no en sus empaques.</p>
+  <h4>Caption</h4><div class="cap">Waffles proteicos de vacaciones 🧇🌊
+Porque comer rico y cuidarte no están peleados.
+
+Licúa:
+• ½ taza de avena
+• 1 banano
+• 1 huevo
+• ½ taza de leche Dos Pinos Doble Proteína
+• ½ scoop de proteína
+• Vainilla o canela
+
+Cocina en la wafflera y termina con 1 cda de crema de maní + syrup sugar free.
+≈ 560 cal · 36 g de proteína 💪
+
+Guárdala para tu próximo desayuno. Y si quieres más recetas así, armadas para tu meta, vienen en la guía de alimentación de mis planes: escríbeme ENERO 💙</div><button class="copy">Copiar caption</button>
+</div></details>
+
+<details class="c5"><summary><span class="n">5</span><div><b>Mis propósitos 2027 (los realistas)</b><small>Carrusel bonus · publicar el 21 de enero</small></div></summary><div class="body">
+  <p>De 6 a 8 fotos sueltas (orilla, de espaldas al mar, entrenando, desayuno, libreta, pies en la arena, atardecer), con una notita de iPhone encima:</p>
+  <ol><li>"Mis propósitos 2027 (los realistas)"</li><li>Entrenar 3 veces por semana, no 6.</li><li>Tomar más agua (de verdad).</li><li>Dormir mejor.</li><li>Comer rico y con intención.</li><li>"¿Hacemos la lista juntas? Escríbeme ENERO"</li></ol>
+</div></details>
+
+<h2><i style="background:var(--amb)">4</i>Calendario de enero</h2>
+<div class="card"><table>
+  <tr><td>1 o 2 ene</td><td>Carta a diciembre · <b>pautar</b></td></tr>
+  <tr><td>5 ene</td><td>Carrusel "Si empezara de cero" · <b>pautar</b></td></tr>
+  <tr><td>8 ene</td><td>Rutina en la arena · <b>pautar</b></td></tr>
+  <tr><td>12–16 ene</td><td>Historias del evento Run &amp; Strength</td></tr>
+  <tr><td>14 ene</td><td>Waffles proteicos</td></tr>
+  <tr><td>17 ene</td><td>Evento Run &amp; Strength</td></tr>
+  <tr><td>21 ene</td><td>Carrusel de propósitos</td></tr>
+</table>
+<p style="font-size:14px;color:var(--muted);margin-top:10px">Pauta: de $3 a $5 al día por publicación durante 5 a 7 días, dirigida a mujeres de 22 a 40 años en San Salvador, con objetivo "mensajes".</p></div>
+
+</div>
+<script>
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('#lista input'));
+  var KEY='grabacionPlaya25';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function upd(){var n=boxes.filter(function(b){return b.checked}).length;var p=Math.round(n*100/boxes.length);document.getElementById('pct').textContent=p+'%';document.getElementById('pbar').style.width=p+'%';}
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener('change',function(){saved[i]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}upd();});});
+  window.resetLista=function(){saved={};boxes.forEach(function(b){b.checked=false});try{localStorage.removeItem(KEY)}catch(e){}upd();};
+  upd();
+  [].forEach.call(document.querySelectorAll('.copy'),function(btn){btn.addEventListener('click',function(){var t=btn.previousElementSibling.innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent='¡Copiado!';setTimeout(function(){btn.textContent='Copiar caption'},1500)}).catch(function(){});});});
+})();
+</script>
+</body>
+</html>
