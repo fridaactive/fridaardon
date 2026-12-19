@@ -1051,7 +1051,8 @@
     html.pl-reveal-active #screen-public-landing .fa-coach-cards > .pl-reveal:nth-child(3),
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(3) { transition-delay:.2s; }
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(4),
-    html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(4) { transition-delay:.3s; }
+    html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(4),
+    html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(4) { transition-delay:.3s; }
   }
   .pl-sec-head { text-align:center; max-width:30rem; margin:0 auto 2.5rem; }
   .pl-kicker { font-size:0.75rem; font-weight:700; color:var(--pl-blue); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem; }
@@ -1144,7 +1145,7 @@
   @media (min-width:900px) { .pl-about-photo { max-width:none; } }
   .pl-comunidad-grid { display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:2.75rem; }
   @media (min-width:700px) { .pl-comunidad-grid { grid-template-columns:1fr 1fr; gap:1.75rem; } }
-  @media (min-width:1100px) { .pl-comunidad-grid { grid-template-columns:repeat(3,1fr); } }
+  @media (min-width:1100px) { .pl-comunidad-grid { grid-template-columns:repeat(4,1fr); } }
   .pl-comunidad-photo { border-radius:18px; overflow:hidden; box-shadow:0 18px 40px rgba(13,27,62,0.12); }
   .pl-comunidad-photo img { display:block; width:100%; height:100%; aspect-ratio:4/5; object-fit:cover; }
 
@@ -1156,6 +1157,8 @@
     [data-fa-carousel]::-webkit-scrollbar { display:none; }
     [data-fa-carousel] > * { flex:0 0 80%; scroll-snap-align:center; }
     [data-fa-carousel] .pl-reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+    [data-fa-carousel-zoom] > * { flex-basis:84%; transition:transform .15s ease, opacity .15s ease; }
+    @media (prefers-reduced-motion: reduce) { [data-fa-carousel-zoom] > * { transition:none; } }
     .pl-carousel-dots { display:flex; justify-content:center; gap:0.45rem; margin-top:1.1rem; }
     .pl-carousel-dots span { width:6px; height:6px; border-radius:50%; background:rgba(13,27,62,0.18); transition:background-color .2s ease, width .2s ease; }
     .pl-carousel-dots span.active { background:var(--pl-blue); width:18px; border-radius:4px; }
@@ -2566,6 +2569,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <div class="pl-comunidad-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/comunidad-parque.jpg" alt="Clase grupal de FridaActive al aire libre en el parque" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Clases grupales al aire libre</div></div>
         <div class="pl-comunidad-photo pl-reveal pl-reveal-right"><img src="contenido/imagenes/landing-real/comunidad-gym.jpg" alt="Grupo de clientas de FridaActive después de una clase en el gym" loading="lazy" width="760" height="1350"><div class="pl-comunidad-caption">La comunidad después de entrenar juntas</div></div>
         <div class="pl-comunidad-photo pl-reveal pl-reveal-scale"><img src="contenido/imagenes/landing-real/comunidad-estudio.jpg" alt="Grupo grande de clientas de FridaActive en el estudio" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Toda la comunidad, en un mismo lugar</div></div>
+        <div class="pl-comunidad-photo pl-reveal"><img src="contenido/imagenes/landing-real/servicios-bmw.jpg" alt="Activación de FridaActive para el equipo de BMW" loading="lazy" width="760" height="1013"><div class="pl-comunidad-caption">Activación con el equipo de BMW</div></div>
       </div>
       <div class="pl-carousel-dots" aria-hidden="true"></div>
       <div class="pl-swipe-hint" aria-hidden="true"><span>Desliza</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M13 7l5 5-5 5"/></svg></div>
@@ -2616,7 +2620,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="pl-planes-note-wrap pl-reveal" id="pl-planes-note-wrap">
         <div class="pl-planes-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:0.3rem;"><path d="M20.3 13.3 12.7 20.9a2 2 0 0 1-2.8 0L3 13.9V5a2 2 0 0 1 2-2h8.9c.5 0 1 .2 1.4.6l5 5c.8.8.8 2 0 2.7Z"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg>Precio de lanzamiento: 15% de descuento en diciembre en los planes 1:1</div>
       </div>
-      <div class="pl-planes">
+      <div class="pl-planes" data-fa-carousel data-fa-carousel-zoom>
 
         <div class="pl-plan-card pl-c-blue pl-reveal">
           <div class="pl-plan-top">
@@ -2702,6 +2706,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         </div>
 
       </div>
+      <div class="pl-carousel-dots" aria-hidden="true"></div>
+      <div class="pl-swipe-hint" aria-hidden="true"><span>Desliza</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M13 7l5 5-5 5"/></svg></div>
      </div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L1440,90 L0,90 Z" fill="#EEF3FF"/></svg></div>
@@ -8938,12 +8944,22 @@ window.FA_initCarousel = function(track) {
       dotsWrap.innerHTML = items.map(function(_, i) { return '<span' + (i === 0 ? ' class="active"' : '') + '></span>'; }).join('');
     }
     var dots = dotsWrap ? Array.prototype.slice.call(dotsWrap.children) : [];
+    var zoom = track.hasAttribute('data-fa-carousel-zoom') && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     function update() {
       var center = track.scrollLeft + track.clientWidth / 2;
+      var mobile = zoom && window.matchMedia && window.matchMedia('(max-width:699px)').matches;
       var best = 0, bestDist = Infinity;
       items.forEach(function(it, i) {
         var dist = Math.abs((it.offsetLeft + it.offsetWidth / 2) - center);
         if (dist < bestDist) { bestDist = dist; best = i; }
+        if (mobile) {
+          var norm = Math.min(1, dist / (track.clientWidth * 0.62));
+          it.style.transform = 'scale(' + (1 - norm * 0.12).toFixed(3) + ')';
+          it.style.opacity = (1 - norm * 0.45).toFixed(3);
+        } else if (zoom) {
+          it.style.transform = '';
+          it.style.opacity = '';
+        }
       });
       dots.forEach(function(d, i) { d.classList.toggle('active', i === best); });
     }
@@ -8958,6 +8974,7 @@ window.FA_initCarousel = function(track) {
     track.addEventListener('touchstart', function() {
       if (hint) hint.classList.add('pl-swipe-hint-done');
     }, { passive: true });
+    if (zoom) window.addEventListener('resize', update);
     if (dots.length) update();
   } catch (e) {}
 };
