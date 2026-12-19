@@ -1040,7 +1040,8 @@
     html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(3),
     html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(3),
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(3) { transition-delay:.2s; }
-    html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(4) { transition-delay:.3s; }
+    html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(4),
+    html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(4) { transition-delay:.3s; }
   }
   .pl-sec-head { text-align:center; max-width:30rem; margin:0 auto 2.5rem; }
   .pl-kicker { font-size:0.75rem; font-weight:700; color:var(--pl-blue); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem; }
@@ -1054,6 +1055,7 @@
   }
 
   .pl-planes-note { text-align:center; font-size:0.82rem; color:#8A6D14; background:#FBF1D2; display:inline-block; padding:0.45rem 0.9rem; border-radius:100px; margin:-0.75rem auto 2rem; }
+  .pl-comunidad-note { font-size:0.82rem; font-weight:700; color:var(--pl-blue); background:#EEF3FF; display:inline-block; padding:0.45rem 0.9rem; border-radius:100px; margin-top:0.75rem; }
   .pl-planes-note-wrap { text-align:center; }
   .pl-planes { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
   @media (min-width:700px) { .pl-planes { grid-template-columns:repeat(3,1fr); } }
@@ -1114,7 +1116,7 @@
   @media (min-width:1100px) { .pl-seam { margin-top:2.5rem; } .pl-seam svg { height:76px; } }
  
   .pl-benefits { display:grid; grid-template-columns:1fr; gap:1.75rem; text-align:center; }
-  @media (min-width:700px) { .pl-benefits { grid-template-columns:repeat(3,1fr); } }
+  @media (min-width:700px) { .pl-benefits { grid-template-columns:repeat(2,1fr); } }
   @media (min-width:1100px) { .pl-benefits { gap:2.5rem; } }
   #pl-beneficios { position:relative; overflow:hidden; }
   .pl-beneficios-glow { position:absolute; top:-10%; right:-8%; width:30rem; height:30rem; border-radius:50%; background:radial-gradient(circle, rgba(28,85,229,0.07) 0%, rgba(28,85,229,0) 70%); pointer-events:none; }
@@ -2460,6 +2462,11 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <h3>Flexibilidad</h3>
           <p>Entrenas donde y cuando puedas, según el tiempo que tengas disponible: en casa, en el gym, o donde te encuentres.</p>
         </div>
+        <div class="pl-benefit pl-reveal">
+          <div class="pl-benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="2.6"/><circle cx="17" cy="9" r="2.1"/><path d="M3 20v-1.5c0-2.2 2.2-4 5-4s5 1.8 5 4V20"/><path d="M14 14.5c2.3.2 4 1.7 4 3.5V20"/></svg></div>
+          <h3>Entrenas en comunidad</h3>
+          <p>Cada mes hacemos una clase al aire libre con toda la comunidad. Si tienes un plan activo, tu entrada es gratis.</p>
+        </div>
       </div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L1440,0 L1440,90 Z" fill="#06123a"/></svg></div>
@@ -2492,7 +2499,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Comunidad</div>
         <h2>Nunca vas a entrenar sola</h2>
-        <p>Clases grupales, encuentros al aire libre y un grupo que te acompaña en cada entrenamiento.</p>
+        <p>Una vez al mes entrenamos juntas al aire libre. Con cualquier plan activo, tu entrada es gratis.</p>
+        <div class="pl-comunidad-note">📅 Próxima clase: Run &amp; Strength · domingo 17 de enero · Presidente Plaza</div>
       </div>
       <div class="pl-comunidad-grid">
         <div class="pl-comunidad-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/comunidad-parque.jpg" alt="Clase grupal de FridaActive al aire libre en el parque" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Clases grupales al aire libre</div></div>
@@ -2573,6 +2581,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <li><span>✓</span> Rutina de entrenamiento hecha a tu medida</li>
             <li><span>✓</span> Seguimiento de tu progreso en la plataforma</li>
             <li><span>✓</span> Descuentos exclusivos con marcas aliadas</li>
+            <li><span>✓</span> Clase mensual en comunidad, gratis</li>
           </ul>
           <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
@@ -2599,6 +2608,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <li><span>✓</span> Sesiones en vivo por videollamada</li>
             <li><span>✓</span> Corrección de técnica en tiempo real</li>
             <li><span>✓</span> Ajustes a tu plan según tu progreso</li>
+            <li><span>✓</span> Clase mensual en comunidad, gratis</li>
           </ul>
           <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
@@ -2626,6 +2636,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <li><span>✓</span> Servicio a domicilio: tu casa, gym, parque, etc.</li>
             <li><span>✓</span> Corrección de técnica y posturas</li>
             <li><span>✓</span> Plan y seguimiento sesión a sesión</li>
+            <li><span>✓</span> Clase mensual en comunidad, gratis</li>
           </ul>
           <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
