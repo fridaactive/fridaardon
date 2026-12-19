@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'AB';src:url('../../contenido/merch/fuentes/ArchivoBlack.ttf')}
+@font-face{font-family:'DM';font-weight:500;src:url('../../contenido/merch/fuentes/dm-sans-latin-500-normal.woff2')}
+@font-face{font-family:'DM';font-weight:700;src:url('../../contenido/merch/fuentes/dm-sans-latin-700-normal.woff2')}
+@font-face{font-family:'DM';font-weight:800;src:url('../../contenido/merch/fuentes/dm-sans-latin-800-normal.woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:'DM',sans-serif}
+.ab{width:1440px;height:900px;position:relative;overflow:hidden;margin-bottom:40px;background:#0D1B3E;color:#fff}
+.k{font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#6f9bff}
+.big{font-family:'AB';line-height:.92}
+.big span{color:#F5ECCB}
+.bio{font-size:20px;line-height:1.55;color:rgba(255,255,255,.82)}
+.bio b{color:#fff}
+.ic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:22px;height:22px}
+.c h4{font-family:'AB';font-weight:400;font-size:19px;line-height:1.15;margin:16px 0 8px}
+.c p{font-size:15px;line-height:1.45}
+.cta{display:flex;gap:26px;align-items:center}
+.btn{background:#1C55E5;color:#fff;font-weight:800;font-size:17px;padding:15px 28px;border-radius:99px;box-shadow:0 10px 24px rgba(28,85,229,.45)}
+.btn.cr{background:#F5ECCB;color:#0D1B3E;box-shadow:none}
+.lnk{font-weight:700;font-size:16px;color:#F5ECCB}
+.label{position:absolute;right:24px;bottom:18px;font-size:13px;font-weight:800;letter-spacing:.12em;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff}
+
+/* A1: foto izquierda, tarjetas de vidrio en fila */
+#a1 .ph{position:absolute;left:0;top:0;width:600px;height:900px;background:url('../../contenido/imagenes/landing-real/about-frida.jpg') center/cover}
+#a1 .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#0D1B3E 100%)}
+#a1 .k{position:absolute;left:560px;top:96px}
+#a1 .big{position:absolute;left:556px;top:128px;font-size:104px}
+#a1 .bio{position:absolute;left:560px;top:345px;width:760px}
+#a1 .cards{position:absolute;left:560px;top:480px;width:800px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#a1 .c{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 22px 24px}
+#a1 .c p{color:rgba(255,255,255,.72)}
+#a1 .ic{background:#1C55E5}
+#a1 .c:nth-child(3) .ic{background:#F5ECCB;color:#0D1B3E}
+#a1 .cta{position:absolute;left:560px;top:760px}
+
+/* A2: foto derecha, lista numerada vertical */
+#a2 .ph{position:absolute;right:0;top:0;width:640px;height:900px;background:url('../../contenido/imagenes/landing-real/about-frida-azul.jpg') center/cover}
+#a2 .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(270deg,transparent 50%,#0D1B3E 100%)}
+#a2 .k{position:absolute;left:110px;top:90px}
+#a2 .big{position:absolute;left:106px;top:122px;font-size:96px}
+#a2 .sub{position:absolute;left:110px;top:330px;font-family:'AB';font-size:30px;color:#6f9bff}
+#a2 .bio{position:absolute;left:110px;top:385px;width:640px;font-size:19px}
+#a2 .cards{position:absolute;left:110px;top:500px;width:680px;display:flex;flex-direction:column;gap:14px}
+#a2 .c{display:flex;gap:20px;align-items:center;background:#13285a;border-left:4px solid #F5ECCB;border-radius:14px;padding:16px 22px}
+#a2 .c h4{margin:0 0 3px;font-size:18px}
+#a2 .c p{color:rgba(255,255,255,.7);font-size:15px}
+#a2 .ic{background:#F5ECCB;color:#0D1B3E}
+#a2 .cta{position:absolute;left:110px;top:800px}
+#a2 .tag{position:absolute;right:60px;bottom:60px;background:#fff;color:#0D1B3E;font-weight:800;font-size:15px;padding:12px 18px;border-radius:99px;display:flex;gap:8px;align-items:center}
+
+/* A3: foto de fondo completa + tarjetas crema que flotan abajo */
+#a3 .ph{position:absolute;right:0;top:0;width:720px;height:900px;background:url('../../contenido/imagenes/landing-real/hero-frida.jpg') center 20%/cover}
+#a3 .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0D1B3E 0%,rgba(13,27,62,0) 40%),linear-gradient(0deg,#0D1B3E 6%,rgba(13,27,62,0) 42%)}
+#a3 .k{position:absolute;left:110px;top:96px}
+#a3 .big{position:absolute;left:106px;top:128px;font-size:112px}
+#a3 .bio{position:absolute;left:110px;top:375px;width:620px}
+#a3 .cta{position:absolute;left:110px;top:510px}
+#a3 .cards{position:absolute;left:110px;right:110px;top:620px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#a3 .c{background:#F5ECCB;color:#0D1B3E;border-radius:20px;padding:22px 24px;display:flex;gap:18px;align-items:flex-start;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+#a3 .c h4{margin:2px 0 6px}
+#a3 .c p{color:#3b4766}
+#a3 .ic{background:#0D1B3E;color:#F5ECCB}
+#a3 .num{position:absolute;right:40px;top:140px;font-family:'AB';font-size:16px;letter-spacing:.2em;color:#F5ECCB;writing-mode:vertical-rl}
+</style></head><body>
+<!-- iconos -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9.5 13l2 2 3.5-4"/></symbol>
+  <symbol id="i2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M14 14h2"/></symbol>
+  <symbol id="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></symbol>
+</svg>
+
+<div class="ab" id="a1">
+  <div class="ph"></div>
+  <div class="k">Conoce a Frida</div>
+  <div class="big">HOLA,<br>SOY <span>FRIDA.</span></div>
+  <p class="bio">Seré tu entrenadora personal. <b>Estoy detrás de cada rutina que recibes:</b> la armo yo, la ajusto según tu progreso y te acompaño por WhatsApp cuando lo necesites.</p>
+  <div class="cards">
+    <div class="c"><div class="ic"><svg><use href="#i1"/></svg></div><h4>Diagnóstico anatómico</h4><p>Reviso tu postura, movilidad y objetivo antes de armar tu plan.</p></div>
+    <div class="c"><div class="ic"><svg><use href="#i2"/></svg></div><h4>Ajuste mensual</h4><p>Cada mes reviso tu progreso real y ajusto tu rutina en base a eso.</p></div>
+    <div class="c"><div class="ic"><svg><use href="#i3"/></svg></div><h4>Respuesta directa</h4><p>Resolución de dudas puntuales a través de WhatsApp.</p></div>
+  </div>
+  <div class="cta"><span class="btn">Comienza tu plan</span><span class="lnk">Ver planes y precios →</span></div>
+  <div class="label">A1 · TARJETAS DE VIDRIO</div>
+</div>
+
+<div class="ab" id="a2">
+  <div class="ph"></div>
+  <div class="k">Conoce a Frida</div>
+  <div class="big">HOLA,<br>SOY <span>FRIDA.</span></div>
+  <div class="sub">Tu entrenadora, no una app.</div>
+  <p class="bio">Estoy detrás de cada rutina que recibes: la armo yo, la ajusto según tu progreso y te acompaño cuando lo necesites.</p>
+  <div class="cards">
+    <div class="c"><div class="ic"><svg><use href="#i1"/></svg></div><div><h4>Diagnóstico anatómico</h4><p>Reviso tu postura, movilidad y objetivo antes de armar tu plan.</p></div></div>
+    <div class="c"><div class="ic"><svg><use href="#i2"/></svg></div><div><h4>Ajuste mensual</h4><p>Cada mes reviso tu progreso real y ajusto tu rutina en base a eso.</p></div></div>
+    <div class="c"><div class="ic"><svg><use href="#i3"/></svg></div><div><h4>Respuesta directa</h4><p>Resolución de dudas puntuales a través de WhatsApp.</p></div></div>
+  </div>
+  <div class="cta"><span class="btn cr">Comienza tu plan</span><span class="lnk">Ver planes y precios →</span></div>
+  <div class="tag">✓ Fitness coach · acompañamiento real</div>
+  <div class="label">A2 · LISTA CON FOTO A LA DERECHA</div>
+</div>
+
+<div class="ab" id="a3">
+  <div class="ph"></div>
+  <div class="k">Conoce a Frida</div>
+  <div class="big">HOLA,<br>SOY <span>FRIDA.</span></div>
+  <p class="bio">Seré tu entrenadora personal. <b>Estoy detrás de cada rutina que recibes:</b> la armo yo, la ajusto según tu progreso y te acompaño por WhatsApp.</p>
+  <div class="cta"><span class="btn">Comienza tu plan</span><span class="lnk">Ver planes y precios →</span></div>
+  <div class="cards">
+    <div class="c"><div class="ic"><svg><use href="#i1"/></svg></div><div><h4>Diagnóstico anatómico</h4><p>Reviso tu postura, movilidad y objetivo antes de armar tu plan.</p></div></div>
+    <div class="c"><div class="ic"><svg><use href="#i2"/></svg></div><div><h4>Ajuste mensual</h4><p>Cada mes reviso tu progreso real y ajusto tu rutina en base a eso.</p></div></div>
+    <div class="c"><div class="ic"><svg><use href="#i3"/></svg></div><div><h4>Respuesta directa</h4><p>Resolución de dudas puntuales a través de WhatsApp.</p></div></div>
+  </div>
+  <div class="num">FITNESS COACH · FRIDAACTIVE</div>
+  <div class="label">A3 · FOTO DE FONDO</div>
+</div>
+</body></html>
