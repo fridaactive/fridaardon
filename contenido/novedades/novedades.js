@@ -82,7 +82,7 @@
 
     sec.innerHTML = '<div class="pl-wrap">' +
       '<div class="nv-head"><div class="nv-kicker">Novedades</div><h2>Lo nuevo este mes</h2>' +
-      '<p class="nv-sub">Eventos, promociones y regalos de FridaActive.</p></div>' +
+      '<p class="nv-sub">Eventos, promociones y noticias para nuestra comunidad.</p></div>' +
       '<div class="nv-grid" data-fa-carousel' + (items.length > 1 ? ' data-fa-carousel-autoplay="5500"' : '') + '>' + cards + '</div>' + swipeUI + '</div>';
     sec.hidden = false;
     if (link) link.hidden = false;
