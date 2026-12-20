@@ -10,7 +10,8 @@
 //            "tachadoHasta" lo muestra tachado (precio regular) solo mientras dure una preventa
 //   imagen:  ruta del post (4:5) dentro del repo
 //   boton:   { texto, url }
-//   ticket:  { grande, sub, nota } + filas: [{ nombre, detalle, antes, ahora, unidad }] -> diseño de cupón (sin imagen)
+//   destacar: texto del título que va grande en azul (opcional)
+//   sello:    { grande, sub } sello redondo sobre la foto (opcional)
 window.FA_NOVEDADES = [
   {
     id: 'descuento-1a1-diciembre',
@@ -18,14 +19,15 @@ window.FA_NOVEDADES = [
     desde: '2026-12-01',
     hasta: '2026-12-31',
     fecha: 'Solo hasta el 31 de diciembre',
-    titulo: 'Tu plan 1:1 a precio de lanzamiento',
-    texto: 'Entrena conmigo 1 a 1, por videollamada o en persona, con precio especial de diciembre.',
-    // Diseño de cupón: número grande a la izquierda y precios tachados
-    ticket: { grande: '15%', sub: 'de descuento', nota: 'Planes 1:1' },
-    filas: [
-      { nombre: '1:1 online', detalle: 'por videollamada', antes: '$160', ahora: '$136', unidad: '/mes' },
-      { nombre: '1:1 presencial', detalle: 'en tu casa, gym o parque', antes: '$240', ahora: '$204', unidad: '/mes' }
+    titulo: '15% de descuento en planes 1:1',
+    texto: 'Precio de lanzamiento en Entrenamiento 1:1 online y presencial. Aprovecha el descuento antes de que termine el año.',
+    puntos: [],
+    precios: [
+      { texto: '1:1 online $136/mes' },
+      { texto: '1:1 presencial $204/mes' }
     ],
+    destacar: '15%',                                  // se pinta grande y en azul dentro del título
+    imagen: 'contenido/imagenes/landing-real/servicios-accion.jpg',
     boton: { texto: 'Quiero mi descuento por DM', url: 'https://ig.me/m/fridaactive' }
   },
   {
