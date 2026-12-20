@@ -6,7 +6,7 @@
   #pl-novedades .nv-kicker{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1C55E5;margin-bottom:.7rem}
   #pl-novedades h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(1.7rem,4.2vw,2.5rem);line-height:1.05;color:#0D1B3E;margin:0 0 .6rem}
   #pl-novedades .nv-sub{color:#4a5675;font-size:1rem;margin:0}
-  #pl-novedades .nv-grid{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+  #pl-novedades .nv-grid{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:1.1rem;margin:0;padding:0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
   #pl-novedades .nv-grid::-webkit-scrollbar{display:none}
   #pl-novedades .nv-grid>.nv-card{flex:0 0 100%;scroll-snap-align:center}
   #pl-novedades .nv-card{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(13,27,62,.10);border:1px solid rgba(13,27,62,.06)}
@@ -14,7 +14,8 @@
   #pl-novedades .nv-img{flex:none;display:block;background:#0D1B3E}
   #pl-novedades .nv-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
   @media(min-width:560px){#pl-novedades .nv-img{width:42%;display:flex;align-items:center;background:#0D1B3E}#pl-novedades .nv-img img{height:auto}}
-  #pl-novedades .nv-body{padding:1.4rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+  #pl-novedades .nv-body{padding:1.4rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;min-width:0;min-height:410px}
+  @media(min-width:560px){#pl-novedades .nv-body{min-height:0}}
   #pl-novedades .nv-top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem}
   #pl-novedades .nv-tag{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.32rem .7rem;border-radius:99px;color:#fff;background:#1C55E5}
   #pl-novedades .nv-tag.t-regalo{background:#F2C46B;color:#0D1B3E}
