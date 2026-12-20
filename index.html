@@ -2587,7 +2587,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <span class="pl-plan-badge pl-blue">El más popular</span>
           </div>
           <h3>Rutina online</h3>
-          <p class="pl-plan-tagline">Entrenas a tu ritmo con una planificación, con un plan de ejercicios y un seguimiento de tu progreso a través de nuestra plataforma fridaactive.com.</p>
+          <p class="pl-plan-tagline">Entrenas a tu ritmo con un plan de entrenamiento y un seguimiento de tu progreso a través de nuestra plataforma fridaactive.com.</p>
           <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val">$50</span><span class="pl-plan-price-unit">/mes</span></div>
           <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
@@ -2610,7 +2610,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
             <span class="pl-plan-badge pl-gold">El más flexible</span>
           </div>
           <h3>Entrenamiento 1:1 online</h3>
-          <p class="pl-plan-tagline">Te guío en vivo por videollamada, corrigiendo cada repetición.</p>
+          <p class="pl-plan-tagline">Te guío en vivo por videollamada, corrigiendo tu técnica en tiempo real y ajustando tu plan según tu progreso, con la flexibilidad de entrenar donde estés.</p>
           <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-online">$136</span><span class="pl-plan-price-unit">/mes</span><span class="pl-plan-price-discount-inline" id="pl-discount-online"><span class="pl-plan-price-strike" id="pl-price-online-strike">$160</span><span class="pl-plan-price-off">-15%</span></span></div>
           <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
@@ -9069,6 +9069,20 @@ function plSubmitContact(e) {
   card.addEventListener('click', toggle);
   card.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+})();
+</script>
+<script>
+/* Planes: "Ver todo lo incluido" se despliega/cierra en las 3 tarjetas a la vez */
+(function () {
+  var allDetails = document.querySelectorAll('#pl-planes .pl-plan-details');
+  allDetails.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      var open = d.open;
+      allDetails.forEach(function (other) {
+        if (other !== d && other.open !== open) other.open = open;
+      });
+    });
   });
 })();
 </script>
