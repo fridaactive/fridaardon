@@ -22,10 +22,7 @@ window.FA_NOVEDADES = [
     titulo: '15% de descuento en planes 1:1',
     texto: 'Precio de lanzamiento en Entrenamiento 1:1 online y presencial. Aprovecha el descuento antes de que termine el año.',
     puntos: [],
-    precios: [
-      { texto: '1:1 online $136/mes' },
-      { texto: '1:1 presencial $204/mes' }
-    ],
+    precios: [],
     destacar: '15%',                                  // se pinta grande y en azul dentro del título
     imagen: 'contenido/imagenes/landing-real/servicios-accion.jpg',
     boton: { texto: 'Ver planes con descuento', url: '#pl-planes' }
