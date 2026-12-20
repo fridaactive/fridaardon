@@ -41,7 +41,16 @@
   #pl-novedades .nv-sello span{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:.2rem}
   #pl-novedades h3 .nv-pct{display:block;font-size:3.4rem;line-height:.95;color:#1C55E5;margin-bottom:.15rem}
   #pl-novedades .nv-tag.t-promo~.nv-fecha{color:#D84A40}
-  
+
+  @media(min-width:900px){
+    #pl-novedades .nv-grid{gap:1.4rem}
+    #pl-novedades .nv-grid>.nv-card{flex:0 0 calc((100% - 2.8rem)/3)}
+    #pl-novedades .nv-card{flex-direction:column}
+    #pl-novedades .nv-img{width:100%;display:block}
+    #pl-novedades .nv-img img{height:auto}
+    #pl-novedades .nv-body{min-height:430px}
+    #pl-novedades h3 .nv-pct{font-size:2.6rem}
+  }
   `;
 
   function hoySV() {
