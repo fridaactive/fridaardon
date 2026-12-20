@@ -1055,7 +1055,11 @@
     .pl-sec-head p { font-size:1.02rem; }
   }
 
-  .pl-planes-note { text-align:center; font-size:0.88rem; font-weight:700; color:#6B4F0A; background:#FCE8A8; border:1.5px solid #E8C765; box-shadow:0 4px 14px rgba(232,199,101,0.35); display:inline-block; padding:0.55rem 1.1rem; border-radius:100px; margin:-0.75rem auto 2rem; }
+  .pl-planes-note { position:relative; overflow:hidden; text-align:center; font-size:0.88rem; font-weight:700; color:#6B4F0A; background:#FCE8A8; border:1.5px solid #E8C765; box-shadow:0 4px 14px rgba(232,199,101,0.35); display:inline-block; padding:0.55rem 1.1rem; border-radius:100px; margin:-0.75rem auto 2rem; animation:plNotePulse 2.8s ease-in-out infinite; }
+  .pl-planes-note::after { content:''; position:absolute; top:0; bottom:0; left:-40%; width:30%; background:linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent); transform:skewX(-20deg); animation:plNoteBrillo 2.8s ease-in-out infinite; pointer-events:none; }
+  @keyframes plNotePulse { 0%,70%,100% { transform:scale(1); box-shadow:0 4px 14px rgba(232,199,101,0.35); } 85% { transform:scale(1.035); box-shadow:0 6px 22px rgba(232,199,101,0.55); } }
+  @keyframes plNoteBrillo { 0%,45% { left:-40%; } 75%,100% { left:120%; } }
+  @media (prefers-reduced-motion: reduce) { .pl-planes-note, .pl-planes-note::after { animation:none; } }
   .pl-comunidad-note { font-size:0.82rem; font-weight:700; color:var(--pl-blue); background:#EEF3FF; display:inline-block; padding:0.45rem 0.9rem; border-radius:100px; margin-top:0.75rem; }
   .pl-planes-note-wrap { text-align:center; }
   .pl-planes { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
@@ -1073,7 +1077,6 @@
   .pl-plan-card.pl-c-blue h3 { color:var(--pl-blue-dk); }
   .pl-plan-card.pl-c-gold { border-top-color:#C9A22B; }
   .pl-plan-card.pl-c-gold h3 { color:#8A6D14; }
-  .pl-plan-card.pl-c-navy { border-top-color:var(--pl-text); }
   .pl-plan-card.pl-featured { background:#FFFDF6; box-shadow:0 14px 34px rgba(138,109,20,0.14); }
   @media (min-width:700px) { .pl-plan-card.pl-featured { transform:translateY(-10px); } .pl-plan-card.pl-featured:hover { transform:translateY(-15px); } }
   @media (prefers-reduced-motion: reduce) { .pl-plan-card.pl-featured { transform:none; } .pl-plan-card.pl-featured:hover { transform:none; } }
@@ -1081,11 +1084,9 @@
   .pl-plan-icon { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0; }
   .pl-c-blue .pl-plan-icon { background:#EEF3FF; color:var(--pl-blue); }
   .pl-c-gold .pl-plan-icon { background:#FBF1D2; color:#8A6D14; }
-  .pl-c-navy .pl-plan-icon { background:#EDEFF4; color:var(--pl-text); }
   .pl-plan-badge { display:inline-block; font-size:0.65rem; font-weight:700; padding:0.3rem 0.65rem; border-radius:100px; white-space:nowrap; }
   .pl-plan-badge.pl-blue { background:#EEF3FF; color:var(--pl-blue-dk); }
   .pl-plan-badge.pl-gold { background:#FBF1D2; color:#8A6D14; }
-  .pl-plan-badge.pl-navy { background:#EDEFF4; color:var(--pl-text); }
   .pl-plan-card h3 { font-size:0.98rem; font-weight:800; margin:0 0 0.3rem; color:var(--pl-text); }
   .pl-plan-tagline { font-size:0.82rem; color:var(--pl-muted); line-height:1.45; margin:0 0 1.1rem; min-height:4.1rem; }
   .pl-plan-price { display:flex; align-items:baseline; gap:0.3rem; min-height:3.4rem; align-content:flex-start; }
@@ -2298,17 +2299,52 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   color: var(--pl-text);
 }
 #screen-public-landing .pl-plan-card.pl-featured .pl-plan-badge {
-  border-color: rgba(201,162,43,0.5);
-  color: #8A6D14;
   transform: none;
   box-shadow: none;
 }
 #screen-public-landing .pl-plan-card.pl-featured {
-  border: 2px solid #C9A22B;
-  border-top: 5px solid #C9A22B;
+  border-width: 2px;
+  border-top-width: 5px;
+}
+#screen-public-landing .pl-plan-card.pl-c-blue.pl-featured {
+  border-color: var(--pl-blue);
+  border-top-color: var(--pl-blue);
+}
+#screen-public-landing .pl-plan-card.pl-c-blue.pl-featured .pl-plan-badge {
+  border-color: rgba(28,85,229,0.5);
+  color: var(--pl-blue-dk);
+}
+#screen-public-landing .pl-plan-card.pl-c-gold.pl-featured {
+  border-color: #C9A22B;
+  border-top-color: #C9A22B;
+}
+#screen-public-landing .pl-plan-card.pl-c-gold.pl-featured .pl-plan-badge {
+  border-color: rgba(201,162,43,0.5);
+  color: #8A6D14;
 }
 #screen-public-landing .pl-plan-price { flex-wrap: wrap; row-gap: 0.3rem; }
 #screen-public-landing .pl-plan-price-discount-inline { display: inline-flex; align-items: baseline; gap: 0.4rem; flex-basis: 100%; margin-left: 0; margin-top: 0.35rem; }
+/* Entrenamiento 1:1 presencial: tarjeta premium, negro con platino */
+#screen-public-landing .pl-plan-card.pl-premium {
+  background: linear-gradient(155deg, #1a1b1f 0%, #060607 100%);
+  border: 1.5px solid rgba(201,205,214,0.3);
+  border-top: 5px solid #C7CBD1;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+#screen-public-landing .pl-plan-card.pl-premium:hover { box-shadow: 0 22px 48px rgba(0,0,0,0.5); }
+#screen-public-landing .pl-plan-card.pl-premium h3 { color: #F2F3F5; }
+#screen-public-landing .pl-plan-card.pl-premium .pl-plan-tagline { color: rgba(242,243,245,0.62); }
+#screen-public-landing .pl-plan-card.pl-premium .pl-plan-icon { background: linear-gradient(135deg,#E3E6EB,#9BA1AC); color: #101114; }
+#screen-public-landing .pl-plan-card.pl-premium .pl-plan-badge.pl-premium-badge { background: linear-gradient(135deg,#E9EBEF,#AEB4BE); border-color: transparent; color: #17181B; }
+#screen-public-landing .pl-plan-card.pl-premium .pl-plan-price-from,
+#screen-public-landing .pl-plan-card.pl-premium .pl-plan-price-unit { color: rgba(242,243,245,0.55); }
+#screen-public-landing .pl-plan-card.pl-premium .pl-plan-price-val { color: #F5F6F8; }
+#screen-public-landing .pl-plan-card.pl-premium .pl-plan-price-strike { color: rgba(242,243,245,0.45); }
+#screen-public-landing .pl-plan-card.pl-premium .pl-plan-details summary { color: #D9DCE2; }
+#screen-public-landing .pl-plan-card.pl-premium .pl-plan-details ul { color: rgba(242,243,245,0.7); }
+#screen-public-landing .pl-plan-card.pl-premium .pl-plan-details ul li span { color: #C7CBD1; }
+#screen-public-landing .pl-plan-card.pl-premium .pl-btn-outline { border-color: rgba(230,232,236,0.6); color: #F2F3F5; }
+#screen-public-landing .pl-plan-card.pl-premium .pl-btn-outline:hover { background: rgba(255,255,255,0.1); }
 
 /* ============================================================
    DIRECCIÓN DE ARTE V3 — continuidad de fondo, 2 atmósferas
@@ -2557,7 +2593,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       </div>
       <div class="pl-planes" data-fa-carousel data-fa-carousel-zoom>
 
-        <div class="pl-plan-card pl-c-blue pl-reveal">
+        <div class="pl-plan-card pl-c-blue pl-featured pl-reveal">
           <div class="pl-plan-top">
             <span class="pl-plan-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
             <span class="pl-plan-badge pl-blue">El más popular</span>
@@ -2580,7 +2616,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <a class="pl-btn pl-btn-outline" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20comenzar%20una%20rutina%20online" target="_blank">Quiero comenzar</a>
         </div>
 
-        <div class="pl-plan-card pl-c-gold pl-featured pl-reveal">
+        <div class="pl-plan-card pl-c-gold pl-reveal">
           <div class="pl-plan-top">
             <span class="pl-plan-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/></svg></span>
             <span class="pl-plan-badge pl-gold">El más flexible</span>
@@ -2603,10 +2639,10 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <a class="pl-btn pl-btn-outline" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20comenzar%20entrenamiento%201%3A1%20online" target="_blank">Quiero comenzar</a>
         </div>
 
-        <div class="pl-plan-card pl-c-navy pl-reveal">
+        <div class="pl-plan-card pl-premium pl-reveal">
           <div class="pl-plan-top">
             <span class="pl-plan-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
-            <span class="pl-plan-badge pl-navy">Atención 100% personal</span>
+            <span class="pl-plan-badge pl-premium-badge">Atención 100% personal</span>
           </div>
           <h3>Entrenamiento 1:1 presencial</h3>
           <p class="pl-plan-tagline">Atención presencial y personalizada para llevar tu potencial al siguiente nivel.</p>
