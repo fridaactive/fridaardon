@@ -1034,14 +1034,12 @@
     html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(1),
     html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(1),
     html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(1),
-    html.pl-reveal-active #screen-public-landing .pl-events-grid > .pl-reveal:nth-child(1),
     html.pl-reveal-active #screen-public-landing .fa-coach-cards > .pl-reveal:nth-child(1),
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(1) { transition-delay:0s; }
     html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(2),
-    html.pl-reveal-active #screen-public-landing .pl-events-grid > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .fa-coach-cards > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(2) { transition-delay:.1s; }
     html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(3),
@@ -1150,8 +1148,14 @@
   .pl-comunidad-photo img { display:block; width:100%; height:100%; aspect-ratio:4/5; object-fit:cover; }
 
   /* Carrusel swipe en móvil (Novedades, Comunidad): evita el scroll vertical eterno */
-  .pl-carousel-dots { display:none; }
-  .pl-swipe-hint { display:none; }
+  .pl-carousel-dots { display:none; justify-content:center; gap:0.45rem; margin-top:1.1rem; }
+  .pl-carousel-dots span { width:6px; height:6px; border-radius:50%; background:rgba(13,27,62,0.18); transition:background-color .2s ease, width .2s ease; }
+  .pl-carousel-dots span.active { background:var(--pl-blue); width:18px; border-radius:4px; }
+  .pl-swipe-hint { display:none; align-items:center; justify-content:center; gap:0.35rem; margin:0.85rem auto 0; width:fit-content; font-size:0.76rem; font-weight:700; color:var(--pl-blue); background:#EEF3FF; padding:0.4rem 0.85rem 0.4rem 1rem; border-radius:100px; opacity:1; transition:opacity .4s ease; }
+  .pl-swipe-hint.pl-swipe-hint-done { opacity:0; pointer-events:none; }
+  .pl-swipe-hint svg { animation:fa-swipe-nudge 1.3s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .pl-swipe-hint svg { animation:none; } }
+  @keyframes fa-swipe-nudge { 0%,100% { transform:translateX(0); } 50% { transform:translateX(5px); } }
   @media (max-width:699px) {
     [data-fa-carousel] { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:1rem; margin:0 -1.5rem; padding:0 1.5rem; -webkit-overflow-scrolling:touch; scrollbar-width:none; -ms-overflow-style:none; }
     [data-fa-carousel]::-webkit-scrollbar { display:none; }
@@ -1159,15 +1163,9 @@
     [data-fa-carousel] .pl-reveal { opacity:1 !important; transform:none !important; transition:none !important; }
     [data-fa-carousel-zoom] > * { flex-basis:84%; transition:transform .15s ease, opacity .15s ease; }
     @media (prefers-reduced-motion: reduce) { [data-fa-carousel-zoom] > * { transition:none; } }
-    .pl-carousel-dots { display:flex; justify-content:center; gap:0.45rem; margin-top:1.1rem; }
-    .pl-carousel-dots span { width:6px; height:6px; border-radius:50%; background:rgba(13,27,62,0.18); transition:background-color .2s ease, width .2s ease; }
-    .pl-carousel-dots span.active { background:var(--pl-blue); width:18px; border-radius:4px; }
-    .pl-swipe-hint { display:flex; align-items:center; justify-content:center; gap:0.35rem; margin:0.85rem auto 0; width:fit-content; font-size:0.76rem; font-weight:700; color:var(--pl-blue); background:#EEF3FF; padding:0.4rem 0.85rem 0.4rem 1rem; border-radius:100px; opacity:1; transition:opacity .4s ease; }
-    .pl-swipe-hint.pl-swipe-hint-done { opacity:0; pointer-events:none; }
-    .pl-swipe-hint svg { animation:fa-swipe-nudge 1.3s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .pl-swipe-hint svg { animation:none; } }
+    .pl-carousel-dots { display:flex; }
+    .pl-swipe-hint { display:flex; }
   }
-  @keyframes fa-swipe-nudge { 0%,100% { transform:translateX(0); } 50% { transform:translateX(5px); } }
 
   .pl-benefit-icon { width:46px; height:46px; border-radius:50%; background:#EEF3FF; color:var(--pl-blue); display:flex; align-items:center; justify-content:center; margin:0 auto 0.9rem; }
   .pl-benefit h3 { font-size:0.95rem; font-weight:800; margin:0 0 0.4rem; color:var(--pl-text); }
@@ -1199,8 +1197,15 @@
 
   .pl-servicios-row { display:grid; grid-template-columns:1fr; gap:2rem; align-items:start; }
   @media (min-width:900px) { .pl-servicios-row { grid-template-columns:0.85fr 1.15fr; gap:3rem; align-items:center; } }
-  .pl-servicios-photo { border-radius:20px; overflow:hidden; box-shadow:0 20px 45px rgba(13,27,62,0.12); }
-  .pl-servicios-photo img { display:block; width:100%; height:auto; }
+  .fa-servicios-carousel { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:1rem; -webkit-overflow-scrolling:touch; scrollbar-width:none; -ms-overflow-style:none; border-radius:20px; }
+  .fa-servicios-carousel::-webkit-scrollbar { display:none; }
+  .fa-servicios-card { flex:0 0 86%; scroll-snap-align:center; position:relative; border-radius:20px; overflow:hidden; box-shadow:0 20px 45px rgba(13,27,62,0.12); }
+  .fa-servicios-card img { display:block; width:100%; height:auto; aspect-ratio:16/11; object-fit:cover; }
+  .fa-servicios-card .fa-sc-badge { position:absolute; top:14px; left:14px; background:rgba(255,255,255,0.94); color:var(--pl-blue-dk); font-size:0.66rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; padding:0.32rem 0.75rem; border-radius:100px; }
+  .fa-servicios-card .fa-sc-cap { position:absolute; left:14px; bottom:14px; color:#fff; font-size:0.95rem; font-weight:800; text-shadow:0 2px 10px rgba(0,0,0,0.5); }
+  @media (min-width:700px) { .fa-servicios-card { flex-basis:68%; } }
+  .fa-servicios-carousel-wrap .pl-carousel-dots { display:flex !important; }
+  .fa-servicios-carousel-wrap .pl-swipe-hint { display:flex !important; }
   @media (min-width:900px) { .pl-servicios-row .pl-sec-head { text-align:left; margin:0 0 2rem; max-width:none; } }
   .pl-servicios { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem; }
   @media (min-width:700px) { .pl-servicios { grid-template-columns:repeat(4,1fr); } }
@@ -1211,16 +1216,6 @@
   .pl-service h3 { font-size:0.88rem; font-weight:800; margin:0.7rem 0 0.35rem; color:var(--pl-text); text-align:center; }
   .pl-service p { font-size:0.78rem; color:var(--pl-muted); text-align:center; margin:0; }
   .pl-service .pl-benefit-icon { width:40px; height:40px; }
-  .fa-events-v2 { margin-top:3rem; padding:2rem 1.25rem 2.25rem; border:1px solid var(--pl-border); border-radius:22px; background:#fff; text-align:center; }
-  @media (min-width:700px) { .fa-events-v2 { padding:2.5rem 2.5rem 2.75rem; } }
-  .fa-events-head { margin-bottom:1.5rem; }
-  .fa-events-head .pl-kicker { margin-bottom:0.3rem; }
-  .fa-events-head p { font-size:0.88rem; color:var(--pl-muted); margin:0; }
-  .pl-events-grid { display:grid; grid-template-columns:1fr; gap:1.25rem; max-width:40rem; margin:0 auto; }
-  @media (min-width:700px) { .pl-events-grid { grid-template-columns:1fr 1fr; gap:1.75rem; } }
-  .pl-events-grid .pl-comunidad-photo img { aspect-ratio:3/4; }
-  .fa-events-card { position:relative; }
- 
   .pl-contact { background:linear-gradient(180deg,#0B1230 0%,#131C42 100%); }
   .pl-contact .pl-kicker { color:var(--pl-cream); }
   .pl-contact .pl-sec-head h2 { color:#fff; }
@@ -2294,28 +2289,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   #screen-public-landing .pl-comunidad-photo img, #screen-public-landing .pl-comunidad-photo::after { transition: none; }
   #screen-public-landing .pl-comunidad-photo:hover img { transform: none; }
 }
-#screen-public-landing .fa-events-card { transition: transform .25s ease, box-shadow .25s ease; border-radius: 18px; }
-#screen-public-landing .fa-events-card .pl-comunidad-photo { border-radius: 18px; }
-#screen-public-landing .fa-events-card:hover { transform: translateY(-6px); box-shadow: 0 22px 45px rgba(13,27,62,0.16); }
-#screen-public-landing .fa-events-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  background: rgba(255,255,255,0.94);
-  color: var(--pl-blue-dk);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.35rem 0.75rem;
-  border-radius: 100px;
-}
-@media (prefers-reduced-motion: reduce) {
-  #screen-public-landing .fa-events-card { transition: none; }
-  #screen-public-landing .fa-events-card:hover { transform: none; box-shadow: none; }
-}
-
 /* --- Planes: altura/estructura alineada, badges unificados, precio en una línea --- */
 #screen-public-landing .pl-planes { align-items: stretch; }
 #screen-public-landing .pl-plan-badge {
@@ -2765,7 +2738,15 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   <section id="pl-servicios">
     <div class="pl-wrap">
       <div class="pl-servicios-row">
-      <div class="pl-servicios-photo pl-reveal pl-reveal-left"><img src="contenido/imagenes/landing-real/servicios-accion.jpg" alt="Frida corrigiendo la técnica de una clienta" loading="lazy" width="700" height="955"></div>
+      <div class="fa-servicios-carousel-wrap pl-reveal pl-reveal-left">
+        <div class="fa-servicios-carousel" data-fa-carousel>
+          <div class="fa-servicios-card"><img src="contenido/imagenes/landing-real/servicios-accion.jpg" alt="Frida corrigiendo la técnica de una clienta" loading="lazy" width="700" height="955"><span class="fa-sc-cap">Entrenamiento personalizado</span></div>
+          <div class="fa-servicios-card"><img src="contenido/imagenes/landing-real/servicios-farmasi.jpg" alt="Activación fitness de FridaActive para la marca Farmasi" loading="lazy" width="760" height="1351"><span class="fa-sc-badge">Cobertura de eventos</span><span class="fa-sc-cap">Farmasi</span></div>
+          <div class="fa-servicios-card"><img src="contenido/imagenes/landing-real/servicios-bmw.jpg" alt="Pausa activa de FridaActive para el equipo de BMW" loading="lazy" width="760" height="1013"><span class="fa-sc-badge">Pausas activas</span><span class="fa-sc-cap">BMW</span></div>
+        </div>
+        <div class="pl-carousel-dots" aria-hidden="true"></div>
+        <div class="pl-swipe-hint" aria-hidden="true"><span>Desliza</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M13 7l5 5-5 5"/></svg></div>
+      </div>
       <div>
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Servicios</div>
@@ -2798,22 +2779,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <a class="pl-btn pl-btn-cream" href="https://wa.me/50372005790?text=Hola%20Frida%2C%20quiero%20consultar%20disponibilidad%20para%20una%20Experiencia%20FridaActive" target="_blank">Consultar disponibilidad</a>
       </div>
       </div>
-      </div>
-      <div class="fa-events-v2">
-        <div class="fa-events-head pl-reveal">
-          <div class="pl-kicker">Marcas y activaciones</div>
-          <p>Algunos de los eventos y activaciones de marca que hemos hecho.</p>
-        </div>
-        <div class="pl-events-grid">
-          <div class="fa-events-card pl-reveal pl-reveal-left">
-            <span class="fa-events-badge">Activación B2B</span>
-            <div class="pl-comunidad-photo"><img src="contenido/imagenes/landing-real/servicios-farmasi.jpg" alt="Activación fitness de FridaActive para la marca Farmasi" loading="lazy" width="760" height="1351"><div class="pl-comunidad-caption">Farmasi</div></div>
-          </div>
-          <div class="fa-events-card pl-reveal pl-reveal-right">
-            <span class="fa-events-badge">Pausa activa</span>
-            <div class="pl-comunidad-photo"><img src="contenido/imagenes/landing-real/servicios-bmw.jpg" alt="Pausa activa de FridaActive para el equipo de BMW" loading="lazy" width="760" height="1013"><div class="pl-comunidad-caption">BMW</div></div>
-          </div>
-        </div>
       </div>
     </div>
     <div class="pl-seam" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L1440,90 L0,90 Z" fill="#0B1230"/></svg></div>
