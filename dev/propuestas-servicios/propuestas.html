@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuestas — Servicios/Experiencias</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pl-blue:#1C55E5; --pl-blue-dk:#0F3FA8; --pl-cream:#F5ECCB; --pl-text:#0D1B3E;
+    --pl-muted:#6B7A99; --pl-border:#E2E8F4; --pl-bg:#FBFCFF;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'DM Sans',sans-serif; color:var(--pl-text); background:#F2F4FA; }
+  .label-bar { background:#0D1B3E; color:#fff; text-align:center; padding:0.9rem; font-weight:700; font-size:1rem; }
+  .pl-wrap { max-width:760px; margin:0 auto; padding:0 1.25rem; }
+  .sec { background:linear-gradient(160deg, #FBFCFF 0%, #F0F4FF 55%, #FBFCFF 100%); padding:3rem 0 3.5rem; }
+  .pl-kicker { font-size:0.75rem; font-weight:700; color:var(--pl-blue); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem; text-align:center; }
+  h2 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; font-size:1.9rem; line-height:1.08; text-align:center; margin:0 0 0.7rem; }
+  .sub { text-align:center; color:var(--pl-muted); max-width:28rem; margin:0 auto 2rem; }
+  .pl-services { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem; }
+  .pl-service { background:#fff; border:1px solid var(--pl-border); border-radius:14px; padding:1.3rem 0.9rem; text-align:center; }
+  .pl-benefit-icon { width:40px; height:40px; border-radius:50%; background:#EEF3FF; color:var(--pl-blue); display:flex; align-items:center; justify-content:center; margin:0 auto 0.7rem; }
+  .pl-service h3 { font-size:0.85rem; font-weight:800; margin:0 0 0.3rem; }
+  .pl-service p { font-size:0.74rem; color:var(--pl-muted); margin:0; line-height:1.4; }
+  .pl-btn-cream { display:inline-block; background:var(--pl-cream); color:var(--pl-blue-dk); font-weight:800; font-size:0.9rem; padding:0.9rem 1.8rem; border-radius:100px; text-decoration:none; }
+  .ctawrap { text-align:center; margin-bottom:2.25rem; }
+
+  /* carousel shared */
+  .carousel { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:1rem; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .carousel::-webkit-scrollbar { display:none; }
+  .dots { display:flex; justify-content:center; gap:0.45rem; margin-top:1rem; }
+  .dots span { width:6px; height:6px; border-radius:50%; background:rgba(13,27,62,0.18); }
+  .dots span.active { background:var(--pl-blue); width:18px; border-radius:4px; }
+  .hint { display:flex; align-items:center; justify-content:center; gap:0.35rem; margin:0.8rem auto 0; width:fit-content; font-size:0.76rem; font-weight:700; color:var(--pl-blue); background:#EEF3FF; padding:0.4rem 0.85rem 0.4rem 1rem; border-radius:100px; }
+
+  /* A: carrusel integrado, sin caja, caption overlay */
+  .optA .carousel { margin:0 -1.25rem; padding:0 1.25rem; }
+  .optA .card { flex:0 0 78%; scroll-snap-align:center; position:relative; border-radius:18px; overflow:hidden; box-shadow:0 18px 40px rgba(13,27,62,0.12); }
+  .optA .card img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+  .optA .badge { position:absolute; top:12px; left:12px; background:rgba(255,255,255,0.94); color:var(--pl-blue-dk); font-size:0.64rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; padding:0.3rem 0.65rem; border-radius:100px; }
+  .optA .cap { position:absolute; left:0; right:0; bottom:0; padding:2.2rem 1rem 0.9rem; background:linear-gradient(0deg, rgba(13,27,62,0.85) 0%, rgba(13,27,62,0) 100%); color:#fff; }
+  .optA .cap b { display:block; font-size:0.95rem; }
+  .optA .cap span { font-size:0.74rem; opacity:0.8; }
+
+  /* B: carrusel grande full-bleed como apertura, antes de las tarjetas */
+  .optB .hero-carousel { margin:0 -1.25rem 2rem; }
+  .optB .carousel { padding:0 1.25rem; gap:0.9rem; }
+  .optB .card { flex:0 0 88%; scroll-snap-align:center; position:relative; border-radius:20px; overflow:hidden; box-shadow:0 20px 44px rgba(13,27,62,0.14); }
+  .optB .card img { display:block; width:100%; aspect-ratio:16/11; object-fit:cover; }
+  .optB .badge { position:absolute; top:14px; left:14px; background:rgba(255,255,255,0.94); color:var(--pl-blue-dk); font-size:0.66rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; padding:0.32rem 0.75rem; border-radius:100px; }
+  .optB .cap { position:absolute; left:14px; bottom:14px; color:#fff; font-size:0.95rem; font-weight:800; text-shadow:0 2px 10px rgba(0,0,0,0.5); }
+</style>
+</head>
+<body>
+
+<div class="label-bar">OPCIÓN A — Carrusel integrado (sin caja), fotos al final con overlay de texto</div>
+<section class="sec optA">
+  <div class="pl-wrap">
+    <div class="pl-kicker">Servicios</div>
+    <h2>Experiencias FridaActive</h2>
+    <p class="sub">Suma a Frida a tu próxima celebración, evento o jornada corporativa.</p>
+    <div class="pl-services">
+      <div class="pl-service"><div class="pl-benefit-icon">👥</div><h3>Entrenamientos grupales</h3><p>Suma a tus amigas o compañeras a clases funcionales o de pilates.</p></div>
+      <div class="pl-service"><div class="pl-benefit-icon">📅</div><h3>Cobertura de eventos</h3><p>Activaciones de fitness para tu evento, empresa o comunidad.</p></div>
+      <div class="pl-service"><div class="pl-benefit-icon">🎂</div><h3>Birthday class</h3><p>Una clase especial para celebrar tu cumple entrenando.</p></div>
+      <div class="pl-service"><div class="pl-benefit-icon">💻</div><h3>Pausas activas</h3><p>Programas de movimiento en tu oficina para el bienestar del equipo.</p></div>
+    </div>
+    <div class="ctawrap"><a class="pl-btn-cream" href="#">Consultar disponibilidad</a></div>
+
+    <div class="carousel">
+      <div class="card">
+        <img src="../../contenido/imagenes/landing-real/servicios-farmasi.jpg">
+        <span class="badge">Cobertura de eventos</span>
+        <div class="cap"><b>Activación con Farmasi</b><span>Clase funcional al aire libre</span></div>
+      </div>
+      <div class="card">
+        <img src="../../contenido/imagenes/landing-real/servicios-bmw.jpg">
+        <span class="badge">Pausas activas</span>
+        <div class="cap"><b>Pausa activa con BMW</b><span>Programa in-company</span></div>
+      </div>
+    </div>
+    <div class="dots"><span class="active"></span><span></span></div>
+    <div class="hint">Desliza →</div>
+  </div>
+</section>
+
+<div class="label-bar">OPCIÓN B — Carrusel grande como apertura visual, antes de las tarjetas (full-bleed)</div>
+<section class="sec optB">
+  <div class="pl-wrap">
+    <div class="pl-kicker">Servicios</div>
+    <h2>Experiencias FridaActive</h2>
+    <p class="sub">Suma a Frida a tu próxima celebración, evento o jornada corporativa.</p>
+
+    <div class="hero-carousel">
+      <div class="carousel">
+        <div class="card">
+          <img src="../../contenido/imagenes/landing-real/servicios-farmasi.jpg">
+          <span class="badge">Cobertura de eventos</span>
+          <span class="cap">Farmasi</span>
+        </div>
+        <div class="card">
+          <img src="../../contenido/imagenes/landing-real/servicios-bmw.jpg">
+          <span class="badge">Pausas activas</span>
+          <span class="cap">BMW</span>
+        </div>
+      </div>
+      <div class="dots"><span class="active"></span><span></span></div>
+      <div class="hint">Desliza →</div>
+    </div>
+
+    <div class="pl-services">
+      <div class="pl-service"><div class="pl-benefit-icon">👥</div><h3>Entrenamientos grupales</h3><p>Suma a tus amigas o compañeras a clases funcionales o de pilates.</p></div>
+      <div class="pl-service"><div class="pl-benefit-icon">📅</div><h3>Cobertura de eventos</h3><p>Activaciones de fitness para tu evento, empresa o comunidad.</p></div>
+      <div class="pl-service"><div class="pl-benefit-icon">🎂</div><h3>Birthday class</h3><p>Una clase especial para celebrar tu cumple entrenando.</p></div>
+      <div class="pl-service"><div class="pl-benefit-icon">💻</div><h3>Pausas activas</h3><p>Programas de movimiento en tu oficina para el bienestar del equipo.</p></div>
+    </div>
+    <div class="ctawrap"><a class="pl-btn-cream" href="#">Consultar disponibilidad</a></div>
+  </div>
+</section>
+
+</body>
+</html>
