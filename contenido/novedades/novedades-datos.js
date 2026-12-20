@@ -9,7 +9,7 @@
 //   precios: [{ texto, hasta?, tachadoHasta? }]  -> "hasta" oculta el precio después de esa fecha;
 //            "tachadoHasta" lo muestra tachado (precio regular) solo mientras dure una preventa
 //   imagen:  ruta del post (4:5) dentro del repo
-//   boton:   { texto, url }
+//   boton:   { texto, url }   (url que empieza con # baja a esa sección de la página)
 //   destacar: texto del título que va grande en azul (opcional)
 //   sello:    { grande, sub } sello redondo sobre la foto (opcional)
 window.FA_NOVEDADES = [
@@ -28,7 +28,7 @@ window.FA_NOVEDADES = [
     ],
     destacar: '15%',                                  // se pinta grande y en azul dentro del título
     imagen: 'contenido/imagenes/landing-real/servicios-accion.jpg',
-    boton: { texto: 'Quiero mi descuento por DM', url: 'https://ig.me/m/fridaactive' }
+    boton: { texto: 'Ver planes con descuento', url: '#pl-planes' }
   },
   {
     id: 'run-strength-enero-2027',

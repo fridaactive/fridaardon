@@ -80,7 +80,7 @@
             var tachado = p.tachadoHasta && hoy <= p.tachadoHasta;
             return '<span class="nv-precio' + (tachado ? ' nv-precio-tachado' : '') + '">' + esc(p.texto) + '</span>';
           }).join('') + '</div>' : '') +
-          (n.boton ? '<a class="nv-btn" href="' + esc(n.boton.url) + '" target="_blank" rel="noopener">' + esc(n.boton.texto) + arrow + '</a>' : '') +
+          (n.boton ? '<a class="nv-btn" href="' + esc(n.boton.url) + '"' + (String(n.boton.url).charAt(0) === '#' ? ' data-nv-scroll' : ' target="_blank" rel="noopener"') + '>' + esc(n.boton.texto) + arrow + '</a>' : '') +
         '</div></article>';
     }).join('');
 
@@ -95,6 +95,16 @@
     sec.hidden = false;
     if (link) link.hidden = false;
     if (window.FA_initCarousel) window.FA_initCarousel(sec.querySelector('.nv-grid'));
+    // botones internos (#seccion): bajan suave a esa parte de la página
+    sec.querySelectorAll('a[data-nv-scroll]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var dest = document.querySelector(a.getAttribute('href'));
+        if (!dest) return;
+        e.preventDefault();
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        dest.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
