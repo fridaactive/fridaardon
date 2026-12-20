@@ -11,6 +11,19 @@
 //   boton:   { texto, url }
 window.FA_NOVEDADES = [
   {
+    id: 'descuento-1a1-diciembre',
+    tipo: 'Promo',
+    desde: '2026-12-01',
+    hasta: '2026-12-31',
+    fecha: 'Solo hasta el 31 de diciembre',
+    titulo: '15% de descuento en planes 1:1',
+    texto: 'Precio de lanzamiento en Entrenamiento 1:1 online y presencial. Aprovecha el descuento antes de que termine el año.',
+    puntos: [],
+    precios: [],
+    imagen: '',
+    boton: { texto: 'Quiero mi descuento por DM', url: 'https://ig.me/m/fridaactive' }
+  },
+  {
     id: 'run-strength-enero-2027',
     tipo: 'Evento',
     desde: '2026-12-01',

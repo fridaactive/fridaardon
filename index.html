@@ -8910,6 +8910,7 @@ window.FA_initCarousel = function(track) {
     }
     var dots = dotsWrap ? Array.prototype.slice.call(dotsWrap.children) : [];
     var zoom = track.hasAttribute('data-fa-carousel-zoom') && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var currentIndex = 0;
     function update() {
       var center = track.scrollLeft + track.clientWidth / 2;
       var mobile = zoom && window.matchMedia && window.matchMedia('(max-width:699px)').matches;
@@ -8926,6 +8927,7 @@ window.FA_initCarousel = function(track) {
           it.style.opacity = '';
         }
       });
+      currentIndex = best;
       dots.forEach(function(d, i) { d.classList.toggle('active', i === best); });
     }
     var ticking = false;
@@ -8941,6 +8943,46 @@ window.FA_initCarousel = function(track) {
     }, { passive: true });
     if (zoom) window.addEventListener('resize', update);
     if (dots.length) update();
+
+    var autoplayMs = parseInt(track.getAttribute('data-fa-carousel-autoplay'), 10);
+    if (autoplayMs && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var timer = null;
+      var stopped = false;
+      var visible = false;
+      function tick() {
+        if (stopped || !visible) return;
+        var next = (currentIndex + 1) % items.length;
+        track.scrollTo({ left: items[next].offsetLeft, behavior: 'smooth' });
+      }
+      function startTimer() {
+        if (timer) return;
+        timer = setInterval(tick, autoplayMs);
+      }
+      function stopTimer() {
+        if (!timer) return;
+        clearInterval(timer);
+        timer = null;
+      }
+      function stopForGood() {
+        stopped = true;
+        stopTimer();
+      }
+      track.addEventListener('touchstart', stopForGood, { passive: true });
+      track.addEventListener('mousedown', stopForGood, { passive: true });
+      track.addEventListener('wheel', stopForGood, { passive: true });
+      if ('IntersectionObserver' in window) {
+        var autoplayObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            visible = entry.isIntersecting;
+            if (visible) startTimer(); else stopTimer();
+          });
+        }, { threshold: 0.4 });
+        autoplayObserver.observe(track);
+      } else {
+        visible = true;
+        startTimer();
+      }
+    }
   } catch (e) {}
 };
 (function() {

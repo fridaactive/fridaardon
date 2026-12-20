@@ -6,8 +6,9 @@
   #pl-novedades .nv-kicker{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1C55E5;margin-bottom:.7rem}
   #pl-novedades h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(1.7rem,4.2vw,2.5rem);line-height:1.05;color:#0D1B3E;margin:0 0 .6rem}
   #pl-novedades .nv-sub{color:#4a5675;font-size:1rem;margin:0}
-  #pl-novedades .nv-grid{display:grid;grid-template-columns:1fr;gap:1.4rem}
-  @media(min-width:900px){#pl-novedades .nv-grid{grid-template-columns:1fr 1fr}}
+  #pl-novedades .nv-grid{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+  #pl-novedades .nv-grid::-webkit-scrollbar{display:none}
+  #pl-novedades .nv-grid>.nv-card{flex:0 0 100%;scroll-snap-align:center}
   #pl-novedades .nv-card{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(13,27,62,.10);border:1px solid rgba(13,27,62,.06)}
   @media(min-width:560px){#pl-novedades .nv-card{flex-direction:row}}
   #pl-novedades .nv-img{flex:none;display:block;background:#0D1B3E}
@@ -30,11 +31,6 @@
   #pl-novedades .nv-precio:first-child{background:#0D1B3E;color:#F5ECCB}
   #pl-novedades .nv-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;background:#1C55E5;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:.78rem 1.25rem;border-radius:99px;box-shadow:0 8px 18px rgba(28,85,229,.28);transition:transform .15s}
   #pl-novedades .nv-btn:hover{transform:translateY(-2px)}
-  @media(max-width:699px){
-    #pl-novedades .nv-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;margin:0 -1.5rem;padding:0 1.5rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
-    #pl-novedades .nv-grid::-webkit-scrollbar{display:none}
-    #pl-novedades .nv-grid>.nv-card{flex:0 0 86%;scroll-snap-align:center}
-  }
   `;
 
   function hoySV() {
@@ -82,7 +78,7 @@
     sec.innerHTML = '<div class="pl-wrap">' +
       '<div class="nv-head"><div class="nv-kicker">Novedades</div><h2>Lo nuevo este mes</h2>' +
       '<p class="nv-sub">Eventos, promociones y regalos de FridaActive.</p></div>' +
-      '<div class="nv-grid" data-fa-carousel>' + cards + '</div>' + swipeUI + '</div>';
+      '<div class="nv-grid" data-fa-carousel' + (items.length > 1 ? ' data-fa-carousel-autoplay="5500"' : '') + '>' + cards + '</div>' + swipeUI + '</div>';
     sec.hidden = false;
     if (link) link.hidden = false;
     if (window.FA_initCarousel) window.FA_initCarousel(sec.querySelector('.nv-grid'));
