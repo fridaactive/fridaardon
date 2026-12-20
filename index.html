@@ -1000,18 +1000,10 @@
   .pl-preview { background:linear-gradient(180deg, #06123a 0%, #0a1e63 100%); }
   .pl-preview .pl-kicker { color:var(--pl-cream); }
   .pl-preview .pl-sec-head h2 { color:#fff; }
-  .pl-preview .pl-sec-head p { color:rgba(255,255,255,0.6); }
   .pl-preview-grid { display:grid; grid-template-columns:1fr; max-width:46rem; margin:0 auto; }
   .pl-preview-frame { position:relative; border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.12); background:#000; }
   .pl-preview-caption { text-align:center; margin-top:1rem; font-size:0.85rem; font-weight:700; color:rgba(255,255,255,0.7); }
   .pl-preview-video { display:block; width:100%; height:auto; }
-  .pl-preview-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(6,14,45,0.22); cursor:pointer; border:none; padding:0; transition:background-color .18s ease; }
-  .pl-preview-play:hover { background:rgba(6,14,45,0.32); }
-  .pl-preview-play-circle { width:68px; height:68px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,0.35); transition:transform .18s ease; }
-  .pl-preview-play:hover .pl-preview-play-circle { transform:scale(1.08); }
-  .pl-preview-play-circle svg { margin-left:4px; }
-  .pl-preview-frame.pl-playing .pl-preview-play { display:none; }
-  @media (prefers-reduced-motion: reduce) { .pl-preview-play, .pl-preview-play-circle { transition:none; } }
 
   .pl-marquee { overflow:hidden; white-space:nowrap; background:var(--pl-blue); padding:0.85rem 0; }
   .pl-marquee-track { display:inline-block; animation:pl-marquee-scroll 22s linear infinite; }
@@ -2533,19 +2525,13 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   <section id="pl-preview" class="pl-preview">
     <div class="pl-wrap">
       <div class="pl-sec-head pl-reveal">
-        <div class="pl-kicker">Mira la plataforma</div>
+        <div class="pl-kicker">La plataforma</div>
         <h2>Así se ve entrenar en FridaActive</h2>
-        <p>Un vistazo rápido a tu inicio, tu rutina, tu plan de alimentación y todo lo que vas a encontrar en la web.</p>
       </div>
       <div class="pl-preview-grid">
         <div class="pl-preview-item pl-reveal">
           <div class="pl-preview-frame">
-            <video class="pl-preview-video" src="contenido/imagenes/tv/FridaActive-recorrido-corto.mp4" poster="contenido/imagenes/tv/recorrido-corto-poster.jpg" preload="metadata" playsinline></video>
-            <button class="pl-preview-play" aria-label="Reproducir video">
-              <span class="pl-preview-play-circle">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C55E5"><path d="M6 4l15 8-15 8V4z"/></svg>
-              </span>
-            </button>
+            <video class="pl-preview-video" src="contenido/imagenes/tv/FridaActive-recorrido-corto.mp4" poster="contenido/imagenes/tv/recorrido-corto-poster.jpg" preload="metadata" muted loop playsinline></video>
           </div>
         </div>
       </div>
@@ -3676,17 +3662,19 @@ function showScreen(id) {
 (function() {
   document.querySelectorAll('.pl-preview-frame').forEach(function(frame) {
     var video = frame.querySelector('.pl-preview-video');
-    var playBtn = frame.querySelector('.pl-preview-play');
-    if (!video || !playBtn) return;
-    playBtn.addEventListener('click', function() {
-      frame.classList.add('pl-playing');
-      video.controls = true;
-      video.play();
-    });
-    video.addEventListener('ended', function() {
-      frame.classList.remove('pl-playing');
-      video.controls = false;
-    });
+    if (!video) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) video.play().catch(function() {});
+          else video.pause();
+        });
+      }, { threshold: 0.4 });
+      obs.observe(video);
+    } else {
+      video.play().catch(function() {});
+    }
   });
 })();
 
