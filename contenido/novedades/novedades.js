@@ -29,6 +29,7 @@
   #pl-novedades .nv-precios{display:flex;flex-wrap:wrap;gap:.45rem}
   #pl-novedades .nv-precio{font-size:.8rem;font-weight:700;padding:.38rem .7rem;border-radius:10px;background:#EEF3FF;color:#1C55E5}
   #pl-novedades .nv-precio:first-child{background:#0D1B3E;color:#F5ECCB}
+  #pl-novedades .nv-precio.nv-precio-tachado{background:none;box-shadow:none;color:#8a7a52;text-decoration:line-through;padding-left:0;padding-right:0}
   #pl-novedades .nv-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;background:#1C55E5;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:.78rem 1.25rem;border-radius:99px;box-shadow:0 8px 18px rgba(28,85,229,.28);transition:transform .15s}
   #pl-novedades .nv-btn:hover{transform:translateY(-2px)}
   `;
@@ -66,7 +67,10 @@
           '<h3>' + esc(n.titulo) + '</h3>' +
           (n.texto ? '<p class="nv-texto">' + esc(n.texto) + '</p>' : '') +
           ((n.puntos || []).length ? '<ul>' + n.puntos.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
-          (precios.length ? '<div class="nv-precios">' + precios.map(function (p) { return '<span class="nv-precio">' + esc(p.texto) + '</span>'; }).join('') + '</div>' : '') +
+          (precios.length ? '<div class="nv-precios">' + precios.map(function (p) {
+            var tachado = p.tachadoHasta && hoy <= p.tachadoHasta;
+            return '<span class="nv-precio' + (tachado ? ' nv-precio-tachado' : '') + '">' + esc(p.texto) + '</span>';
+          }).join('') + '</div>' : '') +
           (n.boton ? '<a class="nv-btn" href="' + esc(n.boton.url) + '" target="_blank" rel="noopener">' + esc(n.boton.texto) + arrow + '</a>' : '') +
         '</div></article>';
     }).join('');
