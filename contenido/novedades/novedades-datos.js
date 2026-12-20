@@ -21,7 +21,7 @@ window.FA_NOVEDADES = [
     texto: 'Precio de lanzamiento en Entrenamiento 1:1 online y presencial. Aprovecha el descuento antes de que termine el año.',
     puntos: [],
     precios: [],
-    imagen: '',
+    imagen: 'contenido/imagenes/landing-real/servicios-accion.jpg',
     boton: { texto: 'Quiero mi descuento por DM', url: 'https://ig.me/m/fridaactive' }
   },
   {
@@ -51,6 +51,6 @@ window.FA_NOVEDADES = [
     puntos: ['1 mes de entrenamiento online', 'Guía de alimentación', 'Seguimiento de tu progreso', 'Clase gratis Run & Strength (17 ene)'],
     precios: [],
     imagen: 'contenido/novedades/img/giftcard-ano-nuevo.jpg',
-    boton: { texto: 'Escríbeme REGALO por DM', url: 'https://ig.me/m/fridaactive' }
+    boton: { texto: 'Escríbeme GIFT CARD por DM', url: 'https://ig.me/m/fridaactive' }
   }
 ];

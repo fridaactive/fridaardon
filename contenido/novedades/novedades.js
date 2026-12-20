@@ -32,6 +32,7 @@
   #pl-novedades .nv-precio.nv-precio-tachado{background:none;box-shadow:none;color:#8a7a52;text-decoration:line-through;padding-left:0;padding-right:0}
   #pl-novedades .nv-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;background:#1C55E5;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:.78rem 1.25rem;border-radius:99px;box-shadow:0 8px 18px rgba(28,85,229,.28);transition:transform .15s}
   #pl-novedades .nv-btn:hover{transform:translateY(-2px)}
+  #pl-novedades .pl-carousel-dots{display:flex !important}
   `;
 
   function hoySV() {
