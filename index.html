@@ -1096,9 +1096,6 @@
   .pl-plan-price-off { display:inline-block; font-size:0.72rem; font-weight:800; background:#2a9d5c; color:#fff; padding:0.12rem 0.5rem; border-radius:6px; }
   .pl-plan-price-strike { font-size:0.85rem; color:var(--pl-muted); text-decoration:line-through; }
   .pl-plan-card > .pl-plan-price { margin-bottom:1.1rem; }
-  .pl-plan-highlights { list-style:none; margin:0 0 0.9rem; padding:0.9rem 0 0; border-top:1px solid var(--pl-border); font-size:0.84rem; color:var(--pl-text); }
-  .pl-plan-highlights li { display:flex; gap:0.5rem; padding:0.3rem 0; min-height:2.5em; align-items:flex-start; }
-  .pl-plan-highlights li span { color:#2a9d5c; font-weight:800; flex-shrink:0; }
   .pl-plan-card p.pl-plan-desc { font-size:0.85rem; color:var(--pl-muted); line-height:1.5; margin:0 0 0.6rem; }
   .pl-plan-details summary { list-style:none; cursor:pointer; font-size:0.8rem; font-weight:700; color:var(--pl-blue); display:flex; align-items:center; gap:0.35rem; }
   .pl-plan-details summary::-webkit-details-marker { display:none; }
@@ -2585,19 +2582,15 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <h3>Rutina online</h3>
           <p class="pl-plan-tagline">Entrenas a tu ritmo, con estructura y seguimiento real.</p>
           <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val">$50</span><span class="pl-plan-price-unit">/mes</span></div>
-          <ul class="pl-plan-highlights">
-            <li><span>✓</span> Rutina de entrenamiento hecha a tu medida</li>
-            <li><span>✓</span> Seguimiento de tu progreso en la plataforma</li>
-            <li><span>✓</span> Descuentos exclusivos con marcas aliadas</li>
-            <li><span>✓</span> Clase mensual en comunidad, gratis</li>
-          </ul>
           <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
             <summary>Ver todo lo incluido</summary>
             <ul>
+              <li><span>✓</span> Rutina de entrenamiento hecha a tu medida</li>
               <li><span>✓</span> Descripción y video de cada ejercicio</li>
-              <li><span>✓</span> Seguimiento de tu progreso dentro de tu cuenta en la web</li>
+              <li><span>✓</span> Seguimiento de tu progreso en la plataforma</li>
               <li><span>✓</span> Descuentos exclusivos con marcas aliadas</li>
+              <li><span>✓</span> Clase mensual en comunidad, gratis</li>
               <li><span>✓</span> Comunicación directa por el chat de tu cuenta para dudas puntuales</li>
             </ul>
           </details>
@@ -2612,12 +2605,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <h3>Entrenamiento 1:1 online</h3>
           <p class="pl-plan-tagline">Te guío en vivo por videollamada, corrigiendo cada repetición.</p>
           <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-online">$136</span><span class="pl-plan-price-unit">/mes</span><span class="pl-plan-price-discount-inline" id="pl-discount-online"><span class="pl-plan-price-strike" id="pl-price-online-strike">$160</span><span class="pl-plan-price-off">-15%</span></span></div>
-          <ul class="pl-plan-highlights">
-            <li><span>✓</span> Sesiones en vivo por videollamada</li>
-            <li><span>✓</span> Corrección de técnica en tiempo real</li>
-            <li><span>✓</span> Ajustes a tu plan según tu progreso</li>
-            <li><span>✓</span> Clase mensual en comunidad, gratis</li>
-          </ul>
           <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
             <summary>Ver todo lo incluido</summary>
@@ -2625,6 +2612,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
               <li><span>✓</span> Sesiones en vivo por videollamada</li>
               <li><span>✓</span> Corrección de técnica en tiempo real</li>
               <li><span>✓</span> Ajustes a tu plan según tu progreso</li>
+              <li><span>✓</span> Clase mensual en comunidad, gratis</li>
               <li><span>✓</span> Acceso a la plataforma con descuentos de marcas aliadas</li>
               <li><span>✓</span> Resolución de dudas puntuales sobre tu plan</li>
             </ul>
@@ -2640,12 +2628,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <h3>Entrenamiento 1:1 presencial</h3>
           <p class="pl-plan-tagline">Atención presencial y personalizada para llevar tu potencial al siguiente nivel.</p>
           <div class="pl-plan-price"><span class="pl-plan-price-from">Desde</span><span class="pl-plan-price-val" id="pl-price-presencial">$204</span><span class="pl-plan-price-unit">/mes</span><span class="pl-plan-price-discount-inline" id="pl-discount-presencial"><span class="pl-plan-price-strike" id="pl-price-presencial-strike">$240</span><span class="pl-plan-price-off">-15%</span></span></div>
-          <ul class="pl-plan-highlights">
-            <li><span>✓</span> Servicio a domicilio: tu casa, gym, parque, etc.</li>
-            <li><span>✓</span> Corrección de técnica y posturas</li>
-            <li><span>✓</span> Plan y seguimiento sesión a sesión</li>
-            <li><span>✓</span> Clase mensual en comunidad, gratis</li>
-          </ul>
           <div class="pl-plan-spacer"></div>
           <details class="pl-plan-details">
             <summary>Ver todo lo incluido</summary>
@@ -2653,6 +2635,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
               <li><span>✓</span> Servicio a domicilio: tu casa, gym, parque, etc.</li>
               <li><span>✓</span> Corrección de técnica y posturas</li>
               <li><span>✓</span> Plan y seguimiento personalizado sesión a sesión</li>
+              <li><span>✓</span> Clase mensual en comunidad, gratis</li>
               <li><span>✓</span> Acceso a la plataforma con descuentos de marcas aliadas</li>
               <li><span>✓</span> Resolución de dudas puntuales sobre tu plan</li>
             </ul>
