@@ -1003,9 +1003,7 @@
   .fa-hero-v4-accent { color:var(--pl-cream); }
   .fa-hero-v4-p { font-family:'DM Sans',sans-serif; font-size:1rem; line-height:1.55; color:rgba(255,255,255,0.85); max-width:34rem; margin:0 0 1.6rem; }
   .fa-hero-v4-p b { color:#fff; }
-  .fa-hero-v4-actions { display:flex; flex-direction:column; align-items:flex-start; gap:0.9rem; }
-  .fa-hero-v4-link { font-family:'DM Sans',sans-serif; font-size:0.9rem; font-weight:700; color:var(--pl-cream); text-decoration:none; }
-  .fa-hero-v4-link:hover { text-decoration:underline; }
+  .fa-hero-v4-actions { display:flex; }
   @media (min-width:900px) {
     .fa-hero-v4-photo { position:absolute; inset:0 auto 0 0; width:48%; height:100%; }
     .fa-hero-v4-photo img { object-position:center 20%; }
@@ -1015,7 +1013,6 @@
     .fa-hero-v4-kicker { font-size:0.85rem; }
     .fa-hero-v4-h1 { font-size:clamp(4rem,7.4vw,7rem); margin-bottom:1.5rem; }
     .fa-hero-v4-p { font-size:1.35rem; margin-bottom:2.2rem; }
-    .fa-hero-v4-actions { flex-direction:row; align-items:center; gap:1.6rem; }
   }
 
   /* VISTA PREVIA (video recorrido de la app) */
@@ -2517,8 +2514,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <h1 class="fa-hero-v4-h1">Hola,<br>soy <span class="fa-hero-v4-accent">Frida.</span></h1>
         <p class="fa-hero-v4-p"><b>Soy tu entrenadora personal online.</b> Te armo un plan 100% personalizado según tus objetivos y tu estilo de vida, acompañándote en todo tu proceso.</p>
         <div class="fa-hero-v4-actions">
-          <span class="pl-btn pl-btn-primary" onclick="plScrollToContact()">Comienza aquí<svg class="pl-btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <a class="fa-hero-v4-link" href="#pl-planes" data-target="pl-planes">Ver planes →</a>
+          <span class="pl-btn pl-btn-primary" onclick="plScrollToPlanes()">Comienza aquí<svg class="pl-btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </div>
     </div>
@@ -8884,6 +8880,11 @@ function plScrollToContact() {
   var el = document.getElementById('pl-contacto');
   if (el) el.scrollIntoView({ behavior: 'smooth' });
 }
+function plScrollToPlanes() {
+  var el = document.getElementById('pl-planes');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+}
 
 // Los botones de acción son <span onclick>, no <button>, así que no se
 // pueden usar con teclado por defecto: esto los hace enfocables y los
@@ -8900,7 +8901,7 @@ function plScrollToContact() {
 })();
 
 (function() {
-  var navLinks = document.querySelectorAll('#pl-pill-nav a, .pl-mobile-menu-nav a, .pl-mobile-menu-cta, .fa-hero-v4-link');
+  var navLinks = document.querySelectorAll('#pl-pill-nav a, .pl-mobile-menu-nav a, .pl-mobile-menu-cta');
   navLinks.forEach(function(link) {
     link.addEventListener('click', function(e) {
       e.preventDefault();
