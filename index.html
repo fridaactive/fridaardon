@@ -1004,6 +1004,13 @@
   .fa-hero-v4-p { font-family:'DM Sans',sans-serif; font-size:1rem; line-height:1.55; color:rgba(255,255,255,0.85); max-width:34rem; margin:0 0 1.6rem; }
   .fa-hero-v4-p b { color:#fff; }
   .fa-hero-v4-actions { display:flex; }
+  @media (min-width:700px) and (max-width:899px) {
+    .fa-hero-v4-photo { height:840px; }
+    .fa-hero-v4-photo img { object-position:center 32%; }
+    .fa-hero-v4-photo::after { background:linear-gradient(180deg, rgba(13,27,62,.5) 0%, rgba(13,27,62,0) 16%, rgba(13,27,62,0) 58%, rgba(13,27,62,.75) 82%, #0D1B3E 100%); }
+    .fa-hero-v4-textwrap { position:absolute; left:0; right:0; bottom:0; padding:0 2.25rem 2.75rem; }
+    .fa-hero-v4-text { margin-top:0; padding:1.6rem 1.8rem; background:rgba(13,27,62,0.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-radius:22px; max-width:30rem; }
+  }
   @media (min-width:900px) {
     .fa-hero-v4-photo { position:absolute; inset:0 auto 0 0; width:48%; height:100%; }
     .fa-hero-v4-photo img { object-position:center 20%; }
@@ -1054,19 +1061,16 @@
     html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(1),
     html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(1),
     html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(1),
-    html.pl-reveal-active #screen-public-landing .fa-coach-cards > .pl-reveal:nth-child(1),
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(1) { transition-delay:0s; }
     html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(2),
-    html.pl-reveal-active #screen-public-landing .fa-coach-cards > .pl-reveal:nth-child(2),
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(2) { transition-delay:.1s; }
     html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(3),
     html.pl-reveal-active #screen-public-landing .pl-planes > .pl-reveal:nth-child(3),
     html.pl-reveal-active #screen-public-landing .pl-testimonios > .pl-reveal:nth-child(3),
     html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(3),
-    html.pl-reveal-active #screen-public-landing .fa-coach-cards > .pl-reveal:nth-child(3),
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(3) { transition-delay:.2s; }
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(4),
     html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(4),
@@ -2217,48 +2221,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   #screen-public-landing .pl-benefit:hover .pl-benefit-icon { transform: none; }
 }
 
-/* --- Conocé a Frida v3 (.fa-coach-v3): editorial navy, foto a sangre + tarjetas de vidrio --- */
-#screen-public-landing .fa-coach-v3 { position: relative; background: #0D1B3E; color: #fff; overflow: hidden; }
-#screen-public-landing .fa-coach-v3 .fa-coach-flex { display: flex; flex-direction: column; }
-#screen-public-landing .fa-coach-v3 .fa-coach-photo { position: relative; width: 100%; height: clamp(420px, 75vw, 620px); flex: none; background-size: cover; background-position: center 25%; }
-#screen-public-landing .fa-coach-v3 .fa-coach-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #0D1B3E 0%, rgba(13,27,62,0) 55%), linear-gradient(180deg, #0D1B3E 0%, rgba(13,27,62,0) 14%); }
-#screen-public-landing .fa-coach-v3 .fa-coach-col { padding: 2.5rem 1.5rem 3rem; }
-#screen-public-landing .fa-coach-v3 .pl-kicker { color: #6f9bff; }
-#screen-public-landing .fa-coach-v3 .fa-coach-big { font-family: 'Archivo Black', 'DM Sans', sans-serif; font-weight: 400; line-height: 0.95; font-size: clamp(2.6rem, 16vw, 4rem); letter-spacing: -0.01em; margin: 0.4rem 0 1.1rem; }
-#screen-public-landing .fa-coach-v3 .fa-coach-big span { color: var(--pl-cream); }
-#screen-public-landing .fa-coach-v3 .fa-coach-bio { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.82); max-width: 38rem; }
-#screen-public-landing .fa-coach-v3 .fa-coach-bio b { color: #fff; }
-#screen-public-landing .fa-coach-v3 .fa-coach-cards { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.75rem 0; }
-#screen-public-landing .fa-coach-v3 .fa-coach-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 1.35rem 1.35rem 1.45rem; transition: transform .2s ease, background-color .2s ease; }
-#screen-public-landing .fa-coach-v3 .fa-coach-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.1); }
-#screen-public-landing .fa-coach-v3 .fa-coach-card-icon { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 0.7rem; background: var(--pl-blue); color: #fff; }
-#screen-public-landing .fa-coach-v3 .fa-coach-card:nth-child(3) .fa-coach-card-icon { background: var(--pl-cream); color: var(--pl-blue-dk); }
-#screen-public-landing .fa-coach-v3 .fa-coach-card h4 { font-family: 'Archivo Black', 'DM Sans', sans-serif; font-weight: 400; font-size: 1.05rem; line-height: 1.15; margin: 0 0 0.45rem; }
-#screen-public-landing .fa-coach-v3 .fa-coach-card p { font-size: 0.85rem; line-height: 1.5; color: rgba(255,255,255,0.72); margin: 0; }
-@media (prefers-reduced-motion: reduce) { #screen-public-landing .fa-coach-v3 .fa-coach-card { transition: none; } #screen-public-landing .fa-coach-v3 .fa-coach-card:hover { transform: none; } }
-#screen-public-landing section.fa-coach-v3 { padding: 0; }
-/* Tarjeta 1 · Diagnóstico inicial (seleccionable) */
-#screen-public-landing .fa-coach-v3 .fa-diag { cursor: pointer; outline: none; transition: transform .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease; }
-#screen-public-landing .fa-coach-v3 .fa-diag:hover { border-color: rgba(111,155,255,0.45); }
-#screen-public-landing .fa-coach-v3 .fa-diag:focus-visible { box-shadow: 0 0 0 3px rgba(111,155,255,0.55); }
-#screen-public-landing .fa-coach-v3 .fa-diag.is-active { background: rgba(28,85,229,0.18); border-color: var(--pl-blue); box-shadow: 0 0 0 1px var(--pl-blue), 0 14px 34px rgba(28,85,229,0.28); }
-@media (prefers-reduced-motion: reduce) {
-  #screen-public-landing .fa-coach-v3 .fa-diag { transition: none; }
-  #screen-public-landing .fa-coach-v3 .fa-diag:hover { transform: none; }
-}
-@media (min-width: 600px) { #screen-public-landing .fa-coach-v3 .fa-coach-cards { grid-template-columns: repeat(3,1fr); gap: 0.9rem; } }
-@media (min-width: 900px) {
-  #screen-public-landing .fa-coach-v3 .fa-coach-flex { flex-direction: row; align-items: stretch; min-height: 780px; }
-  #screen-public-landing .fa-coach-v3 .fa-coach-photo { width: 46%; height: auto; background-position: center 20%; }
-  #screen-public-landing .fa-coach-v3 .fa-coach-photo::after { background: linear-gradient(90deg, rgba(13,27,62,0) 45%, #0D1B3E 100%), linear-gradient(180deg, #0D1B3E 0%, rgba(13,27,62,0) 14%, rgba(13,27,62,0) 80%, #0D1B3E 100%); }
-  #screen-public-landing .fa-coach-v3 .fa-coach-col { position: relative; z-index: 1; flex: 1; padding: 6rem 4rem 6rem 0; margin-left: -4%; max-width: 54rem; display: flex; flex-direction: column; justify-content: center; }
-  #screen-public-landing .fa-coach-v3 .fa-coach-big { font-size: clamp(3.6rem, 6.4vw, 6.4rem); margin-bottom: 1.4rem; }
-  #screen-public-landing .fa-coach-v3 .fa-coach-bio { font-size: 1.15rem; }
-  #screen-public-landing .fa-coach-v3 .fa-coach-cards { margin: 2.2rem 0 2.4rem; gap: 1.1rem; }
-  #screen-public-landing .fa-coach-v3 .fa-coach-card { padding: 1.5rem 1.4rem 1.6rem; }
-  #screen-public-landing .fa-coach-v3 .fa-coach-card h4 { font-size: 1.12rem; }
-  #screen-public-landing .fa-coach-v3 .fa-coach-card p { font-size: 0.9rem; }
-}
 
 /* --- Comunidad: overlay en hover + caption limpio --- */
 #screen-public-landing .pl-comunidad-photo { position: relative; }
@@ -2507,7 +2469,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </div>
 
   <div id="pl-inicio" class="fa-hero-v4">
-    <div class="fa-hero-v4-photo"><img src="contenido/imagenes/landing-real/about-frida-azul.jpg" alt="Frida, entrenadora de FridaActive" width="1200" height="1500"></div>
+    <div class="fa-hero-v4-photo"><picture><source media="(min-width:700px) and (max-width:899px)" srcset="contenido/imagenes/landing-real/hero-frida.jpg"><img src="contenido/imagenes/landing-real/about-frida-azul.jpg" alt="Frida, entrenadora de FridaActive" width="700" height="982"></picture></div>
     <div class="pl-wrap fa-hero-v4-textwrap">
       <div class="fa-hero-v4-text">
         <div class="fa-hero-v4-kicker">Fitness coach · El Salvador</div>
@@ -2529,34 +2491,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 
   <!-- Novedades: se llena desde contenido/novedades/novedades-datos.js -->
   <section id="pl-novedades" hidden></section>
-
-  <section id="pl-about" class="fa-coach-v3">
-    <div class="fa-coach-flex">
-      <div class="fa-coach-photo" style="background-image:url('contenido/imagenes/landing-real/about-frida-azul.jpg')" aria-hidden="true"></div>
-      <div class="fa-coach-col pl-reveal">
-        <div class="pl-kicker">Conoce a Frida</div>
-        <h2 class="fa-coach-big">HOLA,<br>SOY <span>FRIDA.</span></h2>
-        <p class="fa-coach-bio"><b>Seré tu entrenadora personal. Estoy detrás de cada rutina que recibes:</b> la armo yo, la ajusto según tu progreso y te acompaño en el proceso.</p>
-        <div class="fa-coach-cards">
-          <div class="fa-coach-card fa-diag pl-reveal" role="button" tabindex="0" aria-pressed="false">
-            <div class="fa-coach-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12l2 2 4-4"/></svg></div>
-            <h4>Diagnóstico inicial</h4>
-            <p>Reúno tus datos, nivel y experiencia para armar una rutina según tu tiempo, estilo de vida y objetivos.</p>
-          </div>
-          <div class="fa-coach-card pl-reveal">
-            <div class="fa-coach-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M8 17h2M14 14h2"/></svg></div>
-            <h4>Ajuste mensual</h4>
-            <p>Cada mes reviso tu progreso real y ajusto tu rutina en base a eso.</p>
-          </div>
-          <div class="fa-coach-card pl-reveal">
-            <div class="fa-coach-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg></div>
-            <h4>Resolución de dudas</h4>
-            <p>Si tienes consultas sobre tu rutina o tu plan, las resolvemos a través de un chat.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section id="pl-beneficios">
     <div class="pl-beneficios-glow fa-parallax" aria-hidden="true"></div>
@@ -9136,22 +9070,6 @@ function plSubmitContact(e) {
   });
 }
  
-</script>
-<script>
-/* Conoce a Frida · tarjeta "Diagnóstico inicial": seleccionable con clic o teclado */
-(function () {
-  var card = document.querySelector('#pl-about.fa-coach-v3 .fa-diag');
-  if (!card) return;
-  function toggle() {
-    var on = !card.classList.contains('is-active');
-    card.classList.toggle('is-active', on);
-    card.setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
-  card.addEventListener('click', toggle);
-  card.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-  });
-})();
 </script>
 <script>
 /* Planes: "Ver todo lo incluido" se despliega/cierra en las 3 tarjetas a la vez */
