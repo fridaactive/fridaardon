@@ -937,6 +937,8 @@
   .pl-mobile-menu-btn { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; flex:none; border-radius:10px; border:1.5px solid rgba(255,255,255,0.35); background:transparent; color:#fff; cursor:pointer; padding:0; transition:background-color .16s ease; }
   .pl-mobile-menu-btn:hover { background:rgba(255,255,255,0.12); }
   @media (min-width:760px) { .pl-mobile-menu-btn { display:none; } }
+  .pl-btn.pl-header-login { display:none; }
+  @media (min-width:760px) { .pl-btn.pl-header-login { display:inline-flex; } }
   .pl-mobile-menu-backdrop { position:fixed; inset:0; background:rgba(6,18,58,0.55); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:90; }
   .pl-mobile-menu-backdrop.pl-open { opacity:1; pointer-events:auto; }
   .pl-mobile-menu { position:fixed; top:0; bottom:0; left:0; width:min(80vw,320px); background:linear-gradient(180deg, #FFFFFF 0%, #F7F1DE 100%); z-index:91; transform:translateX(-100%); transition:transform .28s cubic-bezier(.2,.8,.2,1); box-shadow:0 0 40px rgba(0,0,0,0.25); display:flex; flex-direction:column; overflow:hidden; }
@@ -2491,7 +2493,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <a href="#pl-servicios" data-target="pl-servicios">Servicios</a>
         <a href="#pl-contacto" data-target="pl-contacto">Contacto</a>
       </nav>
-      <span class="pl-btn pl-btn-outline" onclick="showScreen('screen-login')">Iniciar sesión</span>
+      <span class="pl-btn pl-btn-outline pl-header-login" onclick="showScreen('screen-login')">Iniciar sesión</span>
     </div>
   </header>
 
