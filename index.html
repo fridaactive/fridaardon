@@ -990,28 +990,32 @@
     #screen-public-landing .pl-btn, #screen-public-landing .pl-login-link, #screen-public-landing .pl-pill-nav a { transition:none; }
   }
  
-  .pl-hero { position:relative; overflow:hidden; padding:3.5rem 0; text-align:center; min-height:560px; display:flex; align-items:center; background:linear-gradient(160deg, #FBFCFF 0%, #F0F4FF 55%, #FBFCFF 100%); }
-  .pl-hero-glow-a { position:absolute; top:-18%; right:-12%; width:40rem; height:40rem; border-radius:50%; background:radial-gradient(circle, rgba(28,85,229,0.12) 0%, rgba(28,85,229,0) 70%); pointer-events:none; }
-  .pl-hero-glow-b { position:absolute; bottom:-20%; left:-10%; width:46rem; height:46rem; border-radius:50%; background:radial-gradient(circle, rgba(232,186,61,0.55) 0%, rgba(245,236,203,0.45) 45%, rgba(245,236,203,0) 75%); pointer-events:none; }
-  .pl-hero-content { position:relative; z-index:2; width:100%; display:flex; justify-content:center; }
-  .pl-hero-panel { background:#fff; border:1px solid var(--pl-border); box-shadow:0 24px 60px rgba(13,27,62,0.1); border-radius:28px; padding:2.4rem 1.6rem; max-width:36rem; animation:pl-hero-in .7s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes pl-hero-in { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
-  @media (prefers-reduced-motion: reduce) { .pl-hero-panel { animation:none; } }
-  .pl-eyebrow { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--pl-blue); margin-bottom:1.1rem; }
-  .pl-hero h1 { font-size:2.15rem; font-weight:800; letter-spacing:-0.025em; line-height:1.1; margin:0 auto 1.2rem; color:var(--pl-text); text-wrap:balance; }
-  .pl-hero-hl { color:var(--pl-blue); }
-  .pl-hero p { font-size:1rem; color:var(--pl-muted); margin:0 auto 2rem; font-weight:400; line-height:1.6; }
-  .pl-hero-actions { display:flex; flex-direction:column; align-items:center; gap:0.8rem; }
-  .pl-hero-photo { display:none; }
-  @media (min-width:1100px) {
-    .pl-hero { min-height:600px; padding:5rem 0; }
-    .pl-hero-content { justify-content:space-between; gap:3rem; }
-    .pl-hero-panel { max-width:42rem; padding:3.2rem 3.5rem; }
-    .pl-hero h1 { font-size:3.25rem; max-width:20ch; margin-left:auto; margin-right:auto; }
-    .pl-hero p { font-size:1.15rem; max-width:30rem; margin-left:auto; margin-right:auto; }
-    .pl-hero-photo { display:block; flex:0 0 auto; width:18rem; position:relative; z-index:2; animation:pl-hero-in .7s .15s cubic-bezier(.2,.8,.2,1) both; }
-    .pl-hero-photo img { display:block; width:100%; height:auto; border-radius:24px; box-shadow:0 30px 70px rgba(13,27,62,0.25); border:1px solid rgba(255,255,255,0.6); }
-    @media (prefers-reduced-motion: reduce) { .pl-hero-photo { animation:none; } }
+  .fa-hero-v4 { position:relative; overflow:hidden; background:#0D1B3E; }
+  .fa-hero-v4-photo { position:relative; width:100%; height:470px; overflow:hidden; }
+  .fa-hero-v4-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block; }
+  .fa-hero-v4-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,27,62,.55) 0%, rgba(13,27,62,0) 22%, rgba(13,27,62,0) 70%, #0D1B3E 100%); }
+  .fa-hero-v4-textwrap { position:relative; z-index:2; padding:0 1.375rem; }
+  .fa-hero-v4-text { margin-top:-70px; padding-bottom:2.75rem; animation:pl-hero-in .7s cubic-bezier(.2,.8,.2,1) both; }
+  @media (prefers-reduced-motion: reduce) { .fa-hero-v4-text { animation:none; } }
+  .fa-hero-v4-kicker { font-family:'DM Sans',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#6f9bff; margin-bottom:0.9rem; }
+  .fa-hero-v4-h1 { font-family:'Archivo Black','DM Sans',sans-serif; font-weight:400; text-transform:uppercase; line-height:0.92; letter-spacing:-0.01em; color:#fff; font-size:clamp(2.6rem,13vw,3.4rem); margin:0 0 1.2rem; }
+  .fa-hero-v4-accent { color:var(--pl-cream); }
+  .fa-hero-v4-p { font-family:'DM Sans',sans-serif; font-size:1rem; line-height:1.55; color:rgba(255,255,255,0.85); max-width:34rem; margin:0 0 1.6rem; }
+  .fa-hero-v4-p b { color:#fff; }
+  .fa-hero-v4-actions { display:flex; flex-direction:column; align-items:flex-start; gap:0.9rem; }
+  .fa-hero-v4-link { font-family:'DM Sans',sans-serif; font-size:0.9rem; font-weight:700; color:var(--pl-cream); text-decoration:none; }
+  .fa-hero-v4-link:hover { text-decoration:underline; }
+  @media (min-width:900px) {
+    .fa-hero-v4-photo { position:absolute; inset:0 auto 0 0; width:48%; height:100%; }
+    .fa-hero-v4-photo img { object-position:center 20%; }
+    .fa-hero-v4-photo::after { background:linear-gradient(90deg, rgba(13,27,62,0) 45%, #0D1B3E 100%), linear-gradient(180deg, rgba(13,27,62,.7) 0%, rgba(13,27,62,0) 20%, rgba(13,27,62,0) 82%, #0D1B3E 100%); }
+    .fa-hero-v4-textwrap { display:flex; min-height:640px; align-items:center; padding:0 2rem; }
+    .fa-hero-v4-text { margin-top:0; margin-left:auto; max-width:38rem; padding-bottom:0; }
+    .fa-hero-v4-kicker { font-size:0.85rem; }
+    .fa-hero-v4-h1 { font-size:clamp(4rem,7.4vw,7rem); margin-bottom:1.5rem; }
+    .fa-hero-v4-p { font-size:1.35rem; margin-bottom:2.2rem; }
+    .fa-hero-v4-actions { flex-direction:row; align-items:center; gap:1.6rem; }
   }
 
   /* VISTA PREVIA (video recorrido de la app) */
@@ -2174,39 +2178,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
    .pl-* existentes, no los reemplaza (gana por orden de cascada).
    ============================================================ */
 
-/* --- Hero: quitar el efecto "caja blanca flotando en el aire" --- */
-#screen-public-landing .pl-hero-panel {
-  position: relative;
-  background:
-    radial-gradient(circle at top right, rgba(28,85,229,0.07), transparent 60%),
-    linear-gradient(145deg, #ffffff 0%, #f6f8ff 100%);
-  border: 1px solid rgba(28,85,229,0.16);
-  overflow: hidden;
-}
-#screen-public-landing .pl-hero-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(28,85,229,0.09) 1px, transparent 1px);
-  background-size: 15px 15px;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.85), rgba(0,0,0,0) 75%);
-  mask-image: linear-gradient(180deg, rgba(0,0,0,0.85), rgba(0,0,0,0) 75%);
-  pointer-events: none;
-}
-#screen-public-landing .pl-hero-panel > * { position: relative; z-index: 1; }
-#screen-public-landing .pl-eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 22px;
-  height: 2px;
-  margin-right: 0.5rem;
-  vertical-align: 2px;
-  background: var(--pl-blue);
-  border-radius: 2px;
-}
-#screen-public-landing .pl-hero h1 { letter-spacing: -0.03em; line-height: 1.06; }
-#screen-public-landing .pl-hero p { line-height: 1.55; margin-bottom: 1.75rem; }
-
 /* Botón principal: barrido de luz + estado active más real */
 #screen-public-landing .pl-btn-primary {
   background-color: var(--pl-blue);
@@ -2538,23 +2509,21 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     </div>
   </div>
 
-  <div id="pl-inicio" class="pl-hero">
-    <div class="pl-hero-glow-a fa-parallax"></div>
-    <div class="pl-hero-glow-b fa-parallax"></div>
-    <div class="pl-wrap pl-hero-content">
-      <div class="pl-hero-panel">
-        <div class="pl-eyebrow">Fitness coach</div>
-        <h1>Basta de improvisar. Entrena con <span class="pl-hero-hl">estructura</span>.</h1>
-        <p>Un plan de entrenamiento 100% personalizado, adaptado a tus objetivos y tu estilo de vida.</p>
-        <div class="pl-hero-actions">
+  <div id="pl-inicio" class="fa-hero-v4">
+    <div class="fa-hero-v4-photo"><img src="contenido/imagenes/landing-real/about-frida-azul.jpg" alt="Frida, entrenadora de FridaActive" width="1200" height="1500"></div>
+    <div class="pl-wrap fa-hero-v4-textwrap">
+      <div class="fa-hero-v4-text">
+        <div class="fa-hero-v4-kicker">Fitness coach · El Salvador</div>
+        <h1 class="fa-hero-v4-h1">Hola,<br>soy <span class="fa-hero-v4-accent">Frida.</span></h1>
+        <p class="fa-hero-v4-p"><b>Soy tu entrenadora personal online.</b> Te armo un plan 100% personalizado según tus objetivos y tu estilo de vida, acompañándote en todo tu proceso.</p>
+        <div class="fa-hero-v4-actions">
           <span class="pl-btn pl-btn-primary" onclick="plScrollToContact()">Comienza aquí<svg class="pl-btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <span class="pl-login-link" onclick="showScreen('screen-login')">¿Ya tienes cuenta? Inicia sesión</span>
+          <a class="fa-hero-v4-link" href="#pl-planes" data-target="pl-planes">Ver planes →</a>
         </div>
       </div>
-      <div class="pl-hero-photo"><img src="contenido/imagenes/landing-real/hero-frida.jpg" alt="Frida, entrenadora de FridaActive" width="760" height="1157"></div>
     </div>
   </div>
- 
+
   <div class="pl-marquee">
     <div class="pl-marquee-track">
       <span>Constancia + estructura = resultados</span><span>Constancia + estructura = resultados</span><span>Constancia + estructura = resultados</span><span>Constancia + estructura = resultados</span>
@@ -8931,7 +8900,7 @@ function plScrollToContact() {
 })();
 
 (function() {
-  var navLinks = document.querySelectorAll('#pl-pill-nav a, .pl-mobile-menu-nav a, .pl-mobile-menu-cta');
+  var navLinks = document.querySelectorAll('#pl-pill-nav a, .pl-mobile-menu-nav a, .pl-mobile-menu-cta, .fa-hero-v4-link');
   navLinks.forEach(function(link) {
     link.addEventListener('click', function(e) {
       e.preventDefault();
