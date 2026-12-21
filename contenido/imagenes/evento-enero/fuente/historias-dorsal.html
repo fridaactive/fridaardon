@@ -1,0 +1,129 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face{font-family:'Archivo Black';src:url(../../../merch/fuentes/ArchivoBlack.ttf)}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(../../../merch/fuentes/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(../../../merch/fuentes/dm-sans-latin-700-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:800;src:url(../../../merch/fuentes/dm-sans-latin-800-normal.woff2)}
+@font-face{font-family:'Yellowtail';src:url(../../../merch/fuentes/yellowtail.woff2)}
+:root{--navy:#0D1B3E;--blue:#1C55E5;--cream:#F5ECCB;--gold:#F2C46B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;padding:0;font-family:'DM Sans',sans-serif}
+.ab{position:relative;overflow:hidden;color:#fff;background:var(--navy)}
+.st{width:1080px;height:1920px}.po{width:1080px;height:1350px}
+.abs{position:absolute}
+.wm{height:30px;filter:brightness(0) invert(94%) sepia(12%) saturate(500%) hue-rotate(5deg)}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--cream);color:var(--navy);font:800 26px 'DM Sans';letter-spacing:.16em;padding:12px 26px;border-radius:999px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--blue);display:inline-block}
+.title{font:400 170px/.9 'Archivo Black';color:#fff;letter-spacing:-.01em;text-shadow:0 8px 30px rgba(5,12,35,.45)}
+.title b{font-weight:400;color:var(--cream)}
+.script{font:400 92px/1 'Yellowtail';color:var(--gold);transform:rotate(-6deg);text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.yr{font:400 520px/1 'Archivo Black';color:transparent;-webkit-text-stroke:3px rgba(245,236,203,.55);letter-spacing:-.02em}
+.sub{font:700 38px 'DM Sans';color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.date{font:800 34px 'DM Sans';color:var(--cream);letter-spacing:.02em}
+.loc{display:inline-flex;align-items:center;gap:12px;background:var(--cream);color:var(--navy);font:800 30px 'DM Sans';padding:14px 28px;border-radius:999px}
+.loc svg{width:28px;height:28px;stroke:var(--navy);fill:none;stroke-width:2.4}
+.handle{display:inline-flex;align-items:center;gap:10px;font:800 28px 'DM Sans';color:#fff}
+.handle svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2}
+/* preventa */
+.pre{background:var(--cream);color:var(--navy);border-radius:30px;padding:22px 30px;box-shadow:0 14px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:24px}
+.pre .tag{background:var(--blue);color:#fff;font:800 22px 'DM Sans';letter-spacing:.16em;padding:8px 14px;border-radius:12px;display:inline-block}
+.pre .num{font:400 92px/1 'Archivo Black'}
+.pre .old{font:800 30px 'DM Sans';color:#7a7055;text-decoration:line-through;text-decoration-thickness:3px}
+.pre .note{font:700 23px/1.3 'DM Sans';color:#4a4636;margin-top:6px}
+/* detalles */
+.tl{display:flex;flex-direction:column;gap:30px}
+.tli{display:flex;gap:22px;align-items:flex-start}
+.tli .h{width:82px;height:82px;border-radius:50%;background:var(--cream);color:var(--navy);display:grid;place-items:center;font:800 23px 'DM Sans';flex:none;box-shadow:0 0 0 7px rgba(245,236,203,.18)}
+.tli b{display:block;font:400 37px/1.05 'Archivo Black';color:#fff;margin-top:6px}
+.tli span{display:block;font:500 24px/1.3 'DM Sans';color:rgba(255,255,255,.85);margin-top:6px}
+.inc{display:flex;flex-direction:column;gap:20px}
+.inc div{display:flex;gap:18px;align-items:flex-start;font:700 27px/1.25 'DM Sans'}
+.inc div small{display:block;font:500 21px 'DM Sans';opacity:.8;margin-top:3px}
+.inc svg{width:40px;height:40px;flex:none;stroke:var(--cream);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;background:rgba(245,236,203,.12);border-radius:12px;padding:7px}
+.cards{display:flex;gap:18px}
+.free{border:2px solid rgba(245,236,203,.55);border-radius:30px;padding:22px 26px;background:rgba(13,27,62,.45)}
+.free b{font:400 30px 'Archivo Black';color:var(--cream);display:block}
+.free span{font:500 21px/1.35 'DM Sans';display:block;margin-top:8px}
+.close{font:400 34px/1.2 'Archivo Black';text-align:center;letter-spacing:.01em}
+.close em{font-style:normal;color:var(--cream)}
+.fr{filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
+.badge{width:270px;height:270px;border-radius:50%;background:var(--cream);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 16px 30px rgba(0,0,0,.4),inset 0 0 0 8px var(--cream),inset 0 0 0 11px var(--navy)}
+.badge small{font:800 21px "DM Sans";letter-spacing:.16em}
+.badge b{font:400 92px/1 "Archivo Black"}
+.badge s{font:800 24px "DM Sans";color:#7a7055;text-decoration-thickness:3px}
+.badge span{font:700 16px/1.2 "DM Sans";text-align:center;margin-top:4px}
+
+.plz{position:absolute;left:-140px;top:170px;width:1300px;filter:contrast(1.1) saturate(1.1)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#0A1430 0%,#0D1B3E 9%,rgba(13,27,62,.4) 15%,rgba(13,27,62,0) 22%,rgba(13,27,62,0) 76%,rgba(10,20,48,.85) 85%,#0A1430 92%)}
+.bib{position:absolute;background:#fff;border-radius:30px;box-shadow:0 40px 80px rgba(0,0,0,.45);overflow:hidden;color:var(--navy)}
+.bib .hole{position:absolute;width:22px;height:22px;border-radius:50%;background:#d9dce6;box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.bib .band{background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 64px;height:92px;font:800 22px 'DM Sans';letter-spacing:.18em}
+.bib .band img{height:28px;filter:brightness(0) invert(1)}
+.bib .ttl{font:400 84px/.92 'Archivo Black';text-align:center;margin-top:34px;letter-spacing:-.01em}
+.bib .ttl span{color:var(--blue)}
+.bib .row{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:14px}
+.bib .num{font:400 220px/1 'Archivo Black';color:var(--blue);letter-spacing:-.04em}
+.bib .side{font:800 34px/1.25 'DM Sans';letter-spacing:.08em;border-left:4px solid var(--navy);padding-left:26px}
+.bib .side small{display:block;font:700 26px 'DM Sans';letter-spacing:.04em;color:#5b6480}
+.bib .foot{border-top:3px dashed #cdd3e2;margin:6px 40px 0;padding:22px 0 28px;text-align:center;font:800 26px 'DM Sans';letter-spacing:.14em}
+.nextp{display:inline-flex;align-items:center;gap:12px;background:var(--cream);color:var(--navy);font:800 26px 'DM Sans';padding:16px 30px;border-radius:999px}
+/* info */
+.blue{background:radial-gradient(80% 50% at 90% 10%,#3d74f0 0%,#1C55E5 45%,#1544c4 100%)}
+.ghost{font:400 900px/.8 'Archivo Black';color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.10);position:absolute;right:-120px;top:240px;letter-spacing:-.05em}
+.mini{display:inline-flex;align-items:center;gap:22px;background:#fff;color:var(--navy);border-radius:22px;padding:18px 30px;box-shadow:0 16px 30px rgba(10,20,60,.3);transform:rotate(-2deg)}
+.mini b{font:400 54px/1 'Archivo Black'}
+.mini b span{color:var(--blue)}
+.mini i{width:2px;height:54px;background:#cdd3e2}
+.mini em{font:800 24px/1.2 'DM Sans';font-style:normal;letter-spacing:.08em}
+.route{position:relative;display:flex;flex-direction:column;gap:22px}
+.route::before{content:'';position:absolute;left:47px;top:40px;bottom:40px;border-left:4px dashed rgba(255,255,255,.45)}
+.cp{display:flex;align-items:center;gap:26px;position:relative}
+.cp .t{width:98px;height:98px;border-radius:50%;background:var(--cream);color:var(--navy);display:grid;place-items:center;font:800 26px 'DM Sans';flex:none;box-shadow:0 0 0 8px rgba(255,255,255,.15)}
+.cp b{display:block;font:400 40px/1 'Archivo Black';color:#fff}
+.cp span{display:block;font:600 25px/1.3 'DM Sans';color:rgba(255,255,255,.88);margin-top:6px}
+.chips2{display:flex;gap:14px;flex-wrap:wrap}
+.chips2 span{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);color:#fff;font:700 24px 'DM Sans';padding:12px 22px;border-radius:999px}
+.tk{display:flex;background:#fff;border-radius:28px;overflow:hidden;color:var(--navy);box-shadow:0 20px 40px rgba(10,20,60,.35)}
+.tk .a{flex:1.1;padding:26px 34px;background:var(--cream)}
+.tk .a small{font:800 20px 'DM Sans';letter-spacing:.18em;color:var(--blue)}
+.tk .a b{display:flex;align-items:baseline;gap:14px;font:400 96px/1 'Archivo Black';margin-top:6px}
+.tk .a b s{font:800 32px 'DM Sans';color:#8a8166;text-decoration-thickness:3px}
+.tk .a p{font:700 22px 'DM Sans';color:#4a4636;margin-top:6px}
+.tk .b{flex:1;padding:26px 30px;background:var(--navy);color:#fff;border-left:3px dashed rgba(255,255,255,.35)}
+.tk .b strong{display:block;font:400 34px 'Archivo Black';color:var(--cream)}
+.tk .b p{font:500 22px/1.35 'DM Sans';margin-top:8px;color:rgba(255,255,255,.9)}
+.spons{background:rgba(10,20,60,.28);border-radius:26px;padding:22px 20px 18px}
+.spons .l{font:800 19px 'DM Sans';letter-spacing:.2em;color:var(--cream);text-align:center;margin-bottom:12px}
+.lgs{display:flex;justify-content:center}
+.lg{width:235px;height:80px;display:grid;place-items:center}
+.lg+.lg{border-left:1.5px solid rgba(255,255,255,.25)}
+.cta2{display:inline-flex;align-items:center;gap:12px;background:var(--cream);color:var(--navy);font:800 32px 'DM Sans';padding:20px 40px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.cta2 svg{width:30px;height:30px;stroke:var(--navy);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body><div class="ab st" id="h-principal">
+ <img class="plz" src="plaza.jpg"><div class="shade"></div>
+  <div class="bib" style="left:150px;width:780px;top:130px;transform:rotate(-4deg) scale(.92);transform-origin:50% 0">
+  <i class="hole" style="left:24px;top:24px"></i><i class="hole" style="right:24px;top:24px"></i><i class="hole" style="left:24px;bottom:24px"></i><i class="hole" style="right:24px;bottom:24px"></i>
+  <div class="band"><img src="wm.png"><span>NEW YEAR EDITION</span></div>
+  <div class="ttl">RUN &amp;<br><span>STRENGTH</span></div>
+  <div class="row"><div class="num">17</div><div class="side">ENERO<br>2027<small>Domingo · 6:45 a.m.</small></div></div>
+  <div class="foot">PRESIDENTE PLAZA · SAN SALVADOR</div>
+ </div>
+ <div class="abs script" style="left:0;right:0;top:1560px;text-align:center;font-size:92px">¡Arranca activa!</div>
+ <div class="abs" style="left:0;right:0;top:1690px;text-align:center"><span class="nextp">Toda la info en la siguiente historia →</span></div>
+</div><div class="ab st blue" id="h-info">
+ <div class="ghost">17</div>
+ <div class="abs" style="left:70px;top:100px"><img class="wm" src="wm.png" style="height:32px;filter:brightness(0) invert(1)"></div>
+ <div class="abs" style="left:64px;top:170px"><div class="mini"><b>RUN &amp; <span>STRENGTH</span></b><i></i><em>DOM 17 ENE<br>6:45 A.M.</em></div></div>
+ <div class="abs" style="left:70px;top:330px;font:800 22px 'DM Sans';letter-spacing:.2em;color:var(--cream)">EL RECORRIDO</div>
+ <div class="abs route" style="left:70px;top:390px;width:900px">
+  <div class="cp"><div class="t">6:45</div><div><b>NOS ENCONTRAMOS</b><span>Entrada de Presidente Plaza, frente al Sheraton</span></div></div>
+  <div class="cp"><div class="t">7:00</div><div><b>FUERZA FUNCIONAL</b><span>Clase de 30 minutos al aire libre</span></div></div>
+  <div class="cp"><div class="t">7:30</div><div><b>CORREMOS 3 KM</b><span>Juntas y a tu ritmo</span></div></div>
+ </div>
+ <div class="abs chips2" style="left:70px;right:70px;top:820px"><span>Mat y equipo incluidos</span><span>Camiseta oficial</span><span>Productos de los patrocinadores</span></div>
+ <div class="abs tk" style="left:60px;right:60px;top:1010px">
+  <div class="a"><small>PREVENTA</small><b>$20 <s>$25</s></b><p>Hasta el 31 de diciembre</p></div>
+  <div class="b"><strong>ENTRA GRATIS</strong><p>si ya eres parte de FridaActive o al adquirir uno de mis planes</p></div>
+ </div>
+ <div class="abs spons" style="left:60px;right:60px;top:1310px"><div class="l">CON EL APOYO DE</div><div class="lgs"><div class="lg"><img src="logos/elixir-blanco.png" style="width:130px"></div><div class="lg"><img src="logos/nutra-blanco.png" style="width:108px"></div><div class="lg"><img src="logos/electrolit-blanco.png" style="width:150px"></div><div class="lg"><img src="logos/perlitas-blanco.png" style="width:145px"></div></div></div>
+ <div class="abs" style="left:0;right:0;top:1545px;text-align:center"><span class="cta2">Aparta tu cupo por DM <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div style="font:700 22px 'DM Sans';color:rgba(255,255,255,.8);margin-top:12px">Instagram @FridaActive</div></div>
+</div></body></html>
