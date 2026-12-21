@@ -1,0 +1,84 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face{font-family:'AB';src:url('../../contenido/merch/fuentes/ArchivoBlack.ttf')}
+@font-face{font-family:'DM';font-weight:500;src:url('../../contenido/merch/fuentes/dm-sans-latin-500-normal.woff2')}
+@font-face{font-family:'DM';font-weight:700;src:url('../../contenido/merch/fuentes/dm-sans-latin-700-normal.woff2')}
+@font-face{font-family:'DM';font-weight:800;src:url('../../contenido/merch/fuentes/dm-sans-latin-800-normal.woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM',sans-serif;background:#999}
+.ab{position:relative;overflow:hidden;margin:0 0 40px}
+.d{width:1440px;padding:90px 0 100px}
+.m{width:390px;padding:60px 0 70px}
+.label{position:absolute;right:16px;top:14px;font-size:12px;font-weight:800;letter-spacing:.12em;padding:7px 12px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;z-index:9}
+.head{text-align:center;margin:0 auto 40px;padding:0 22px}
+.m .head{margin-bottom:26px}
+.k{font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.m .k{font-size:11px}
+h2{font-family:'AB';font-size:56px;line-height:1;margin-top:12px;text-transform:uppercase;letter-spacing:-.01em}
+.m h2{font-size:32px}
+.sub{font-size:18px;margin-top:14px}
+.m .sub{font-size:15px}
+.vid{width:1100px;margin:0 auto;aspect-ratio:16/9;border-radius:26px;background:url('../../contenido/imagenes/tv/recorrido-corto-poster.jpg') center/cover;position:relative}
+.m .vid{width:auto;margin:0 16px;border-radius:16px}
+.stars{color:#F2C46B;letter-spacing:2px;font-size:14px}
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 auto}
+.who{font-size:13px;font-weight:700}
+.who small{display:block;font-weight:500;font-size:12px;opacity:.65}
+/* A cinta */
+.A{background:#FCF8EE;color:#0D1B3E}
+.A .k{color:#1C55E5}
+.A .sub{color:#4a5675}
+.A .vid{box-shadow:0 40px 80px rgba(13,27,62,.25)}
+.A .tape{margin-top:-22px;position:relative;z-index:2;background:#0D1B3E;padding:26px 0;transform:rotate(-1.2deg);width:110%;margin-left:-5%;box-shadow:0 20px 40px rgba(13,27,62,.25)}
+.A .tl{display:flex;gap:18px;white-space:nowrap;padding-left:40px}
+.A .r{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:10px 22px 10px 10px;color:#fff;flex:0 0 auto}
+.A .r .av{background:#F5ECCB;color:#0D1B3E}
+.A .r p{font-size:15px;font-weight:500}
+.A .r .stars{font-size:12px}
+.A .dot{color:#F2C46B;align-self:center;font-size:20px}
+.m.A .tape{margin-top:-20px;padding:16px 0}
+.m.A .tl{padding-left:16px;gap:12px}
+.m.A .r p{font-size:13px}
+.hint{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;margin-top:30px;opacity:.6}
+/* B chat */
+.B{background:linear-gradient(180deg,#06123a 0%,#0a1e63 100%);color:#fff}
+.B .k{color:#F5ECCB}
+.B .sub{color:rgba(255,255,255,.75)}
+.B .vid{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 90px rgba(0,0,0,.45)}
+.B .strip{width:1100px;margin:22px auto 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px 28px;display:flex;align-items:center;gap:26px}
+.B .lbl{flex:0 0 190px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6f9bff;line-height:1.5}
+.B .lbl b{display:block;color:#fff;font-size:15px;letter-spacing:0;text-transform:none;margin-top:4px}
+.B .bub{position:relative;background:#fff;color:#0D1B3E;border-radius:18px 18px 18px 4px;padding:14px 18px;font-size:16px;font-weight:500;max-width:560px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.B .bub .t{display:block;font-size:11px;color:#8a93a8;text-align:right;margin-top:4px}
+.B .typing{display:flex;gap:5px;background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px}
+.B .typing i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7)}
+.B .typing i:nth-child(2){opacity:.6}.B .typing i:nth-child(3){opacity:.35}
+.B .who2{display:flex;align-items:center;gap:10px}
+.B .av{background:#1C55E5;color:#fff}
+.B .pg{margin-left:auto;display:flex;gap:6px}
+.B .pg i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.3)}
+.B .pg i.on{width:24px;background:#F5ECCB}
+.m.B .strip{width:auto;margin:16px 16px 0;flex-direction:column;align-items:flex-start;gap:14px;padding:18px}
+.m.B .lbl{flex:none}.m.B .who2{display:none}
+.m.B .bub{font-size:15px}
+.m.B .pg{margin-left:0}
+/* C tarjetas foco */
+.C{background:#F5ECCB;color:#0D1B3E}
+.C .k{color:#1C55E5}
+.C .sub{color:#4a5675}
+.C .vid{box-shadow:0 30px 70px rgba(13,27,62,.25);border:8px solid #0D1B3E}
+.C .cards{width:1100px;margin:26px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.C .c{background:#fff;border-radius:20px;padding:20px 22px;opacity:.55;transform:scale(.97);border:2px solid transparent}
+.C .c.on{opacity:1;transform:none;border-color:#1C55E5;box-shadow:0 18px 40px rgba(28,85,229,.22)}
+.C .c p{font-size:15.5px;line-height:1.5;margin:8px 0 14px;font-weight:500}
+.C .f{display:flex;align-items:center;gap:10px}
+.C .av{background:#0D1B3E;color:#F5ECCB}
+.C .bar{height:3px;border-radius:3px;background:rgba(13,27,62,.1);margin-top:16px;overflow:hidden}
+.C .bar i{display:block;height:100%;width:0;background:#1C55E5}
+.C .c.on .bar i{width:60%}
+.m.C .vid{border-width:5px}
+.m.C .cards{width:auto;margin:18px 16px 0;grid-template-columns:1fr}
+.m.C .c{display:none}.m.C .c.on{display:block}
+.m.C .dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.m.C .dots i{width:8px;height:8px;border-radius:99px;background:rgba(13,27,62,.25)}
+.m.C .dots i.on{width:24px;background:#1C55E5}
+</style></head><body><div class="ab d A" id="Ad"><div class="head"><div class="k">Mi plataforma</div><h2>Así se ve tu rutina</h2><p class="sub">Tu plan, tus videos y tu progreso, en tu celular.</p></div><div class="vid"></div><div class="tape"><div class="tl"><div class="r"><div class="av">M</div><div><span class="stars">★★★★★</span><p>“Me está gustando mucho los ejercicios de la página, los estoy disfrutando mucho.”</p></div></div><span class="dot">✦</span><div class="r"><div class="av">L</div><div><span class="stars">★★★★★</span><p>“Sí logré entregar hoy, y súper chivo: muy bien explicado y fácil de entender.”</p></div></div><span class="dot">✦</span><div class="r"><div class="av">K</div><div><span class="stars">★★★★★</span><p>“Ya estuve curioseando y está súper cool la web.”</p></div></div><span class="dot">✦</span><div class="r"><div class="av">M</div><div><span class="stars">★★★★★</span><p>“Me está gustando mucho los ejercicios de la página, los estoy disfrutando mucho.”</p></div></div><span class="dot">✦</span><div class="r"><div class="av">L</div><div><span class="stars">★★★★★</span><p>“Sí logré entregar hoy, y súper chivo: muy bien explicado y fácil de entender.”</p></div></div><span class="dot">✦</span><div class="r"><div class="av">K</div><div><span class="stars">★★★★★</span><p>“Ya estuve curioseando y está súper cool la web.”</p></div></div><span class="dot">✦</span></div></div><div class="hint">La cinta se mueve sola hacia la izquierda, sin parar</div><div class="label">A · CINTA EN MOVIMIENTO</div></div><div class="ab d B" id="Bd"><div class="head"><div class="k">Mi plataforma</div><h2>Así se ve tu rutina</h2><p class="sub">Tu plan, tus videos y tu progreso, en tu celular.</p></div><div class="vid"></div><div class="strip"><div class="lbl">Mensajes reales<b>de mis clientas</b></div><div class="who2"><div class="av">M</div></div><div class="bub">Me está gustando mucho los ejercicios de la página, los estoy disfrutando mucho.<span class="t">Clienta FridaActive · WhatsApp</span></div><div class="pg"><i class="on"></i><i></i><i></i></div></div><div class="hint" style="color:#fff">Aparece “escribiendo…” y luego cada mensaje, uno tras otro</div><div class="label">B · MENSAJES DE CHAT</div></div><div class="ab d C" id="Cd"><div class="head"><div class="k">Mi plataforma</div><h2>Así se ve tu rutina</h2><p class="sub">Tu plan, tus videos y tu progreso, en tu celular.</p></div><div class="vid"></div><div class="cards"><div class="c on"><span class="stars">★★★★★</span><p>“Me está gustando mucho los ejercicios de la página, los estoy disfrutando mucho.”</p><div class="f"><div class="av">M</div><div class="who">M. · Clienta FridaActive<small>Mensaje real de WhatsApp</small></div></div><div class="bar"><i></i></div></div><div class="c"><span class="stars">★★★★★</span><p>“Sí logré entregar hoy, y súper chivo: muy bien explicado y fácil de entender.”</p><div class="f"><div class="av">L</div><div class="who">L. · Clienta FridaActive<small>Mensaje real de WhatsApp</small></div></div><div class="bar"><i></i></div></div><div class="c"><span class="stars">★★★★★</span><p>“Ya estuve curioseando y está súper cool la web.”</p><div class="f"><div class="av">K</div><div class="who">K. · Clienta FridaActive<small>Mensaje real de WhatsApp</small></div></div><div class="bar"><i></i></div></div></div><div class="hint">Se ilumina una reseña a la vez, con barrita de tiempo</div><div class="label">C · RESEÑA DESTACADA</div></div><div style="display:flex;gap:30px;align-items:flex-start"><div class="ab m A" id="Am"><div class="head"><div class="k">Mi plataforma</div><h2>Así se ve tu rutina</h2><p class="sub">Tu plan, tus videos y tu progreso, en tu celular.</p></div><div class="vid"></div><div class="tape"><div class="tl"><div class="r"><div class="av">M</div><div><span class="stars">★★★★★</span><p>“Me está gustando mucho los ejercicios de la página, los estoy disfrutando mucho.”</p></div></div><span class="dot">✦</span><div class="r"><div class="av">L</div><div><span class="stars">★★★★★</span><p>“Sí logré entregar hoy, y súper chivo: muy bien explicado y fácil de entender.”</p></div></div><span class="dot">✦</span><div class="r"><div class="av">K</div><div><span class="stars">★★★★★</span><p>“Ya estuve curioseando y está súper cool la web.”</p></div></div><span class="dot">✦</span><div class="r"><div class="av">M</div><div><span class="stars">★★★★★</span><p>“Me está gustando mucho los ejercicios de la página, los estoy disfrutando mucho.”</p></div></div><span class="dot">✦</span><div class="r"><div class="av">L</div><div><span class="stars">★★★★★</span><p>“Sí logré entregar hoy, y súper chivo: muy bien explicado y fácil de entender.”</p></div></div><span class="dot">✦</span><div class="r"><div class="av">K</div><div><span class="stars">★★★★★</span><p>“Ya estuve curioseando y está súper cool la web.”</p></div></div><span class="dot">✦</span></div></div><div class="hint">La cinta se mueve sola hacia la izquierda, sin parar</div><div class="label">A</div></div><div class="ab m B" id="Bm"><div class="head"><div class="k">Mi plataforma</div><h2>Así se ve tu rutina</h2><p class="sub">Tu plan, tus videos y tu progreso, en tu celular.</p></div><div class="vid"></div><div class="strip"><div class="lbl">Mensajes reales<b>de mis clientas</b></div><div class="who2"><div class="av">M</div></div><div class="bub">Me está gustando mucho los ejercicios de la página, los estoy disfrutando mucho.<span class="t">Clienta FridaActive · WhatsApp</span></div><div class="pg"><i class="on"></i><i></i><i></i></div></div><div class="hint" style="color:#fff">Aparece “escribiendo…” y luego cada mensaje, uno tras otro</div><div class="label">B</div></div><div class="ab m C" id="Cm"><div class="head"><div class="k">Mi plataforma</div><h2>Así se ve tu rutina</h2><p class="sub">Tu plan, tus videos y tu progreso, en tu celular.</p></div><div class="vid"></div><div class="cards"><div class="c on"><span class="stars">★★★★★</span><p>“Me está gustando mucho los ejercicios de la página, los estoy disfrutando mucho.”</p><div class="f"><div class="av">M</div><div class="who">M. · Clienta FridaActive<small>Mensaje real de WhatsApp</small></div></div><div class="bar"><i></i></div></div><div class="c"><span class="stars">★★★★★</span><p>“Sí logré entregar hoy, y súper chivo: muy bien explicado y fácil de entender.”</p><div class="f"><div class="av">L</div><div class="who">L. · Clienta FridaActive<small>Mensaje real de WhatsApp</small></div></div><div class="bar"><i></i></div></div><div class="c"><span class="stars">★★★★★</span><p>“Ya estuve curioseando y está súper cool la web.”</p><div class="f"><div class="av">K</div><div class="who">K. · Clienta FridaActive<small>Mensaje real de WhatsApp</small></div></div><div class="bar"><i></i></div></div></div><div class="dots"><i class="on"></i><i></i><i></i></div><div class="hint">Se ilumina una reseña a la vez, con barrita de tiempo</div><div class="label">C</div></div></div></body></html>
