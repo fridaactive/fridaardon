@@ -937,8 +937,6 @@
   .pl-mobile-menu-btn { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; flex:none; border-radius:10px; border:1.5px solid rgba(255,255,255,0.35); background:transparent; color:#fff; cursor:pointer; padding:0; transition:background-color .16s ease; }
   .pl-mobile-menu-btn:hover { background:rgba(255,255,255,0.12); }
   @media (min-width:760px) { .pl-mobile-menu-btn { display:none; } }
-  .pl-btn.pl-header-login { display:none; }
-  @media (min-width:760px) { .pl-btn.pl-header-login { display:inline-flex; } }
   .pl-mobile-menu-backdrop { position:fixed; inset:0; background:rgba(6,18,58,0.55); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:90; }
   .pl-mobile-menu-backdrop.pl-open { opacity:1; pointer-events:auto; }
   .pl-mobile-menu { position:fixed; top:0; bottom:0; left:0; width:min(80vw,320px); background:linear-gradient(180deg, #FFFFFF 0%, #F7F1DE 100%); z-index:91; transform:translateX(-100%); transition:transform .28s cubic-bezier(.2,.8,.2,1); box-shadow:0 0 40px rgba(0,0,0,0.25); display:flex; flex-direction:column; overflow:hidden; }
@@ -959,7 +957,6 @@
   .pl-mobile-menu-nav a.pl-active .pl-mobile-menu-chip-new { background:rgba(255,255,255,0.3); }
   .pl-mobile-menu-foot { flex:none; padding:1rem 1.1rem 1.3rem; border-top:1px solid var(--pl-border); display:flex; flex-direction:column; gap:0.6rem; }
   .pl-mobile-menu-foot .pl-btn { width:100%; }
-  .pl-mobile-menu-login { cursor:pointer; }
   .pl-mobile-menu-ig { display:flex; align-items:center; justify-content:center; gap:0.4rem; font-size:0.8rem; font-weight:700; color:var(--pl-muted); text-decoration:none; margin-top:0.1rem; }
   .pl-mobile-menu-ig:hover { color:var(--pl-blue); }
   @media (min-width:760px) { .pl-mobile-menu, .pl-mobile-menu-backdrop { display:none; } }
@@ -2534,7 +2531,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
     </nav>
     <div class="pl-mobile-menu-foot">
       <a class="pl-btn pl-btn-primary pl-mobile-menu-cta" href="#pl-contacto" data-target="pl-contacto">Comienza tu plan</a>
-      <span class="pl-btn pl-btn-outline pl-mobile-menu-login" onclick="closeMobileMenu();showScreen('screen-login')">Iniciar sesión</span>
       <a class="pl-mobile-menu-ig" href="https://instagram.com/fridaactive" target="_blank" rel="noopener">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none"/></svg>
         @fridaactive en Instagram
