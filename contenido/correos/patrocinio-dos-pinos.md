@@ -15,7 +15,7 @@ Mi nombre es Frida, soy entrenadora personal y fundadora de FridaActive. El domi
 Para este evento estoy reuniendo marcas que inspiren hábitos saludables: movimiento, hidratación y una buena alimentación con proteína. Ya nos acompañan Elixir, Nütra Fit Bar, Electrolit y Agua Las Perlitas, y me encantaría que Dos Pinos fuera parte. Su línea de lácteos con proteína va de la mano con lo que enseño a mi comunidad: que una buena fuente de proteína es clave para rendir y recuperarse mejor.
 
 Como patrocinador, Dos Pinos recibiría:
-- Su logo en los afiches y materiales del evento.
+- Presencia de su logo en los afiches y materiales del evento.
 - Menciones en historias antes, durante y después del evento.
 - Espacio en el evento para su activación de marca.
 - Reels y posts en colaboración.
