@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'AB';src:url('../../contenido/merch/fuentes/ArchivoBlack.ttf')}
+@font-face{font-family:'DM';font-weight:500;src:url('../../contenido/merch/fuentes/dm-sans-latin-500-normal.woff2')}
+@font-face{font-family:'DM';font-weight:700;src:url('../../contenido/merch/fuentes/dm-sans-latin-700-normal.woff2')}
+@font-face{font-family:'DM';font-weight:800;src:url('../../contenido/merch/fuentes/dm-sans-latin-800-normal.woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM',sans-serif;background:#999}
+.ab{position:relative;overflow:hidden;margin:0 0 40px}
+.d{width:1440px;height:860px}
+.m{width:390px;height:844px}
+/* header */
+.hd{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;z-index:5}
+.m .hd{height:64px;padding:0 20px}
+.hd img{height:26px}
+.m .hd img{height:22px}
+.nav{display:flex;gap:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:5px}
+.nav span{font-size:14px;font-weight:700;color:rgba(255,255,255,.85);padding:8px 16px;border-radius:99px}
+.nav span.on{background:#1C55E5;color:#fff}
+.login{font-size:14px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:9px 18px;border-radius:99px}
+.burger{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.burger i{display:block;width:16px;height:2px;background:#fff;box-shadow:0 5px 0 #fff,0 -5px 0 #fff}
+.light .nav{background:#fff;border-color:rgba(13,27,62,.08)}
+.light .nav span{color:#0D1B3E}
+.light .nav span.on{color:#fff}
+.light .login{color:#0D1B3E;border-color:rgba(13,27,62,.3)}
+.light .burger{border-color:rgba(13,27,62,.25)}
+.light .burger i{background:#0D1B3E;box-shadow:0 5px 0 #0D1B3E,0 -5px 0 #0D1B3E}
+.k{font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.big{font-family:'AB';line-height:.92;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#1C55E5;color:#fff;font-weight:800;font-size:17px;padding:17px 30px;border-radius:99px;box-shadow:0 14px 30px rgba(28,85,229,.45)}
+.btn svg{width:18px;height:18px}
+.sec{font-weight:700;font-size:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-size:14px;font-weight:700;padding:9px 14px;border-radius:99px;display:inline-flex;gap:8px;align-items:center}
+.label{position:absolute;right:16px;bottom:14px;font-size:12px;font-weight:800;letter-spacing:.12em;padding:7px 12px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;z-index:9}
+
+/* ===== P1 · Editorial navy ===== */
+.p1{background:#0D1B3E;color:#fff}
+.p1 .ph{position:absolute;left:0;top:0;bottom:0;width:48%;background:url('../../contenido/imagenes/landing-real/about-frida-azul.jpg') center 20%/cover}
+.p1 .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,62,0) 45%,#0D1B3E 100%),linear-gradient(180deg,rgba(13,27,62,.7) 0%,rgba(13,27,62,0) 20%,rgba(13,27,62,0) 82%,#0D1B3E 100%)}
+.p1.d .txt{position:absolute;left:640px;top:170px;width:700px}
+.p1 .k{color:#6f9bff}
+.p1 .big{font-size:112px;margin:14px 0 22px}
+.p1 .big span{color:#F5ECCB}
+.p1 .lead{font-size:22px;line-height:1.5;color:rgba(255,255,255,.85);max-width:620px}
+.p1 .lead b{color:#fff}
+.p1 .row{display:flex;align-items:center;gap:26px;margin-top:34px}
+.p1 .sec{color:#F5ECCB}
+.p1 .chips{margin-top:40px}
+.p1 .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}
+.p1 .chip i{width:8px;height:8px;border-radius:50%;background:#F2C46B}
+.p1.m .ph{width:100%;height:470px;bottom:auto}
+.p1.m .ph::after{background:linear-gradient(0deg,#0D1B3E 0%,rgba(13,27,62,0) 50%),linear-gradient(180deg,rgba(13,27,62,.8) 0%,rgba(13,27,62,0) 22%)}
+.p1.m .txt{position:absolute;left:22px;right:22px;top:400px}
+.p1.m .big{font-size:54px;margin:10px 0 14px}
+.p1.m .lead{font-size:16px}
+.p1.m .row{flex-direction:column;align-items:flex-start;gap:14px;margin-top:22px}
+.p1.m .btn{font-size:16px;padding:15px 26px}
+
+/* ===== P2 · Foto completa con texto encima ===== */
+.p2{background:#0D1B3E;color:#fff}
+.p2 .ph{position:absolute;right:0;top:0;bottom:0;width:62%;background:url('../../contenido/imagenes/landing-real/hero-frida.jpg') center 18%/cover}
+.p2 .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0D1B3E 0%,rgba(13,27,62,.6) 28%,rgba(13,27,62,0) 60%),linear-gradient(0deg,#0D1B3E 0%,rgba(13,27,62,0) 30%)}
+.p2.d .txt{position:absolute;left:110px;top:190px;width:720px}
+.p2 .hola{display:inline-flex;align-items:center;gap:12px;background:#F5ECCB;color:#0D1B3E;font-family:'AB';font-size:22px;padding:10px 20px;border-radius:14px;transform:rotate(-2deg)}
+.p2 .big{font-size:96px;margin:26px 0 20px}
+.p2 .big em{font-style:normal;color:#6f9bff}
+.p2 .lead{font-size:21px;line-height:1.5;color:rgba(255,255,255,.85);max-width:560px}
+.p2 .row{display:flex;align-items:center;gap:26px;margin-top:34px}
+.p2 .sec{color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.4)}
+.p2 .float{position:absolute;right:90px;bottom:90px;background:#fff;color:#0D1B3E;border-radius:18px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.p2 .float b{font-family:'AB';font-size:16px;display:block}
+.p2 .float span{font-size:13px;font-weight:700;color:#6B7A99}
+.p2 .float .ic{width:40px;height:40px;border-radius:50%;background:#1C55E5;display:flex;align-items:center;justify-content:center;color:#fff}
+.p2.m .ph{width:100%;height:560px;bottom:auto;background-position:center 15%}
+.p2.m .ph::after{background:linear-gradient(0deg,#0D1B3E 0%,rgba(13,27,62,.35) 38%,rgba(13,27,62,0) 60%),linear-gradient(180deg,rgba(13,27,62,.75) 0%,rgba(13,27,62,0) 20%)}
+.p2.m .txt{position:absolute;left:22px;right:22px;top:400px}
+.p2.m .hola{font-size:16px;padding:8px 14px}
+.p2.m .big{font-size:50px;margin:16px 0 12px}
+.p2.m .lead{font-size:16px}
+.p2.m .row{flex-direction:column;align-items:flex-start;gap:14px;margin-top:22px}
+.p2.m .btn{font-size:16px;padding:15px 26px}
+
+/* ===== P3 · Crema luminosa con recorte ===== */
+.p3{background:radial-gradient(ellipse at 75% 40%,#fbf6e6 0%,#F5ECCB 60%,#efe2b8 100%);color:#0D1B3E}
+.p3 .arch{position:absolute;right:150px;bottom:0;width:520px;height:700px;border-radius:260px 260px 0 0;background:radial-gradient(ellipse at 50% 30%,#3a73f0,#1C55E5 55%,#1747c8)}
+.p3 .arch::before{content:'';position:absolute;inset:-18px -18px 0 -18px;border-radius:280px 280px 0 0;border:2px dashed rgba(28,85,229,.35);border-bottom:0}
+.p3 .cut{position:absolute;right:190px;bottom:0;height:780px;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 97%)}
+.p3.d .txt{position:absolute;left:110px;top:200px;width:660px}
+.p3 .k{color:#1C55E5}
+.p3 .big{font-size:104px;margin:14px 0 22px}
+.p3 .big span{color:#1C55E5}
+.p3 .lead{font-size:21px;line-height:1.5;color:#3b4766;max-width:560px}
+.p3 .lead b{color:#0D1B3E}
+.p3 .row{display:flex;align-items:center;gap:26px;margin-top:34px}
+.p3 .sec{color:#1C55E5}
+.p3 .chips{margin-top:40px}
+.p3 .chip{background:#fff;color:#0D1B3E;box-shadow:0 6px 16px rgba(13,27,62,.08)}
+.p3 .chip i{width:8px;height:8px;border-radius:50%;background:#1C55E5}
+.p3 .tagf{position:absolute;right:90px;top:560px;z-index:3;background:#0D1B3E;color:#F5ECCB;font-weight:800;font-size:14px;padding:12px 16px;border-radius:14px;box-shadow:0 16px 30px rgba(13,27,62,.3);transform:rotate(-4deg)}
+.p3.m .arch{right:50%;margin-right:-150px;width:300px;height:380px;top:90px;bottom:auto;border-radius:150px 150px 24px 24px}
+.p3.m .arch::before{display:none}
+.p3.m .cut{right:50%;margin-right:-125px;height:410px;top:62px;bottom:auto;-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent 100%)}
+.p3.m .tagf{right:auto;left:20px;top:380px;font-size:12px;padding:9px 12px}
+.p3.m .txt{position:absolute;left:22px;right:22px;top:500px}
+.p3.m .big{font-size:46px;margin:8px 0 12px}
+.p3.m .lead{font-size:15.5px}
+.p3.m .row{gap:16px;margin-top:20px}
+.p3.m .btn{font-size:15px;padding:14px 22px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol></svg>
+
+<!-- P1 -->
+<div class="ab d p1" id="p1d">
+  <div class="ph"></div>
+  <div class="hd"><img src="../planes-imagenes/logo-recortado.png"><div class="nav"><span class="on">Inicio</span><span>Novedades</span><span>Beneficios</span><span>Planes</span><span>Servicios</span><span>Contacto</span></div><span class="login">Iniciar sesión</span></div>
+  <div class="txt">
+    <div class="k">Fitness coach · El Salvador</div>
+    <div class="big">HOLA,<br>SOY <span>FRIDA.</span></div>
+    <p class="lead">Soy tu entrenadora personal. <b>Te armo un plan 100% a tu medida</b>, según tus objetivos y tu estilo de vida, y te acompaño en el proceso.</p>
+    <div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span><span class="sec">Ver planes →</span></div>
+    <div class="chips"><span class="chip"><i></i>Presencial</span><span class="chip"><i></i>Online 1:1</span><span class="chip"><i></i>Rutina en la app</span></div>
+  </div>
+  <div class="label">P1 · EDITORIAL NAVY</div>
+</div>
+
+<!-- P2 -->
+<div class="ab d p2" id="p2d">
+  <div class="ph"></div>
+  <div class="hd"><img src="../planes-imagenes/logo-recortado.png"><div class="nav"><span class="on">Inicio</span><span>Novedades</span><span>Beneficios</span><span>Planes</span><span>Servicios</span><span>Contacto</span></div><span class="login">Iniciar sesión</span></div>
+  <div class="txt">
+    <span class="hola">¡Hola, soy Frida!</span>
+    <div class="big">ENTRENA<br>CONMIGO,<br><em>A TU MEDIDA.</em></div>
+    <p class="lead">Soy fitness coach. Armo tu plan según tus objetivos y tu estilo de vida, y te acompaño en cada paso.</p>
+    <div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span><span class="sec">Ver planes</span></div>
+  </div>
+  <div class="float"><div class="ic"><svg width="20" height="20"><use href="#ph"/></svg></div><div><b>Tu rutina en tu celular</b><span>Con video de cada ejercicio</span></div></div>
+  <div class="label">P2 · FOTO COMPLETA</div>
+</div>
+
+<!-- P3 -->
+<div class="ab d p3 light" id="p3d">
+  <div class="arch"></div>
+  <img class="cut" src="../../contenido/imagenes/evento-enero/fuente/frida.png">
+  <div class="tagf">Tu entrenadora, no una app</div>
+  <div class="hd light"><img src="../planes-imagenes/logo-recortado.png" style="filter:brightness(0) saturate(100%) invert(9%) sepia(36%) saturate(3000%) hue-rotate(210deg)"><div class="nav"><span class="on">Inicio</span><span>Novedades</span><span>Beneficios</span><span>Planes</span><span>Servicios</span><span>Contacto</span></div><span class="login">Iniciar sesión</span></div>
+  <div class="txt">
+    <div class="k">Fitness coach · El Salvador</div>
+    <div class="big">HOLA,<br>SOY <span>FRIDA.</span></div>
+    <p class="lead">Soy tu entrenadora personal. <b>Te armo un plan 100% a tu medida</b>, según tus objetivos y tu estilo de vida, y te acompaño en el proceso.</p>
+    <div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span><span class="sec">Ver planes →</span></div>
+    <div class="chips"><span class="chip"><i></i>Presencial</span><span class="chip"><i></i>Online 1:1</span><span class="chip"><i></i>Rutina en la app</span></div>
+  </div>
+  <div class="label">P3 · CREMA LUMINOSA</div>
+</div>
+
+<!-- móviles -->
+<div style="display:flex;gap:30px">
+<div class="ab m p1" id="p1m">
+  <div class="ph"></div>
+  <div class="hd"><span class="burger"><i></i></span><img src="../planes-imagenes/logo-recortado.png"><span class="login" style="font-size:12px;padding:7px 12px">Iniciar sesión</span></div>
+  <div class="txt">
+    <div class="k" style="font-size:11px">Fitness coach · El Salvador</div>
+    <div class="big">HOLA,<br>SOY <span>FRIDA.</span></div>
+    <p class="lead">Soy tu entrenadora personal. <b>Te armo un plan 100% a tu medida</b>, según tus objetivos y tu estilo de vida.</p>
+    <div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span><span class="sec">Ver planes →</span></div>
+  </div>
+  <div class="label">P1</div>
+</div>
+<div class="ab m p2" id="p2m">
+  <div class="ph"></div>
+  <div class="hd"><span class="burger"><i></i></span><img src="../planes-imagenes/logo-recortado.png"><span class="login" style="font-size:12px;padding:7px 12px">Iniciar sesión</span></div>
+  <div class="txt">
+    <span class="hola">¡Hola, soy Frida!</span>
+    <div class="big">ENTRENA<br>CONMIGO,<br><em>A TU MEDIDA.</em></div>
+    <p class="lead">Armo tu plan según tus objetivos y tu estilo de vida, y te acompaño en cada paso.</p>
+    <div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span></div>
+  </div>
+  <div class="label">P2</div>
+</div>
+<div class="ab m p3 light" id="p3m">
+  <div class="arch"></div>
+  <img class="cut" src="../../contenido/imagenes/evento-enero/fuente/frida.png">
+  <div class="tagf">Tu entrenadora, no una app</div>
+  <div class="hd light"><span class="burger"><i></i></span><img src="../planes-imagenes/logo-recortado.png" style="filter:brightness(0) saturate(100%) invert(9%) sepia(36%) saturate(3000%) hue-rotate(210deg)"><span class="login" style="font-size:12px;padding:7px 12px">Iniciar sesión</span></div>
+  <div class="txt">
+    <div class="big">HOLA,<br>SOY <span>FRIDA.</span></div>
+    <p class="lead">Soy tu entrenadora personal. <b>Te armo un plan 100% a tu medida</b>, según tus objetivos y tu estilo de vida.</p>
+    <div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span><span class="sec">Ver planes →</span></div>
+  </div>
+  <div class="label">P3</div>
+</div>
+</div>
+</body></html>
