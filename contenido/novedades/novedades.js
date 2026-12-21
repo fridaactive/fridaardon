@@ -72,7 +72,8 @@
       return (!n.desde || n.desde <= hoy) && (!n.hasta || hoy <= n.hasta);
     });
     var link = document.getElementById('pl-nav-novedades');
-    if (!items.length) { sec.hidden = true; if (link) link.hidden = true; return; }
+    var linkMobile = document.getElementById('pl-nav-novedades-mobile');
+    if (!items.length) { sec.hidden = true; if (link) link.hidden = true; if (linkMobile) linkMobile.hidden = true; return; }
 
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var cards = items.map(function (n) {
@@ -104,6 +105,7 @@
       '<div class="nv-grid" data-fa-carousel' + (items.length > 1 ? ' data-fa-carousel-autoplay="5500"' : '') + '>' + cards + '</div>' + swipeUI + '</div>';
     sec.hidden = false;
     if (link) link.hidden = false;
+    if (linkMobile) linkMobile.hidden = false;
     if (window.FA_initCarousel) window.FA_initCarousel(sec.querySelector('.nv-grid'));
     // botones internos (#seccion): bajan suave a esa parte de la página
     sec.querySelectorAll('a[data-nv-scroll]').forEach(function (a) {

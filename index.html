@@ -934,6 +934,22 @@
   .pl-pill-nav a.pl-active { background:var(--pl-blue); color:#fff; }
   .pl-pill-nav a.pl-active:hover { background:var(--pl-blue); color:#fff; }
   @media (min-width:760px) { .pl-pill-nav { display:flex; } }
+  .pl-mobile-menu-btn { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; flex:none; border-radius:10px; border:1.5px solid rgba(255,255,255,0.35); background:transparent; color:#fff; cursor:pointer; padding:0; transition:background-color .16s ease; }
+  .pl-mobile-menu-btn:hover { background:rgba(255,255,255,0.12); }
+  @media (min-width:760px) { .pl-mobile-menu-btn { display:none; } }
+  .pl-mobile-menu-backdrop { position:fixed; inset:0; background:rgba(6,18,58,0.55); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:90; }
+  .pl-mobile-menu-backdrop.pl-open { opacity:1; pointer-events:auto; }
+  .pl-mobile-menu { position:fixed; top:0; bottom:0; left:0; width:min(80vw,320px); background:#fff; z-index:91; transform:translateX(-100%); transition:transform .28s cubic-bezier(.2,.8,.2,1); box-shadow:0 0 40px rgba(0,0,0,0.25); display:flex; flex-direction:column; padding:1.4rem 1.1rem; overflow-y:auto; }
+  .pl-mobile-menu.pl-open { transform:translateX(0); }
+  .pl-mobile-menu-head { display:flex; align-items:center; justify-content:space-between; margin:-1.4rem -1.1rem 1.3rem; padding:1.1rem 1.1rem; background:#06123a; }
+  .pl-mobile-menu-close { width:36px; height:36px; flex:none; border-radius:10px; border:1.5px solid rgba(255,255,255,0.35); background:transparent; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#fff; padding:0; }
+  .pl-mobile-menu-close:hover { background:rgba(255,255,255,0.12); }
+  .pl-mobile-menu-nav { display:flex; flex-direction:column; gap:0.2rem; }
+  .pl-mobile-menu-nav a { font-size:1.02rem; font-weight:700; color:var(--pl-text); text-decoration:none; padding:0.85rem 0.7rem; border-radius:12px; }
+  .pl-mobile-menu-nav a:hover { background:#EEF3FF; }
+  .pl-mobile-menu-nav a.pl-active { background:var(--pl-blue); color:#fff; }
+  @media (min-width:760px) { .pl-mobile-menu, .pl-mobile-menu-backdrop { display:none; } }
+  @media (prefers-reduced-motion: reduce) { .pl-mobile-menu, .pl-mobile-menu-backdrop { transition:none; } }
   .pl-btn { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.85rem; padding:0.7rem 1.3rem; border-radius:100px; border:none; cursor:pointer; text-decoration:none; transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease, color .16s ease, border-color .16s ease; }
   .pl-btn-primary { position:relative; background:var(--pl-blue); color:#fff; box-shadow:0 4px 0 var(--pl-blue-dk); }
   .pl-btn-primary::before { content:''; position:absolute; inset:-6px; border-radius:100px; background:var(--pl-blue); opacity:0.3; z-index:-1; animation:plCtaPulse 2.6s ease-in-out infinite; }
@@ -2449,6 +2465,9 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 <div id="screen-public-landing" class="screen active fa-canvas-v3">
   <header class="pl-header">
     <div class="pl-wrap pl-nav-bar">
+      <button type="button" class="pl-mobile-menu-btn" id="pl-mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="pl-mobile-menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div class="pl-logo-group">
         <img class="pl-logo-full" src="dev/planes-imagenes/logo-recortado.png" alt="FridaActive">
       </div>
@@ -2463,7 +2482,25 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <span class="pl-btn pl-btn-outline" onclick="showScreen('screen-login')">Iniciar sesión</span>
     </div>
   </header>
- 
+
+  <div class="pl-mobile-menu-backdrop" id="pl-mobile-menu-backdrop"></div>
+  <div class="pl-mobile-menu" id="pl-mobile-menu" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Menú de navegación">
+    <div class="pl-mobile-menu-head">
+      <img class="pl-logo-full" src="dev/planes-imagenes/logo-recortado.png" alt="FridaActive" style="height:20px">
+      <button type="button" class="pl-mobile-menu-close" id="pl-mobile-menu-close" aria-label="Cerrar menú">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="pl-mobile-menu-nav">
+      <a href="#pl-inicio" class="pl-active" data-target="pl-inicio">Inicio</a>
+      <a href="#pl-novedades" data-target="pl-novedades" id="pl-nav-novedades-mobile" hidden>Novedades</a>
+      <a href="#pl-beneficios" data-target="pl-beneficios">Beneficios</a>
+      <a href="#pl-planes" data-target="pl-planes">Planes</a>
+      <a href="#pl-servicios" data-target="pl-servicios">Servicios</a>
+      <a href="#pl-contacto" data-target="pl-contacto">Contacto</a>
+    </nav>
+  </div>
+
   <div id="pl-inicio" class="pl-hero">
     <div class="pl-hero-glow-a fa-parallax"></div>
     <div class="pl-hero-glow-b fa-parallax"></div>
@@ -8857,10 +8894,11 @@ function plScrollToContact() {
 })();
 
 (function() {
-  var navLinks = document.querySelectorAll('#pl-pill-nav a');
+  var navLinks = document.querySelectorAll('#pl-pill-nav a, .pl-mobile-menu-nav a');
   navLinks.forEach(function(link) {
     link.addEventListener('click', function(e) {
       e.preventDefault();
+      closeMobileMenu();
       var target = document.getElementById(link.getAttribute('data-target'));
       if (target) target.scrollIntoView({ behavior: 'smooth' });
     });
@@ -8872,14 +8910,50 @@ function plScrollToContact() {
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
           navLinks.forEach(function(l) { l.classList.remove('pl-active'); });
-          var active = document.querySelector('#pl-pill-nav a[data-target="' + entry.target.id + '"]');
-          if (active) active.classList.add('pl-active');
+          document.querySelectorAll('a[data-target="' + entry.target.id + '"]').forEach(function(active) {
+            active.classList.add('pl-active');
+          });
         }
       });
     }, { rootMargin: '-40% 0px -50% 0px' });
     sections.forEach(function(s) { observer.observe(s); });
   }
 
+})();
+
+// Menú desplegable del celular (hamburguesa): abre/cierra la navegación por secciones
+var closeMobileMenu;
+(function() {
+  var btn = document.getElementById('pl-mobile-menu-btn');
+  var closeBtn = document.getElementById('pl-mobile-menu-close');
+  var menu = document.getElementById('pl-mobile-menu');
+  var backdrop = document.getElementById('pl-mobile-menu-backdrop');
+  if (!btn || !menu || !backdrop) { closeMobileMenu = function(){}; return; }
+
+  function openMenu() {
+    menu.classList.add('pl-open');
+    backdrop.classList.add('pl-open');
+    menu.setAttribute('aria-hidden', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    menu.classList.remove('pl-open');
+    backdrop.classList.remove('pl-open');
+    menu.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  closeMobileMenu = closeMenu;
+
+  btn.addEventListener('click', function() {
+    if (menu.classList.contains('pl-open')) closeMenu(); else openMenu();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+  backdrop.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && menu.classList.contains('pl-open')) closeMenu();
+  });
 })();
 
 (function() {
