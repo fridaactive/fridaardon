@@ -1,0 +1,98 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face{font-family:'AB';src:url('../../contenido/merch/fuentes/ArchivoBlack.ttf')}
+@font-face{font-family:'DM';font-weight:500;src:url('../../contenido/merch/fuentes/dm-sans-latin-500-normal.woff2')}
+@font-face{font-family:'DM';font-weight:700;src:url('../../contenido/merch/fuentes/dm-sans-latin-700-normal.woff2')}
+@font-face{font-family:'DM';font-weight:800;src:url('../../contenido/merch/fuentes/dm-sans-latin-800-normal.woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM',sans-serif;background:#999}
+.ab{position:relative;overflow:hidden;margin:0 0 40px}
+.d{width:1440px;height:860px}
+.m{width:390px;height:844px}
+/* header */
+.hd{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;z-index:5}
+.m .hd{height:64px;padding:0 20px}
+.hd img{height:26px}
+.m .hd img{height:22px}
+.nav{display:flex;gap:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:5px}
+.nav span{font-size:14px;font-weight:700;color:rgba(255,255,255,.85);padding:8px 16px;border-radius:99px}
+.nav span.on{background:#1C55E5;color:#fff}
+.login{font-size:14px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:9px 18px;border-radius:99px}
+.burger{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.burger i{display:block;width:16px;height:2px;background:#fff;box-shadow:0 5px 0 #fff,0 -5px 0 #fff}
+.light .nav{background:#fff;border-color:rgba(13,27,62,.08)}
+.light .nav span{color:#0D1B3E}
+.light .nav span.on{color:#fff}
+.light .login{color:#0D1B3E;border-color:rgba(13,27,62,.3)}
+.light .burger{border-color:rgba(13,27,62,.25)}
+.light .burger i{background:#0D1B3E;box-shadow:0 5px 0 #0D1B3E,0 -5px 0 #0D1B3E}
+.k{font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.big{font-family:'AB';line-height:.92;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#1C55E5;color:#fff;font-weight:800;font-size:17px;padding:17px 30px;border-radius:99px;box-shadow:0 14px 30px rgba(28,85,229,.45)}
+.btn svg{width:18px;height:18px}
+.sec{font-weight:700;font-size:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-size:14px;font-weight:700;padding:9px 14px;border-radius:99px;display:inline-flex;gap:8px;align-items:center}
+.label{position:absolute;right:16px;bottom:14px;font-size:12px;font-weight:800;letter-spacing:.12em;padding:7px 12px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;z-index:9}
+
+/* P1 */
+.p1{background:#0D1B3E;color:#fff}
+.p1 .ph{position:absolute;left:0;top:0;bottom:0;width:48%;background:url('../../contenido/imagenes/landing-real/about-frida-azul.jpg') center 20%/cover}
+.p1 .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,62,0) 45%,#0D1B3E 100%),linear-gradient(180deg,rgba(13,27,62,.7) 0%,rgba(13,27,62,0) 20%,rgba(13,27,62,0) 82%,#0D1B3E 100%)}
+.p1.d .txt{position:absolute;left:640px;top:170px;width:700px}
+.p1 .k{color:#6f9bff}
+.p1 .big{font-size:112px;margin:14px 0 22px}
+.p1 .big span{color:#F5ECCB}
+.p1 .lead{font-size:22px;line-height:1.5;color:rgba(255,255,255,.85);max-width:620px}
+.p1 .lead b{color:#fff}
+.p1 .row{display:flex;align-items:center;gap:26px;margin-top:34px}
+.p1 .sec{color:#F5ECCB}
+.p1 .chips{margin-top:40px}
+.p1 .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}
+.p1 .chip i{width:8px;height:8px;border-radius:50%;background:#F2C46B}
+.p1.m .ph{width:100%;height:470px;bottom:auto}
+.p1.m .ph::after{background:linear-gradient(0deg,#0D1B3E 0%,rgba(13,27,62,0) 50%),linear-gradient(180deg,rgba(13,27,62,.8) 0%,rgba(13,27,62,0) 22%)}
+.p1.m .txt{position:absolute;left:22px;right:22px;top:400px}
+.p1.m .big{font-size:54px;margin:10px 0 14px}
+.p1.m .lead{font-size:16px}
+.p1.m .row{flex-direction:column;align-items:flex-start;gap:14px;margin-top:22px}
+.p1.m .btn{font-size:16px;padding:15px 26px}
+
+
+.d{height:960px}
+.p1.d .txt{top:150px}
+.p1 .lead{max-width:640px}
+.m{height:auto;min-height:844px}
+.p1.m .txt{position:relative;left:auto;right:auto;top:auto;padding:400px 22px 40px}
+.ic{width:38px;height:38px;border-radius:11px;background:rgba(111,155,255,.16);color:#9db9ff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ic svg{width:20px;height:20px}
+.t{font-weight:800;color:#fff;font-size:16px}
+.s{font-size:14px;line-height:1.45;color:rgba(255,255,255,.7);margin-top:4px}
+.pre{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#F2C46B;margin:46px 0 14px}
+.m .pre{margin:34px 0 12px;font-size:11px}
+/* A tarjetas */
+.A .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:720px}
+.A .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px 18px 20px}
+.A .card .ic{margin-bottom:14px}
+.A.m .cards{grid-template-columns:1fr;gap:10px}
+.A.m .card{display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
+.A.m .card .ic{margin:0}
+/* B franja */
+.B .band{position:absolute;left:60px;right:60px;bottom:40px;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(13,27,62,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:22px;z-index:4}
+.B .it{display:flex;gap:16px;align-items:flex-start;padding:24px 28px}
+.B .it+.it{border-left:1px solid rgba(255,255,255,.12)}
+.B.m .band{position:static;grid-template-columns:1fr;margin:30px 0 0;background:rgba(255,255,255,.05)}
+.B.m .it{padding:16px 18px}
+.B.m .it+.it{border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+/* C pasos */
+.C .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:720px;position:relative}
+.C .steps::before{content:'';position:absolute;left:21px;right:calc(33% - 10px);top:21px;height:2px;background:linear-gradient(90deg,#1C55E5,#6f9bff)}
+.C .num{width:44px;height:44px;border-radius:50%;background:#1C55E5;color:#fff;font-family:'AB';font-size:17px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 0 6px #0D1B3E;margin-bottom:14px}
+.C.m .steps{grid-template-columns:1fr;gap:18px}
+.C.m .steps::before{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,#1C55E5,#6f9bff)}
+.C.m .st{display:flex;gap:16px;align-items:flex-start}
+.C.m .num{margin:0;flex:0 0 auto}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol></svg>
+
+<div class="ab d p1 A" id="Ad"><div class="ph"></div><div class="hd"><img src="../planes-imagenes/logo-recortado.png"><div class="nav"><span class="on">Inicio</span><span>Novedades</span><span>Beneficios</span><span>Planes</span><span>Servicios</span><span>Contacto</span></div><span class="login">Iniciar sesión</span></div><div class="txt"><div class="k">Fitness coach · El Salvador</div><div class="big">HOLA,<br>SOY <span>FRIDA.</span></div><p class="lead"><b>Soy tu entrenadora personal online.</b> Te armo un plan 100% personalizado según tus objetivos y tu estilo de vida, acompañándote en todo tu proceso.</p><div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span></div><div class="pre">Así trabajo contigo</div><div class="cards"><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></div><div><div class="t">Diagnóstico inicial</div><div class="s">Conozco tus objetivos, tu nivel y tu día a día.</div></div></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></div><div><div class="t">Ajuste mensual</div><div class="s">Cada mes reviso tu progreso y ajusto tu plan.</div></div></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/></svg></div><div><div class="t">Resolución de dudas</div><div class="s">Resuelvo tus dudas sobre tu plan por chat.</div></div></div></div></div><div class="label">A · TARJETAS</div></div><div class="ab d p1 B" id="Bd"><div class="ph"></div><div class="hd"><img src="../planes-imagenes/logo-recortado.png"><div class="nav"><span class="on">Inicio</span><span>Novedades</span><span>Beneficios</span><span>Planes</span><span>Servicios</span><span>Contacto</span></div><span class="login">Iniciar sesión</span></div><div class="txt"><div class="k">Fitness coach · El Salvador</div><div class="big">HOLA,<br>SOY <span>FRIDA.</span></div><p class="lead"><b>Soy tu entrenadora personal online.</b> Te armo un plan 100% personalizado según tus objetivos y tu estilo de vida, acompañándote en todo tu proceso.</p><div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span></div></div><div class="band"><div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></div><div><div class="t">Diagnóstico inicial</div><div class="s">Conozco tus objetivos, tu nivel y tu día a día.</div></div></div><div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></div><div><div class="t">Ajuste mensual</div><div class="s">Cada mes reviso tu progreso y ajusto tu plan.</div></div></div><div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/></svg></div><div><div class="t">Resolución de dudas</div><div class="s">Resuelvo tus dudas sobre tu plan por chat.</div></div></div></div><div class="label" style="bottom:auto;top:90px">B · FRANJA</div></div><div class="ab d p1 C" id="Cd"><div class="ph"></div><div class="hd"><img src="../planes-imagenes/logo-recortado.png"><div class="nav"><span class="on">Inicio</span><span>Novedades</span><span>Beneficios</span><span>Planes</span><span>Servicios</span><span>Contacto</span></div><span class="login">Iniciar sesión</span></div><div class="txt"><div class="k">Fitness coach · El Salvador</div><div class="big">HOLA,<br>SOY <span>FRIDA.</span></div><p class="lead"><b>Soy tu entrenadora personal online.</b> Te armo un plan 100% personalizado según tus objetivos y tu estilo de vida, acompañándote en todo tu proceso.</p><div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span></div><div class="pre">Así trabajo contigo</div><div class="steps"><div class="st"><div class="num">1</div><div><div class="t">Diagnóstico inicial</div><div class="s">Conozco tus objetivos, tu nivel y tu día a día.</div></div></div><div class="st"><div class="num">2</div><div><div class="t">Ajuste mensual</div><div class="s">Cada mes reviso tu progreso y ajusto tu plan.</div></div></div><div class="st"><div class="num">3</div><div><div class="t">Resolución de dudas</div><div class="s">Resuelvo tus dudas sobre tu plan por chat.</div></div></div></div></div><div class="label">C · PASOS</div></div><div style="display:flex;gap:30px;align-items:flex-start"><div class="ab m p1 A" id="Am"><div class="ph"></div><div class="hd"><span class="burger"><i></i></span><img src="../planes-imagenes/logo-recortado.png"><span class="login" style="font-size:12px;padding:7px 12px">Iniciar sesión</span></div><div class="txt"><div class="k" style="font-size:11px">Fitness coach · El Salvador</div><div class="big">HOLA,<br>SOY <span>FRIDA.</span></div><p class="lead"><b>Soy tu entrenadora personal online.</b> Te armo un plan 100% personalizado según tus objetivos y tu estilo de vida, acompañándote en todo tu proceso.</p><div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span></div><div class="pre">Así trabajo contigo</div><div class="cards"><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></div><div><div class="t">Diagnóstico inicial</div><div class="s">Conozco tus objetivos, tu nivel y tu día a día.</div></div></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></div><div><div class="t">Ajuste mensual</div><div class="s">Cada mes reviso tu progreso y ajusto tu plan.</div></div></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/></svg></div><div><div class="t">Resolución de dudas</div><div class="s">Resuelvo tus dudas sobre tu plan por chat.</div></div></div></div></div><div class="label">A</div></div><div class="ab m p1 B" id="Bm"><div class="ph"></div><div class="hd"><span class="burger"><i></i></span><img src="../planes-imagenes/logo-recortado.png"><span class="login" style="font-size:12px;padding:7px 12px">Iniciar sesión</span></div><div class="txt"><div class="k" style="font-size:11px">Fitness coach · El Salvador</div><div class="big">HOLA,<br>SOY <span>FRIDA.</span></div><p class="lead"><b>Soy tu entrenadora personal online.</b> Te armo un plan 100% personalizado según tus objetivos y tu estilo de vida, acompañándote en todo tu proceso.</p><div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span></div><div class="band"><div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></div><div><div class="t">Diagnóstico inicial</div><div class="s">Conozco tus objetivos, tu nivel y tu día a día.</div></div></div><div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></div><div><div class="t">Ajuste mensual</div><div class="s">Cada mes reviso tu progreso y ajusto tu plan.</div></div></div><div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/></svg></div><div><div class="t">Resolución de dudas</div><div class="s">Resuelvo tus dudas sobre tu plan por chat.</div></div></div></div></div><div class="label">B</div></div><div class="ab m p1 C" id="Cm"><div class="ph"></div><div class="hd"><span class="burger"><i></i></span><img src="../planes-imagenes/logo-recortado.png"><span class="login" style="font-size:12px;padding:7px 12px">Iniciar sesión</span></div><div class="txt"><div class="k" style="font-size:11px">Fitness coach · El Salvador</div><div class="big">HOLA,<br>SOY <span>FRIDA.</span></div><p class="lead"><b>Soy tu entrenadora personal online.</b> Te armo un plan 100% personalizado según tus objetivos y tu estilo de vida, acompañándote en todo tu proceso.</p><div class="row"><span class="btn">Comienza aquí <svg><use href="#ar"/></svg></span></div><div class="pre">Así trabajo contigo</div><div class="steps"><div class="st"><div class="num">1</div><div><div class="t">Diagnóstico inicial</div><div class="s">Conozco tus objetivos, tu nivel y tu día a día.</div></div></div><div class="st"><div class="num">2</div><div><div class="t">Ajuste mensual</div><div class="s">Cada mes reviso tu progreso y ajusto tu plan.</div></div></div><div class="st"><div class="num">3</div><div><div class="t">Resolución de dudas</div><div class="s">Resuelvo tus dudas sobre tu plan por chat.</div></div></div></div></div><div class="label">C</div></div></div></body></html>
