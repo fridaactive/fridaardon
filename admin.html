@@ -2095,6 +2095,7 @@
       <button class="fin-tab-btn" onclick="finSwitchTab('gastos',this)">Gastos</button>
       <button class="fin-tab-btn" onclick="finSwitchTab('metas',this)">Mi Ahorro</button>
       <button class="fin-tab-btn" onclick="finSwitchTab('inversion',this)">Inversiones</button>
+      <button class="fin-tab-btn" onclick="finSwitchTab('prestamos',this)">Préstamos</button>
       <button class="fin-tab-btn" onclick="finSwitchTab('historial',this)">Historial</button>
     </div>
 
@@ -2202,6 +2203,37 @@
         <div class="fin-form-row"><div class="fin-form-label">Monto mensual ($)</div><input class="fin-form-input" id="fin-inv-price" type="number" placeholder="0.00"/></div>
         <button class="fin-add-btn" onclick="finAddInversion()">Agregar</button>
       </div>
+    </div>
+
+    <!-- PRÉSTAMOS -->
+    <div class="fin-content" id="fin-tab-prestamos">
+      <div class="fin-section-title">➕ Registrar préstamo</div>
+      <div class="fin-form-card">
+        <div class="fin-form-row"><div class="fin-form-label">Tipo</div>
+          <select class="fin-form-select" id="fin-pre-tipo">
+            <option value="cobrar">💰 Me deben (yo presté)</option>
+            <option value="pagar">📤 Yo debo (me prestaron)</option>
+          </select>
+        </div>
+        <div class="fin-form-row"><div class="fin-form-label">Persona</div><input class="fin-form-input" id="fin-pre-persona" type="text" placeholder="Ej: Mi novio, Mi mamá..."/></div>
+        <div class="fin-form-row"><div class="fin-form-label">Monto ($)</div><input class="fin-form-input" id="fin-pre-monto" type="number" placeholder="0.00"/></div>
+        <div class="fin-form-row"><div class="fin-form-label">Nota</div><input class="fin-form-input" id="fin-pre-nota" type="text" placeholder="Opcional"/></div>
+        <button class="fin-add-btn" onclick="finAddPrestamo()">Registrar préstamo</button>
+      </div>
+
+      <div class="fin-total-box" style="background:#e8f7ee;border:1px solid #a8ddb8">
+        <div class="fin-tb-label">Total que me deben (pendiente)</div>
+        <div class="fin-tb-value" style="color:#2a7a2a" id="fin-pre-cobrar-total">$0.00</div>
+      </div>
+      <div class="fin-section-title">💰 Me deben</div>
+      <div id="fin-pre-cobrar-list"></div>
+
+      <div class="fin-total-box" style="background:#fff0f0;border:1px solid #fcc;margin-top:1.25rem;">
+        <div class="fin-tb-label">Total que debo (pendiente)</div>
+        <div class="fin-tb-value" style="color:#c44" id="fin-pre-pagar-total">$0.00</div>
+      </div>
+      <div class="fin-section-title">📤 Debo</div>
+      <div id="fin-pre-pagar-list"></div>
     </div>
 
     <!-- HISTORIAL -->
@@ -7219,6 +7251,21 @@ function showScreen(name) {
       }
       try { finRender(); } catch(e) { console.error('finRender error on screen load:', e); }
     });
+    fbGet('prestamos', function(data) {
+      if (data && Array.isArray(data) && data.length > 0) {
+        finPrestamos = data;
+        localStorage.setItem('fa_prestamos', JSON.stringify(finPrestamos));
+      } else {
+        var local = localStorage.getItem('fa_prestamos');
+        if (local) {
+          try {
+            finPrestamos = JSON.parse(local);
+            if (finPrestamos.length > 0) fbSet('prestamos', finPrestamos);
+          } catch(e) {}
+        }
+      }
+      try { renderPrestamos(); } catch(e) { console.error('renderPrestamos error on screen load:', e); }
+    });
     return;
   }
   window.scrollTo(0,0);
@@ -9996,6 +10043,76 @@ function finSwitchTab(id,btn) {
   else { var firstBtn = document.querySelector('.fin-tab-btn'); if(firstBtn) firstBtn.classList.add('active'); }
   if (id === 'inversion') renderInversiones();
   if (id === 'metas') { renderAhorrosMes(); renderMiAhorro(); }
+  if (id === 'prestamos') renderPrestamos();
+}
+
+// ── Préstamos (lo que me deben y lo que debo) ──
+var finPrestamos = JSON.parse(localStorage.getItem('fa_prestamos') || '[]');
+function finPrestamosSave() {
+  localStorage.setItem('fa_prestamos', JSON.stringify(finPrestamos));
+  fbSet('prestamos', finPrestamos);
+}
+function finAddPrestamo() {
+  var tipo = document.getElementById('fin-pre-tipo').value;
+  var persona = document.getElementById('fin-pre-persona').value.trim();
+  var monto = parseFloat(document.getElementById('fin-pre-monto').value);
+  var nota = document.getElementById('fin-pre-nota').value.trim();
+  if (!persona || !monto) return;
+  finPrestamos.push({ id: String(Date.now()), tipo: tipo, persona: persona, monto: monto, nota: nota, fecha: new Date().toISOString(), pagado: false });
+  finPrestamosSave();
+  document.getElementById('fin-pre-persona').value = '';
+  document.getElementById('fin-pre-monto').value = '';
+  document.getElementById('fin-pre-nota').value = '';
+  renderPrestamos();
+}
+function finTogglePrestamoPagado(id) {
+  var p = finPrestamos.find(function(x) { return x.id === id; });
+  if (!p) return;
+  p.pagado = !p.pagado;
+  finPrestamosSave();
+  renderPrestamos();
+}
+function finDeletePrestamo(id) {
+  finPrestamos = finPrestamos.filter(function(x) { return x.id !== id; });
+  finPrestamosSave();
+  renderPrestamos();
+}
+function finPrestamoRow(p) {
+  var style = p.pagado ? 'opacity:.55;text-decoration:line-through;' : '';
+  var nota = p.nota ? '<span class="fin-entry-note">' + escapeHtmlAdmin(p.nota) + '</span>' : '';
+  return '<div class="fin-entry-row" style="' + style + '"><div class="fin-entry-left">' + escapeHtmlAdmin(p.persona) + nota + '</div>' +
+    '<div style="display:flex;align-items:center;gap:0.5rem"><span class="fin-entry-value">' + finFmt(p.monto) + '</span>' +
+    '<button data-id="' + p.id + '" class="fin-pre-toggle" style="background:' + (p.pagado ? '#f5f5f5' : '#e8f7ee') + ';border:1px solid ' + (p.pagado ? '#ddd' : '#a8ddb8') + ';color:' + (p.pagado ? 'var(--muted)' : '#2a7a2a') + ';border-radius:6px;padding:0.2rem 0.5rem;font-size:0.6rem;cursor:pointer;">' + (p.pagado ? '↺ Pendiente' : '✓ Pagado') + '</button>' +
+    '<button data-id="' + p.id + '" class="fin-pre-del" style="background:#fff0f0;border:1px solid #fcc;color:#c44;border-radius:6px;padding:0.2rem 0.5rem;font-size:0.6rem;cursor:pointer;">✕</button></div></div>';
+}
+function renderPrestamos() {
+  var cobrar = finPrestamos.filter(function(p) { return p.tipo === 'cobrar'; }).sort(function(a, b) { return a.pagado - b.pagado; });
+  var pagar = finPrestamos.filter(function(p) { return p.tipo === 'pagar'; }).sort(function(a, b) { return a.pagado - b.pagado; });
+  var totalCobrar = cobrar.filter(function(p) { return !p.pagado; }).reduce(function(s, p) { return s + Number(p.monto); }, 0);
+  var totalPagar = pagar.filter(function(p) { return !p.pagado; }).reduce(function(s, p) { return s + Number(p.monto); }, 0);
+
+  var cobrarTotalEl = document.getElementById('fin-pre-cobrar-total');
+  if (cobrarTotalEl) cobrarTotalEl.textContent = finFmt(totalCobrar);
+  var pagarTotalEl = document.getElementById('fin-pre-pagar-total');
+  if (pagarTotalEl) pagarTotalEl.textContent = finFmt(totalPagar);
+
+  var cobrarListEl = document.getElementById('fin-pre-cobrar-list');
+  if (cobrarListEl) {
+    cobrarListEl.innerHTML = cobrar.length === 0 ? '<div class="fin-empty-state">Nadie te debe por ahora</div>' : cobrar.map(finPrestamoRow).join('');
+  }
+  var pagarListEl = document.getElementById('fin-pre-pagar-list');
+  if (pagarListEl) {
+    pagarListEl.innerHTML = pagar.length === 0 ? '<div class="fin-empty-state">No debes nada por ahora</div>' : pagar.map(finPrestamoRow).join('');
+  }
+  [cobrarListEl, pagarListEl].forEach(function(el) {
+    if (!el) return;
+    el.querySelectorAll('.fin-pre-toggle').forEach(function(btn) {
+      btn.addEventListener('click', function() { finTogglePrestamoPagado(this.getAttribute('data-id')); });
+    });
+    el.querySelectorAll('.fin-pre-del').forEach(function(btn) {
+      btn.addEventListener('click', function() { finDeletePrestamo(this.getAttribute('data-id')); });
+    });
+  });
 }
 
 function renderMetas() {
