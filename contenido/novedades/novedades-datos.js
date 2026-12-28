@@ -31,14 +31,13 @@ window.FA_NOVEDADES = [
     id: 'run-strength-enero-2027',
     tipo: 'Evento',
     desde: '2026-12-01',
-    hasta: '2027-01-17',
-    fecha: 'Domingo 17 de enero · 7:00 am',
+    hasta: '2027-01-24',
+    fecha: 'Domingo 24 de enero · 6:45 am',
     titulo: 'Run & Strength · New Year Edition',
     texto: 'Empezamos el año entrenando juntas al aire libre: functional strength y luego corremos 3 km. Punto de encuentro: Presidente Plaza, entrada frente al Sheraton.',
     puntos: ['Mat y equipo incluidos', 'Kit de bienvenida'],
     precios: [
-      { texto: 'Preventa $20', hasta: '2026-12-31' },
-      { texto: 'Regular $25', tachadoHasta: '2026-12-31' }
+      { texto: 'Entrada $20' }
     ],
     imagen: 'contenido/novedades/img/run-strength-enero-2027.jpg',
     boton: { texto: 'Aparta tu cupo por DM', url: 'https://ig.me/m/fridaactive' }
@@ -47,11 +46,11 @@ window.FA_NOVEDADES = [
     id: 'giftcard-ano-nuevo',
     tipo: 'Regalo',
     desde: '2026-12-01',
-    hasta: '2027-01-17',
+    hasta: '2027-01-24',
     fecha: 'Para regalar salud este año',
     titulo: 'Gift card de $50',
     texto: 'El regalo perfecto para esa persona que quiere empezar a entrenar.',
-    puntos: ['1 mes de entrenamiento online', 'Guía de alimentación', 'Seguimiento de tu progreso', 'Clase gratis Run & Strength (17 ene)'],
+    puntos: ['1 mes de entrenamiento online', 'Guía de alimentación', 'Seguimiento de tu progreso', 'Clase gratis Run & Strength (24 ene)'],
     precios: [],
     imagen: 'contenido/novedades/img/giftcard-ano-nuevo.jpg',
     boton: { texto: 'Escríbeme GIFT CARD por DM', url: 'https://ig.me/m/fridaactive' }
