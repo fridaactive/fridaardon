@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Archivo Black';src:url(../../contenido/merch/fuentes/ArchivoBlack.ttf)}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(../../contenido/merch/fuentes/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(../../contenido/merch/fuentes/dm-sans-latin-700-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:800;src:url(../../contenido/merch/fuentes/dm-sans-latin-800-normal.woff2)}
+@font-face{font-family:Yellowtail;src:url(../../contenido/merch/fuentes/yellowtail.woff2)}
+*{box-sizing:border-box;margin:0}
+body{font-family:'DM Sans';background:#ddd;padding:30px;display:flex;flex-direction:column;gap:30px}
+.sec{background:linear-gradient(160deg,#FBFCFF,#F0F4FF 55%,#FBFCFF);padding:44px 22px;text-align:center}
+.sec.d{width:1180px;padding:64px 60px}.sec.m{width:390px}
+.kick{font:800 12px 'DM Sans';letter-spacing:.18em;color:#1C55E5;text-transform:uppercase}
+.sec h2{font:400 30px/1.1 'Archivo Black';color:#0D1B3E;margin:10px 0 10px}.sec.d h2{font-size:42px}
+.sec>p{font:500 15px/1.5 'DM Sans';color:#4a5675;max-width:560px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;font:800 15px 'DM Sans';border-radius:100px;padding:14px 24px;text-decoration:none}
+/* ---------- A: tarjeta navy con Frida recortada ---------- */
+.A{position:relative;margin:30px auto 0;max-width:980px;border-radius:26px;overflow:hidden;text-align:left;
+ background:radial-gradient(circle at 80% 30%,#2a5fe8 0,#1C55E5 25%,#0D1B3E 70%);color:#fff;box-shadow:0 24px 50px rgba(13,27,62,.25)}
+.A .in{position:relative;z-index:2;padding:30px 26px}
+.A .tag{display:inline-block;background:#F2C46B;color:#0D1B3E;font:800 11px 'DM Sans';letter-spacing:.14em;padding:7px 12px;border-radius:100px}
+.A h3{font:400 40px/.95 'Archivo Black';margin:14px 0 4px}.A h3 span{color:#F2C46B}
+.A .sc{font:32px/1 Yellowtail;color:#6f9bff;margin-bottom:18px}
+.A .row{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.A .day{background:#fff;color:#0D1B3E;border-radius:14px;padding:8px 14px;text-align:center;line-height:1}
+.A .day b{display:block;font:400 34px 'Archivo Black';color:#1C55E5}.A .day small{font:800 11px 'DM Sans';letter-spacing:.12em}
+.A .det{font:700 15px/1.45 'DM Sans'}.A .det em{display:block;font-style:normal;font-weight:500;opacity:.8;font-size:13.5px}
+.A .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.A .chips span{font:700 12.5px 'DM Sans';background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:100px}
+.A .chips span.g{background:#F2C46B;color:#0D1B3E;border-color:#F2C46B}
+.A .btn{background:#F5ECCB;color:#0D1B3E}
+.A .fr{position:absolute;right:-30px;bottom:0;height:330px;z-index:1;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+.m .A .in{padding-bottom:300px}.m .A .fr{right:50%;transform:translateX(50%);height:300px}
+.d .A .in{padding:46px 50px;max-width:620px}.d .A h3{font-size:58px}.d .A .fr{height:420px;right:40px}
+/* ---------- B: foto de Presidente Plaza + Frida ---------- */
+.B{position:relative;margin:30px auto 0;max-width:980px;border-radius:26px;overflow:hidden;text-align:left;color:#fff;background:#0D1B3E;box-shadow:0 24px 50px rgba(13,27,62,.25)}
+.B .ph{position:absolute;inset:0;background:url(../../contenido/imagenes/evento-enero/fuente/plaza.jpg) center 30%/cover}
+.B .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,62,.1) 0,rgba(13,27,62,.55) 45%,#0D1B3E 85%)}
+.B .fr{position:absolute;bottom:0;right:-10px;height:340px;z-index:2;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
+.B .bib{position:relative;z-index:3;display:inline-block;background:#fff;color:#0D1B3E;border-radius:14px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.B .bib .top{background:#1C55E5;color:#fff;font:800 10px 'DM Sans';letter-spacing:.16em;padding:6px 14px}
+.B .bib .mid{padding:10px 16px 12px;display:flex;align-items:center;gap:12px}
+.B .bib b{font:400 50px/1 'Archivo Black';color:#1C55E5}.B .bib .t{font:400 17px/1 'Archivo Black'}.B .bib .t small{display:block;font:700 12px 'DM Sans';margin-top:5px;color:#4a5675}
+.B .in{position:relative;z-index:3;padding:26px 24px}
+.B h3{font:400 36px/.95 'Archivo Black';margin:24px 0 8px}.B h3 span{color:#F2C46B}
+.B .det{font:700 14.5px/1.5 'DM Sans';margin-bottom:16px}.B .det span{opacity:.75;font-weight:500}
+.B .price{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.B .price div{background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;font:700 12.5px/1.3 'DM Sans'}
+.B .price div b{display:block;font:400 22px 'Archivo Black';color:#F2C46B}
+.B .btn{background:#F5ECCB;color:#0D1B3E}
+.m .B .in{padding-top:20px;padding-bottom:28px}.m .B .sp{height:250px}.m .B .fr{height:280px;top:40px;bottom:auto;right:-20px}
+.d .B{display:flex;min-height:440px}.d .B .in{padding:48px 50px;max-width:600px;align-self:flex-end}
+.d .B .sh{background:linear-gradient(90deg,#0D1B3E 0,rgba(13,27,62,.85) 45%,rgba(13,27,62,.15) 80%)}.d .B .fr{height:440px;right:60px}.d .B h3{font-size:52px}
+/* ---------- C: ticket crema con foto ---------- */
+.C{margin:30px auto 0;max-width:980px;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;text-align:left;box-shadow:0 24px 50px rgba(13,27,62,.18);background:#F5ECCB}
+.C .pic{position:relative;background:linear-gradient(160deg,#1C55E5,#0D1B3E);min-height:300px;overflow:hidden}
+.C .pic .bgtxt{position:absolute;left:18px;top:10px;font:400 170px/1 'Archivo Black';color:rgba(255,255,255,.08)}
+.C .pic img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:290px}
+.C .pic .stamp{position:absolute;right:16px;top:16px;width:92px;height:92px;border-radius:50%;background:#F2C46B;color:#0D1B3E;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);font:800 11px 'DM Sans';letter-spacing:.1em;text-align:center}
+.C .pic .stamp b{font:400 34px/1 'Archivo Black'}
+.C .body{padding:26px 24px;border-top:3px dashed rgba(13,27,62,.25);position:relative}
+.C .k{font:800 11px 'DM Sans';letter-spacing:.16em;color:#1C55E5}
+.C h3{font:400 34px/1 'Archivo Black';color:#0D1B3E;margin:8px 0 2px}.C .sc{font:28px Yellowtail;color:#1C55E5;margin-bottom:16px}
+.C ul{list-style:none;padding:0;display:grid;gap:10px;margin-bottom:18px}
+.C li{display:flex;gap:10px;font:700 14.5px/1.35 'DM Sans';color:#0D1B3E}.C li i{flex:none;width:26px;height:26px;border-radius:50%;background:#1C55E5;color:#fff;font:800 12px/26px 'DM Sans';text-align:center;font-style:normal}
+.C li em{display:block;font-style:normal;font-weight:500;color:#4a5675;font-size:13px}
+.C .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.C .pr{font:400 30px 'Archivo Black';color:#0D1B3E}.C .pr small{display:block;font:700 12px 'DM Sans';color:#1C55E5}
+.C .btn{background:#0D1B3E;color:#fff}
+.d .C{flex-direction:row}.d .C .pic{width:400px;flex:none}.d .C .pic img{height:360px}.d .C .body{border-top:none;border-left:3px dashed rgba(13,27,62,.25);padding:44px 50px;flex:1}.d .C h3{font-size:46px}
+.lbl{font:800 20px 'DM Sans';color:#333}
+</style></head><body>
+<div class="lbl">Opción A</div><div style="display:flex;gap:30px;align-items:flex-start"><section class="sec m" id="Am"><div class="kick">Comunidad</div><h2>Nunca vas a entrenar sola</h2><p>Una vez al mes entrenamos juntas al aire libre. Con cualquier plan activo, tu entrada es gratis.</p><div class="A"><img class="fr" src="../../contenido/imagenes/evento-enero/fuente/frida.png"><div class="in"><span class="tag">PRÓXIMA CLASE</span><h3>RUN &amp; <span>STRENGTH</span></h3><div class="sc">New Year Edition</div>
+<div class="row"><div class="day"><b>24</b><small>ENE</small></div><div class="det">Domingo · 6:45 a.m.<em>Presidente Plaza, San Salvador</em></div></div>
+<div class="chips"><span>Fuerza funcional + 3 km</span><span>Kit de bienvenida</span><span class="g">$20 · gratis con tu plan</span></div>
+<a class="btn">Aparta tu cupo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section><section class="sec d" id="Ad"><div class="kick">Comunidad</div><h2>Nunca vas a entrenar sola</h2><p>Una vez al mes entrenamos juntas al aire libre. Con cualquier plan activo, tu entrada es gratis.</p><div class="A"><img class="fr" src="../../contenido/imagenes/evento-enero/fuente/frida.png"><div class="in"><span class="tag">PRÓXIMA CLASE</span><h3>RUN &amp; <span>STRENGTH</span></h3><div class="sc">New Year Edition</div>
+<div class="row"><div class="day"><b>24</b><small>ENE</small></div><div class="det">Domingo · 6:45 a.m.<em>Presidente Plaza, San Salvador</em></div></div>
+<div class="chips"><span>Fuerza funcional + 3 km</span><span>Kit de bienvenida</span><span class="g">$20 · gratis con tu plan</span></div>
+<a class="btn">Aparta tu cupo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section></div><div class="lbl">Opción B</div><div style="display:flex;gap:30px;align-items:flex-start"><section class="sec m" id="Bm"><div class="kick">Comunidad</div><h2>Nunca vas a entrenar sola</h2><p>Una vez al mes entrenamos juntas al aire libre. Con cualquier plan activo, tu entrada es gratis.</p><div class="B"><div class="ph"></div><div class="sh"></div><img class="fr" src="../../contenido/imagenes/evento-enero/fuente/frida.png"><div class="in"><div class="sp"></div>
+<div class="bib"><div class="top">PRÓXIMA CLASE · NEW YEAR EDITION</div><div class="mid"><b>24</b><div class="t">ENERO<small>Domingo · 6:45 a.m.</small></div></div></div>
+<h3>RUN &amp; <span>STRENGTH</span></h3><div class="det">Presidente Plaza · <span>Fuerza funcional + 3 km</span></div>
+<div class="price"><div><b>$20</b>Incluye kit</div><div><b>GRATIS</b>con tu plan activo</div></div>
+<a class="btn">Aparta tu cupo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section><section class="sec d" id="Bd"><div class="kick">Comunidad</div><h2>Nunca vas a entrenar sola</h2><p>Una vez al mes entrenamos juntas al aire libre. Con cualquier plan activo, tu entrada es gratis.</p><div class="B"><div class="ph"></div><div class="sh"></div><img class="fr" src="../../contenido/imagenes/evento-enero/fuente/frida.png"><div class="in"><div class="sp"></div>
+<div class="bib"><div class="top">PRÓXIMA CLASE · NEW YEAR EDITION</div><div class="mid"><b>24</b><div class="t">ENERO<small>Domingo · 6:45 a.m.</small></div></div></div>
+<h3>RUN &amp; <span>STRENGTH</span></h3><div class="det">Presidente Plaza · <span>Fuerza funcional + 3 km</span></div>
+<div class="price"><div><b>$20</b>Incluye kit</div><div><b>GRATIS</b>con tu plan activo</div></div>
+<a class="btn">Aparta tu cupo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section></div><div class="lbl">Opción C</div><div style="display:flex;gap:30px;align-items:flex-start"><section class="sec m" id="Cm"><div class="kick">Comunidad</div><h2>Nunca vas a entrenar sola</h2><p>Una vez al mes entrenamos juntas al aire libre. Con cualquier plan activo, tu entrada es gratis.</p><div class="C"><div class="pic"><div class="bgtxt">24</div><img src="../../contenido/imagenes/evento-enero/fuente/frida.png"><div class="stamp"><b>24</b>ENERO</div></div><div class="body"><div class="k">PRÓXIMA CLASE · DOMINGO 6:45 A.M.</div><h3>RUN &amp; STRENGTH</h3><div class="sc">New Year Edition</div>
+<ul><li><i>1</i><div>Presidente Plaza<em>Frente al Hotel Sheraton</em></div></li><li><i>2</i><div>Fuerza funcional + 3 km<em>Al aire libre y a tu ritmo</em></div></li><li><i>3</i><div>Kit de bienvenida<em>Gratis si tienes un plan activo</em></div></li></ul>
+<div class="foot"><div class="pr"><small>ENTRADA</small>$20</div><a class="btn">Aparta tu cupo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section><section class="sec d" id="Cd"><div class="kick">Comunidad</div><h2>Nunca vas a entrenar sola</h2><p>Una vez al mes entrenamos juntas al aire libre. Con cualquier plan activo, tu entrada es gratis.</p><div class="C"><div class="pic"><div class="bgtxt">24</div><img src="../../contenido/imagenes/evento-enero/fuente/frida.png"><div class="stamp"><b>24</b>ENERO</div></div><div class="body"><div class="k">PRÓXIMA CLASE · DOMINGO 6:45 A.M.</div><h3>RUN &amp; STRENGTH</h3><div class="sc">New Year Edition</div>
+<ul><li><i>1</i><div>Presidente Plaza<em>Frente al Hotel Sheraton</em></div></li><li><i>2</i><div>Fuerza funcional + 3 km<em>Al aire libre y a tu ritmo</em></div></li><li><i>3</i><div>Kit de bienvenida<em>Gratis si tienes un plan activo</em></div></li></ul>
+<div class="foot"><div class="pr"><small>ENTRADA</small>$20</div><a class="btn">Aparta tu cupo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section></div></body></html>
