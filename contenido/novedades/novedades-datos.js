@@ -24,7 +24,7 @@ window.FA_NOVEDADES = [
     puntos: [],
     precios: [],
     destacar: '15%',                                  // se pinta grande y en azul dentro del título
-    imagen: 'contenido/imagenes/landing-real/servicios-accion.jpg',
+    imagen: 'contenido/novedades/img/promo-15.jpg',
     boton: { texto: 'Ver planes con descuento', url: '#pl-planes' }
   },
   {
