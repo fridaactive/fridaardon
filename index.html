@@ -1428,18 +1428,17 @@
   .in-stat-hl .in-stat-lbl { color:#E3EAFF; }
   .in-msg { display:block; background:var(--grad); border:1px solid rgba(245,236,203,0.25); border-radius:18px; padding:0.9rem 1rem; margin-bottom:0.9rem; }
 
-  /* ── Active Club: tarjeta de miembro (Inicio) ── */
-  @font-face{font-family:Fraunces;font-style:italic;font-weight:700;src:url(contenido/merch/fuentes/fraunces-latin-700-italic.woff2);font-display:swap}
-  .in-club-card { position:relative; background:linear-gradient(135deg, #1C55E5 0%, #0D1B3E 100%); border:1px solid rgba(245,236,203,0.35); border-radius:22px; padding:1.3rem 1.4rem; margin-bottom:0.9rem; }
-  .in-club-top { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; }
-  .in-club-tag { font-size:0.68rem; font-weight:800; letter-spacing:0.08em; color:#F2C46B; text-transform:uppercase; }
-  .in-club-desde { font-size:0.68rem; font-weight:700; letter-spacing:0.05em; color:#C9D3EC; text-transform:uppercase; }
-  .in-club-name { font-family:Fraunces,'DM Sans',sans-serif; font-style:italic; font-weight:700; font-size:2.1rem; color:#F5ECCB; line-height:1.05; margin-top:0.5rem; }
-  .in-club-sub { font-size:0.85rem; color:#E3EAFF; margin-top:0.4rem; max-width:22rem; }
-  .in-club-benefits { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:0 1rem; margin-bottom:0.9rem; }
-  .in-club-benefit { display:flex; align-items:center; gap:0.85rem; padding:0.75rem 0; font-size:0.86rem; color:var(--text); border-bottom:1px solid var(--border); }
-  .in-club-benefit:last-child { border-bottom:none; }
-  .in-club-benefit-num { width:22px; height:22px; border-radius:50%; background:var(--surface-2); color:var(--muted); font-size:0.72rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  /* ── Active Club: sello en Perfil y tarjeta del evento mensual (Inicio) ── */
+  .pf-club-badge { display:inline-flex; align-items:center; gap:0.3rem; border:1px solid #F2C46B; color:#F2C46B; font-size:0.62rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.7rem; border-radius:999px; margin-top:0.5rem; }
+  .in-evt-card { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; width:100%; background:var(--surface); border:1px solid #F2C46B; border-radius:18px; padding:0.9rem 1.1rem; margin-bottom:0.9rem; text-align:left; cursor:pointer; font-family:'DM Sans',sans-serif; color:var(--text); }
+  .in-evt-kicker { display:block; font-size:0.64rem; font-weight:800; letter-spacing:0.08em; color:#F2C46B; text-transform:uppercase; }
+  .in-evt-title { display:block; font-size:0.95rem; font-weight:800; margin-top:0.25rem; }
+  .in-evt-sub { display:block; font-size:0.78rem; color:var(--muted); margin-top:0.1rem; }
+  .in-evt-arrow { flex-shrink:0; font-size:1.3rem; color:#F2C46B; }
+  .in-evt-datos { font-size:0.88rem; color:var(--text); line-height:1.5; }
+  .in-evt-agenda { margin:0.7rem 0 0; padding-left:1.1rem; font-size:0.82rem; color:var(--muted); line-height:1.6; }
+  .in-evt-req-lbl { font-size:0.82rem; font-weight:700; color:var(--text); margin-top:1.1rem; }
+  .in-evt-confirm { font-size:0.82rem; color:var(--muted); margin-top:1rem; padding-top:0.9rem; border-top:1px solid var(--border); }
   .in-msg-lbl { display:block; font-size:0.6rem; font-weight:700; letter-spacing:0.15em; color:var(--cream); margin-bottom:0.35rem; }
   .in-msg-txt { display:block; font-size:0.85rem; line-height:1.5; color:var(--text); white-space:pre-wrap; }
   .in-section { font-family:'Archivo Black','DM Sans',sans-serif; font-size:0.95rem; letter-spacing:0.02em; margin:1.1rem 0 0.6rem; color:var(--text); }
@@ -3004,6 +3003,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
           <div class="avatar-edit-badge pf-avatar-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg></div>
         </div>
         <div class="pf-name" id="perfil-name">Hola</div>
+        <div class="pf-club-badge" id="perfil-club-badge" style="display:none;">★ Miembro Active Club</div>
         <div class="pf-role" id="perfil-role"></div>
 
         <div class="pf-rings" id="pf-rings" style="display:none;">
@@ -3472,6 +3472,16 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </div>
 </div>
 
+<div id="evento-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:flex-end;justify-content:center;overflow-y:auto;">
+  <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-sizing:border-box;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <div style="font-size:1rem;font-weight:700;color:var(--text);">🎟️ Próximo evento</div>
+      <button onclick="closeEventoModal()" style="background:none;border:none;font-size:1.2rem;color:var(--muted);cursor:pointer;padding:0.25rem;">✕</button>
+    </div>
+    <div id="evento-modal-body"></div>
+  </div>
+</div>
+
 <div id="ficha-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:flex-end;justify-content:center;overflow-y:auto;">
   <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-sizing:border-box;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
@@ -3772,25 +3782,34 @@ function inicioCounts() {
   return { mes: mes, semana: semana, racha: racha };
 }
 
-// Active Club: toda clienta con un plan activo es miembro. Tarjeta + lista
-// de beneficios que se muestra en Inicio (no aparece si el plan está bloqueado).
-function clubCardHtml() {
-  var desde = '';
-  if (CURRENT_PLAN_INIT) {
-    var d = new Date(CURRENT_PLAN_INIT + 'T00:00:00');
-    desde = 'DESDE ' + MESES_LARGOS[d.getMonth()].slice(0, 3).toUpperCase() + ' ' + d.getFullYear();
-  }
-  var beneficios = ['Eventos mensuales gratis', 'Descuentos con marcas aliadas', 'Camiseta oficial Active Club en eventos'];
-  return '<div class="in-club-card">'
-    + '<div class="in-club-top"><span class="in-club-tag">MIEMBRO</span>' + (desde ? '<span class="in-club-desde">' + desde + '</span>' : '') + '</div>'
-    + '<div class="in-club-name">Active Club</div>'
-    + '<div class="in-club-sub">Gracias a tu plan, eres parte de la comunidad.</div>'
-    + '</div>'
-    + '<div class="in-section"><span class="fa-marker">TUS</span> BENEFICIOS</div>'
-    + '<div class="in-club-benefits">' + beneficios.map(function(b, i) {
-        return '<div class="in-club-benefit"><span class="in-club-benefit-num">' + (i + 1) + '</span>' + escapeHtml(b) + '</div>';
-      }).join('') + '</div>';
+// Active Club: toda clienta con un plan activo es miembro. Próximo evento
+// mensual (cae el último domingo de cada mes) — se actualiza aquí cada vez.
+var PROXIMO_EVENTO = {
+  tituloCorto: 'Run & Strength · Dom 24 ene',
+  fechaHora: 'Domingo 24 de enero · 6:45 a.m.',
+  lugar: 'Presidente Plaza, entrada frente al Sheraton',
+  agenda: ['6:45 nos encontramos', '7:00 fuerza funcional (30 min)', '7:40 corremos 3 km']
+};
+function eventoClubCardHtml() {
+  return '<button type="button" class="in-evt-card" onclick="openEventoModal()">'
+    + '<span><span class="in-evt-kicker">Solo para miembros</span>'
+    + '<span class="in-evt-title">' + escapeHtml(PROXIMO_EVENTO.tituloCorto) + '</span>'
+    + '<span class="in-evt-sub">Tu entrada es gratis</span></span>'
+    + '<span class="in-evt-arrow" aria-hidden="true">›</span>'
+    + '</button>';
 }
+function openEventoModal() {
+  var el = document.getElementById('evento-modal'), body = document.getElementById('evento-modal-body');
+  if (!el || !body) return;
+  var c = inicioCounts(), meta = metaDelMes();
+  body.innerHTML = '<div class="in-evt-datos"><b>' + escapeHtml(PROXIMO_EVENTO.fechaHora) + '</b><br>' + escapeHtml(PROXIMO_EVENTO.lugar) + '</div>'
+    + '<ul class="in-evt-agenda">' + PROXIMO_EVENTO.agenda.map(function(a) { return '<li>' + escapeHtml(a) + '</li>'; }).join('') + '</ul>'
+    + '<div class="in-evt-req-lbl">Para ganar tu entrada gratis, cumple esto este mes:</div>'
+    + premioRequisitosListHtml(c, meta)
+    + '<div class="in-evt-confirm">Cuando cumplas, confírmame por DM que vienes.</div>';
+  el.style.display = 'flex';
+}
+function closeEventoModal() { var el = document.getElementById('evento-modal'); if (el) el.style.display = 'none'; }
 
 function renderInicioTab() {
   var el = document.getElementById('inicio-content');
@@ -3827,7 +3846,7 @@ function renderInicioTab() {
     h += '<div class="in-hero in-hero-static"><span class="in-hero-tag">TU PLAN</span><span class="in-hero-bottom"><span>'
       + '<span class="in-hero-title">Tu hora para ti</span><span class="in-hero-meta">Tus sesiones conmigo y tu progreso, en un solo lugar.</span></span></span></div>';
   }
-  h += clubCardHtml();
+  h += eventoClubCardHtml();
   if (logHoy) h += '<button type="button" class="in-ig-pill" onclick="rtsDesdeHoy()"><span class="ig-dot">' + RT_IG_SVG + '</span>Comparte tu entreno de hoy<small>' + Math.max(1, Math.round((logHoy.duracionSeg || 0) / 60)) + ' min ›</small></button>';
 
   // Orden: entreno de hoy → resumen (semana, mes, programa) → check-in → cómo te sientes → Mi ciclo → meta del mes
@@ -4118,6 +4137,19 @@ function premioRequisitos(c, meta) {
 var PREMIO_HISTORIAS = 3, PREMIO_SEMANAS = 3;
 function premioEntrenos() { return metaSemanal() * PREMIO_SEMANAS; }
 
+// Lista de requisitos del premio del mes, con su check ✓/pendiente y atajos
+// (perfil, foto). La usan tanto la meta del mes como la tarjeta del evento.
+function premioRequisitosListHtml(c, meta) {
+  var rq = premioRequisitos(c, meta);
+  var rqTxt = [
+    { ok: rq[0].ok, txt: 'Completa tus entrenos de las <b>primeras ' + PREMIO_SEMANAS + ' semanas</b> del mes <small>(llevas ' + Math.min(c.mes, premioEntrenos()) + ' de ' + premioEntrenos() + ')</small>' },
+    { ok: rq[1].ok, txt: 'Completa tu <b>perfil y ficha</b>', go: rq[1].go },
+    { ok: rq[2].ok, txt: 'Sube tu <b>foto del mes</b>', go: rq[2].go },
+    { ok: null, txt: 'Sube <b>' + PREMIO_HISTORIAS + ' historias</b> de tus entrenos etiquetándome' }
+  ];
+  return '<ol class="in-goal-list">' + rqTxt.map(function(r) { return '<li class="' + (r.ok ? 'ok' : '') + '"' + (r.go ? ' onclick="' + r.go + '"' : '') + '><span class="igl-ck">' + (r.ok ? '✓' : '') + '</span><span>' + r.txt + '</span></li>'; }).join('') + '</ol>';
+}
+
 function rewardsInicioHtml(c) {
   var h = '';
   var today = localKey(new Date());
@@ -4136,20 +4168,12 @@ function rewardsInicioHtml(c) {
   var meta = metaDelMes(), pct = Math.min(100, Math.round(c.mes / meta * 100));
   var premio = PREMIO_MES && PREMIO_MES.texto ? escapeHtml(PREMIO_MES.texto) : '';
   var rq = premioRequisitos(c, meta), logrado = rq.every(function(r) { return r.ok; }), faltan = rq.filter(function(r) { return !r.ok; }).length;
-  var rqTxt = [
-    { ok: rq[0].ok, txt: 'Completa tus entrenos de las <b>primeras ' + PREMIO_SEMANAS + ' semanas</b> del mes <small>(llevas ' + Math.min(c.mes, premioEntrenos()) + ' de ' + premioEntrenos() + ')</small>' },
-    { ok: rq[1].ok, txt: 'Completa tu <b>perfil y ficha</b>', go: rq[1].go },
-    { ok: rq[2].ok, txt: 'Sube tu <b>foto del mes</b>', go: rq[2].go },
-    { ok: null, txt: 'Sube <b>' + PREMIO_HISTORIAS + ' historias</b> de tus entrenos etiquetándome' }
-  ];
   h += '<div class="in-goal' + (logrado ? ' won' : '') + '">'
     + '<div class="in-goal-top"><span class="fa-tag">META DE ' + MESES_LARGOS[new Date().getMonth()].toUpperCase() + '</span></div>'
     + (logrado
         ? '<div class="in-goal-gift">🎉 <span><b>¡Lo lograste!</b> ' + (premio ? 'Te regalo ' + premio + '.' : 'Te tengo una sorpresa.') + ' Reviso tus historias y te confirmo 💙</span></div>'
         : '<div class="in-goal-gift">🎁 <span>' + (premio ? 'Te regalo <b>' + premio + '</b>' : 'Te tengo una <b>sorpresa</b> este mes') + '</span></div>')
-    + '<details class="in-goal-how"><summary>¿Cómo lo ganas? <b>▾</b></summary><ol class="in-goal-list">'
-    + rqTxt.map(function(r) { return '<li class="' + (r.ok ? 'ok' : '') + '"' + (r.go ? ' onclick="' + r.go + '"' : '') + '><span class="igl-ck">' + (r.ok ? '✓' : '') + '</span><span>' + r.txt + '</span></li>'; }).join('')
-    + '</ol></details>'
+    + '<details class="in-goal-how"><summary>¿Cómo lo ganas? <b>▾</b></summary>' + premioRequisitosListHtml(c, meta) + '</details>'
     + '</div>';
   return h;
 }
@@ -8588,6 +8612,8 @@ function applyPlanLockUI() {
   }
   var fichaCard = document.querySelector('.pf-ficha-card');
   if (fichaCard) fichaCard.style.display = PLAN_LOCKED ? 'none' : '';
+  var clubBadge = document.getElementById('perfil-club-badge');
+  if (clubBadge) clubBadge.style.display = PLAN_LOCKED ? 'none' : '';
   // La info de plan puede llegar antes o después de que la rutina ya esté
   // dibujada — se vuelve a pintar para que los botones de video/historial
   // queden bloqueados (o no) de una, sin esperar a que toque otra acción.
