@@ -1109,16 +1109,10 @@
     .pl-sec-head p { font-size:1.02rem; }
   }
 
-  /* ── Active Club: recuadro arriba de las tarjetas de Planes ── */
   @font-face{font-family:Fraunces;font-style:italic;font-weight:700;src:url(contenido/merch/fuentes/fraunces-latin-700-italic.woff2);font-display:swap}
   @font-face{font-family:Unbounded;font-style:normal;font-weight:900;src:url(contenido/merch/fuentes/unbounded-latin-900-normal.woff2);font-display:swap}
-  .fa-club-card { background:#0D1B3E; border:1px solid rgba(245,236,203,0.35); border-radius:22px; padding:1.6rem 1.5rem; margin:0 0 1.5rem; text-align:center; }
-  .fa-club-kicker { font-size:0.74rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#F2C46B; }
-  .fa-club-line { font-size:0.95rem; color:#F3F5FB; margin-top:0.5rem; }
-  .fa-club-name { font-family:Fraunces,'DM Sans',sans-serif; font-style:italic; font-weight:700; font-size:2.3rem; color:#F5ECCB; line-height:1.1; margin-top:0.1rem; }
-  .fa-club-chips { display:flex; flex-wrap:wrap; gap:0.55rem; justify-content:center; margin-top:1.1rem; }
-  .fa-club-chip { border:1px solid rgba(245,236,203,0.4); color:#F5ECCB; font-size:0.78rem; font-weight:700; padding:0.42rem 0.95rem; border-radius:999px; }
-  @media (min-width:700px) { .fa-club-name { font-size:2.7rem; } }
+  .pl-planes-club { font-family:Fraunces,'DM Sans',sans-serif; font-style:italic; font-weight:700; font-size:1.12em; color:#1C55E5; }
+  @media (max-width:340px) { #pl-planes .pl-sec-head h2 { font-size:1.32rem; white-space:nowrap; } }
 
   .pl-planes-note { position:relative; overflow:hidden; text-align:center; font-size:0.88rem; font-weight:700; color:#6B4F0A; background:#FCE8A8; border:1.5px solid #E8C765; box-shadow:0 4px 14px rgba(232,199,101,0.35); display:inline-block; padding:0.55rem 1.1rem; border-radius:100px; margin:-0.75rem auto 2rem; animation:plNotePulse 2.8s ease-in-out infinite; }
   .pl-planes-note::after { content:''; position:absolute; top:0; bottom:0; left:-40%; width:30%; background:linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent); transform:skewX(-20deg); animation:plNoteBrillo 2.8s ease-in-out infinite; pointer-events:none; }
@@ -2565,17 +2559,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
      <div class="fa-planes-spotlight">
       <div class="pl-sec-head pl-reveal">
         <div class="pl-kicker">Planes</div>
-        <h2>Tres formas de entrenar, tú eliges cuál se adapta a ti</h2>
-      </div>
-      <div class="fa-club-card pl-reveal">
-        <div class="fa-club-kicker">Con cualquier plan</div>
-        <div class="fa-club-line">te vuelves miembro del</div>
-        <div class="fa-club-name">Active Club</div>
-        <div class="fa-club-chips">
-          <span class="fa-club-chip">Eventos gratis</span>
-          <span class="fa-club-chip">Marcas aliadas</span>
-          <span class="fa-club-chip">Comunidad</span>
-        </div>
+        <h2>Únete al <span class="pl-planes-club">Active Club</span></h2>
       </div>
       <div class="pl-planes-note-wrap pl-reveal" id="pl-planes-note-wrap">
         <div class="pl-planes-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:0.3rem;"><path d="M20.3 13.3 12.7 20.9a2 2 0 0 1-2.8 0L3 13.9V5a2 2 0 0 1 2-2h8.9c.5 0 1 .2 1.4.6l5 5c.8.8.8 2 0 2.7Z"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg>Promo de fin de año: 15% de descuento en diciembre en los planes 1:1</div>
