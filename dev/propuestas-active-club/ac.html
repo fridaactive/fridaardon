@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Archivo Black';src:url(../../contenido/merch/fuentes/ArchivoBlack.ttf)}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(../../contenido/merch/fuentes/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(../../contenido/merch/fuentes/dm-sans-latin-700-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:800;src:url(../../contenido/merch/fuentes/dm-sans-latin-800-normal.woff2)}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:700;src:url(../../contenido/merch/fuentes/fraunces-latin-700-italic.woff2)}
+:root{--navy:#0D1B3E;--blue:#1C55E5;--cream:#F5ECCB;--gold:#F2C46B;--night:#081127}
+*{margin:0;box-sizing:border-box}body{background:#d9d9d9;font-family:'DM Sans';display:flex;gap:30px;padding:30px;align-items:flex-start}
+.ph{width:390px;border-radius:34px;overflow:hidden;padding:26px 18px 30px;min-height:760px}
+.lab{font:800 13px 'DM Sans';letter-spacing:.2em;color:#555;margin:0 0 10px 6px}
+.dark{background:var(--night);color:#fff}.light{background:#fff;color:var(--navy)}
+.serif{font-family:Fraunces;font-style:italic;font-weight:700}
+.k{font:800 11px 'DM Sans';letter-spacing:.24em}
+/* A card */
+.card{position:relative;border-radius:22px;padding:22px;background:linear-gradient(135deg,#1C55E5,#0D1B3E 70%);overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.card:before{content:'';position:absolute;inset:8px;border:1px solid rgba(245,236,203,.4);border-radius:16px}
+.card .ring{position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(245,236,203,.15)}
+.ben{display:flex;gap:10px;align-items:center;font:600 14px 'DM Sans';padding:11px 0;border-top:1px solid rgba(255,255,255,.1)}
+.ben i{width:26px;height:26px;border-radius:50%;background:rgba(242,196,107,.15);color:var(--gold);display:grid;place-items:center;font:800 13px 'DM Sans';font-style:normal;flex:none}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(242,196,107,.6);color:var(--gold);border-radius:999px;padding:6px 12px;font:800 11px 'DM Sans';letter-spacing:.16em}
+.hero{border-radius:20px;height:150px;background:linear-gradient(160deg,#2a4fae,#0D1B3E);padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+.club{border-radius:22px;background:var(--navy);color:#fff;padding:24px;position:relative;overflow:hidden}
+.club:before{content:'';position:absolute;inset:8px;border:1px solid rgba(245,236,203,.35);border-radius:16px}
+.plan{border:1.5px solid #e4e7f0;border-radius:18px;padding:16px;margin-top:14px}
+.li{font:600 13px 'DM Sans';padding:5px 0;color:#2b3658}.li b{color:var(--blue)}
+</style></head><body>
+
+<div><div class="lab">A · APP: TARJETA DE MIEMBRO</div><div class="ph dark" id="A">
+<div style="font:700 13px 'DM Sans';color:rgba(255,255,255,.6)">Inicio</div>
+<div style="font:400 26px 'Archivo Black';margin:4px 0 18px">Hola, Andrea</div>
+<div class="card"><div class="ring"></div>
+<div style="position:relative">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="k" style="color:var(--gold)">MIEMBRO</span><span class="k" style="color:rgba(255,255,255,.6)">DESDE ENE 2027</span></div>
+<div class="serif" style="font-size:44px;color:var(--cream);margin:14px 0 4px">Active Club</div>
+<div style="font:500 14px/1.4 'DM Sans';color:rgba(255,255,255,.85)">Gracias a tu plan, eres parte de la comunidad FridaActive.</div>
+<div style="margin-top:16px;font:800 12px 'DM Sans';letter-spacing:.2em;color:rgba(255,255,255,.5)">Nº 0012</div></div></div>
+<div style="margin-top:22px" class="k"><span style="color:var(--gold)">TUS BENEFICIOS</span></div>
+<div style="margin-top:8px">
+<div class="ben"><i>1</i>Eventos mensuales gratis</div>
+<div class="ben"><i>2</i>Descuentos con marcas aliadas</div>
+<div class="ben"><i>3</i>Camiseta oficial Active Club en eventos</div></div>
+<div style="margin-top:18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(245,236,203,.2);padding:14px">
+<div class="k" style="color:var(--gold)">PRÓXIMO EVENTO</div>
+<div class="serif" style="font-size:22px;color:var(--cream);margin-top:6px">Run &amp; Strength</div>
+<div style="font:600 13px 'DM Sans';color:rgba(255,255,255,.8);margin-top:2px">Dom 24 ene · 6:45 a.m. · Entrada gratis</div></div>
+</div></div>
+
+<div><div class="lab">B · APP: SELLO DISCRETO</div><div class="ph dark" id="B">
+<div style="font:700 13px 'DM Sans';color:rgba(255,255,255,.6)">Inicio</div>
+<div style="font:400 26px 'Archivo Black';margin:4px 0 10px">Hola, Andrea</div>
+<span class="pill">★ MIEMBRO ACTIVE CLUB</span>
+<div class="hero" style="margin-top:18px"><span class="k" style="color:var(--gold)">ENTRENO DE HOY</span><span style="font:400 22px 'Archivo Black';margin-top:4px">Día 2 · Pierna</span></div>
+<div style="display:flex;gap:10px;margin-top:14px">
+<div style="flex:1;border-radius:16px;background:rgba(255,255,255,.06);padding:14px"><div style="font:400 26px 'Archivo Black'">3</div><div style="font:600 12px 'DM Sans';color:rgba(255,255,255,.6)">días esta semana</div></div>
+<div style="flex:1;border-radius:16px;background:rgba(255,255,255,.06);padding:14px"><div style="font:400 26px 'Archivo Black'">11</div><div style="font:600 12px 'DM Sans';color:rgba(255,255,255,.6)">días este mes</div></div></div>
+<div style="margin-top:14px;border-radius:16px;border:1px solid rgba(242,196,107,.4);padding:14px;display:flex;justify-content:space-between;align-items:center">
+<div><div class="k" style="color:var(--gold)">SOLO PARA MIEMBROS</div><div style="font:700 15px 'DM Sans';margin-top:4px">Run &amp; Strength · Dom 24 ene</div><div style="font:600 12px 'DM Sans';color:rgba(255,255,255,.65);margin-top:2px">Tu entrada es gratis</div></div><span style="font:800 20px 'DM Sans';color:var(--gold)">›</span></div>
+</div></div>
+
+<div><div class="lab">C · WEB: SECCIÓN PLANES</div><div class="ph light" id="C">
+<div class="k" style="color:var(--blue)">PLANES</div>
+<div style="font:400 22px/1.15 'Archivo Black';margin:6px 0 16px">Tres formas de entrenar, tú eliges cuál se adapta a ti</div>
+<div class="club"><div style="position:relative">
+<div class="k" style="color:var(--gold)">CON CUALQUIER PLAN</div>
+<div style="font:500 15px 'DM Sans';margin-top:8px;color:rgba(255,255,255,.85)">te vuelves miembro del</div>
+<div class="serif" style="font-size:38px;color:var(--cream);margin-top:2px">Active Club</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<span style="font:700 12px 'DM Sans';border:1px solid rgba(245,236,203,.35);border-radius:999px;padding:6px 10px">Eventos gratis</span>
+<span style="font:700 12px 'DM Sans';border:1px solid rgba(245,236,203,.35);border-radius:999px;padding:6px 10px">Marcas aliadas</span>
+<span style="font:700 12px 'DM Sans';border:1px solid rgba(245,236,203,.35);border-radius:999px;padding:6px 10px">Comunidad</span></div></div></div>
+<div class="plan"><div style="font:400 18px 'Archivo Black'">Rutina online</div>
+<div style="font:800 26px 'DM Sans';color:var(--blue);margin:6px 0">$50<span style="font-size:13px;color:#667">/mes</span></div>
+<div class="li"><b>✓</b> Rutina hecha a tu medida</div><div class="li"><b>✓</b> Seguimiento de tu progreso</div>
+<div class="li"><b>✓</b> Membresía Active Club: eventos gratis</div></div>
+</div></div>
+</body></html>
