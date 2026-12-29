@@ -1075,6 +1075,7 @@
     html.pl-reveal-active #screen-public-landing .pl-servicios > .pl-reveal:nth-child(4),
     html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(4),
     html.pl-reveal-active #screen-public-landing .pl-comunidad-grid > .pl-reveal:nth-child(4) { transition-delay:.3s; }
+    html.pl-reveal-active #screen-public-landing .pl-benefits > .pl-reveal:nth-child(5) { transition-delay:.4s; }
   }
   .pl-sec-head { text-align:center; max-width:30rem; margin:0 auto 2.5rem; }
   .pl-kicker { font-size:0.75rem; font-weight:700; color:var(--pl-blue); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem; }
@@ -1145,9 +1146,9 @@
   .pl-seam svg { display:block; width:100%; height:48px; }
   @media (min-width:1100px) { .pl-seam { margin-top:2.5rem; } .pl-seam svg { height:76px; } }
  
-  .pl-benefits { display:grid; grid-template-columns:1fr; gap:1.75rem; text-align:center; }
-  @media (min-width:700px) { .pl-benefits { grid-template-columns:repeat(2,1fr); } }
-  @media (min-width:1100px) { .pl-benefits { gap:2.5rem; } }
+  .pl-benefits { display:grid; grid-template-columns:1fr; gap:0.85rem; text-align:left; }
+  @media (min-width:700px) { .pl-benefits { grid-template-columns:repeat(2,1fr); gap:1rem; } .pl-benefit-wide { grid-column:1 / -1; justify-content:center; text-align:center; } .pl-benefit-wide > div { text-align:left; } }
+  @media (min-width:1100px) { .pl-benefits { gap:1.1rem; } }
   #pl-beneficios { position:relative; overflow:hidden; }
   .pl-beneficios-glow { position:absolute; top:-10%; right:-8%; width:30rem; height:30rem; border-radius:50%; background:radial-gradient(circle, rgba(28,85,229,0.07) 0%, rgba(28,85,229,0) 70%); pointer-events:none; }
   .pl-about-row { display:grid; grid-template-columns:1fr; gap:2.25rem; align-items:center; }
@@ -1188,13 +1189,15 @@
     .pl-swipe-hint { display:flex; }
   }
 
-  .pl-benefit-icon { width:46px; height:46px; border-radius:50%; background:#EEF3FF; color:var(--pl-blue); display:flex; align-items:center; justify-content:center; margin:0 auto 0.9rem; }
-  .pl-benefit h3 { font-size:0.95rem; font-weight:800; margin:0 0 0.4rem; color:var(--pl-text); }
-  .pl-benefit p { color:var(--pl-muted); font-size:0.84rem; margin:0; max-width:18rem; margin:0 auto; }
+  .pl-benefit { display:flex; align-items:center; gap:0.9rem; background:#fff; border:1px solid var(--pl-border); border-radius:14px; padding:0.9rem 1.1rem; }
+  .pl-benefit-icon { width:40px; height:40px; border-radius:50%; background:#EEF3FF; color:var(--pl-blue); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin:0; }
+  .pl-benefit h3 { font-size:0.88rem; font-weight:800; margin:0 0 0.15rem; color:var(--pl-text); }
+  .pl-benefit p { color:var(--pl-muted); font-size:0.78rem; margin:0; line-height:1.3; }
   @media (min-width:1100px) {
-    .pl-benefit-icon { width:56px; height:56px; }
-    .pl-benefit h3 { font-size:1.05rem; }
-    .pl-benefit p { font-size:0.92rem; max-width:20rem; }
+    .pl-benefit { padding:1.1rem 1.3rem; }
+    .pl-benefit-icon { width:46px; height:46px; }
+    .pl-benefit h3 { font-size:0.95rem; }
+    .pl-benefit p { font-size:0.84rem; }
   }
 
   /* TESTIMONIOS (cascarón temporal — Frida va a pasar las citas reales) */
@@ -2198,10 +2201,11 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 #screen-public-landing .pl-benefit {
   background: #fff;
   border: 1.5px solid var(--pl-border);
-  border-radius: 18px;
-  padding: 2rem 1.5rem 1.75rem;
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
   transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
 }
+@media (min-width:1100px) { #screen-public-landing .pl-benefit { padding: 1.1rem 1.3rem; } }
 #screen-public-landing .pl-benefit:hover {
   border-color: var(--pl-blue);
   box-shadow: 0 16px 32px rgba(13,27,62,0.08);
@@ -2656,23 +2660,23 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
       <div class="pl-benefits">
         <div class="pl-benefit pl-reveal">
           <div class="pl-benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg></div>
-          <h3>100% personalizado</h3>
-          <p>Tu plan se arma según tu objetivo: aumentar masa muscular, bajar de peso, o mejorar resistencia y rendimiento.</p>
+          <div><h3>100% personalizado</h3><p>Tu plan según tu objetivo</p></div>
         </div>
         <div class="pl-benefit pl-reveal">
           <div class="pl-benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4V5Z"/></svg></div>
-          <h3>Seguimiento real</h3>
-          <p>Reviso tu progreso y ajusto tu plan; tus dudas puntuales sobre la rutina las resolvemos en el camino.</p>
+          <div><h3>Seguimiento real</h3><p>Ajusto tu plan contigo</p></div>
         </div>
         <div class="pl-benefit pl-reveal">
           <div class="pl-benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 3.2"/></svg></div>
-          <h3>Flexibilidad</h3>
-          <p>Entrenas donde y cuando puedas, según el tiempo que tengas disponible: en casa, en el gym, o donde te encuentres.</p>
+          <div><h3>Flexibilidad</h3><p>Donde y cuando quieras</p></div>
         </div>
         <div class="pl-benefit pl-reveal">
           <div class="pl-benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="2.6"/><circle cx="17" cy="9" r="2.1"/><path d="M3 20v-1.5c0-2.2 2.2-4 5-4s5 1.8 5 4V20"/><path d="M14 14.5c2.3.2 4 1.7 4 3.5V20"/></svg></div>
-          <h3>Entrenas en comunidad</h3>
-          <p>Cada mes hacemos una clase al aire libre con toda la comunidad. Si tienes un plan activo, tu entrada es gratis.</p>
+          <div><h3>Entrenas en comunidad</h3><p>Clase mensual gratis + eventos</p></div>
+        </div>
+        <div class="pl-benefit pl-benefit-wide pl-reveal">
+          <div class="pl-benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/><path d="M18 6 6 18"/></svg></div>
+          <div><h3>Descuentos</h3><p>Con marcas aliadas</p></div>
         </div>
       </div>
     </div>
