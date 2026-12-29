@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Archivo Black';src:url(../../merch/fuentes/ArchivoBlack.ttf)}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(../../merch/fuentes/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(../../merch/fuentes/dm-sans-latin-700-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:800;src:url(../../merch/fuentes/dm-sans-latin-800-normal.woff2)}
+:root{--navy:#0D1B3E;--blue:#1C55E5;--cream:#F5ECCB;--gold:#F2C46B}
+*{margin:0;box-sizing:border-box}
+#promo{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff;font-family:'DM Sans';
+background:radial-gradient(60% 40% at 78% 38%,rgba(28,85,229,.75),transparent 70%),linear-gradient(170deg,#12286A,#0D1B3E 55%,#0A1430)}
+.abs{position:absolute}
+.wm{height:34px;filter:brightness(0) invert(1)}
+.pill{display:inline-block;background:#E8574A;color:#fff;font:800 24px 'DM Sans';letter-spacing:.14em;padding:12px 24px;border-radius:999px}
+.big{font:400 300px/.82 'Archivo Black';color:var(--gold);letter-spacing:-.03em}
+.big small{font-size:120px;vertical-align:top;margin-left:6px}
+.off{font:400 70px/1 'Archivo Black';color:#fff}
+.ttl{font:400 60px/1 'Archivo Black'}.ttl span{color:var(--gold)}
+.sub{font:500 30px/1.35 'DM Sans';color:rgba(255,255,255,.85)}
+.fr{height:1010px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+.pr{display:flex;gap:22px}
+.pc{background:var(--cream);color:var(--navy);border-radius:28px;padding:26px 30px;width:300px;box-shadow:0 18px 36px rgba(0,0,0,.35)}
+.pc small{display:block;font:800 20px 'DM Sans';letter-spacing:.16em;color:var(--blue)}
+.pc b{display:block;font:400 76px/1 'Archivo Black';margin-top:8px}
+.pc s{font:800 28px 'DM Sans';color:#8a8166;text-decoration-thickness:3px}
+.pc em{font:700 22px 'DM Sans';font-style:normal;color:#4a4636}
+.ring{position:absolute;border-radius:50%;border:3px solid rgba(242,196,107,.35)}
+</style></head><body>
+<div id="promo">
+ <div class="ring" style="width:760px;height:760px;right:-170px;top:180px"></div>
+ <div class="ring" style="width:560px;height:560px;right:-70px;top:280px;border-color:rgba(255,255,255,.12)"></div>
+ <img class="abs fr" src="../../imagenes/evento-enero/fuente/frida-hd.png" style="right:-40px;bottom:-30px">
+ <div class="abs" style="left:70px;top:70px"><img class="wm" src="../../imagenes/evento-enero/fuente/wm.png"></div>
+ <div class="abs" style="left:66px;top:150px"><span class="pill">SOLO HASTA EL 31 DE DICIEMBRE</span></div>
+ <div class="abs" style="left:56px;top:250px"><div class="big">15<small>%</small></div><div class="off" style="margin:6px 0 0 12px">DE DESCUENTO</div></div>
+ <div class="abs" style="left:70px;top:640px;width:560px"><div class="ttl">EN PLANES <span>1:1</span></div><div class="sub" style="margin-top:16px">Entrena conmigo con un plan 100% personalizado.</div></div>
+ <div class="abs pr" style="left:60px;bottom:90px">
+  <div class="pc"><small>ONLINE</small><b>$135</b><em>desde · al mes · </em><s>$160</s></div>
+  <div class="pc"><small>PRESENCIAL</small><b>$205</b><em>desde · al mes · </em><s>$240</s></div>
+ </div>
+</div></body></html>

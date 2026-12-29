@@ -14,20 +14,6 @@
 //   sello:    { grande, sub } sello redondo sobre la foto (opcional)
 window.FA_NOVEDADES = [
   {
-    id: 'descuento-1a1-diciembre',
-    tipo: 'Promo',
-    desde: '2026-12-01',
-    hasta: '2026-12-31',
-    fecha: 'Solo hasta el 31 de diciembre',
-    titulo: '15% de descuento en planes 1:1',
-    texto: 'Precio de lanzamiento en Entrenamiento 1:1 online y presencial. Aprovecha el descuento antes de que termine el año.',
-    puntos: [],
-    precios: [],
-    destacar: '15%',                                  // se pinta grande y en azul dentro del título
-    imagen: 'contenido/imagenes/landing-real/servicios-accion.jpg',
-    boton: { texto: 'Ver planes con descuento', url: '#pl-planes' }
-  },
-  {
     id: 'run-strength-enero-2027',
     tipo: 'Evento',
     desde: '2026-12-01',
@@ -54,5 +40,19 @@ window.FA_NOVEDADES = [
     precios: [],
     imagen: 'contenido/novedades/img/giftcard-ano-nuevo.jpg',
     boton: { texto: 'Escríbeme GIFT CARD por DM', url: 'https://ig.me/m/fridaactive' }
+  },
+  {
+    id: 'descuento-1a1-diciembre',
+    tipo: 'Promo',
+    desde: '2026-12-01',
+    hasta: '2026-12-31',
+    fecha: 'Solo hasta el 31 de diciembre',
+    titulo: '15% de descuento en planes 1:1',
+    texto: 'Precio de lanzamiento en Entrenamiento 1:1 online y presencial. Aprovecha el descuento antes de que termine el año.',
+    puntos: [],
+    precios: [],
+    destacar: '15%',                                  // se pinta grande y en azul dentro del título
+    imagen: 'contenido/novedades/img/promo-15.jpg',
+    boton: { texto: 'Ver planes con descuento', url: '#pl-planes' }
   }
 ];
