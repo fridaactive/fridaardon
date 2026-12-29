@@ -354,17 +354,31 @@
   .rtt-promo-bar { display:block; height:5px; border-radius:5px; background:rgba(255,255,255,0.1); margin:0.45rem auto 0.25rem; max-width:220px; overflow:hidden; }
   .rtt-promo-bar i { display:block; height:100%; background:var(--cream); border-radius:5px; }
   .rtt-promo small { font-size:0.68rem; }
-  .rts-body { display:flex; flex-direction:column; gap:0.8rem; padding-top:0.8rem; }
-  .rts-prev { display:flex; justify-content:center; }
-  .rts-prev canvas { height:min(56vh, 620px); aspect-ratio:9/16; width:auto; border-radius:20px; box-shadow:0 0 0 3px var(--blue), 0 12px 30px rgba(0,0,0,0.5); }
-  .rts-estilos { display:flex; gap:0.4rem; justify-content:center; }
-  .rts-estilos button { border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:999px; padding:0.4rem 0.9rem; font:800 0.74rem 'DM Sans',sans-serif; cursor:pointer; }
-  .rts-estilos button.on { background:#fff; color:#0D1B3E; border-color:#fff; }
-  .rts-hora-toggle { display:flex; align-items:center; justify-content:center; gap:0.4rem; color:#A3B0D1; font:700 0.76rem 'DM Sans',sans-serif; margin-top:0.6rem; cursor:pointer; }
-  .rts-hora-toggle input { width:16px; height:16px; }
-  .rts-fotos { display:flex; gap:0.5rem; }
-  .rts-op { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:14px; padding:0.7rem 0.3rem; font:800 0.78rem 'DM Sans',sans-serif; cursor:pointer; }
-  .rts-tip { text-align:center; font-size:0.75rem; color:var(--muted); }
+  /* Pantalla de compartir, estilo cámara de Instagram: deslizar para cambiar
+     de plantilla, iconos flotantes, barra inferior tipo cámara. */
+  .rts2-stage { flex:1; min-height:0; display:flex; align-items:flex-start; justify-content:center; padding-top:16px; overflow:hidden; }
+  .rts2-frame { position:relative; width:100%; }
+  .rts2-frame canvas { display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:22px; touch-action:pan-y; }
+  .rts2-ic { width:40px; height:40px; border-radius:50%; background:rgba(0,0,0,.28); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:none; display:grid; place-items:center; cursor:pointer; padding:0; }
+  .rts2-ic svg { width:20px; height:20px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .rts2-ic-close { position:absolute; left:16px; top:54px; z-index:3; }
+  .rts2-ic-col { position:absolute; right:16px; top:54px; display:flex; flex-direction:column; gap:12px; z-index:3; }
+  .rts2-chip { position:absolute; left:0; right:0; bottom:38px; text-align:center; z-index:3; opacity:0; transition:opacity .35s ease; pointer-events:none; }
+  .rts2-chip.show { opacity:1; }
+  .rts2-chip span { display:inline-block; padding:5px 13px; border-radius:999px; background:rgba(0,0,0,.3); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font:700 12px 'DM Sans',sans-serif; color:#fff; }
+  .rts2-dots { position:absolute; left:0; right:0; bottom:14px; display:flex; gap:6px; justify-content:center; z-index:3; }
+  .rts2-dots i { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.45); display:block; transition:width .2s,background .2s; }
+  .rts2-dots i.on { background:#fff; width:18px; border-radius:3px; }
+  .rts2-barra { flex-shrink:0; display:flex; align-items:center; justify-content:center; gap:40px; padding:14px 0 28px; }
+  .rts2-thumb { width:44px; height:44px; border-radius:12px; border:2px solid #fff; overflow:hidden; background:#222 center/cover no-repeat; padding:0; cursor:pointer; display:grid; place-items:center; }
+  .rts2-thumb svg { width:20px; height:20px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .rts2-share { width:64px; height:64px; border-radius:50%; border:4px solid #fff; display:grid; place-items:center; background:none; cursor:pointer; padding:0; }
+  .rts2-share-in { width:50px; height:50px; border-radius:50%; background:#fff; display:grid; place-items:center; }
+  .rts2-share-in svg { width:22px; height:22px; stroke:#0D1B3E; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .rts2-cam { width:44px; height:44px; }
+  .rts2-toast { position:absolute; left:0; right:0; bottom:110px; text-align:center; z-index:4; opacity:0; transition:opacity .3s ease; pointer-events:none; }
+  .rts2-toast.show { opacity:1; }
+  .rts2-toast span { display:inline-block; padding:8px 16px; border-radius:999px; background:rgba(0,0,0,.65); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font:700 13px 'DM Sans',sans-serif; color:#fff; }
   .rtt-top-der { display:flex; align-items:center; gap:0.7rem; }
   .rtt-exclock { position:relative; width:2.7rem; height:2.7rem; flex-shrink:0; }
   .rtt-exclock svg { width:100%; height:100%; transform:rotate(-90deg); }
@@ -3617,20 +3631,26 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </div>
 </div>
 <!-- ══════════ HISTORIA DEL ENTRENO (foto + datos del entreno y del mes) ══════════ -->
-<div id="rts-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:10003;flex-direction:column;">
-  <div class="exs-body rts-body">
-    <div class="rtt-bar-top"><button class="exs-close" onclick="rtsCerrar()">‹ Volver</button><span class="mov-paso">Para tus historias</span></div>
-    <div class="rts-prev"><canvas id="rts-canvas" width="1080" height="1920"></canvas></div>
-    <div class="rts-estilos" id="rts-estilos"></div>
-    <label class="rts-hora-toggle" id="rts-hora-toggle" style="display:none;"><input type="checkbox" id="rts-hora-check" checked onchange="rtsHoraCambio(this)"> Mostrar hora</label>
-    <div class="rts-fotos">
-      <label class="rts-op"><input type="file" accept="image/*" capture="user" onchange="rtsFoto(this)" hidden>📷 Tomar foto</label>
-      <label class="rts-op"><input type="file" accept="image/*" onchange="rtsFoto(this)" hidden>🖼 Elegir foto</label>
-      <button type="button" class="rts-op" onclick="rtsSinFoto()">✨ Sin foto</button>
+<div id="rts-modal" style="display:none;position:fixed;inset:0;background:#000;z-index:10003;flex-direction:column;">
+  <div class="rts2-stage" id="rts2-stage">
+    <div class="rts2-frame" id="rts2-frame">
+      <canvas id="rts-canvas" width="1080" height="1920"></canvas>
+      <button type="button" class="rts2-ic rts2-ic-close" onclick="rtsCerrar()" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="rts2-ic-col">
+        <button type="button" class="rts2-ic" onclick="rtsAbrirGaleria()" aria-label="Elegir foto"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8"/></svg></button>
+        <button type="button" class="rts2-ic" id="rts2-ic-reloj" onclick="rtsToggleHora()" style="display:none;" aria-label="Mostrar u ocultar la hora"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></button>
+      </div>
+      <div class="rts2-chip" id="rts2-chip"><span id="rts2-chip-txt"></span></div>
+      <div class="rts2-dots" id="rts2-dots"></div>
+      <div class="rts2-toast" id="rts2-toast"><span id="rts2-toast-txt"></span></div>
     </div>
-    <button type="button" class="rtt-main-btn" onclick="rtsCompartir()">Compartir / Guardar imagen</button>
-    <div class="rts-tip">Se guarda en tu celular para subirla a tus historias de Instagram. ¡Etiquétame! 💙</div>
   </div>
+  <div class="rts2-barra">
+    <button type="button" class="rts2-thumb" id="rts2-thumb" aria-label="Foto"></button>
+    <button type="button" class="rts2-share" onclick="rtsCompartir()" aria-label="Compartir"><span class="rts2-share-in"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg></span></button>
+    <label class="rts2-ic rts2-cam" aria-label="Tomar foto"><input type="file" accept="image/*" capture="user" onchange="rtsFoto(this)" hidden><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label>
+  </div>
+  <input type="file" accept="image/*" id="rts2-galeria-input" onchange="rtsFoto(this)" hidden>
 </div>
 
 <div id="mov-modal" style="display:none;position:fixed;inset:0;background:var(--night);z-index:9999;flex-direction:column;">
@@ -6789,17 +6809,35 @@ function rtsDesdeHoy() {
   RTS.ultimo = { day: day, duracion: l.duracionSeg || 0, terminadoAntes: !!l.terminadoAntes, stats: {}, ts: l.ts };
   rtsAbrir();
 }
-function rtsPintarEstilos() {
-  var el = document.getElementById('rts-estilos'); if (!el) return;
+var RTS_ORDEN = RTS_ESTILOS_FUERZA.map(function(e) { return e[0]; });
+var RTS_NOMBRES = {}; RTS_ESTILOS_FUERZA.forEach(function(e) { RTS_NOMBRES[e[0]] = e[1]; });
+var RTS_CHIP_TIMER = null;
+function rtsPintarChip() {
+  var chip = document.getElementById('rts2-chip'), dots = document.getElementById('rts2-dots'), reloj = document.getElementById('rts2-ic-reloj');
+  if (!chip || !dots) return;
   if (RTS.modo === 'cardio') {
-    el.innerHTML = '<button type="button" class="on" disabled>🏃 Cardio</button>';
-  } else {
-    el.innerHTML = RTS_ESTILOS_FUERZA.map(function(e) {
-      return '<button type="button" class="' + (RTS.estilo === e[0] ? 'on' : '') + '" onclick="rtsEstilo(\'' + e[0] + '\',this)">' + e[1] + '</button>';
-    }).join('');
+    chip.classList.remove('show'); dots.style.display = 'none'; if (reloj) reloj.style.display = 'none';
+    return;
   }
-  var ht = document.getElementById('rts-hora-toggle');
-  if (ht) ht.style.display = (RTS.modo !== 'cardio' && RTS.estilo === 'a') ? 'flex' : 'none';
+  document.getElementById('rts2-chip-txt').textContent = RTS_NOMBRES[RTS.estilo] || '';
+  dots.style.display = 'flex';
+  dots.innerHTML = RTS_ORDEN.map(function(e) { return '<i class="' + (e === RTS.estilo ? 'on' : '') + '"></i>'; }).join('');
+  if (reloj) { reloj.style.display = (RTS.estilo === 'a') ? 'grid' : 'none'; reloj.style.opacity = RTS.horaOn === false ? '.45' : '1'; }
+  chip.classList.remove('show'); void chip.offsetWidth; chip.classList.add('show');
+  clearTimeout(RTS_CHIP_TIMER);
+  RTS_CHIP_TIMER = setTimeout(function() { chip.classList.remove('show'); }, 1200);
+}
+function rtsEstiloMover(dir) {
+  if (RTS.modo === 'cardio') return;
+  var i = RTS_ORDEN.indexOf(RTS.estilo), ni = (i + dir + RTS_ORDEN.length) % RTS_ORDEN.length;
+  RTS.estilo = RTS_ORDEN[ni];
+  rtsPintarChip();
+  rtsDibujar();
+}
+function rtsToggleHora() {
+  RTS.horaOn = RTS.horaOn === false ? true : false;
+  var ic = document.getElementById('rts2-ic-reloj'); if (ic) ic.style.opacity = RTS.horaOn === false ? '.45' : '1';
+  rtsDibujar();
 }
 function rtsAbrir(modo) {
   RTS.modo = modo === 'cardio' ? 'cardio' : 'fuerza';
@@ -6810,7 +6848,9 @@ function rtsAbrir(modo) {
     RTS.estilo = 'e';
   }
   document.getElementById('rts-modal').style.display = 'flex';
-  rtsPintarEstilos();
+  var toast = document.getElementById('rts2-toast'); if (toast) toast.classList.remove('show');
+  rtsPintarChip();
+  rtsPintarThumb();
   (document.fonts && document.fonts.load ? Promise.all([
     document.fonts.load('400 80px "Archivo Black"'),
     document.fonts.load('800 40px "DM Sans"'),
@@ -6819,17 +6859,54 @@ function rtsAbrir(modo) {
   ]) : Promise.resolve()).then(rtsDibujar, rtsDibujar);
 }
 function rtsCerrar() { document.getElementById('rts-modal').style.display = 'none'; }
+function rtsAbrirGaleria() { var el = document.getElementById('rts2-galeria-input'); if (el) el.click(); }
+function rtsPintarThumb() {
+  var t = document.getElementById('rts2-thumb'); if (!t) return;
+  if (RTS.img) { t.style.backgroundImage = 'url(' + RTS.img.src + ')'; t.innerHTML = ''; }
+  else { t.style.backgroundImage = 'none'; t.innerHTML = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8"/></svg>'; }
+}
 function rtsFoto(inp) {
   var f = inp.files && inp.files[0]; if (!f) return;
-  var img = new Image(); img.onload = function() { RTS.img = img; rtsDibujar(); }; img.src = URL.createObjectURL(f);
+  var img = new Image(); img.onload = function() { RTS.img = img; rtsPintarThumb(); rtsDibujar(); }; img.src = URL.createObjectURL(f);
   inp.value = '';
 }
-function rtsSinFoto() { RTS.img = null; rtsDibujar(); }
-function rtsEstilo(e, btn) {
-  RTS.estilo = e;
-  document.querySelectorAll('#rts-estilos button').forEach(function(x) { x.classList.toggle('on', x === btn); });
-  var ht = document.getElementById('rts-hora-toggle'); if (ht) ht.style.display = (e === 'a') ? 'flex' : 'none';
-  rtsDibujar();
+function rtsSinFoto() { RTS.img = null; rtsPintarThumb(); rtsDibujar(); }
+// Toque corto en la miniatura = elegir foto; toque sostenido (~600ms) = quitar la foto.
+var RTS_THUMB_T0 = 0;
+function rtsThumbDown() { RTS_THUMB_T0 = Date.now(); }
+function rtsThumbUp() { if (Date.now() - RTS_THUMB_T0 > 550) rtsSinFoto(); else rtsAbrirGaleria(); }
+// Deslizar sobre el canvas cambia de plantilla; en desktop, flechas o clic a los lados.
+var RTS_TOUCH_X0 = null, RTS_TOUCH_JUST = false;
+function rtsTouchStart(e) { RTS_TOUCH_X0 = e.touches[0].clientX; }
+function rtsTouchEnd(e) {
+  if (RTS_TOUCH_X0 == null) return;
+  var dx = e.changedTouches[0].clientX - RTS_TOUCH_X0; RTS_TOUCH_X0 = null;
+  RTS_TOUCH_JUST = true; setTimeout(function() { RTS_TOUCH_JUST = false; }, 500);
+  if (Math.abs(dx) < 40) return;
+  rtsEstiloMover(dx < 0 ? 1 : -1);
+}
+function rtsStageClick(e) {
+  if (RTS_TOUCH_JUST || RTS.modo === 'cardio') return;
+  var r = e.currentTarget.getBoundingClientRect(), x = e.clientX - r.left, w = r.width;
+  if (x < w / 3) rtsEstiloMover(-1); else if (x > w * 2 / 3) rtsEstiloMover(1);
+}
+function rtsKeydown(e) {
+  if (document.getElementById('rts-modal').style.display !== 'flex') return;
+  if (e.key === 'ArrowLeft') rtsEstiloMover(-1); else if (e.key === 'ArrowRight') rtsEstiloMover(1);
+}
+(function() {
+  var frame = document.getElementById('rts2-frame'), thumb = document.getElementById('rts2-thumb');
+  if (frame) { frame.addEventListener('touchstart', rtsTouchStart, { passive: true }); frame.addEventListener('touchend', rtsTouchEnd); frame.addEventListener('click', rtsStageClick); }
+  if (thumb) { thumb.addEventListener('pointerdown', rtsThumbDown); thumb.addEventListener('pointerup', rtsThumbUp); }
+  document.addEventListener('keydown', rtsKeydown);
+})();
+var RTS_TOAST_TIMER = null;
+function rtsToast(msg) {
+  var t = document.getElementById('rts2-toast'); if (!t) return;
+  document.getElementById('rts2-toast-txt').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(RTS_TOAST_TIMER);
+  RTS_TOAST_TIMER = setTimeout(function() { t.classList.remove('show'); }, 2200);
 }
 function rtsHoraCambio(chk) { RTS.horaOn = chk.checked; rtsDibujar(); }
 // Tarjeta de vidrio esmerilado: recorta la zona, dibuja una versión borrosa
@@ -7016,8 +7093,9 @@ function rtsCompartir() {
   cv.toBlob(function(b) {
     if (!b) return;
     var file = new File([b], 'mi-entreno-fridaactive.png', { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function() {}); return; }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function() {}); rtsToast('¡Listo! Etiquétame en tu historia'); return; }
     var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    rtsToast('¡Listo! Etiquétame en tu historia');
   }, 'image/png');
 }
 
