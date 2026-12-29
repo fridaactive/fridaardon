@@ -1088,6 +1088,16 @@
     .pl-sec-head p { font-size:1.02rem; }
   }
 
+  /* ── Active Club: recuadro arriba de las tarjetas de Planes ── */
+  @font-face{font-family:Fraunces;font-style:italic;font-weight:700;src:url(contenido/merch/fuentes/fraunces-latin-700-italic.woff2);font-display:swap}
+  .fa-club-card { background:#0D1B3E; border:1px solid rgba(245,236,203,0.35); border-radius:22px; padding:1.6rem 1.5rem; margin:0 0 1.5rem; text-align:center; }
+  .fa-club-kicker { font-size:0.74rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#F2C46B; }
+  .fa-club-line { font-size:0.95rem; color:#F3F5FB; margin-top:0.5rem; }
+  .fa-club-name { font-family:Fraunces,'DM Sans',sans-serif; font-style:italic; font-weight:700; font-size:2.3rem; color:#F5ECCB; line-height:1.1; margin-top:0.1rem; }
+  .fa-club-chips { display:flex; flex-wrap:wrap; gap:0.55rem; justify-content:center; margin-top:1.1rem; }
+  .fa-club-chip { border:1px solid rgba(245,236,203,0.4); color:#F5ECCB; font-size:0.78rem; font-weight:700; padding:0.42rem 0.95rem; border-radius:999px; }
+  @media (min-width:700px) { .fa-club-name { font-size:2.7rem; } }
+
   .pl-planes-note { position:relative; overflow:hidden; text-align:center; font-size:0.88rem; font-weight:700; color:#6B4F0A; background:#FCE8A8; border:1.5px solid #E8C765; box-shadow:0 4px 14px rgba(232,199,101,0.35); display:inline-block; padding:0.55rem 1.1rem; border-radius:100px; margin:-0.75rem auto 2rem; animation:plNotePulse 2.8s ease-in-out infinite; }
   .pl-planes-note::after { content:''; position:absolute; top:0; bottom:0; left:-40%; width:30%; background:linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent); transform:skewX(-20deg); animation:plNoteBrillo 2.8s ease-in-out infinite; pointer-events:none; }
   @keyframes plNotePulse { 0%,70%,100% { transform:scale(1); box-shadow:0 4px 14px rgba(232,199,101,0.35); } 85% { transform:scale(1.035); box-shadow:0 6px 22px rgba(232,199,101,0.55); } }
@@ -1417,6 +1427,19 @@
   .in-stat-lbl { font-size:0.68rem; color:var(--muted); }
   .in-stat-hl .in-stat-lbl { color:#E3EAFF; }
   .in-msg { display:block; background:var(--grad); border:1px solid rgba(245,236,203,0.25); border-radius:18px; padding:0.9rem 1rem; margin-bottom:0.9rem; }
+
+  /* ── Active Club: tarjeta de miembro (Inicio) ── */
+  @font-face{font-family:Fraunces;font-style:italic;font-weight:700;src:url(contenido/merch/fuentes/fraunces-latin-700-italic.woff2);font-display:swap}
+  .in-club-card { position:relative; background:linear-gradient(135deg, #1C55E5 0%, #0D1B3E 100%); border:1px solid rgba(245,236,203,0.35); border-radius:22px; padding:1.3rem 1.4rem; margin-bottom:0.9rem; }
+  .in-club-top { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; }
+  .in-club-tag { font-size:0.68rem; font-weight:800; letter-spacing:0.08em; color:#F2C46B; text-transform:uppercase; }
+  .in-club-desde { font-size:0.68rem; font-weight:700; letter-spacing:0.05em; color:#C9D3EC; text-transform:uppercase; }
+  .in-club-name { font-family:Fraunces,'DM Sans',sans-serif; font-style:italic; font-weight:700; font-size:2.1rem; color:#F5ECCB; line-height:1.05; margin-top:0.5rem; }
+  .in-club-sub { font-size:0.85rem; color:#E3EAFF; margin-top:0.4rem; max-width:22rem; }
+  .in-club-benefits { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:0 1rem; margin-bottom:0.9rem; }
+  .in-club-benefit { display:flex; align-items:center; gap:0.85rem; padding:0.75rem 0; font-size:0.86rem; color:var(--text); border-bottom:1px solid var(--border); }
+  .in-club-benefit:last-child { border-bottom:none; }
+  .in-club-benefit-num { width:22px; height:22px; border-radius:50%; background:var(--surface-2); color:var(--muted); font-size:0.72rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   .in-msg-lbl { display:block; font-size:0.6rem; font-weight:700; letter-spacing:0.15em; color:var(--cream); margin-bottom:0.35rem; }
   .in-msg-txt { display:block; font-size:0.85rem; line-height:1.5; color:var(--text); white-space:pre-wrap; }
   .in-section { font-family:'Archivo Black','DM Sans',sans-serif; font-size:0.95rem; letter-spacing:0.02em; margin:1.1rem 0 0.6rem; color:var(--text); }
@@ -2507,6 +2530,16 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
         <div class="pl-kicker">Planes</div>
         <h2>Tres formas de entrenar, tú eliges cuál se adapta a ti</h2>
       </div>
+      <div class="fa-club-card pl-reveal">
+        <div class="fa-club-kicker">Con cualquier plan</div>
+        <div class="fa-club-line">te vuelves miembro del</div>
+        <div class="fa-club-name">Active Club</div>
+        <div class="fa-club-chips">
+          <span class="fa-club-chip">Eventos gratis</span>
+          <span class="fa-club-chip">Marcas aliadas</span>
+          <span class="fa-club-chip">Comunidad</span>
+        </div>
+      </div>
       <div class="pl-planes-note-wrap pl-reveal" id="pl-planes-note-wrap">
         <div class="pl-planes-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:0.3rem;"><path d="M20.3 13.3 12.7 20.9a2 2 0 0 1-2.8 0L3 13.9V5a2 2 0 0 1 2-2h8.9c.5 0 1 .2 1.4.6l5 5c.8.8.8 2 0 2.7Z"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg>Promo de fin de año: 15% de descuento en diciembre en los planes 1:1</div>
       </div>
@@ -2528,7 +2561,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
               <li><span>✓</span> Descripción y video de cada ejercicio</li>
               <li><span>✓</span> Seguimiento de tu progreso en la plataforma</li>
               <li><span>✓</span> Descuentos exclusivos con marcas aliadas</li>
-              <li><span>✓</span> Clase mensual en comunidad, gratis</li>
+              <li><span>✓</span> Membresía Active Club: eventos gratis</li>
               <li><span>✓</span> Comunicación directa por el chat de tu cuenta para dudas puntuales</li>
             </ul>
           </details>
@@ -2550,7 +2583,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
               <li><span>✓</span> Sesiones en vivo por videollamada</li>
               <li><span>✓</span> Corrección de técnica en tiempo real</li>
               <li><span>✓</span> Ajustes a tu plan según tu progreso</li>
-              <li><span>✓</span> Clase mensual en comunidad, gratis</li>
+              <li><span>✓</span> Membresía Active Club: eventos gratis</li>
               <li><span>✓</span> Acceso a la plataforma con descuentos de marcas aliadas</li>
               <li><span>✓</span> Resolución de dudas puntuales sobre tu plan</li>
             </ul>
@@ -2573,7 +2606,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
               <li><span>✓</span> Servicio a domicilio: tu casa, gym, parque, etc.</li>
               <li><span>✓</span> Corrección de técnica y posturas</li>
               <li><span>✓</span> Plan y seguimiento personalizado sesión a sesión</li>
-              <li><span>✓</span> Clase mensual en comunidad, gratis</li>
+              <li><span>✓</span> Membresía Active Club: eventos gratis</li>
               <li><span>✓</span> Acceso a la plataforma con descuentos de marcas aliadas</li>
               <li><span>✓</span> Resolución de dudas puntuales sobre tu plan</li>
             </ul>
@@ -3739,6 +3772,26 @@ function inicioCounts() {
   return { mes: mes, semana: semana, racha: racha };
 }
 
+// Active Club: toda clienta con un plan activo es miembro. Tarjeta + lista
+// de beneficios que se muestra en Inicio (no aparece si el plan está bloqueado).
+function clubCardHtml() {
+  var desde = '';
+  if (CURRENT_PLAN_INIT) {
+    var d = new Date(CURRENT_PLAN_INIT + 'T00:00:00');
+    desde = 'DESDE ' + MESES_LARGOS[d.getMonth()].slice(0, 3).toUpperCase() + ' ' + d.getFullYear();
+  }
+  var beneficios = ['Eventos mensuales gratis', 'Descuentos con marcas aliadas', 'Camiseta oficial Active Club en eventos'];
+  return '<div class="in-club-card">'
+    + '<div class="in-club-top"><span class="in-club-tag">MIEMBRO</span>' + (desde ? '<span class="in-club-desde">' + desde + '</span>' : '') + '</div>'
+    + '<div class="in-club-name">Active Club</div>'
+    + '<div class="in-club-sub">Gracias a tu plan, eres parte de la comunidad.</div>'
+    + '</div>'
+    + '<div class="in-section"><span class="fa-marker">TUS</span> BENEFICIOS</div>'
+    + '<div class="in-club-benefits">' + beneficios.map(function(b, i) {
+        return '<div class="in-club-benefit"><span class="in-club-benefit-num">' + (i + 1) + '</span>' + escapeHtml(b) + '</div>';
+      }).join('') + '</div>';
+}
+
 function renderInicioTab() {
   var el = document.getElementById('inicio-content');
   if (!el) return;
@@ -3774,6 +3827,7 @@ function renderInicioTab() {
     h += '<div class="in-hero in-hero-static"><span class="in-hero-tag">TU PLAN</span><span class="in-hero-bottom"><span>'
       + '<span class="in-hero-title">Tu hora para ti</span><span class="in-hero-meta">Tus sesiones conmigo y tu progreso, en un solo lugar.</span></span></span></div>';
   }
+  h += clubCardHtml();
   if (logHoy) h += '<button type="button" class="in-ig-pill" onclick="rtsDesdeHoy()"><span class="ig-dot">' + RT_IG_SVG + '</span>Comparte tu entreno de hoy<small>' + Math.max(1, Math.round((logHoy.duracionSeg || 0) / 60)) + ' min ›</small></button>';
 
   // Orden: entreno de hoy → resumen (semana, mes, programa) → check-in → cómo te sientes → Mi ciclo → meta del mes
