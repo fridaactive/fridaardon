@@ -21,7 +21,7 @@ window.FA_NOVEDADES = [
     fecha: 'Domingo 24 de enero · 6:45 am',
     titulo: 'Run & Strength · New Year Edition',
     texto: 'Empieza tu año activa y en comunidad: clase de fuerza funcional al aire libre y luego corremos 3 km. Punto de encuentro: Presidente Plaza, entrada frente al Sheraton. Gratis si tienes un plan activo.',
-    puntos: ['Mat y equipo de entrenamiento', 'Camiseta oficial', 'Kit con productos de patrocinadores'],
+    puntos: ['Mat y equipo de entrenamiento', 'Camiseta oficial Active Club', 'Kit con productos de patrocinadores'],
     precios: [
       { texto: 'Entrada $20' }
     ],
