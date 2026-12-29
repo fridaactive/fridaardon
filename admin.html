@@ -2865,7 +2865,7 @@ var MESES_LARGOS_ADMIN = ['enero','febrero','marzo','abril','mayo','junio','juli
 // "Gestionar cliente" (client-detail, otra pantalla aparte) eran dos
 // lugares distintos sin forma clara de volver del uno al otro. Ahora todo
 // vive acá adentro, con pestañas, y "← Volver" siempre regresa a la lista.
-var acpState = { clientId: null, uid: null, portal: {}, tab: 'resumen' };
+var acpState = { clientId: null, uid: null, portal: {}, tab: 'resumen', cardioClientId: null, cardioDias: [] };
 
 function openAdminClientProfile(clientId) {
   var overlay = document.getElementById('acp-overlay');
@@ -2972,6 +2972,7 @@ function acpRenderShell() {
 
   content.innerHTML = html;
   if (acpState.tab === 'pagos') renderQuotation(clientId, c, 'acp-quotation');
+  if (acpState.tab === 'rutina') renderCardioDayPills();
 }
 
 // ── Resumen sin vincular todavía: explica qué es el portal y ofrece el
@@ -3154,7 +3155,54 @@ function renderAcpRutinaHtml(clientId, c) {
       + '<div id="rt-paste-msg" class="acp-rt-paste-msg"></div>'
       + '<button type="button" class="acp-rt-main" onclick="rutinaPegarPublicar(\'' + clientId + '\')">Publicar en su cuenta</button></div>';
   }
+  html += renderAcpCardioHtml(clientId, c);
   return html;
+}
+
+// ── Cardio asignado: días de la semana en que le toca cardio, con un texto
+// corto (ej. "Caminar") y los minutos sugeridos. Se copia a su portal para
+// que le aparezca en Inicio esos días. Cambio aditivo, no toca rutina/auth.
+var CARDIO_DAY_NAMES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+function renderAcpCardioHtml(clientId, c) {
+  if (acpState.cardioClientId !== clientId) {
+    acpState.cardioClientId = clientId;
+    acpState.cardioDias = (c.cardio && c.cardio.dias) ? c.cardio.dias.slice() : [];
+  }
+  var html = '<div class="card acp-rt" style="margin-top:0.8rem;">';
+  html += '<div class="card-label">🏃 Cardio asignado</div>';
+  html += '<div class="acp-rt-meta" style="margin-bottom:0.6rem;">Los días que marques, le aparece en Inicio para que registre su cardio.</div>';
+  html += '<div id="acp-cardio-days" style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.7rem;"></div>';
+  html += '<input type="text" id="acp-cardio-texto" placeholder="Ej: Caminar" value="' + escapeHtmlAdmin((c.cardio && c.cardio.texto) || '') + '" style="width:100%;box-sizing:border-box;padding:0.6rem 0.7rem;border:1px solid var(--border);border-radius:10px;font-size:0.82rem;font-family:inherit;margin-bottom:0.5rem;">';
+  html += '<input type="number" id="acp-cardio-minutos" placeholder="Minutos sugeridos (ej: 30)" value="' + ((c.cardio && c.cardio.minutos) || '') + '" style="width:100%;box-sizing:border-box;padding:0.6rem 0.7rem;border:1px solid var(--border);border-radius:10px;font-size:0.82rem;font-family:inherit;margin-bottom:0.7rem;">';
+  html += '<button type="button" class="acp-rt-main" onclick="saveClientCardio(\'' + clientId + '\')">Guardar cardio</button>';
+  html += '</div>';
+  return html;
+}
+function renderCardioDayPills() {
+  var el = document.getElementById('acp-cardio-days'); if (!el) return;
+  var sel = acpState.cardioDias || [];
+  el.innerHTML = CARDIO_DAY_NAMES.map(function(d, i) {
+    var on = sel.indexOf(i) !== -1;
+    return '<button type="button" data-i="' + i + '" style="padding:0.4rem 0.7rem;border-radius:100px;border:1.5px solid ' + (on ? 'var(--blue)' : 'var(--border)') + ';background:' + (on ? 'var(--blue)' : '#fff') + ';color:' + (on ? '#fff' : 'var(--text)') + ';font-size:0.72rem;font-weight:700;font-family:\'DM Sans\',sans-serif;cursor:pointer;">' + d + '</button>';
+  }).join('');
+  el.querySelectorAll('button').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var i = parseInt(this.getAttribute('data-i'), 10);
+      var idx = sel.indexOf(i);
+      if (idx === -1) sel.push(i); else sel.splice(idx, 1);
+      renderCardioDayPills();
+    });
+  });
+}
+function saveClientCardio(clientId) {
+  var dias = (acpState.cardioDias || []).slice().sort();
+  var texto = (document.getElementById('acp-cardio-texto').value || '').trim();
+  var minutos = parseInt(document.getElementById('acp-cardio-minutos').value, 10) || null;
+  var cardio = dias.length ? { dias: dias, texto: texto, minutos: minutos } : null;
+  CLIENTS[clientId] = CLIENTS[clientId] || {};
+  CLIENTS[clientId].cardio = cardio;
+  fbSet('clients/' + clientId + '/cardio', cardio);
+  alert(cardio ? '✓ Cardio guardado. Le aparece en Inicio los días que marcaste.' : '✓ Se quitó el cardio asignado.');
 }
 
 // ── Pegar la rutina que arma Claude (JSON) y publicarla en rutinas/{id}.

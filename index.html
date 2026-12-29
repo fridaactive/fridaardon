@@ -360,6 +360,8 @@
   .rts-estilos { display:flex; gap:0.4rem; justify-content:center; }
   .rts-estilos button { border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:999px; padding:0.4rem 0.9rem; font:800 0.74rem 'DM Sans',sans-serif; cursor:pointer; }
   .rts-estilos button.on { background:#fff; color:#0D1B3E; border-color:#fff; }
+  .rts-hora-toggle { display:flex; align-items:center; justify-content:center; gap:0.4rem; color:#A3B0D1; font:700 0.76rem 'DM Sans',sans-serif; margin-top:0.6rem; cursor:pointer; }
+  .rts-hora-toggle input { width:16px; height:16px; }
   .rts-fotos { display:flex; gap:0.5rem; }
   .rts-op { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:14px; padding:0.7rem 0.3rem; font:800 0.78rem 'DM Sans',sans-serif; cursor:pointer; }
   .rts-tip { text-align:center; font-size:0.75rem; color:var(--muted); }
@@ -1095,6 +1097,7 @@
 
   /* ── Active Club: recuadro arriba de las tarjetas de Planes ── */
   @font-face{font-family:Fraunces;font-style:italic;font-weight:700;src:url(contenido/merch/fuentes/fraunces-latin-700-italic.woff2);font-display:swap}
+  @font-face{font-family:Unbounded;font-style:normal;font-weight:900;src:url(contenido/merch/fuentes/unbounded-latin-900-normal.woff2);font-display:swap}
   .fa-club-card { background:#0D1B3E; border:1px solid rgba(245,236,203,0.35); border-radius:22px; padding:1.6rem 1.5rem; margin:0 0 1.5rem; text-align:center; }
   .fa-club-kicker { font-size:0.74rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#F2C46B; }
   .fa-club-line { font-size:0.95rem; color:#F3F5FB; margin-top:0.5rem; }
@@ -1458,6 +1461,18 @@
   .in-evt-title { display:block; font-size:0.95rem; font-weight:800; margin-top:0.25rem; }
   .in-evt-sub { display:block; font-size:0.78rem; color:var(--muted); margin-top:0.1rem; }
   .in-evt-arrow { flex-shrink:0; font-size:1.3rem; color:#F2C46B; }
+  .in-cardio-card { position:relative; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; width:100%; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:0.9rem 1.1rem; margin-bottom:0.9rem; text-align:left; cursor:pointer; font-family:'DM Sans',sans-serif; color:var(--text); }
+  .in-cardio-card.done { cursor:default; }
+  .in-cardio-kicker { display:block; font-size:0.64rem; font-weight:800; letter-spacing:0.08em; color:var(--blue); text-transform:uppercase; }
+  .in-cardio-arrow { flex-shrink:0; font-size:1.3rem; color:var(--blue); }
+  .in-cardio-link { display:block; width:100%; background:none; border:none; text-align:center; font-size:0.74rem; font-weight:700; color:var(--muted); text-decoration:underline; cursor:pointer; font-family:'DM Sans',sans-serif; margin:0.3rem 0 0.9rem; }
+  .cardio-tipos { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.3rem; }
+  .cardio-tipo-chip { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:100px; padding:0.45rem 0.85rem; font:700 0.76rem 'DM Sans',sans-serif; cursor:pointer; }
+  .cardio-tipo-chip.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .cardio-field-lbl { display:block; font-size:0.72rem; font-weight:700; color:var(--muted); margin:0.9rem 0 0.4rem; text-transform:uppercase; letter-spacing:0.04em; }
+  .cardio-input { width:100%; box-sizing:border-box; padding:0.75rem 0.9rem; border:1px solid var(--border); border-radius:12px; font-size:0.9rem; font-family:inherit; color:var(--text); background:var(--surface); }
+  .cardio-pace { font-size:0.8rem; color:var(--muted); margin-top:0.6rem; text-align:center; }
+  .cardio-save-row { display:flex; flex-direction:column; gap:0.6rem; margin-top:1.1rem; }
   .in-chat-banner { display:flex; align-items:center; gap:0.7rem; width:100%; background:var(--blue); border:none; border-radius:16px; padding:0.85rem 1rem; margin-bottom:0.9rem; text-align:left; cursor:pointer; font-family:'DM Sans',sans-serif; color:#fff; animation:fa-chat-pulse 1.6s ease-in-out infinite; }
   .in-chat-banner-ico { font-size:1.3rem; flex-shrink:0; }
   .in-chat-banner-txt { flex:1; min-width:0; }
@@ -3504,6 +3519,16 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   </div>
 </div>
 
+<div id="cardio-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:flex-end;justify-content:center;overflow-y:auto;">
+  <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-sizing:border-box;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <div style="font-size:1rem;font-weight:700;color:var(--text);">🏃 Registrar cardio</div>
+      <button onclick="closeCardioModal()" style="background:none;border:none;font-size:1.2rem;color:var(--muted);cursor:pointer;padding:0.25rem;">✕</button>
+    </div>
+    <div id="cardio-modal-body"></div>
+  </div>
+</div>
+
 <div id="ficha-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:flex-end;justify-content:center;overflow-y:auto;">
   <div style="background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-sizing:border-box;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
@@ -3596,7 +3621,8 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
   <div class="exs-body rts-body">
     <div class="rtt-bar-top"><button class="exs-close" onclick="rtsCerrar()">‹ Volver</button><span class="mov-paso">Para tus historias</span></div>
     <div class="rts-prev"><canvas id="rts-canvas" width="1080" height="1920"></canvas></div>
-    <div class="rts-estilos" id="rts-estilos"><button type="button" class="on" onclick="rtsEstilo('a',this)">Estilo 1</button><button type="button" onclick="rtsEstilo('c',this)">Estilo 2</button></div>
+    <div class="rts-estilos" id="rts-estilos"></div>
+    <label class="rts-hora-toggle" id="rts-hora-toggle" style="display:none;"><input type="checkbox" id="rts-hora-check" checked onchange="rtsHoraCambio(this)"> Mostrar hora</label>
     <div class="rts-fotos">
       <label class="rts-op"><input type="file" accept="image/*" capture="user" onchange="rtsFoto(this)" hidden>📷 Tomar foto</label>
       <label class="rts-op"><input type="file" accept="image/*" onchange="rtsFoto(this)" hidden>🖼 Elegir foto</label>
@@ -3870,6 +3896,105 @@ function openEventoModal() {
 }
 function closeEventoModal() { var el = document.getElementById('evento-modal'); if (el) el.style.display = 'none'; }
 
+// ── Cardio: Frida asigna días (clients/{id}/cardio), la clienta lo registra ──
+function cardioHoyAsignado() {
+  return !!(CARDIO_PLAN && CARDIO_PLAN.dias && CARDIO_PLAN.dias.indexOf(new Date().getDay()) !== -1);
+}
+function cardioLogHoy() {
+  return ((CURRENT_PORTAL_DATA && CURRENT_PORTAL_DATA.cardioLog) || {})[localKey(new Date())] || null;
+}
+function cardioResumenTxt(log) {
+  var partes = [CARDIO_TIPOS_LBL[log.tipo] || log.tipo || 'Cardio', log.minutos + ' min'];
+  if (log.km) partes.push(log.km + ' km');
+  return partes.join(' · ');
+}
+function cardioCardHtml() {
+  if (!cardioHoyAsignado()) return '';
+  var log = cardioLogHoy();
+  if (log) {
+    return '<div class="in-cardio-card done"><span><span class="in-cardio-kicker">✓ Ya hiciste tu cardio</span>'
+      + '<span class="in-evt-title">🏃 ' + escapeHtml(cardioResumenTxt(log)) + '</span>'
+      + '<span class="in-evt-sub">¡Bien hecho! Cuenta para tu mes.</span></span></div>';
+  }
+  var detalle = (CARDIO_PLAN.texto ? escapeHtml(CARDIO_PLAN.texto) : 'Cardio') + (CARDIO_PLAN.minutos ? ' · ' + CARDIO_PLAN.minutos + ' min' : '');
+  return '<button type="button" class="in-cardio-card" onclick="openCardioModal()"><span><span class="in-cardio-kicker">Hoy toca cardio</span>'
+    + '<span class="in-evt-title">Tu plan: ' + detalle + '</span>'
+    + '<span class="in-evt-sub">Toca para registrarlo</span></span>'
+    + '<span class="in-cardio-arrow" aria-hidden="true">›</span></button>';
+}
+function cardioLinkHtml() {
+  if (cardioHoyAsignado()) return '';
+  return '<button type="button" class="in-cardio-link" onclick="openCardioModal()">+ Registrar un cardio</button>';
+}
+
+var CARDIO_TIPOS = ['Caminata', 'Carrera', 'Bicicleta', 'Spinning', 'Escaladora', 'Elíptica', 'Caminadora', 'Natación', 'Baile', 'Senderismo', 'Otro'];
+var CARDIO_TIPOS_LBL = { Caminata: 'Caminata', Carrera: 'Carrera', Bicicleta: 'Bicicleta', Spinning: 'Spinning', Escaladora: 'Escaladora', Elíptica: 'Elíptica', Caminadora: 'Caminadora', Natación: 'Natación', Baile: 'Baile', Senderismo: 'Senderismo', Otro: 'Cardio' };
+var CARDIO_FORM = { tipo: 'Caminata', minutos: '', km: '' };
+
+function openCardioModal() {
+  CARDIO_FORM = { tipo: 'Caminata', minutos: '', km: '' };
+  var el = document.getElementById('cardio-modal'); if (!el) return;
+  el.style.display = 'flex';
+  renderCardioModalBody();
+}
+function closeCardioModal() { var el = document.getElementById('cardio-modal'); if (el) el.style.display = 'none'; }
+function cardioSetTipo(t) { CARDIO_FORM.tipo = t; renderCardioModalBody(); }
+function cardioPaceTxt() {
+  var min = parseFloat(CARDIO_FORM.minutos), km = parseFloat(CARDIO_FORM.km);
+  if (!min || !km) return '';
+  if (CARDIO_FORM.tipo === 'Bicicleta') return (km / (min / 60)).toFixed(1) + ' km/h';
+  var pace = min / km, paceMin = Math.floor(pace), paceSec = Math.round((pace - paceMin) * 60);
+  if (paceSec === 60) { paceMin++; paceSec = 0; }
+  return paceMin + ':' + String(paceSec).padStart(2, '0') + ' min/km';
+}
+function cardioOnInput() {
+  var minEl = document.getElementById('cardio-min-input'), kmEl = document.getElementById('cardio-km-input');
+  CARDIO_FORM.minutos = minEl ? minEl.value : '';
+  CARDIO_FORM.km = kmEl ? kmEl.value : '';
+  var p = document.getElementById('cardio-pace-txt');
+  if (p) p.textContent = cardioPaceTxt() ? ('Ritmo: ' + cardioPaceTxt()) : '';
+}
+function renderCardioModalBody() {
+  var body = document.getElementById('cardio-modal-body'); if (!body) return;
+  var h = '<div class="cardio-field-lbl">Tipo</div><div class="cardio-tipos">'
+    + CARDIO_TIPOS.map(function(t) { return '<button type="button" class="cardio-tipo-chip' + (CARDIO_FORM.tipo === t ? ' on' : '') + '" onclick="cardioSetTipo(\'' + t + '\')">' + escapeHtml(CARDIO_TIPOS_LBL[t]) + '</button>'; }).join('')
+    + '</div>';
+  h += '<div class="cardio-field-lbl">Tiempo (minutos)</div><input type="number" inputmode="numeric" class="cardio-input" id="cardio-min-input" placeholder="Ej: 30" value="' + escapeHtml(CARDIO_FORM.minutos) + '" oninput="cardioOnInput()">';
+  h += '<div class="cardio-field-lbl">Distancia en km (opcional)</div><input type="number" inputmode="decimal" step="0.1" class="cardio-input" id="cardio-km-input" placeholder="Ej: 4.2" value="' + escapeHtml(CARDIO_FORM.km) + '" oninput="cardioOnInput()">';
+  h += '<div class="cardio-pace" id="cardio-pace-txt">' + (cardioPaceTxt() ? 'Ritmo: ' + cardioPaceTxt() : '') + '</div>';
+  h += '<div class="cardio-save-row"><button type="button" class="pf-bio-save" style="width:100%;padding:0.8rem;border-radius:100px;font-size:0.85rem;" onclick="guardarCardio()">Guardar mi cardio</button></div>';
+  body.innerHTML = h;
+}
+function guardarCardio() {
+  var minutos = parseInt(CARDIO_FORM.minutos, 10);
+  if (!minutos || minutos <= 0) { alert('Decime cuántos minutos hiciste cardio.'); return; }
+  var km = parseFloat(CARDIO_FORM.km) || null;
+  var key = localKey(new Date());
+  var log = { tipo: CARDIO_FORM.tipo, minutos: minutos, km: km, ritmo: cardioPaceTxt() || null, ts: Date.now() };
+  if (!CURRENT_PORTAL_DATA.cardioLog) CURRENT_PORTAL_DATA.cardioLog = {};
+  CURRENT_PORTAL_DATA.cardioLog[key] = log;
+  db().ref('clientasPortal/' + currentUid + '/cardioLog/' + key).set(log).catch(function(e) { console.warn('cardioLog error', e.message); });
+  if (!CURRENT_DIAS_ENTRENADOS[key]) {
+    CURRENT_DIAS_ENTRENADOS[key] = true;
+    db().ref('clientasPortal/' + currentUid + '/diasEntrenados/' + key).set(true).catch(function(e) { console.warn('diasEntrenados error', e.message); });
+    renderTrainingTracker(CURRENT_DIAS_ENTRENADOS);
+  }
+  renderInicioTab();
+  renderCardioDoneBody(log);
+}
+function renderCardioDoneBody(log) {
+  var body = document.getElementById('cardio-modal-body'); if (!body) return;
+  body.innerHTML = '<div style="text-align:center;padding:1rem 0;">'
+    + '<div style="font-size:2.2rem;">✅</div>'
+    + '<div style="font-weight:800;font-size:1rem;color:var(--text);margin-top:0.5rem;">¡Cardio registrado!</div>'
+    + '<div style="font-size:0.82rem;color:var(--muted);margin-top:0.3rem;">' + escapeHtml(cardioResumenTxt(log)) + '</div>'
+    + '<button type="button" class="pf-bio-save" style="width:100%;padding:0.8rem;border-radius:100px;font-size:0.85rem;margin-top:1.2rem;" onclick="cardioCrearHistoria()">📸 Crear mi historia</button>'
+    + '<button type="button" onclick="closeCardioModal()" style="width:100%;background:none;border:none;color:var(--muted);font-size:0.8rem;margin-top:0.7rem;cursor:pointer;">Cerrar</button>'
+    + '</div>';
+  RTS.cardio = { tipo: log.tipo, minutos: log.minutos, km: log.km, ritmo: log.ritmo, fecha: new Date(log.ts) };
+}
+function cardioCrearHistoria() { closeCardioModal(); rtsAbrir('cardio'); }
+
 function renderInicioTab() {
   var el = document.getElementById('inicio-content');
   if (!el) return;
@@ -3907,6 +4032,7 @@ function renderInicioTab() {
   }
   h += chatBannerHtml();
   h += eventoClubCardHtml();
+  h += cardioCardHtml();
   if (logHoy) h += '<button type="button" class="in-ig-pill" onclick="rtsDesdeHoy()"><span class="ig-dot">' + RT_IG_SVG + '</span>Comparte tu entreno de hoy<small>' + Math.max(1, Math.round((logHoy.duracionSeg || 0) / 60)) + ' min ›</small></button>';
 
   // Orden: entreno de hoy → resumen (semana, mes, programa) → check-in → cómo te sientes → Mi ciclo → meta del mes
@@ -3917,7 +4043,7 @@ function renderInicioTab() {
             : '<div class="in-stat"><span class="in-stat-num in-cream">' + escapeHtml(meta || '-') + '</span><span class="in-stat-lbl">meta del mes</span></div>')
     + '</div>';
   h += rewardsInicioHtml(c);
-
+  h += cardioLinkHtml();
 
 
   el.innerHTML = h;
@@ -3942,6 +4068,17 @@ function loadPremioMes() {
   if (!currentClientId) return;
   db().ref('clients/' + currentClientId + '/premioMes').once('value').then(function(snap) {
     PREMIO_MES = snap.val() || null;
+    renderInicioTab();
+  }).catch(function() {});
+}
+
+// El cardio asignado (días de la semana + texto + minutos) lo define Frida
+// en su panel y llega en clients/{id}/cardio, igual que premioMes.
+var CARDIO_PLAN = null; // { dias:[0-6], texto, minutos }
+function loadCardioPlan() {
+  if (!currentClientId) return;
+  db().ref('clients/' + currentClientId + '/cardio').once('value').then(function(snap) {
+    CARDIO_PLAN = snap.val() || null;
     renderInicioTab();
   }).catch(function() {});
 }
@@ -5338,6 +5475,7 @@ function renderPortalScreen(portal, perfil) {
   renderTrainingTracker(portal.diasEntrenados || {});
   loadPlanInfo();
   loadPremioMes();
+  loadCardioPlan();
   loadAnuncios();
   initChatListener();
   loadBeneficios();
@@ -6615,6 +6753,8 @@ window.addEventListener('resize', function() {
 // Imagen 1080×1920 con su foto (o fondo de marca) y encima los datos del
 // entreno (día, tiempo, ejercicios) y del mes (entrenos que lleva).
 var RTS = { img: null };
+var RTS_LOGO_IMG = new Image(); RTS_LOGO_IMG.src = 'contenido/imagenes/fa-blanco.png';
+var RTS_ESTILOS_FUERZA = [['a', 'Clásica'], ['b', 'Centrada'], ['c', 'Costado'], ['d', 'Cristal']];
 function rtsDatos() {
   var d = RTT || RTS.ultimo || {};
   var hoy = new Date(), ym = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0');
@@ -6623,7 +6763,17 @@ function rtsDatos() {
   if (!(CURRENT_DIAS_ENTRENADOS || {})[localKey(hoy)]) mes++; // el de hoy cuenta aunque todavía no se haya guardado
   var meta = 0; try { meta = typeof metaDelMes === 'function' ? metaDelMes() : 0; } catch (e) {}
   var st = d.stats || {};
-  return { dia: (d.day && d.day.name) || 'Mi entreno', seg: d.duracion || 0, ejercicios: nEx, mes: mes, meta: meta, series: st.series || 0, libras: st.libras || 0, antes: !!d.terminadoAntes, fecha: hoy };
+  // Hora de fin del entreno: la del log guardado si se comparte después, o ahora mismo.
+  var ts = d.ts || Date.now();
+  return { dia: (d.day && d.day.name) || 'Mi entreno', seg: d.duracion || 0, ejercicios: nEx, mes: mes, meta: meta, series: st.series || 0, libras: st.libras || 0, antes: !!d.terminadoAntes, fecha: new Date(ts), ts: ts };
+}
+// El cardio que acaba de registrar (ver guardarCardio()), para la plantilla 5.
+function rtsDatosCardio() {
+  var log = RTS.cardio || {};
+  var hoy = new Date(), ym = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0');
+  var mes = Object.keys(CURRENT_DIAS_ENTRENADOS || {}).filter(function(k) { return CURRENT_DIAS_ENTRENADOS[k] && k.indexOf(ym) === 0; }).length;
+  var fecha = log.fecha instanceof Date ? log.fecha : new Date(log.fecha || Date.now());
+  return { tipo: log.tipo || 'Cardio', minutos: log.minutos || 0, km: log.km || null, ritmo: log.ritmo || '', fecha: fecha, mes: mes };
 }
 // Si ya entrenó hoy y cerró la pantalla final, puede volver a armar y
 // compartir su historia desde la pestaña Rutina (con el último entreno de hoy).
@@ -6636,13 +6786,37 @@ var RT_IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function rtsDesdeHoy() {
   var l = rtUltimoLogHoy(); if (!l) return;
   var day = ((currentRutinaData && currentRutinaData.days) || []).filter(function(d) { return d.id === l.dayId; })[0] || { name: l.dayName, blocks: [] };
-  RTS.ultimo = { day: day, duracion: l.duracionSeg || 0, terminadoAntes: !!l.terminadoAntes, stats: {} };
+  RTS.ultimo = { day: day, duracion: l.duracionSeg || 0, terminadoAntes: !!l.terminadoAntes, stats: {}, ts: l.ts };
   rtsAbrir();
 }
-function rtsAbrir() {
-  if (RTT) RTS.ultimo = { day: RTT.day, duracion: RTT.duracion, terminadoAntes: RTT.terminadoAntes, stats: RTT.stats };
+function rtsPintarEstilos() {
+  var el = document.getElementById('rts-estilos'); if (!el) return;
+  if (RTS.modo === 'cardio') {
+    el.innerHTML = '<button type="button" class="on" disabled>🏃 Cardio</button>';
+  } else {
+    el.innerHTML = RTS_ESTILOS_FUERZA.map(function(e) {
+      return '<button type="button" class="' + (RTS.estilo === e[0] ? 'on' : '') + '" onclick="rtsEstilo(\'' + e[0] + '\',this)">' + e[1] + '</button>';
+    }).join('');
+  }
+  var ht = document.getElementById('rts-hora-toggle');
+  if (ht) ht.style.display = (RTS.modo !== 'cardio' && RTS.estilo === 'a') ? 'flex' : 'none';
+}
+function rtsAbrir(modo) {
+  RTS.modo = modo === 'cardio' ? 'cardio' : 'fuerza';
+  if (RTS.modo === 'fuerza') {
+    if (RTT) RTS.ultimo = { day: RTT.day, duracion: RTT.duracion, terminadoAntes: RTT.terminadoAntes, stats: RTT.stats, ts: Date.now() };
+    if (!RTS.estilo || RTS.estilo === 'e') RTS.estilo = 'a';
+  } else {
+    RTS.estilo = 'e';
+  }
   document.getElementById('rts-modal').style.display = 'flex';
-  (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 80px "Archivo Black"'), document.fonts.load('800 40px "DM Sans"')]) : Promise.resolve()).then(rtsDibujar, rtsDibujar);
+  rtsPintarEstilos();
+  (document.fonts && document.fonts.load ? Promise.all([
+    document.fonts.load('400 80px "Archivo Black"'),
+    document.fonts.load('800 40px "DM Sans"'),
+    document.fonts.load('900 76px Unbounded'),
+    document.fonts.load('italic 700 92px Fraunces')
+  ]) : Promise.resolve()).then(rtsDibujar, rtsDibujar);
 }
 function rtsCerrar() { document.getElementById('rts-modal').style.display = 'none'; }
 function rtsFoto(inp) {
@@ -6651,10 +6825,38 @@ function rtsFoto(inp) {
   inp.value = '';
 }
 function rtsSinFoto() { RTS.img = null; rtsDibujar(); }
-function rtsEstilo(e, btn) { RTS.estilo = e; document.querySelectorAll('#rts-estilos button').forEach(function(x) { x.classList.toggle('on', x === btn); }); rtsDibujar(); }
-// Diseño minimalista (tipo apps de running): su foto limpia, letras blancas
-// y pocos datos. 3 estilos para elegir.
+function rtsEstilo(e, btn) {
+  RTS.estilo = e;
+  document.querySelectorAll('#rts-estilos button').forEach(function(x) { x.classList.toggle('on', x === btn); });
+  var ht = document.getElementById('rts-hora-toggle'); if (ht) ht.style.display = (e === 'a') ? 'flex' : 'none';
+  rtsDibujar();
+}
+function rtsHoraCambio(chk) { RTS.horaOn = chk.checked; rtsDibujar(); }
+// Tarjeta de vidrio esmerilado: recorta la zona, dibuja una versión borrosa
+// de la foto (o el degradé de marca) y encima un velo + borde blancos.
+function rtsCristalCard(x, img, X, Y, Wc, Hc, rad, W, H) {
+  x.save();
+  x.beginPath(); x.roundRect(X, Y, Wc, Hc, rad); x.clip();
+  if (img) {
+    x.filter = 'blur(26px)';
+    var iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(W / iw, H / ih);
+    x.drawImage(img, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
+    x.filter = 'none';
+  } else {
+    var g = x.createLinearGradient(0, Y, 0, Y + Hc); g.addColorStop(0, '#2B2B2E'); g.addColorStop(1, '#0E0E10'); x.fillStyle = g; x.fillRect(X, Y, Wc, Hc);
+  }
+  x.fillStyle = 'rgba(255,255,255,0.16)'; x.fillRect(X, Y, Wc, Hc);
+  x.restore();
+  x.strokeStyle = 'rgba(255,255,255,0.35)'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(X, Y, Wc, Hc, rad); x.stroke();
+}
+function rtsHoraTxt(ts) {
+  var d = new Date(ts), h = d.getHours(), m = d.getMinutes(), h12 = h % 12; if (h12 === 0) h12 = 12;
+  return { principal: h12 + ':' + String(m).padStart(2, '0'), sufijo: ' ' + (h >= 12 ? 'p.m.' : 'a.m.') };
+}
+// 5 plantillas para compartir el entreno: 4 de fuerza (clásica/centrada/costado/cristal,
+// a elegir) y 1 de cardio (fija). Todas aceptan foto propia o el fondo de marca por defecto.
 function rtsDibujar() {
+  if (RTS.modo === 'cardio') { rtsDibujarCardio(); return; }
   var cv = document.getElementById('rts-canvas'), x = cv.getContext('2d'), W = 1080, H = 1920, r = rtsDatos(), est = RTS.estilo || 'a';
   x.clearRect(0, 0, W, H); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   if (RTS.img) {
@@ -6669,33 +6871,143 @@ function rtsDibujar() {
   // (Full body, Pierna completa, Glúteos…).
   var partesDia = String(r.dia).split('·'), foco = (partesDia.length > 1 ? partesDia.slice(1).join('·') : partesDia[0]).trim();
   foco = foco.charAt(0).toUpperCase() + foco.slice(1).toLowerCase();
-  var metaTxt = r.meta ? 'Día ' + r.mes + ' de ' + r.meta : 'Día ' + r.mes;
-  var txt = function(t, X, Y, peso, tam, alpha, align, esp, maxW) {
+  var fraccion = r.meta ? (r.mes + '/' + r.meta) : String(r.mes);
+  var txt = function(t, X, Y, peso, tam, alpha, align, esp, maxW, fontFam) {
     x.globalAlpha = alpha == null ? 1 : alpha; x.fillStyle = '#fff'; x.textAlign = align || 'left';
-    var f = tam; x.font = peso + ' ' + f + 'px "DM Sans", sans-serif';
-    if (maxW) while (x.measureText(t).width > maxW && f > 24) { f -= 2; x.font = peso + ' ' + f + 'px "DM Sans", sans-serif'; }
+    var buildFont = function(sz) {
+      if (fontFam === 'Fraunces italic') return 'italic 700 ' + sz + 'px Fraunces, serif';
+      if (fontFam === 'Unbounded') return '900 ' + sz + 'px Unbounded, sans-serif';
+      return peso + ' ' + sz + 'px "DM Sans", sans-serif';
+    };
+    var f = tam; x.font = buildFont(f);
+    if (maxW) while (x.measureText(t).width > maxW && f > 24) { f -= 2; x.font = buildFont(f); }
     if (x.letterSpacing !== undefined) x.letterSpacing = (esp || 0) + 'px';
     x.fillText(t, X, Y); x.globalAlpha = 1; if (x.letterSpacing !== undefined) x.letterSpacing = '0px';
   };
+  var lblMetaMes = function(colW) {
+    x.font = '400 30px "DM Sans", sans-serif';
+    return x.measureText('Entrenos del mes').width <= colW - 16 ? 'Entrenos del mes' : 'Meta del mes';
+  };
   x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 18;
   if (est === 'a') {
-    // Estilo 1 · entreno del día grande y, debajo, tiempo y meta del mes
-    sombra(H * 0.55);
-    txt('Entreno de hoy', 80, 1440, 400, 34, 0.75);
-    txt(foco, 80, 1540, 700, 96, 1, 'left', 0, W - 160);
-    txt('Tiempo', 80, 1660, 400, 34, 0.75); txt(min + ' min', 80, 1752, 700, 80, 1);
-    txt('Meta del mes', 550, 1660, 400, 34, 0.75); txt(metaTxt, 550, 1752, 700, 80, 1, 'left', 0, W - 630);
-    txt('fridaactive', 80, 1855, 500, 30, 0.8, 'left', 2);
-  } else {
-    // Estilo 2 · barra traslúcida con los 3 datos
+    // 1-clásica · foco del día grande abajo a la izquierda, con tiempo / entrenos del mes / hora
+    sombra(H * 0.5);
+    var showHora = RTS.horaOn !== false;
+    txt('Entreno de hoy', 80, 1430, 400, 32, 0.75);
+    txt(foco, 80, 1525, 700, 92, 1, 'left', 0, W - 160);
+    var colsY = 1650, valY = 1740;
+    if (showHora) {
+      var cw3 = (W - 160) / 3, xs = [80, 80 + cw3, 80 + cw3 * 2], hora = rtsHoraTxt(r.ts);
+      txt('Tiempo', xs[0], colsY, 400, 30, 0.75); txt(min + ' min', xs[0], valY, 700, 72, 1);
+      txt(lblMetaMes(cw3), xs[1], colsY, 400, 30, 0.75, 'left', 0, cw3 - 16); txt(fraccion, xs[1], valY, 700, 72, 1);
+      txt('Hora', xs[2], colsY, 400, 30, 0.75);
+      x.globalAlpha = 1; x.fillStyle = '#fff'; x.textAlign = 'left';
+      x.font = '700 72px "DM Sans", sans-serif'; x.fillText(hora.principal, xs[2], valY);
+      var w1 = x.measureText(hora.principal).width;
+      x.font = '700 40px "DM Sans", sans-serif'; x.fillText(hora.sufijo, xs[2] + w1, valY);
+    } else {
+      var cw2 = (W - 160) / 2, xs2 = [80, 80 + cw2];
+      txt('Tiempo', xs2[0], colsY, 400, 30, 0.75); txt(min + ' min', xs2[0], valY, 700, 72, 1);
+      txt(lblMetaMes(cw2), xs2[1], colsY, 400, 30, 0.75, 'left', 0, cw2 - 16); txt(fraccion, xs2[1], valY, 700, 72, 1);
+    }
+  } else if (est === 'b') {
+    // 2-centrada · todo centrado y apilado, valores en Unbounded
     x.shadowBlur = 0;
-    txt('fridaactive', 80, 130, 700, 34, 0.95, 'left', 2);
-    var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-    txt(r.fecha.getDate() + ' ' + MES[r.fecha.getMonth()], W - 80, 130, 400, 32, 0.85, 'right');
-    var y0 = 1560, h0 = 250;
-    x.fillStyle = 'rgba(0,0,0,0.42)'; x.beginPath(); x.roundRect(60, y0, W - 120, h0, 40); x.fill();
-    var cols = [[foco, 'entreno'], [min + ' min', 'tiempo'], [r.meta ? r.mes + ' de ' + r.meta : String(r.mes), 'meta del mes']], cw = (W - 120) / 3;
-    cols.forEach(function(c, i) { var X = 60 + cw * i + cw / 2; txt(c[0], X, y0 + 135, 700, 60, 1, 'center', 0, cw - 30); txt(c[1], X, y0 + 192, 400, 30, 0.75, 'center'); });
+    x.fillStyle = 'rgba(0,0,0,0.2)'; x.fillRect(0, 0, W, H);
+    var cx = W / 2;
+    var grupo = function(lbl, val, yLbl, yVal, maxW) {
+      txt(lbl, cx, yLbl, 700, 26, 0.85, 'center', 1.5);
+      txt(val, cx, yVal, 900, 76, 1, 'center', 0, maxW, 'Unbounded');
+    };
+    grupo('ENTRENO', foco, 650, 745, W - 120);
+    grupo('TIEMPO', min + ' min', 827, 923, W - 120);
+    grupo('META DEL MES', fraccion, 1005, 1101, W - 120);
+    txt('FRIDAACTIVE', cx, 1830, 700, 26, 0.7, 'center', 3);
+  } else if (est === 'c') {
+    // 3-costado · alineado a la derecha, valores en Fraunces itálica, con divisores finos
+    x.shadowBlur = 0;
+    var gh = x.createLinearGradient(0, 0, W, 0); gh.addColorStop(0, 'rgba(0,0,0,0)'); gh.addColorStop(0.45, 'rgba(0,0,0,0)'); gh.addColorStop(1, 'rgba(0,0,0,0.4)');
+    x.fillStyle = gh; x.fillRect(0, 0, W, H);
+    var rx = 1000;
+    var divider = function(y) { x.globalAlpha = 0.6; x.fillStyle = '#fff'; x.fillRect(rx - 70, y, 70, 2); x.globalAlpha = 1; };
+    txt('ENTRENO', rx, 610, 800, 20, 0.8, 'right', 6);
+    txt(foco, rx, 698, 700, 92, 1, 'right', 0, W - 180, 'Fraunces italic');
+    divider(744);
+    txt('TIEMPO', rx, 815, 800, 20, 0.8, 'right', 6);
+    txt(min + ' min', rx, 903, 700, 92, 1, 'right', 0, W - 180, 'Fraunces italic');
+    divider(949);
+    txt('ENTRENOS DEL MES', rx, 1020, 800, 20, 0.8, 'right', 6, W - 180);
+    txt(fraccion, rx, 1108, 700, 92, 1, 'right', 0, W - 180, 'Fraunces italic');
+    txt('FRIDAACTIVE', rx, 1830, 700, 20, 0.5, 'right', 6);
+  } else {
+    // 4-cristal · tarjeta esmerilada pegada abajo, con tiempo / series / entreno
+    x.shadowBlur = 0;
+    var cardX = 90, cardW = W - 180, cardBottom = H - 120, cardH = 520, cardY = cardBottom - cardH, cardR = 40;
+    rtsCristalCard(x, RTS.img, cardX, cardY, cardW, cardH, cardR, W, H);
+    var padX = cardX + 50;
+    txt(foco, padX, cardY + 98, 700, 64, 1, 'left', 0, cardW - 200, 'Fraunces italic');
+    txt(String(r.fecha.getDate()) + '.' + String(r.fecha.getMonth() + 1).padStart(2, '0'), cardX + cardW - 50, cardY + 94, 700, 20, 0.8, 'right', 2);
+    var cw3b = (cardW - 100) / 3, valY = cardY + 190, lblY = cardY + 212;
+    var col = function(i, val, suf, lbl) {
+      var X = padX + cw3b * i;
+      x.globalAlpha = 1; x.fillStyle = '#fff'; x.textAlign = 'left';
+      x.font = '700 56px "DM Sans", sans-serif'; x.fillText(val, X, valY);
+      if (suf) { var w = x.measureText(val).width; x.font = '700 28px "DM Sans", sans-serif'; x.fillText(suf, X + w + 4, valY); }
+      txt(lbl, X, lblY, 800, 16, 0.75);
+    };
+    col(0, String(min), ' min', 'TIEMPO');
+    col(1, String(r.series || 0), '', 'SERIES');
+    col(2, String(r.mes), r.meta ? '/' + r.meta : '', 'ENTRENO');
+  }
+  x.shadowBlur = 0;
+}
+// 5-cardio · única plantilla para días de cardio: distancia o tiempo en grande,
+// y debajo tiempo + ritmo (o km/h en bici) si registró distancia.
+function rtsDibujarCardio() {
+  var cv = document.getElementById('rts-canvas'), x = cv.getContext('2d'), W = 1080, H = 1920, r = rtsDatosCardio();
+  x.clearRect(0, 0, W, H); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  if (RTS.img) {
+    x.filter = 'contrast(1.05) saturate(0.95)';
+    var iw = RTS.img.naturalWidth, ih = RTS.img.naturalHeight, k = Math.max(W / iw, H / ih);
+    x.drawImage(RTS.img, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
+    x.filter = 'none';
+  } else {
+    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2B2B2E'); g.addColorStop(1, '#0E0E10'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  }
+  var ov = x.createLinearGradient(0, 0, 0, H);
+  ov.addColorStop(0, 'rgba(0,0,0,0.35)'); ov.addColorStop(0.25, 'rgba(0,0,0,0)'); ov.addColorStop(0.5, 'rgba(0,0,0,0)'); ov.addColorStop(1, 'rgba(0,0,0,0.6)');
+  x.fillStyle = ov; x.fillRect(0, 0, W, H);
+  x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 18;
+  var txt = function(t, X, Y, peso, tam, alpha, align, esp) {
+    x.globalAlpha = alpha == null ? 1 : alpha; x.fillStyle = '#fff'; x.textAlign = align || 'left';
+    x.font = peso + ' ' + tam + 'px "DM Sans", sans-serif';
+    if (x.letterSpacing !== undefined) x.letterSpacing = (esp || 0) + 'px';
+    x.fillText(t, X, Y); x.globalAlpha = 1; if (x.letterSpacing !== undefined) x.letterSpacing = '0px';
+  };
+  var DIAS = ['DOMINGO', 'LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES', 'VIERNES', 'SÁBADO'], MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+  var kicker = String(r.tipo).toUpperCase() + ' · ' + DIAS[r.fecha.getDay()] + ' ' + r.fecha.getDate() + ' ' + MES[r.fecha.getMonth()];
+  txt(kicker, 80, 108, 800, 22, 0.9, 'left', 4);
+  if (RTS_LOGO_IMG && RTS_LOGO_IMG.complete && RTS_LOGO_IMG.naturalHeight) {
+    var lh = 64, lw = RTS_LOGO_IMG.naturalWidth * (lh / RTS_LOGO_IMG.naturalHeight);
+    x.globalAlpha = 0.9; x.drawImage(RTS_LOGO_IMG, W - 80 - lw, 84, lw, lh); x.globalAlpha = 1;
+  }
+  var tieneKm = !!r.km;
+  var bigTxt = tieneKm ? r.km.toFixed(1) : String(r.minutos);
+  var bigSuf = tieneKm ? ' km' : ' min';
+  var bigBase = tieneKm ? 1550 : 1700;
+  x.globalAlpha = 1; x.fillStyle = '#fff'; x.textAlign = 'left';
+  x.font = '400 230px "Archivo Black", sans-serif'; x.fillText(bigTxt, 80, bigBase);
+  var bw = x.measureText(bigTxt).width;
+  x.font = '400 72px "Archivo Black", sans-serif'; x.fillText(bigSuf, 80 + bw + 10, bigBase);
+  x.shadowBlur = 0;
+  if (tieneKm) {
+    var lineY = bigBase + 70;
+    x.globalAlpha = 0.5; x.fillStyle = '#fff'; x.fillRect(80, lineY, W - 160, 1.5); x.globalAlpha = 1;
+    var statY1 = lineY + 56, statY2 = lineY + 88;
+    txt(r.minutos + ' min', 80, statY1, 700, 44, 1);
+    txt('TIEMPO', 80, statY2, 800, 20, 0.7, 'left', 3);
+    txt(r.ritmo || '', 500, statY1, 700, 44, 1);
+    txt(r.tipo === 'Bicicleta' ? 'KM/H' : 'RITMO /KM', 500, statY2, 800, 20, 0.7, 'left', 3);
   }
   x.shadowBlur = 0;
 }
