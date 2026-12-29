@@ -1430,7 +1430,12 @@
 
   /* ── Active Club: sello en Perfil y tarjeta del evento mensual (Inicio) ── */
   .pf-club-badge { display:inline-flex; align-items:center; gap:0.3rem; border:1px solid #F2C46B; color:#F2C46B; font-size:0.62rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.7rem; border-radius:999px; margin-top:0.5rem; }
-  .in-evt-card { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; width:100%; background:var(--surface); border:1px solid #F2C46B; border-radius:18px; padding:0.9rem 1.1rem; margin-bottom:0.9rem; text-align:left; cursor:pointer; font-family:'DM Sans',sans-serif; color:var(--text); }
+  .in-evt-card { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; width:100%; background:var(--surface); border:1px solid #F2C46B; border-radius:18px; padding:0.9rem 1.1rem; margin-bottom:0.9rem; text-align:left; cursor:pointer; font-family:'DM Sans',sans-serif; color:var(--text); animation:in-evt-glow 2.8s ease-in-out infinite; }
+  .in-evt-card.won { background:linear-gradient(135deg, rgba(242,196,107,0.2), var(--surface)); }
+  .in-evt-card::after { content:''; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(120deg, transparent, rgba(245,236,203,0.4), transparent); transform:skewX(-20deg); animation:in-evt-shine 3.4s ease-in-out infinite; }
+  .in-evt-card > * { position:relative; z-index:1; }
+  @keyframes in-evt-glow { 0%,100% { box-shadow:0 0 0 0 rgba(242,196,107,0.4), 0 4px 16px rgba(242,196,107,0.12); } 50% { box-shadow:0 0 0 6px rgba(242,196,107,0), 0 4px 20px rgba(242,196,107,0.3); } }
+  @keyframes in-evt-shine { 0% { left:-60%; } 45% { left:140%; } 100% { left:140%; } }
   .in-evt-kicker { display:block; font-size:0.64rem; font-weight:800; letter-spacing:0.08em; color:#F2C46B; text-transform:uppercase; }
   .in-evt-title { display:block; font-size:0.95rem; font-weight:800; margin-top:0.25rem; }
   .in-evt-sub { display:block; font-size:0.78rem; color:var(--muted); margin-top:0.1rem; }
@@ -1620,15 +1625,6 @@
 .in-checkin-btn{background:#1C55E5;color:#fff;font-weight:700;font-size:0.85rem;padding:0.55rem 0.95rem;border-radius:100px;white-space:nowrap;}
 .in-checkin.done{background:rgba(255,255,255,0.08);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,0.14);cursor:default;}
 .in-checkin-undo{background:none;border:none;color:rgba(255,255,255,0.6);font-size:0.7rem;text-decoration:underline;cursor:pointer;font-family:inherit;}
-.in-goal{margin-top:0.9rem;padding:1rem;border-radius:20px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;}
-.in-goal.won{background:linear-gradient(135deg,rgba(245,236,203,0.18),rgba(28,85,229,0.25));border-color:rgba(245,236,203,0.5);}
-.in-goal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;}
-.in-goal-num{font-family:'Archivo Black','DM Sans',sans-serif;font-size:1.5rem;line-height:1;}
-.in-goal-num small{font-size:0.85rem;opacity:0.6;}
-.in-goal-track{height:10px;border-radius:100px;background:rgba(255,255,255,0.12);overflow:hidden;}
-.in-goal-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#5b8bf5,#F5ECCB);transition:width 0.8s cubic-bezier(.2,.8,.2,1);}
-.in-goal-prize{font-size:0.78rem;margin-top:0.6rem;line-height:1.45;color:rgba(255,255,255,0.85);}
-.in-goal-prize b{color:#F5ECCB;}
 .in-med-count{margin-left:auto;font-family:'DM Sans',sans-serif;font-size:0.72rem;opacity:0.7;}
 .in-medals{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0.3rem;padding:0.9rem 0.6rem 0.8rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);}
 .in-med-path{position:absolute;left:12%;right:12%;top:2.75rem;height:4px;border-radius:100px;background:rgba(255,255,255,0.1);}
@@ -2174,18 +2170,6 @@ body.portal-dark .anuncio-text{font-size:.76rem!important;color:#F5ECCB!importan
 .cy-more[open] summary b{transform:rotate(180deg)}
 .cy-more[open] summary span{font-size:0;}
 .cy-more[open] summary span::after{content:'Ver menos';font-size:.78rem}
-.in-goal-how-txt{margin-top:.55rem;padding-top:.5rem;border-top:1px solid rgba(255,255,255,.1);font-size:.76rem;line-height:1.45;color:rgba(255,255,255,.8)}
-.in-goal-how-txt b{color:#F5ECCB}
-.in-goal-how{margin-top:.55rem;border-top:1px solid rgba(255,255,255,.1)}
-.in-goal-how summary{list-style:none;cursor:pointer;font-size:.74rem;font-weight:700;color:#F5ECCB;padding:.5rem 0 0;display:flex;align-items:center;gap:.35rem}
-.in-goal-how summary::-webkit-details-marker{display:none}
-.in-goal-how summary b{transition:transform .2s;display:inline-block}
-.in-goal-how[open] summary b{transform:rotate(180deg)}
-.in-goal-how ul{margin:.45rem 0 0;padding-left:1.1rem;font-size:.76rem;line-height:1.5;color:rgba(255,255,255,.85)}
-.in-goal-how li+li{margin-top:.25rem}
-.in-goal-gift{display:flex;align-items:flex-start;gap:.6rem;font-size:1.25rem;line-height:1.35;margin-top:.15rem}
-.in-goal-gift span{font-size:.95rem;font-weight:600;color:rgba(255,255,255,.9)}
-.in-goal-gift b{color:#F5ECCB}
 .in-goal-list{list-style:none;margin:.55rem 0 0;padding:0;display:flex;flex-direction:column;gap:.45rem}
 .in-goal-list li{display:flex;align-items:center;gap:.55rem;font-size:.8rem;line-height:1.4;color:rgba(255,255,255,.85);cursor:default}
 .in-goal-list li[onclick]{cursor:pointer}
@@ -2193,10 +2177,6 @@ body.portal-dark .anuncio-text{font-size:.76rem!important;color:#F5ECCB!importan
 .in-goal-list li small{color:rgba(255,255,255,.55)}
 .igl-ck{flex-shrink:0;width:1.25rem;height:1.25rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#fff}
 .in-goal-list li.ok .igl-ck{background:#34C77B;border-color:#34C77B}
-.in-goal-rq{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.65rem}
-.in-goal-rq span{font-size:.7rem;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:.28rem .6rem;color:rgba(255,255,255,.8)}
-.in-goal-rq span[onclick]{cursor:pointer;border-style:dashed}
-.in-goal-rq span.ok{background:rgba(124,203,106,.15);border-color:rgba(124,203,106,.45);color:#fff}
 .anuncio-btn{flex-shrink:0;margin-left:auto;background:#F5ECCB;color:#0B1B3F;border:none;border-radius:100px;padding:.35rem .7rem;font-size:.7rem;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 #D9C98E;white-space:nowrap}
 .anuncio-btn.done{background:rgba(124,203,106,.2);color:#BDF0AE;box-shadow:none;cursor:default}
 body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
@@ -3791,10 +3771,11 @@ var PROXIMO_EVENTO = {
   agenda: ['6:45 nos encontramos', '7:00 fuerza funcional (30 min)', '7:40 corremos 3 km']
 };
 function eventoClubCardHtml() {
-  return '<button type="button" class="in-evt-card" onclick="openEventoModal()">'
-    + '<span><span class="in-evt-kicker">Solo para miembros</span>'
+  var logrado = premioRequisitos(inicioCounts(), metaDelMes()).every(function(r) { return r.ok; });
+  return '<button type="button" class="in-evt-card' + (logrado ? ' won' : '') + '" onclick="openEventoModal()">'
+    + '<span><span class="in-evt-kicker">' + (logrado ? '✓ Ya ganaste tu entrada' : 'Solo para miembros') + '</span>'
     + '<span class="in-evt-title">' + escapeHtml(PROXIMO_EVENTO.tituloCorto) + '</span>'
-    + '<span class="in-evt-sub">Tu entrada es gratis</span></span>'
+    + '<span class="in-evt-sub">' + (logrado ? 'Nos vemos ahí 🎉' : 'Tu entrada es gratis') + '</span></span>'
     + '<span class="in-evt-arrow" aria-hidden="true">›</span>'
     + '</button>';
 }
@@ -3802,11 +3783,12 @@ function openEventoModal() {
   var el = document.getElementById('evento-modal'), body = document.getElementById('evento-modal-body');
   if (!el || !body) return;
   var c = inicioCounts(), meta = metaDelMes();
+  var logrado = premioRequisitos(c, meta).every(function(r) { return r.ok; });
   body.innerHTML = '<div class="in-evt-datos"><b>' + escapeHtml(PROXIMO_EVENTO.fechaHora) + '</b><br>' + escapeHtml(PROXIMO_EVENTO.lugar) + '</div>'
     + '<ul class="in-evt-agenda">' + PROXIMO_EVENTO.agenda.map(function(a) { return '<li>' + escapeHtml(a) + '</li>'; }).join('') + '</ul>'
-    + '<div class="in-evt-req-lbl">Para ganar tu entrada gratis, cumple esto este mes:</div>'
+    + '<div class="in-evt-req-lbl">' + (logrado ? '¡Ya ganaste tu entrada gratis! 🎉' : 'Para ganar tu entrada gratis, cumple esto este mes:') + '</div>'
     + premioRequisitosListHtml(c, meta)
-    + '<div class="in-evt-confirm">Cuando cumplas, confírmame por DM que vienes.</div>';
+    + '<div class="in-evt-confirm">' + (logrado ? 'Nos vemos ahí — confírmame por DM que vienes.' : 'Cuando cumplas, confírmame por DM que vienes.') + '</div>';
   el.style.display = 'flex';
 }
 function closeEventoModal() { var el = document.getElementById('evento-modal'); if (el) el.style.display = 'none'; }
@@ -4164,17 +4146,6 @@ function rewardsInicioHtml(c) {
   }
   h += sentirHtml();
   if ((((CURRENT_PORTAL_DATA || {}).cuestionario || {}).genero) !== 'Masculino') h += cicloInicioHtml();
-  // 2. Meta del mes (con el premio que puso Frida)
-  var meta = metaDelMes(), pct = Math.min(100, Math.round(c.mes / meta * 100));
-  var premio = PREMIO_MES && PREMIO_MES.texto ? escapeHtml(PREMIO_MES.texto) : '';
-  var rq = premioRequisitos(c, meta), logrado = rq.every(function(r) { return r.ok; }), faltan = rq.filter(function(r) { return !r.ok; }).length;
-  h += '<div class="in-goal' + (logrado ? ' won' : '') + '">'
-    + '<div class="in-goal-top"><span class="fa-tag">META DE ' + MESES_LARGOS[new Date().getMonth()].toUpperCase() + '</span></div>'
-    + (logrado
-        ? '<div class="in-goal-gift">🎉 <span><b>¡Lo lograste!</b> ' + (premio ? 'Te regalo ' + premio + '.' : 'Te tengo una sorpresa.') + ' Reviso tus historias y te confirmo 💙</span></div>'
-        : '<div class="in-goal-gift">🎁 <span>' + (premio ? 'Te regalo <b>' + premio + '</b>' : 'Te tengo una <b>sorpresa</b> este mes') + '</span></div>')
-    + '<details class="in-goal-how"><summary>¿Cómo lo ganas? <b>▾</b></summary>' + premioRequisitosListHtml(c, meta) + '</details>'
-    + '</div>';
   return h;
 }
 
