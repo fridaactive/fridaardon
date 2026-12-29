@@ -1440,6 +1440,12 @@
   .in-evt-title { display:block; font-size:0.95rem; font-weight:800; margin-top:0.25rem; }
   .in-evt-sub { display:block; font-size:0.78rem; color:var(--muted); margin-top:0.1rem; }
   .in-evt-arrow { flex-shrink:0; font-size:1.3rem; color:#F2C46B; }
+  .in-chat-banner { display:flex; align-items:center; gap:0.7rem; width:100%; background:var(--blue); border:none; border-radius:16px; padding:0.85rem 1rem; margin-bottom:0.9rem; text-align:left; cursor:pointer; font-family:'DM Sans',sans-serif; color:#fff; animation:fa-chat-pulse 1.6s ease-in-out infinite; }
+  .in-chat-banner-ico { font-size:1.3rem; flex-shrink:0; }
+  .in-chat-banner-txt { flex:1; min-width:0; }
+  .in-chat-banner-txt b { display:block; font-size:0.88rem; }
+  .in-chat-banner-txt span { display:block; font-size:0.76rem; color:rgba(255,255,255,0.85); margin-top:0.1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .in-chat-banner-arrow { font-size:1.3rem; flex-shrink:0; }
   .in-evt-datos { font-size:0.88rem; color:var(--text); line-height:1.5; }
   .in-evt-agenda { margin:0.7rem 0 0; padding-left:1.1rem; font-size:0.82rem; color:var(--muted); line-height:1.6; }
   .in-evt-req-lbl { font-size:0.82rem; font-weight:700; color:var(--text); margin-top:1.1rem; }
@@ -1686,8 +1692,6 @@
 
 /* ══ Mi progreso mensual (Perfil) ══ */
 /* ══ Mi progreso mensual: acceso desde Perfil ══ */
-.rs-hist-btn{display:flex;align-items:center;gap:.5rem;width:calc(100% - 2.5rem);margin:.1rem 1.25rem .8rem;border:1px solid rgba(245,236,203,.35);background:rgba(245,236,203,.08);color:#F5ECCB;border-radius:14px;padding:.6rem .8rem;font:800 .8rem 'DM Sans',sans-serif;cursor:pointer;text-align:left}
-.rs-hist-btn b{margin-left:auto;font-size:1rem}
 /* A · tira con mini gráfica */
 .pfp-a{display:flex;align-items:center;gap:.8rem;width:100%;margin-top:1rem;border:0;cursor:pointer;text-align:left;border-radius:18px;padding:.7rem .8rem;color:#fff;font-family:'DM Sans',sans-serif;
  background:linear-gradient(135deg,rgba(28,85,229,.35),rgba(15,63,168,.15));box-shadow:inset 0 0 0 1px rgba(143,176,255,.35);transition:transform .15s}
@@ -3069,7 +3073,7 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 
       <div id="perfil-unlocked-content">
         <div id="perfil-extras"></div>
-        <details class="track-card" open>
+        <details class="track-card">
           <summary class="track-summary">
             <span class="track-summary-label">Historial de entrenos</span>
             <span class="track-summary-right">
@@ -3077,7 +3081,6 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
               <span class="track-summary-chevron">▾</span>
             </span>
           </summary>
-          <button type="button" class="rs-hist-btn" onclick="rsAbrir()"><span>📊</span>Ver mi progreso mensual<b>›</b></button>
           <div class="track-body">
             <div class="track-stat" style="display:none;">
               <div class="track-stat-box"><div class="track-stat-num" id="track-mes">0</div><div class="track-stat-label">Este mes</div></div>
@@ -3091,13 +3094,18 @@ body.portal-dark .anuncio-card .anuncio-text{flex:1;min-width:0}
 
         <div class="pf-program-alert" id="pf-program-alert" style="display:none;"></div>
 
-        <div class="card transf-card">
-          <div class="transf-hdr">
-            <div class="card-label" style="margin-bottom:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><path d="M4 8h2.5l1.8-2h7.4l1.8 2H20v11H4Z"/><circle cx="12" cy="13.5" r="3.2"/></svg> Tu transformación</div>
-            <div class="transf-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;flex-shrink:0;"><rect x="5" y="10" width="14" height="9" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Privadas · solo tú y yo</div>
+        <details class="track-card">
+          <summary class="track-summary">
+            <span class="track-summary-label">Tu transformación</span>
+            <span class="track-summary-right">
+              <span class="transf-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;flex-shrink:0;"><rect x="5" y="10" width="14" height="9" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Privadas</span>
+              <span class="track-summary-chevron">▾</span>
+            </span>
+          </summary>
+          <div class="track-body">
+            <div id="transformacion-list"><div class="empty-note">Cargando…</div></div>
           </div>
-          <div id="transformacion-list"><div class="empty-note">Cargando…</div></div>
-        </div>
+        </details>
 
         <div class="pf-plan-mini" id="pf-plan-mini" style="display:none;"></div>
       </div>
@@ -3762,6 +3770,17 @@ function inicioCounts() {
   return { mes: mes, semana: semana, racha: racha };
 }
 
+// Banner de chat sin leer en Inicio: lo más visible posible para que no se
+// confunda con WhatsApp (el punto en el botón flotante pasaba desapercibido).
+function chatBannerHtml() {
+  if (!CHAT_HAS_UNREAD) return '';
+  return '<button type="button" class="in-chat-banner" onclick="openChatModal()">'
+    + '<span class="in-chat-banner-ico">💬</span>'
+    + '<span class="in-chat-banner-txt"><b>Tienes un mensaje nuevo de Frida</b><span>' + escapeHtml(CHAT_UNREAD_PREVIEW || 'Te escribí por aquí') + '</span></span>'
+    + '<span class="in-chat-banner-arrow" aria-hidden="true">›</span>'
+    + '</button>';
+}
+
 // Active Club: toda clienta con un plan activo es miembro. Próximo evento
 // mensual (cae el último domingo de cada mes) — se actualiza aquí cada vez.
 var PROXIMO_EVENTO = {
@@ -3828,6 +3847,7 @@ function renderInicioTab() {
     h += '<div class="in-hero in-hero-static"><span class="in-hero-tag">TU PLAN</span><span class="in-hero-bottom"><span>'
       + '<span class="in-hero-title">Tu hora para ti</span><span class="in-hero-meta">Tus sesiones conmigo y tu progreso, en un solo lugar.</span></span></span></div>';
   }
+  h += chatBannerHtml();
   h += eventoClubCardHtml();
   if (logHoy) h += '<button type="button" class="in-ig-pill" onclick="rtsDesdeHoy()"><span class="ig-dot">' + RT_IG_SVG + '</span>Comparte tu entreno de hoy<small>' + Math.max(1, Math.round((logHoy.duracionSeg || 0) / 60)) + ' min ›</small></button>';
 
@@ -8744,6 +8764,7 @@ function renderAnunciosStrip(items) {
 // ── CHAT CON FRIDA (reemplaza el check-in semanal) ──
 var CHAT_MESSAGES = {};
 var chatListenerRef = null;
+var CHAT_HAS_UNREAD = false, CHAT_UNREAD_PREVIEW = '';
 
 function initChatListener() {
   if (!currentUid) return;
@@ -8761,11 +8782,13 @@ function updateChatUnreadDot() {
   if (!btn) return;
   db().ref('clientasPortal/' + currentUid + '/chatMeta/lastReadByClient').once('value').then(function(snap) {
     var lastRead = snap.val() || 0;
-    var hasUnread = Object.keys(CHAT_MESSAGES).some(function(k) {
-      var m = CHAT_MESSAGES[k];
-      return m.from === 'admin' && (m.ts || 0) > lastRead;
-    });
-    btn.classList.toggle('has-unread', hasUnread);
+    var sinLeer = Object.keys(CHAT_MESSAGES).map(function(k) { return CHAT_MESSAGES[k]; })
+      .filter(function(m) { return m.from === 'admin' && (m.ts || 0) > lastRead; })
+      .sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); });
+    btn.classList.toggle('has-unread', sinLeer.length > 0);
+    CHAT_HAS_UNREAD = sinLeer.length > 0;
+    CHAT_UNREAD_PREVIEW = sinLeer.length ? (sinLeer[0].mediaUrl ? (sinLeer[0].mediaType === 'video' ? 'Te envié un video' : 'Te envié una foto') : (sinLeer[0].text || '')) : '';
+    renderInicioTab();
   });
 }
 
@@ -8775,6 +8798,8 @@ function openChatModal() {
   db().ref('clientasPortal/' + currentUid + '/chatMeta/lastReadByClient').set(Date.now());
   var btn = document.getElementById('chat-fab');
   if (btn) btn.classList.remove('has-unread');
+  CHAT_HAS_UNREAD = false;
+  renderInicioTab();
 }
 
 function closeChatModal() {
@@ -8786,7 +8811,7 @@ function renderChatMessages() {
   var entries = Object.keys(CHAT_MESSAGES).map(function(k) { return CHAT_MESSAGES[k]; });
   entries.sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); });
   if (!entries.length) {
-    el.innerHTML = '<div class="empty-note">Escríbeme por aquí, te respondo en cuanto pueda 💙</div>';
+    el.innerHTML = '<div class="empty-note">Escríbeme por aquí (no por WhatsApp), te respondo en cuanto pueda 💙</div>';
     return;
   }
   var html = '';
